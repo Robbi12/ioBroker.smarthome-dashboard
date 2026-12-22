@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "Dashboard version 217",
+        "de": "Dashboard-Stand 217: Rollo-Fahrt live, Haustür-Verlauf, Anwesenheits-Details"
+      },
       "0.1.0": {
         "en": "First version: dashboard served by the adapter, configuration stored in ioBroker",
         "de": "Erste Version: Dashboard wird vom Adapter ausgeliefert, Konfiguration liegt in ioBroker"

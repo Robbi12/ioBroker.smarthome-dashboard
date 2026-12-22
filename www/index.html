@@ -1379,7 +1379,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '214';
+const VERSION = '217';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2771,6 +2771,9 @@ W.HomeControl = (w, body) => {
   phase(); { const pt = setInterval(() => { if (!box.isConnected) return clearInterval(pt); phase(); }, 300000); }
   blinds.forEach((b, i) => {
     const card = box.querySelector(`[data-b="${i}"]`);
+    // Shelly meldet die Position erst nach dem Stillstand → während der Fahrt schätzen (Richtung/Ziel kommen sofort)
+    const SPEED = (c.blindSpeed || 4) / 1000;   // % pro ms (Standard 4 %/s ≈ 25 s für ganz auf/zu)
+    let est = null, estT = 0, estTimer = null, wunsch = null;
     const upd = () => {
       let pos, moving = '';
       if (b.kind === 'switch') {
@@ -2778,7 +2781,18 @@ W.HomeControl = (w, body) => {
         pos = p != null ? p : auf ? 100 : 0;
       } else {
         pos = num(val(R(b.device, 'level'))); const a = String(val(R(b.device, 'activity')) || '');
-        moving = a === 'opening' ? 'fährt hoch' : a === 'closing' ? 'fährt runter' : '';
+        let ziel = num(val(R(b.device, 'target')));
+        if (wunsch && Date.now() - wunsch.t < 60000) { if (ziel == null || a === 'stopped' && Math.abs((pos ?? -99) - wunsch.v) <= 1) ziel = wunsch.v; } else wunsch = null;
+        const fahrt = a === 'opening' || a === 'closing';
+        if (fahrt && pos != null) {
+          const now = Date.now(); if (est == null) { est = pos; estT = now; }
+          const dir = a === 'opening' ? 1 : -1; est = Math.max(0, Math.min(100, est + dir * SPEED * (now - estT))); estT = now;
+          if (ziel != null && (dir > 0 ? est > ziel : est < ziel)) est = ziel;
+          pos = est;
+          if (!estTimer) estTimer = setInterval(() => { if (!card.isConnected) return clearInterval(estTimer); upd(); }, 400);
+          const zielTxt = ziel == null ? '' : ziel >= 95 ? ' – ganz auf' : ziel <= 5 ? ' – ganz zu' : ` auf ${Math.round(100 - ziel)} % zu`;
+          moving = (a === 'opening' ? 'fährt hoch' : 'fährt runter') + zielTxt;
+        } else { est = null; if (estTimer) { clearInterval(estTimer); estTimer = null; } }
       }
       const zu = pos == null ? 0 : 100 - Math.max(0, Math.min(100, pos));
       card.style.setProperty('--zu', zu + '%');
@@ -2792,10 +2806,10 @@ W.HomeControl = (w, body) => {
       const bl = card.querySelector('.rk-bline i'); if (bl) bl.style.width = (pos == null ? 0 : 100 - pos) + '%';
       blindSum();
     };
-    for (const k of ['level', 'activity', 'position', b.switch || 'Schalter']) { const id = R(b.device, k); if (id) on(id, upd); }
+    for (const k of ['level', 'activity', 'target', 'position', b.switch || 'Schalter']) { const id = R(b.device, k); if (id) on(id, upd); }
     const br = card.querySelector('.rk-br');
     if (br) { br.oninput = () => { br.dataset.busy = Date.now(); br.style.setProperty('--v', br.value + '%'); card.querySelector('.rk-pct').innerHTML = +br.value <= 5 ? 'offen' : +br.value >= 95 ? 'zu' : br.value + '<small>% zu</small>'; };
-      br.onchange = () => { br.dataset.busy = Date.now(); setState(S(b.device, 'level'), 100 - +br.value); }; }
+      br.onchange = () => { br.dataset.busy = Date.now(); wunsch = {v: 100 - +br.value, t: Date.now()}; setState(S(b.device, 'level'), 100 - +br.value); }; }
     card.querySelectorAll('[data-act]').forEach(bt => bt.onclick = e => { e.stopPropagation(); const a = bt.dataset.act;
       if (b.kind === 'switch') return setState(S(b.device, b.switch || 'Schalter'), a === 'open');
       if (a === 'stop') return setState(S(b.device, 'stop'), true);
@@ -2808,9 +2822,9 @@ W.HomeControl = (w, body) => {
     bt.onclick = () => {
       if (bt.classList.contains('armed')) {
         bt.classList.remove('armed');
-        // direkt jedes Rollo fahren (wie die Einzel-Knöpfe) – unabhängig von einem Script hinter dem Sammel-Datenpunkt
-        blinds.forEach(b => { if (!b.device) return; if (b.kind === 'switch') { const id = S(b.device, b.switch || 'Schalter'); if (id) setState(id, !zu); return; } const id = S(b.device, 'level'); if (id) setState(id, zu ? 0 : 100); });
-        setState(all, zu);   // Sammel-Datenpunkt weiterhin setzen (falls ein Script darauf reagiert)
+        // Sammel-Datenpunkt setzen – das Script „Rolloschaltung“ fährt dann alle Außenrollos:
+        // zu = auf die eigenen Zu-Werte (wie die Wandtaster, mit Aussperrschutz Terrassentür), auf = 100 %
+        setState(all, zu);
         label(zu ? 'fahren zu …' : 'fahren auf …'); setTimeout(() => label(txt), 4000); return; }
       box.querySelectorAll('[data-all]').forEach(x => { x.classList.remove('armed'); });
       bt.classList.add('armed'); label('Sicher? Tippen');
@@ -3294,7 +3308,7 @@ W.DoorPage = (w, body) => {
   thumbs(); show(); upS(); upH();
 };
 // ---------- Haustür-Verlauf: Tedee-Aktivitäten + Doorbird-Öffnungen zusammenführen ----------
-const DOOR_EV_ICON = {33: 'cellphone', 51: 'cellphone', 54: 'cellphone', 32: 'cellphone', 37: 'home-import-outline', 52: 'home-import-outline', 55: 'home-import-outline', 49: 'home-import-outline', 36: 'timer-lock-outline',
+const DOOR_EV_ICON = {33: 'cellphone', 51: 'cellphone', 54: 'cellphone', 32: 'cellphone', 37: 'home-import-outline', 87: 'home-import-outline', 52: 'home-import-outline', 55: 'home-import-outline', 49: 'home-import-outline', 36: 'timer-lock-outline',
   39: 'key-variant', 53: 'key-variant', 47: 'key-variant', 38: 'key-variant', 35: 'gesture-tap-button', 48: 'gesture-tap-button', 34: 'gesture-tap-button',
   61: 'dialpad', 63: 'dialpad', 64: 'dialpad', 65: 'dialpad', 66: 'dialpad', 62: 'dialpad', 57: 'apple', 59: 'apple', 60: 'apple', 40: 'alert-outline', 56: 'timer-sand'};
 function doorEvents(H) {
