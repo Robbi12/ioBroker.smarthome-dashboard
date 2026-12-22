@@ -1,0 +1,105 @@
+'use strict';
+/*
+ * ioBroker.smarthome-dashboard
+ *
+ * Schritt 1:
+ *  - liefert das Dashboard aus (Ordner www/ → http://<ip>:<web-port>/smarthome-dashboard/index.html)
+ *  - hält die Dashboard-Konfiguration in ioBroker (smarthome-dashboard.0.dashboard.config)
+ *  - übernimmt sie beim ersten Start aus der bisherigen smarthome.html (Dateien → 0_userdata.0)
+ * Weitere Funktionen (Anwesenheit, Tedee, TV, Warmwasser …) kommen Schritt für Schritt in lib/.
+ */
+const utils = require('@iobroker/adapter-core');
+
+class SmarthomeDashboard extends utils.Adapter {
+    constructor(options = {}) {
+        super({ ...options, name: 'smarthome-dashboard' });
+        this.on('ready', this.onReady.bind(this));
+        this.on('stateChange', this.onStateChange.bind(this));
+        this.on('message', this.onMessage.bind(this));
+        this.on('unload', this.onUnload.bind(this));
+    }
+
+    async onReady() {
+        await this.setStateAsync('info.connection', true, true);
+        this.subscribeStates('dashboard.importieren');
+
+        const cfg = await this.getStateAsync('dashboard.config');
+        if (!cfg || !cfg.val || cfg.val === '{}') {
+            this.log.info('Noch keine Dashboard-Konfiguration – übernehme sie aus ' + this.config.importFile);
+            try { await this.importieren(this.config.importFile); }
+            catch (e) { this.log.warn('Import nicht möglich: ' + e.message + ' – im Admin unter „Allgemein“ die Datei prüfen und „Konfiguration jetzt importieren“ drücken.'); }
+        }
+        const port = this.config.webPort || 8082;
+        this.log.info(`Dashboard: http://<ioBroker-IP>:${port}/smarthome-dashboard/index.html`);
+    }
+
+    /** Konfiguration aus einer bisherigen smarthome.html übernehmen. datei = "0_userdata.0/smarthome.html" */
+    async importieren(datei) {
+        datei = String(datei || '').trim().replace(/^\/+/, '');
+        const i = datei.indexOf('/');
+        if (i < 1) throw new Error(`Dateiangabe „${datei}“ – erwartet z. B. 0_userdata.0/smarthome.html`);
+        const meta = datei.slice(0, i), pfad = datei.slice(i + 1);
+        const res = await this.readFileAsync(meta, pfad);
+        const html = Buffer.isBuffer(res.file) ? res.file.toString('utf8') : String(res.file || res);
+        const m = /<script id="config" type="application\/json">([\s\S]*?)<\/script>/.exec(html);
+        if (!m) throw new Error('In der Datei steht keine Dashboard-Konfiguration (<script id="config">).');
+        const cfg = JSON.parse(m[1]);
+        if (!cfg || !cfg.widgets || !cfg.tabs) throw new Error('Konfiguration unvollständig (tabs/widgets fehlen).');
+        delete cfg.__adapter;
+        const bilder = await this.bilderAuslagern(cfg);
+        const ver = (/const VERSION = '([^']+)'/.exec(html) || [])[1] || '?';
+        const txt = JSON.stringify(cfg);
+        await this.setStateAsync('dashboard.config', txt, true);
+        const stand = `Version ${ver} aus ${datei}, übernommen ${new Date().toLocaleString('de-DE')} – ${cfg.tabs.length} Seiten, ${Object.keys(cfg.widgets).length} Kacheln` + (bilder ? `, ${bilder} Bilder als Dateien` : '');
+        await this.setStateAsync('dashboard.stand', stand, true);
+        this.log.info('Dashboard-Konfiguration übernommen: ' + stand);
+        return stand;
+    }
+
+    /** eingebettete Bilder (data:image/…) als Dateien ablegen → Konfiguration bleibt klein.
+     *  Abgelegt in smarthome-dashboard.0/bilder/…, erreichbar über den Web-Adapter. */
+    async bilderAuslagern(cfg) {
+        const crypto = require('crypto'), fertig = new Map();
+        const ersetze = async s => {
+            const m = /^data:image\/([a-z0-9.+-]+);base64,(.+)$/i.exec(s);
+            if (!m || s.length < 2000) return s;
+            if (fertig.has(s)) return fertig.get(s);
+            const buf = Buffer.from(m[2], 'base64'), ext = m[1].replace('svg+xml', 'svg').replace('jpeg', 'jpg');
+            const name = 'bilder/' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16) + '.' + ext;
+            await this.writeFileAsync(this.namespace, name, buf);
+            const url = `../${this.namespace}/${name}`;
+            fertig.set(s, url); return url;
+        };
+        const lauf = async v => {
+            if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = typeof v[i] === 'string' ? await ersetze(v[i]) : (await lauf(v[i]), v[i]); }
+            else if (v && typeof v === 'object') { for (const k of Object.keys(v)) v[k] = typeof v[k] === 'string' ? await ersetze(v[k]) : (await lauf(v[k]), v[k]); }
+        };
+        await lauf(cfg);
+        return fertig.size;
+    }
+
+    async onStateChange(id, state) {
+        if (!state || state.ack) return;
+        if (id.endsWith('.dashboard.importieren') && state.val) {
+            try { await this.importieren(this.config.importFile); }
+            catch (e) { this.log.warn('Import fehlgeschlagen: ' + e.message); }
+            await this.setStateAsync('dashboard.importieren', false, true);
+        }
+    }
+
+    async onMessage(obj) {
+        if (!obj || !obj.command) return;
+        if (obj.command === 'import') {
+            const datei = (obj.message && obj.message.file) || this.config.importFile;
+            try { const stand = await this.importieren(datei); if (obj.callback) this.sendTo(obj.from, obj.command, { result: 'Übernommen: ' + stand }, obj.callback); }
+            catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        }
+    }
+
+    onUnload(callback) {
+        try { this.setState('info.connection', false, true); } finally { callback(); }
+    }
+}
+
+if (require.main !== module) module.exports = options => new SmarthomeDashboard(options);
+else new SmarthomeDashboard();

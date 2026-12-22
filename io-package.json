@@ -1,0 +1,161 @@
+{
+  "common": {
+    "name": "smarthome-dashboard",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "First version: dashboard served by the adapter, configuration stored in ioBroker",
+        "de": "Erste Version: Dashboard wird vom Adapter ausgeliefert, Konfiguration liegt in ioBroker"
+      }
+    },
+    "titleLang": {
+      "en": "Smarthome Dashboard",
+      "de": "Smarthome Dashboard"
+    },
+    "desc": {
+      "en": "Dashboard in graphite & copper with presence, front door, energy and more",
+      "de": "Dashboard in Graphit & Kupfer mit Anwesenheit, Haustür, Energie und mehr"
+    },
+    "authors": [
+      "Robert"
+    ],
+    "keywords": [
+      "dashboard",
+      "visualization"
+    ],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "main": "main.js",
+    "icon": "smarthome-dashboard.png",
+    "enabled": true,
+    "mode": "daemon",
+    "type": "visualization",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "messagebox": true,
+    "materialize": false,
+    "adminUI": {
+      "config": "json"
+    },
+    "localLinks": {
+      "_default": {
+        "link": "%web_protocol%://%ip%:%web_port%/smarthome-dashboard/index.html",
+        "name": {
+          "en": "Open dashboard",
+          "de": "Dashboard öffnen"
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=6.0.0"
+      }
+    ],
+    "tier": 3
+  },
+  "native": {
+    "importFile": "0_userdata.0/smarthome.html",
+    "webPort": 8082
+  },
+  "encryptedNative": [],
+  "protectedNative": [],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "",
+      "type": "meta",
+      "common": {
+        "name": "Bilder und Dateien des Dashboards",
+        "type": "meta.user"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "role": "indicator.connected",
+        "name": "Adapter läuft",
+        "type": "boolean",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "dashboard",
+      "type": "channel",
+      "common": {
+        "name": "Dashboard"
+      },
+      "native": {}
+    },
+    {
+      "_id": "dashboard.config",
+      "type": "state",
+      "common": {
+        "role": "json",
+        "name": "Dashboard-Konfiguration (wird vom Dashboard geladen)",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": "{}"
+      },
+      "native": {}
+    },
+    {
+      "_id": "dashboard.anpassungen",
+      "type": "state",
+      "common": {
+        "role": "json",
+        "name": "Eigene Anpassungen aus dem Bearbeiten-Modus",
+        "type": "string",
+        "read": true,
+        "write": true,
+        "def": "{}"
+      },
+      "native": {}
+    },
+    {
+      "_id": "dashboard.importieren",
+      "type": "state",
+      "common": {
+        "role": "button",
+        "name": "Konfiguration neu importieren",
+        "type": "boolean",
+        "read": false,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "dashboard.stand",
+      "type": "state",
+      "common": {
+        "role": "text",
+        "name": "Stand der Konfiguration",
+        "type": "string",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    }
+  ]
+}

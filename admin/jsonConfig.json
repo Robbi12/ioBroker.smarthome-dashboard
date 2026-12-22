@@ -1,0 +1,95 @@
+{
+  "type": "tabs",
+  "i18n": false,
+  "items": {
+    "_allgemein": {
+      "type": "panel",
+      "label": "Allgemein",
+      "items": {
+        "_h1": {
+          "type": "header",
+          "text": "Smarthome Dashboard",
+          "size": 2
+        },
+        "_t1": {
+          "type": "staticText",
+          "text": "Das Dashboard öffnest du über den Web-Adapter: http://<ioBroker-IP>:8082/smarthome-dashboard/index.html – oder oben über den Link-Knopf dieser Instanz.",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12
+        },
+        "webPort": {
+          "type": "number",
+          "label": "Port des Web-Adapters (nur für den Link im Log)",
+          "min": 1,
+          "max": 65535,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Konfiguration übernehmen",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "text": "Beim ersten Start übernimmt der Adapter die Einstellungen aus deiner bisherigen smarthome.html (Dateien → 0_userdata.0). Später kannst du sie mit dem Knopf erneut übernehmen, z. B. nach einem Update von mir.",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12
+        },
+        "importFile": {
+          "type": "text",
+          "label": "Datei mit der bisherigen Konfiguration (Adapter/Datei)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "import",
+          "label": "Konfiguration jetzt importieren",
+          "variant": "contained",
+          "showProcess": true,
+          "jsonData": "{\"file\":\"${data.importFile}\"}",
+          "useNative": false,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        }
+      }
+    },
+    "_module": {
+      "type": "panel",
+      "label": "Funktionen",
+      "items": {
+        "_h": {
+          "type": "header",
+          "text": "Funktionen (folgen Schritt für Schritt)",
+          "size": 3
+        },
+        "_t": {
+          "type": "staticText",
+          "text": "Hier kommen nach und nach Anwesenheit, Tedee/Haustür, TV-Programm, Warmwasser, Heizung, Licht und Tavascan dazu – jeweils einschaltbar. Bis dahin laufen deine bisherigen Scripts unverändert weiter.",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12
+        }
+      }
+    }
+  }
+}

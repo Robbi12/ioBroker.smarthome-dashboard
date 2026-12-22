@@ -1,0 +1,56 @@
+# ioBroker.smarthome-dashboard
+
+Eigenes Dashboard (Graphit & Kupfer) für ioBroker – Startseite, Licht, Rollos, Heizung, Energie,
+Tavascan, Wohnmobil, Haustür (Tedee + Doorbird), Anwesenheit und mehr.
+
+## Stand
+
+| Schritt | Inhalt | Status |
+|---|---|---|
+| 1 | Adapter liefert das Dashboard aus, Konfiguration liegt in ioBroker | **0.1.0** |
+| 2 | Anwesenheit (Fritzbox, UniFi, Radar, tado, Haustür) als Funktion im Adapter | folgt |
+| 3 | Tedee-Aktivität, Türöffner-Status, Licht beim Türöffnen | folgt |
+| 4 | TV-Programm, Warmwasser/Legionellen, Sommer/Winter, Tavascan | folgt |
+| 5 | Bearbeiten-Modus im Dashboard | folgt |
+
+Bis eine Funktion im Adapter ist, laufen die bisherigen JavaScript-Scripts unverändert weiter.
+
+## Installation über GitHub
+
+1. Dieses Repository auf GitHub anlegen (Name `ioBroker.smarthome-dashboard`) und alle Dateien hochladen.
+   Es enthält **keine** persönlichen Daten – die Konfiguration bleibt in deinem ioBroker.
+2. ioBroker-Admin → **Adapter** → Knopf **„Aus eigener URL installieren“** (Katzen-/GitHub-Symbol) →
+   Reiter **„Benutzerdefiniert“** → `https://github.com/<dein-name>/ioBroker.smarthome-dashboard` → Installieren.
+3. Instanz anlegen. Beim ersten Start übernimmt der Adapter die Konfiguration aus
+   `0_userdata.0/smarthome.html` (deine bisherige Datei).
+4. Dashboard öffnen: `http://<ioBroker-IP>:8082/smarthome-dashboard/index.html`
+   (oder in der Instanz-Liste über das Link-Symbol).
+
+**Update:** neue Dateien auf GitHub hochladen (Versionsnummer in `package.json` und `io-package.json` erhöht),
+dann im Admin erneut „Aus eigener URL installieren“ mit derselben Adresse.
+
+## Installation ohne GitHub (Datei)
+
+```bash
+# Datei auf den ioBroker-Rechner kopieren, z. B. nach /tmp, dann:
+cd /opt/iobroker
+npm install /tmp/iobroker.smarthome-dashboard-0.1.0.tgz
+iobroker upload smarthome-dashboard
+iobroker add smarthome-dashboard      # nur beim ersten Mal (legt die Instanz an)
+```
+
+## Datenpunkte
+
+| Datenpunkt | Bedeutung |
+|---|---|
+| `smarthome-dashboard.0.dashboard.config` | Konfiguration, die das Dashboard lädt |
+| `smarthome-dashboard.0.dashboard.stand` | Woher und wann die Konfiguration übernommen wurde |
+| `smarthome-dashboard.0.dashboard.importieren` | Knopf: Konfiguration neu aus der Datei übernehmen |
+| `smarthome-dashboard.0.dashboard.anpassungen` | (für den späteren Bearbeiten-Modus) |
+
+Eingebettete Bilder (Wohnmobil, Tankstelle, Mülltonnen …) legt der Adapter beim Import als Dateien unter
+`smarthome-dashboard.0/bilder/` ab – das hält die Konfiguration klein und das Tablet schnell.
+
+## Lizenz
+
+MIT
