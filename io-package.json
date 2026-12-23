@@ -1,8 +1,9 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.11.0",
+    "version": "0.11.1",
     "news": {
+      "0.11.1": {"en": "Edit mode: open changes are applied on Done", "de": "Bearbeiten: offene Änderungen werden bei „Fertig“ übernommen"},
       "0.11.0": {
         "en": "Edit mode in the dashboard",
         "de": "Schritt 5a: Bearbeiten-Modus im Dashboard (Namen, Symbole, Datenpunkte, Ausblenden; gespeichert in dashboard.anpassungen)"
