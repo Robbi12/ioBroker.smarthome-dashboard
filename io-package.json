@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.14.0",
+    "version": "0.14.1",
     "news": {
+      "0.14.1": {
+        "en": "No longer creates the empty probe folders on install",
+        "de": "Leere Probe-Ordner (anwesenheit, probe, tv) werden bei der Installation nicht mehr angelegt"
+      },
       "0.14.0": {
         "en": "Backup of dashboard customizations: file download/upload, nightly 7 versions",
         "de": "Sicherung der Dashboard-Anpassungen: als Datei herunterladen/einspielen, jede Nacht 7 Stände im Adapter"
@@ -540,30 +544,6 @@
         "read": true,
         "write": false,
         "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "anwesenheit",
-      "type": "channel",
-      "common": {
-        "name": "Anwesenheit (Probebetrieb)"
-      },
-      "native": {}
-    },
-    {
-      "_id": "probe",
-      "type": "channel",
-      "common": {
-        "name": "Haustür (Probebetrieb)"
-      },
-      "native": {}
-    },
-    {
-      "_id": "tv",
-      "type": "channel",
-      "common": {
-        "name": "TV-Programm (Probebetrieb)"
       },
       "native": {}
     }
