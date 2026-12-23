@@ -985,6 +985,410 @@
           "lg": 3
         }
       }
+    },
+    "_warmwasser": {
+      "type": "panel",
+      "label": "Warmwasser",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Warmwasser & Zirkulation",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts „Warmwasser.Boost“ und „Zirkulation_Smart“. Im Probebetrieb liest der Adapter die Knöpfe und Einstellungen aus den bisherigen Datenpunkten, sendet aber nichts an die Therme und schaltet die Pumpe nicht – „Probe: würde …“ steht im Log, Abweichungen in smarthome-dashboard.0.probe.Warmwasser_Vergleich und …Zirkulation_Vergleich."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "wwAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Warmwasser: Boost und Legionellenschutz",
+          "size": 3,
+          "newLine": true
+        },
+        "wwAktiv": {
+          "type": "checkbox",
+          "label": "Warmwasser im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwPrefix": {
+          "type": "text",
+          "label": "Knöpfe und Merker",
+          "help": "Warmwasseraufheizen, Legionellen, Warmwasser_Urlaub …",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwMqtt": {
+          "type": "text",
+          "label": "MQTT-Instanz des Splitters",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwTopic": {
+          "type": "text",
+          "label": "MQTT-Topic",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwZirkulation": {
+          "type": "text",
+          "label": "Zirkulationspumpe (falls Zirkulation unten aus)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "wwNormal": {
+          "type": "number",
+          "label": "Soll normal",
+          "min": 30,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "°C",
+          "newLine": true
+        },
+        "wwBoost": {
+          "type": "number",
+          "label": "Soll Boost",
+          "min": 40,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "°C"
+        },
+        "wwLeg": {
+          "type": "number",
+          "label": "Soll Legionellen",
+          "min": 55,
+          "max": 70,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "°C"
+        },
+        "wwUrlaub": {
+          "type": "number",
+          "label": "Soll Urlaub",
+          "min": 10,
+          "max": 40,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "°C"
+        },
+        "wwZpWinter": {
+          "type": "text",
+          "label": "Ladezeit Winter",
+          "help": "z. B. 08:00-08:30",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwZpSommer": {
+          "type": "text",
+          "label": "Ladezeit Sommer",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwWinterMonate": {
+          "type": "text",
+          "label": "Wintermonate",
+          "help": "1 = Januar … 12 = Dezember",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwLegTagWinter": {
+          "type": "select",
+          "options": [
+            {
+              "label": "Sonntag",
+              "value": 0
+            },
+            {
+              "label": "Montag",
+              "value": 1
+            },
+            {
+              "label": "Dienstag",
+              "value": 2
+            },
+            {
+              "label": "Mittwoch",
+              "value": 3
+            },
+            {
+              "label": "Donnerstag",
+              "value": 4
+            },
+            {
+              "label": "Freitag",
+              "value": 5
+            },
+            {
+              "label": "Samstag",
+              "value": 6
+            }
+          ],
+          "label": "Legionellen Winter am",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwLegVorlaufWinter": {
+          "type": "number",
+          "label": "… so lange vor der Ladezeit",
+          "min": 0,
+          "max": 1440,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwLegTagSommer": {
+          "type": "select",
+          "options": [
+            {
+              "label": "Sonntag",
+              "value": 0
+            },
+            {
+              "label": "Montag",
+              "value": 1
+            },
+            {
+              "label": "Dienstag",
+              "value": 2
+            },
+            {
+              "label": "Mittwoch",
+              "value": 3
+            },
+            {
+              "label": "Donnerstag",
+              "value": 4
+            },
+            {
+              "label": "Freitag",
+              "value": 5
+            },
+            {
+              "label": "Samstag",
+              "value": 6
+            }
+          ],
+          "label": "Legionellen Sommer am",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "wwLegVorlaufSommer": {
+          "type": "number",
+          "label": "… so lange vor der Ladezeit",
+          "min": 0,
+          "max": 1440,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwLegZirkMin": {
+          "type": "number",
+          "label": "Zirkulation danach",
+          "min": 0,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwGreiferBoost": {
+          "type": "number",
+          "label": "Pumpe muss anlaufen in (Boost)",
+          "min": 1,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "newLine": true
+        },
+        "wwGreiferLeg": {
+          "type": "number",
+          "label": "… (Legionellen)",
+          "min": 1,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwMaxBoost": {
+          "type": "number",
+          "label": "Notbremse Boost",
+          "min": 10,
+          "max": 480,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwMaxLeg": {
+          "type": "number",
+          "label": "Notbremse Legionellen",
+          "min": 10,
+          "max": 480,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "wwPumpeAusSek": {
+          "type": "number",
+          "label": "Pumpe am Stück aus bis „fertig“",
+          "min": 10,
+          "max": 600,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "s",
+          "newLine": true
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Zirkulation",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Zeiten, Laufzeit, Automatik, Nur-bei-Anwesenheit und Heimkommen stellst du weiter im Dashboard ein (Datenpunkte unter dem Ordner unten)."
+        },
+        "zirkAktiv": {
+          "type": "checkbox",
+          "label": "Zirkulation im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "zirkProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "zirkPrefix": {
+          "type": "text",
+          "label": "Ordner Einstellungen/Status",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "zirkRelais": {
+          "type": "text",
+          "label": "Pumpe (Shelly-Schalter)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "zirkTaster": {
+          "type": "text",
+          "label": "Taster am Shelly (Input-Event)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "zirkUrlaub": {
+          "type": "text",
+          "label": "Urlaubsmodus",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "zirkPersonen": {
+          "type": "text",
+          "label": "Anwesenheit (Datenpunkte mit Komma)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        }
+      }
     }
   }
 }

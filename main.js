@@ -12,13 +12,17 @@
  *  - Haustür (lib/haustuer.js) – Tedee-Bridge + Cloud-Aktivität, Doorbird-Zutritt, Gang-/Vorhaus- und Außenlicht; mit Probebetrieb
  * Schritt 4a:
  *  - TV-Programm (lib/tv.js) und Heizung Sommer/Winter (lib/heizung.js)
- * Weitere Funktionen (Warmwasser, Tavascan) kommen Schritt für Schritt in lib/.
+ * Schritt 4b:
+ *  - Warmwasser (Boost, Legionellenschutz) und Zirkulation (lib/warmwasser.js, lib/zirkulation.js)
+ * Weitere Funktionen (Tavascan) kommen Schritt für Schritt in lib/.
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
 const { Haustuer, ausScriptenLesen } = require('./lib/haustuer');
 const { TvProgramm, tvAusScript } = require('./lib/tv');
 const { SommerWinter, heizungAusScript } = require('./lib/heizung');
+const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
+const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -46,13 +50,17 @@ class SmarthomeDashboard extends utils.Adapter {
         this.module = [];
         await this.modulStarten('tvAktiv', 'TV-Programm', () => new TvProgramm(this, this.config));
         await this.modulStarten('heizAktiv', 'Sommer/Winter', () => new SommerWinter(this, this.config));
+        const zirk = await this.modulStarten('zirkAktiv', 'Zirkulation', () => new Zirkulation(this, this.config));
+        const ww = await this.modulStarten('wwAktiv', 'Warmwasser', () => new Warmwasser(this, this.config));
+        if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
     async modulStarten(schalter, name, neu) {
         if (!this.config[schalter]) { this.log.info(`${name}: im Admin nicht eingeschaltet – das bisherige Script bleibt zuständig`); return; }
-        try { const m = neu(); if (await m.start()) this.module.push(m); else await m.stop(); }
+        try { const m = neu(); this.module.push(m); if (await m.start()) return m; this.module = this.module.filter(x => x !== m); await m.stop(); }
         catch (e) { this.log.error(`${name}: Start fehlgeschlagen – ${e.message}`); }
+        return null;
     }
 
     /** Scripts im javascript-Adapter suchen: das erste (laufende bevorzugt), dessen Text zum Muster passt */
@@ -206,6 +214,13 @@ class SmarthomeDashboard extends utils.Adapter {
                 const native = Object.assign({}, tv ? tvAusScript(tv.common.source) : {}, hz ? heizungAusScript(hz.common.source) : {});
                 const namen = [tv, hz].filter(Boolean).map(o => o.common.name);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'wwAusScripten') {
+            try {
+                const ww = await this.scriptSuchen(/dpBoostTrigger/), zk = await this.scriptSuchen(/ZIRKULATION SMART|Zirkulation Smart gestartet/);
+                if (!ww && !zk) throw new Error('Weder ein Warmwasser- noch ein Zirkulations-Script gefunden.');
+                const native = Object.assign({}, ww ? warmwasserAusScript(ww.common.source) : {}, zk ? zirkulationAusScript(zk.common.source) : {});
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + [ww, zk].filter(Boolean).map(o => o.common.name).join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {

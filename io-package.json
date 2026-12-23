@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "news": {
+      "0.5.0": {
+        "en": "Hot water boost, legionella protection, circulation pump",
+        "de": "Schritt 4b: Warmwasser (Boost, Legionellenschutz) und Zirkulation im Adapter (mit Probebetrieb)"
+      },
       "0.4.0": {
         "en": "TV guide and summer/winter heating mode",
         "de": "Schritt 4a: TV-Programm und Heizung Sommer/Winter im Adapter (mit Probebetrieb)"
@@ -191,7 +195,37 @@
     "heizBaSommer": 1,
     "heizBaWinter": 2,
     "heizTado": "",
-    "heizRaeume": ""
+    "heizRaeume": "",
+    "wwAktiv": false,
+    "wwProbe": true,
+    "wwPrefix": "0_userdata.0.Warmwasser",
+    "wwMqtt": "mqtt.1",
+    "wwTopic": "vito",
+    "wwZirkulation": "",
+    "wwNormal": 46,
+    "wwBoost": 49,
+    "wwUrlaub": 10,
+    "wwLeg": 60,
+    "wwLegTagWinter": 1,
+    "wwLegTagSommer": 0,
+    "wwLegVorlaufWinter": 300,
+    "wwLegVorlaufSommer": 60,
+    "wwLegZirkMin": 20,
+    "wwGreiferBoost": 5,
+    "wwGreiferLeg": 10,
+    "wwMaxBoost": 120,
+    "wwMaxLeg": 180,
+    "wwPumpeAusSek": 60,
+    "wwZpWinter": "08:00-08:30",
+    "wwZpSommer": "16:00-16:30",
+    "wwWinterMonate": "1, 2, 10, 11, 12",
+    "zirkAktiv": false,
+    "zirkProbe": true,
+    "zirkPrefix": "0_userdata.0.Zirkulation",
+    "zirkRelais": "",
+    "zirkTaster": "",
+    "zirkUrlaub": "0_userdata.0.Warmwasser.Warmwasser_Urlaub",
+    "zirkPersonen": ""
   },
   "encryptedNative": [
     "fritzPass",
