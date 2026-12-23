@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.13.2",
+    "version": "0.13.3",
     "news": {
+      "0.13.3": {
+        "en": "Admin: overview tab with all functions",
+        "de": "Admin: Reiter „Übersicht“ mit allen Funktionen, Probebetrieb und zu stoppenden Scripts"
+      },
       "0.13.2": {
         "en": "Laundry room: wash traffic light from solar forecast, last run, dryer care reminder",
         "de": "Waschküche: Waschampel aus Solar-Prognose und Überschuss, letzter Lauf, Flusensieb-Erinnerung"
