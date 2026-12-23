@@ -50,6 +50,8 @@ class SmarthomeDashboard extends utils.Adapter {
     async onReady() {
         await this.setStateAsync('info.connection', true, true);
         this.subscribeStates('dashboard.importieren');
+        // PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN) – zum Zurücksetzen den Wert leeren
+        await this.setObjectNotExistsAsync('dashboard.pin', { type: 'state', common: { role: 'text', name: 'PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)', type: 'string', read: true, write: true, def: '' }, native: {} });
 
         const cfg = await this.getStateAsync('dashboard.config');
         if (!cfg || !cfg.val || cfg.val === '{}') {

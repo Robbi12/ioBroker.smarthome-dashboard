@@ -1099,6 +1099,67 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 @media (max-width:800px){ .tv-head,.tv-row{grid-template-columns:48px 1fr} .tv-head b:not(:first-of-type),.tv-row .tv-c:not(.now){display:none} .tv-more{grid-column:1/-1} }
 
 /* ---------- Bearbeiten-Modus ---------- */
+/* ---------- Bearbeiten 5b ---------- */
+.ed-b.gelb{border-color:rgba(255,179,0,.7);color:#ffd27a}.ed-b.rot{border-color:rgba(255,110,90,.6);color:#ffab91}
+.ed-pf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.ed-pf .rot{margin-right:auto}
+.ed-err{color:#ffab91;font-size:12.5px;padding:0 14px 10px;min-height:0}.ed-err:empty{display:none}
+.ed-typen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed-typen button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;text-align:left;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#eee;font:inherit;cursor:pointer}
+.ed-typen button .mdi{grid-row:1/3;font-size:24px;color:#ffb300;align-self:center}.ed-typen b{font-size:13.5px;font-weight:600}.ed-typen small{font-size:11.5px;color:#999}
+.ed-typen button:hover{border-color:#ffb300;background:rgba(255,179,0,.08)}
+.ed-eintr{display:flex;flex-direction:column;gap:6px}.ed-eintr .ed-grp>summary{display:flex;align-items:center;gap:8px}.ed-eintr .ed-grp>summary .mdi{color:#ffb300}
+.ed-eintr .ed-grp{display:flex;flex-direction:column;gap:10px}.ed-eb{margin-top:4px}.ed-add{align-self:flex-start;border-style:dashed;color:#ffd27a}
+textarea.ed-in{resize:vertical;min-height:90px}
+body.editing #main .lr-addb{pointer-events:auto;margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:14px;border:1.5px dashed rgba(255,179,0,.8);background:rgba(255,179,0,.08);color:#ffb300;font:inherit;font-size:13px;cursor:pointer}
+body.editing #main .lr-addb+.lr-roff{margin-left:6px}
+body.editing #main .lr-room>.lr-tiles:empty{min-height:56px;border:1.5px dashed rgba(255,255,255,.12);border-radius:14px}
+@media (min-width:801px){ body.editing #main .lr-t .ed-drag{display:none!important} body.editing #main .lr-t[data-orig]{touch-action:none;cursor:grab} }
+body.editing #main .lr-t .ed-drag{position:absolute;right:28px;top:4px;width:22px;height:20px;border-radius:8px;background:#ffb300;color:#1a1200;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:6;touch-action:none;cursor:grab;font-style:normal}
+body.editing #main .lr-t.lr-add{border:1.5px dashed rgba(255,179,0,.75)!important;outline:none;background:rgba(255,179,0,.06)!important;color:#ffb300}
+body.editing #main .lr-t.lr-add::after{display:none}body.editing #main .lr-t.lr-add .lr-ic,body.editing #main .lr-t.lr-add .lr-n{color:#ffb300}
+.lr-raumneu{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:64px;flex:0 0 auto!important;border:1.5px dashed rgba(255,179,0,.75)!important;background:rgba(255,179,0,.05)!important;color:#ffb300;font-size:15px;cursor:pointer}
+body.editing #main .lr-rh{cursor:pointer;border-radius:10px;outline:1.5px dashed rgba(255,179,0,.45);outline-offset:2px}
+.ed-geist{position:fixed;z-index:990;pointer-events:none;opacity:.9;box-shadow:0 12px 30px rgba(0,0,0,.6);outline:2px solid #ffb300!important}
+.ed-zieht{opacity:.3}.ed-ziel{outline:2.5px solid #ffb300!important}
+.lr-t.ed-vor{box-shadow:-4px 0 0 #ffb300}.lr-t.ed-nach{box-shadow:4px 0 0 #ffb300}
+.grid.eigen{padding:0 10px 10px;box-sizing:border-box}
+.grid.eigen .widget{border-radius:18px}
+.grid.raster{background-image:linear-gradient(rgba(255,179,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,179,0,.09) 1px,transparent 1px);background-size:calc((100% - 20px) / 12) 60px;background-position:10px 0}
+.grid.eigen .cell{position:relative}
+.ed-move{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;background:#ffb300;color:#1a1200;border-radius:12px;padding:3px 12px 3px 8px;font-size:12px;font-weight:600;touch-action:none;cursor:grab}
+.ed-move .mdi{font-size:16px}
+.ed-size{position:absolute;right:4px;bottom:4px;z-index:8;width:28px;height:28px;border-radius:8px;background:#ffb300;color:#1a1200;display:flex;align-items:center;justify-content:center;font-size:18px;touch-action:none;cursor:nwse-resize}
+.ed-mass{position:absolute;left:8px;bottom:8px;z-index:8;font-size:11px;color:#ffd27a;background:rgba(0,0,0,.55);border-radius:8px;padding:1px 7px}
+.ed-zieht2{z-index:20;box-shadow:0 0 0 2px #ffb300,0 14px 30px rgba(0,0,0,.5);border-radius:18px}
+.sd-addc button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(255,179,0,.75);background:rgba(255,179,0,.05);border-radius:18px;color:#ffb300;font:inherit;font-size:15px;cursor:pointer;min-height:90px}
+body.editing #main .sd-addc button{pointer-events:auto}
+.sd-leer{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;padding:16px;color:#8a8a8a;font-size:13.5px;text-align:center}.sd-leer .mdi{font-size:24px;color:#666}
+.sd-leer.gross{grid-column:1/-1;min-height:300px;font-size:16px;line-height:1.5}
+.sd-liste{display:flex;flex-direction:column;padding:4px 14px 10px;overflow:auto}
+.sd-z{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:15px;color:#cfcfcf}
+.sd-z:last-child{border-bottom:0}.sd-z>.mdi{font-size:22px;color:#777}.sd-z.on>.mdi{color:#ffb300}.sd-z.tap{cursor:pointer}.sd-z.tap2{background:rgba(255,255,255,.05)}
+.sd-z>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sd-z>b{font-weight:400;color:#eee;font-variant-numeric:tabular-nums}
+.sd-sw{display:block;width:40px;height:23px;border-radius:12px;background:#4a4a4a;position:relative}.sd-sw::after{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:9px;background:#ddd;transition:left .15s}
+.sd-sw.on{background:#ffb300}.sd-sw.on::after{left:20px;background:#fff}
+.sd-btn{display:flex;width:40px;height:28px;border-radius:9px;background:rgba(255,255,255,.08);align-items:center;justify-content:center;color:#ffb300;font-size:18px}
+.sd-ro>span{display:flex;flex-direction:column}.sd-ro small{font-size:12px;color:#8a8a8a}
+.sd-rb{display:flex;gap:6px}.sd-rb button{width:40px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#ddd;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sd-wert{flex:1;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px}.sd-wert b{font-size:clamp(34px,12cqw,84px);font-weight:300;color:#eee;font-variant-numeric:tabular-nums}.sd-wert small{font-size:18px;color:#9a9a9a}
+.sd-web{flex:1;border:0;width:100%;min-height:0;background:#fff}
+.sd-bild{flex:1;min-height:0;width:100%;object-fit:contain}
+.sd-text{padding:8px 14px 12px;color:#ddd;font-size:15px;line-height:1.45;overflow:auto}
+.sd-vl{flex:1;display:flex;flex-direction:column;padding:6px 14px 10px;min-height:0}.sd-vk b{font-size:26px;font-weight:300;color:#eee}.sd-vl svg{flex:1;width:100%;min-height:60px}.sd-vf{font-size:12px;color:#8a8a8a}
+.pin-ovl{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.pin-box{width:300px;max-width:92vw;background:#1c1a17;border:1px solid rgba(255,179,0,.35);border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#eee}
+.pin-ic{width:46px;height:46px;border-radius:14px;background:rgba(255,179,0,.15);color:#ffb300;font-size:26px;display:flex;align-items:center;justify-content:center}
+.pin-box b{font-size:17px;font-weight:500}.pin-box>small{color:#999}
+.pin-dots{display:flex;gap:12px;margin:12px 0 4px}.pin-dots i{width:14px;height:14px;border-radius:7px;border:2px solid #777}.pin-dots i.on{background:#ffb300;border-color:#ffb300}
+.pin-msg{min-height:18px;font-size:13px;color:#ffab91}
+.pin-keys{display:grid;grid-template-columns:repeat(3,72px);gap:10px;margin-top:6px}
+.pin-keys button{height:60px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#eee;font:400 24px Roboto,Arial,sans-serif;cursor:pointer}
+.pin-keys button.sm{font-size:13px;color:#bbb}.pin-keys button:active{background:rgba(255,179,0,.25)}
+.wackel{animation:wackel .4s}@keyframes wackel{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@media (max-width:800px){ #edBar .ed-b span{display:none} #edBar small{display:none} }
 #edBar{position:fixed;left:0;right:0;top:48px;z-index:900;display:flex;align-items:center;gap:10px;padding:7px 12px;background:linear-gradient(90deg,rgba(255,179,0,.2),rgba(30,24,10,.92));border-bottom:1px solid rgba(255,179,0,.45);backdrop-filter:blur(8px);color:#ffe0a3;font-size:14px}
 #edBar>.mdi{font-size:20px;color:#ffb300}#edBar small{color:#c9b58a}#edBar .sp{flex:1}
 body.editing #main{padding-top:60px !important}
@@ -1451,7 +1512,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '222';
+const VERSION = '223';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1503,6 +1564,7 @@ function allIds(){
   for (const w of Object.values(CFG.widgets)) for (const k of ['outsideTemp', 'peak', 'pollenDp']) if (w.config && typeof w.config[k] === 'string') ids.add(w.config[k]);
   for (const w of Object.values(CFG.widgets)) for (const sl of ((w.config && w.config.slides) || [])) [sl.pv, sl.grid, sl.dp, sl.charging].filter(x => typeof x === 'string').forEach(x => ids.add(x));
   for (const d of CFG.statusDots || []) if (d.state) ids.add(d.state);
+  for (const w of Object.values(CFG.widgets)) if (w._eigen){ const c = w.config || {}; [c.dp, ...(c.eintraege || []).flatMap(e => [e.dp])].forEach(id => id && ids.add(id)); for (const m of String(c.html || '').matchAll(/\{\{\s*([^}\s]+)\s*\}\}/g)) ids.add(m[1]); }
   for (const w of Object.values(CFG.widgets)) if (w.type === 'BatteryRings') batteryIds(w.config || {}).forEach(id => ids.add(id));
   for (const d of Object.values(CFG.derived || {})) derivedInputs(d).forEach(id => ids.add(id));
   if (CFG.sonos) sonosIds(CFG.sonos).forEach(id => ids.add(id));
@@ -3443,20 +3505,27 @@ W.LightRooms = (w, body, card, wid) => {
   // Räume aus den bisherigen Listen zusammenstellen
   const rooms = (c.rooms || []).map(r => {
     const lamps = [], scenes = [];
-    for (const wid of r.widgets || []) for (const it of ((CFG.widgets[wid] || {}).items || [])) {
+    for (const it of [...(r.widgets || []).flatMap(wid => (CFG.widgets[wid] || {}).items || []), ...(r.extra || [])]) {
       const d = CFG.devices[it.device]; if (!d) continue;
       const ps = (d.states || {})[it.primary]; if (!ps || !ps.state) continue;
       const bs = it.body && it.bodyElement === 'SaturationSliderBody' ? (d.states || {})[it.body] : null;
-      const orig = (it.label || d.name || '').trim(), opt = (c.lamps || {})[orig] || {};
+      const orig = (it.orig || it.label || d.name || '').trim(), opt = (c.lamps || {})[orig] || {};
       const name = orig.replace(/^(Licht|Steckdose)\s+/i, '');
       const kurz = name.toLowerCase().startsWith(r.name.toLowerCase()) && name.length - r.name.length >= 4 ? name.slice(r.name.length).trim() : name;
       const entry = { orig, icon: opt.icon, name: opt.name || (kurz.charAt(0).toUpperCase() + kurz.slice(1)), sw: ps.action || ps.state, st: ps.state, dim: bs ? (bs.action || bs.state) : null, dimSt: bs ? bs.state : null, dev: it.device, pk: it.primary, bk: bs ? it.body : null, hide: !!opt.hide, sock: /steckdose|sonoff\.|tablet/i.test(name + ' ' + d.name + ' ' + ps.state) };
+      if (it.orig) entry.sock = false;
       if (entry.hide && !EDIT) continue;
-      if (/^scene\./.test(ps.state) && !it.label) scenes.push(Object.assign(entry, { name: d.name })); else lamps.push(entry);
+      if (/^scene\./.test(ps.state) && !it.label && !it.orig) scenes.push(Object.assign(entry, { name: d.name })); else lamps.push(entry);
     }
     if (r.order) { const pos = x => { const i = r.order.indexOf(x.orig); return i < 0 ? 999 : i; }; lamps.sort((a, b) => pos(a) - pos(b)); }
     return Object.assign({}, r, { lamps, scenes });
-  }).filter(r => r.lamps.length || r.scenes.length);
+  });
+  // eigene Belegung (Lampen in andere Räume / andere Reihenfolge gezogen)
+  { const B = c.belegung || {};
+    if (Object.keys(B).length){ const pool = new Map(); rooms.forEach(r => r.lamps.forEach(l => pool.set(l.orig, l)));
+      const vergeben = new Set(Object.values(B).flat());
+      rooms.forEach(r => { r.lamps = [...(B[r.name] || []).map(o => pool.get(o)).filter(Boolean), ...r.lamps.filter(l => !vergeben.has(l.orig))]; }); } }
+  for (let i = rooms.length - 1; i >= 0; i--){ const r = rooms[i]; if ((r._hide && !EDIT) || !(r.lamps.length || r.scenes.length || EDIT)) rooms.splice(i, 1); }
 
   // Räume auf feste Spalten verteilen (config.columns = [[Raumname, …], …]), sonst der Reihe nach
   const colsHtml = cards => { const cols = c.columns || [];
@@ -3464,22 +3533,25 @@ W.LightRooms = (w, body, card, wid) => {
     const used = new Set(); const out = cols.map(names => `<div class="lr-col">${names.map(nm => { const i = rooms.findIndex(r => r.name === nm); if (i < 0) return ''; used.add(i); return cards[i]; }).join('')}</div>`);
     const rest = rooms.map((r, i) => used.has(i) ? '' : cards[i]).join(''); if (rest) out[out.length - 1] = out[out.length - 1].replace(/<\/div>$/, rest + '</div>');
     return out.join(''); };
-  box.style.setProperty('--per', c.perRow || 3);
+  box.style.setProperty('--per', c.perRow || 3); box.dataset.w = wid || '';
   box.innerHTML = `<div class="lr-top"><span class="mdi mdi-lightbulb-group"></span><b data-cnt></b>
       <button class="lr-alloff" data-alloff><span class="mdi mdi-lightbulb-off-outline"></span>Alle Lichter aus</button></div>
-    <div class="lr-grid" style="--cols:${(c.columns || []).length || 4}">${colsHtml(rooms.map((r, ri) => `<section class="lr-room" data-r="${ri}" style="--rows:${(() => { const per = c.perRow || 3, rows = Math.ceil(r.lamps.length / per); let dimRows = 0; for (let i = 0; i < rows; i++) if (r.lamps.slice(i * per, i * per + per).some(l => l.dim)) dimRows++; return rows + dimRows * .45; })()}">
-      <div class="lr-rh"><span class="mdi mdi-${r.icon || 'home-outline'}"></span><b>${esc(r.name)}</b><small data-rc></small>
+    <div class="lr-grid" style="--cols:${(c.columns || []).length || 4}">${colsHtml(rooms.map((r, ri) => `<section class="lr-room${r._hide ? ' ed-aus' : ''}" data-r="${ri}" data-rn="${esc(r.name)}" style="--rows:${(() => { const per = c.perRow || 3, rows = Math.ceil(r.lamps.length / per); let dimRows = 0; for (let i = 0; i < rows; i++) if (r.lamps.slice(i * per, i * per + per).some(l => l.dim)) dimRows++; return rows + dimRows * .45; })()}">
+      <div class="lr-rh"><span class="mdi mdi-${r.icon || 'home-outline'}"></span><b>${esc(r.titel || r.name)}</b><small data-rc></small>
         ${r.scenes.map((s, si) => `<button class="lr-scene" data-scene="${si}" title="${esc(s.name)}"><span class="mdi mdi-palette-outline"></span>${esc(s.name.replace(r.name, '').trim() || 'Szene')}</button>`).join('')}
-        ${r.lamps.some(l => !l.sock) ? '<button class="lr-roff" data-roff title="Alle Lichter im Raum aus"><span class="mdi mdi-power"></span></button>' : ''}</div>
-      <div class="lr-tiles" style="--per:${(c.perRow || 3) * (r.lamps.length % (c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1; return `<div class="lr-t${l.dim ? ' dim' : ''}${l.sock ? ' sock' : ''}${l.hide ? ' ed-aus' : ''}" data-l="${li}" data-w="${esc(wid || '')}" data-dev="${esc(l.dev)}" data-orig="${esc(l.orig)}" data-pk="${esc(l.pk || '')}" data-bk="${esc(l.bk || '')}" data-name="${esc(l.name)}" data-icon="${esc(l.icon || ICON(l.name, l.dim, l.sock))}" data-room="${esc(r.name)}" style="grid-column:span ${span}">
+        ${EDIT ? `<button class="lr-addb" data-lr-add="${esc(r.name)}" data-w="${esc(wid || '')}"><span class="mdi mdi-plus"></span>Lampe</button>` : ''}${r.lamps.some(l => !l.sock && !l.neu) ? '<button class="lr-roff" data-roff title="Alle Lichter im Raum aus"><span class="mdi mdi-power"></span></button>' : ''}</div>
+      <div class="lr-tiles" style="--per:${(c.perRow || 3) * (r.lamps.length % (c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1;
+        if (l.neu) return `<div class="lr-t lr-add" data-lr-add="${esc(r.name)}" data-w="${esc(wid || '')}" style="grid-column:span ${span}"><span class="mdi mdi-plus lr-ic"></span><span class="lr-n">Lampe</span><small class="lr-s">hinzufügen</small></div>`;
+        return `<div class="lr-t${l.dim ? ' dim' : ''}${l.sock ? ' sock' : ''}${l.hide ? ' ed-aus' : ''}" data-l="${li}" data-w="${esc(wid || '')}" data-dev="${esc(l.dev)}" data-orig="${esc(l.orig)}" data-pk="${esc(l.pk || '')}" data-bk="${esc(l.bk || '')}" data-name="${esc(l.name)}" data-icon="${esc(l.icon || ICON(l.name, l.dim, l.sock))}" data-room="${esc(r.name)}" style="grid-column:span ${span}">
         <span class="mdi mdi-${l.icon || ICON(l.name, l.dim, l.sock)} lr-ic"></span><span class="lr-n${l.name.length > 10 && !l.name.includes(' ') ? ' long' : ''}">${esc(l.name)}</span><small class="lr-s"></small>
-        ${l.dim ? '<input type="range" min="1" max="100" step="1" class="lr-dim">' : ''}</div>`; }).join('')}</div></section>`))}</div>`;
+        ${l.dim ? '<input type="range" min="1" max="100" step="1" class="lr-dim">' : ''}${EDIT ? '<i class="ed-drag mdi mdi-drag" title="ziehen"></i>' : ''}</div>`; }).join('')}</div></section>`))}</div>`;
+  if (EDIT){ const cols = box.querySelectorAll('.lr-col'); const add = el('section', 'lr-room lr-raumneu', `<span class="mdi mdi-plus"></span>Raum hinzufügen`); add.dataset.lrRaumneu = wid || ''; (cols[cols.length - 1] || box.querySelector('.lr-grid')).appendChild(add); }
 
   const upd = () => {
     let total = 0;
     rooms.forEach((r, ri) => {
       const sec = box.querySelector(`[data-r="${ri}"]`); let an = 0;
-      r.lamps.forEach((l, li) => {
+      r.lamps.forEach((l, li) => { if (l.neu) return;
         const t = sec.querySelector(`[data-l="${li}"]`), on = isOn(val(l.st)); if (on && !l.sock) an++;
         t.classList.toggle('on', on);
         const lvl = l.dimSt != null ? Math.round(+val(l.dimSt) || 0) : null;
@@ -3487,14 +3559,14 @@ W.LightRooms = (w, body, card, wid) => {
         if (l.dim) { const inp = t.querySelector('.lr-dim'); if (document.activeElement !== inp && lvl != null) inp.value = Math.max(1, lvl); t.style.setProperty('--lv', on && lvl != null ? lvl / 100 : 1); }
       });
       r.scenes.forEach((s, si) => sec.querySelector(`[data-scene="${si}"]`).classList.toggle('on', isOn(val(s.st))));
-      const lights = r.lamps.filter(l => !l.sock).length;
+      const lights = r.lamps.filter(l => !l.sock && !l.neu).length;
       sec.querySelector('[data-rc]').textContent = lights ? (an ? `${an} von ${lights} an` : 'alles aus') : '';
       sec.classList.toggle('lit', an > 0); total += an;
     });
     box.querySelector('[data-cnt]').textContent = total ? `${total} ${total === 1 ? 'Licht' : 'Lichter'} an` : 'Alle Lichter aus';
     box.querySelector('[data-alloff]').style.visibility = total ? '' : 'hidden';
   };
-  rooms.forEach(r => [...r.lamps, ...r.scenes].forEach(l => { on(l.st, upd); if (l.dimSt) on(l.dimSt, upd); }));
+  rooms.forEach(r => [...r.lamps, ...r.scenes].forEach(l => { if (l.neu) return; on(l.st, upd); if (l.dimSt) on(l.dimSt, upd); }));
   upd();
   // Tablet/PC: alles auf eine Seite – bei Bedarf Kacheln stufenweise kleiner machen
   const fit = () => {
@@ -3522,10 +3594,10 @@ W.LightRooms = (w, body, card, wid) => {
   box.addEventListener('click', e => {
     if (e.target.closest('.lr-dim')) return;
     const all = e.target.closest('[data-alloff]');
-    if (all) { if (all.classList.contains('arm')) { all.classList.remove('arm'); rooms.forEach(r => r.lamps.filter(l => !l.sock).forEach(off)); }
+    if (all) { if (all.classList.contains('arm')) { all.classList.remove('arm'); rooms.forEach(r => r.lamps.filter(l => !l.sock && !l.neu).forEach(off)); }
       else { all.classList.add('arm'); all.lastChild.textContent = 'Nochmal tippen = alles aus'; setTimeout(() => { all.classList.remove('arm'); all.lastChild.textContent = 'Alle Lichter aus'; }, 3500); } return; }
     const sec = e.target.closest('[data-r]'); if (!sec) return; const r = rooms[+sec.dataset.r];
-    if (e.target.closest('[data-roff]')) return r.lamps.filter(l => !l.sock).forEach(off);
+    if (e.target.closest('[data-roff]')) return r.lamps.filter(l => !l.sock && !l.neu).forEach(off);
     const sc = e.target.closest('[data-scene]'); if (sc) return toggle(r.scenes[+sc.dataset.scene]);
     const t = e.target.closest('[data-l]'); if (!t) return; const l = r.lamps[+t.dataset.l];
     t.classList.add('tap'); setTimeout(() => t.classList.remove('tap'), 250); toggle(l);
@@ -6187,9 +6259,9 @@ function showTab(id){
   const main = document.getElementById('main'); main.innerHTML = '';
   const small = isSmall();
   const grid = el('div', 'grid');
-  const gap = 2;   // Abstand zwischen den Kacheln in Pixel
+  const gap = tab._eigen ? 10 : 2;   // Abstand zwischen den Kacheln in Pixel
   grid.style.gap = gap + 'px';
-  const cells = [...tab.cells].sort(small ? ((a, b) => a.x - b.x || a.y - b.y) : ((a, b) => a.y - b.y || a.x - b.x));
+  const cells = [...tab.cells].sort(small && !tab._eigen ? ((a, b) => a.x - b.x || a.y - b.y) : ((a, b) => a.y - b.y || a.x - b.x));
   let rh = tab.rowHeight;
   if (!small && tab.fitHeight){
     const rows = Math.max(...cells.map(c => c.y + c.h), 1);
@@ -6205,7 +6277,16 @@ function showTab(id){
     cell.style.gridRow = (c.y + 1) + ' / span ' + c.h;
     cell.dataset.valign = c.valign || 'middle';
     for (const wid of c.widgets) cell.appendChild(widgetCard(wid));
+    if (tab._eigen){ cell.dataset.kw = c.widgets[0];
+      if (EDIT && !small) cell.insertAdjacentHTML('beforeend', `<div class="ed-move" title="ziehen">${iconHtml('drag')}<span>ziehen</span></div><div class="ed-size" title="Größe ändern">${iconHtml('resize-bottom-right')}</div><div class="ed-mass">${c.w} × ${c.h}</div>`); }
     grid.appendChild(cell);
+  }
+  if (tab._eigen){
+    grid.classList.add('eigen');
+    if (EDIT){ const p = freierPlatz(tab.id, 4, 2), cell = el('div', 'cell sd-addc', `<button data-sd-add>${iconHtml('plus')}<span>Kachel hinzufügen</span></button>`);
+      if (!small){ cell.style.gridColumn = (p.x + 1) + ' / span 4'; cell.style.gridRow = (p.y + 1) + ' / span 2'; } grid.appendChild(cell); if (!small) grid.classList.add('raster'); }
+    else if (!cells.length) grid.appendChild(el('div', 'sd-leer gross', iconHtml('view-dashboard-edit-outline') + '<span>Diese Seite ist noch leer.<br>Zahnrad → „Dashboard bearbeiten“ → „Kachel hinzufügen“.</span>'));
+    if (!small) grid.style.minHeight = 'calc(100vh - 140px)';
   }
   main.style.paddingTop = (tab.padTop ?? 8) + 'px';
   main.appendChild(grid);
@@ -6353,7 +6434,7 @@ function openSettings(required){
       + (n ? '<button class="btn" id="edReset">' + iconHtml('restore') + 'Alle Anpassungen zurücksetzen</button>' : '') + '</div>');
     body.querySelector('#edGo').onclick = () => { closePop(); edStart(); };
     const rb = body.querySelector('#edReset');
-    if (rb) rb.onclick = () => { if (rb.dataset.sicher) { anpSpeichern({}); closePop(); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
+    if (rb) rb.onclick = () => { if (rb.dataset.sicher) { closePop(); pinPruefen(() => anpSpeichern({})); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
   }
   body.insertAdjacentHTML('beforeend', '<div class="unsupported" style="padding:0 16px 12px">Dashboard-Version ' + VERSION + '</div>');
   document.getElementById('popFoot').style.display = 'none';
@@ -6388,6 +6469,7 @@ function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } ca
 function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
 function setPath(o, path, v){ const p = path.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ if (x[p[i]] == null || typeof x[p[i]] !== 'object') return; x = x[p[i]]; } x[p[p.length - 1]] = v; }
 function anpMerge(cfg, A){
+  anpMergeNeu(cfg, A);
   for (const t of cfg.tabs || []){ const a = (A.tabs || {})[t.id]; if (!a) continue; if (a.title) t.title = a.title; if (a.icon) t.icon = a.icon; t._hide = !!a.hide; }
   for (const [wid, a] of Object.entries(A.widgets || {})){ const w = cfg.widgets[wid]; if (!w) continue;
     if (a.title != null) w.title = a.title; if (a.icon) w.icon = a.icon; if (a.hideTitle != null) w.hideTitle = a.hideTitle; w._hide = a.hide || '';
@@ -6405,7 +6487,8 @@ function neuZeichnen(){ navTabs(); idsNachladen(); if (current) showTab(current)
 function anpSpeichern(neu, mitUndo = true){
   if (mitUndo){ anpUndo.push(JSON.stringify(ANP)); if (anpUndo.length > 50) anpUndo.shift(); }
   // leere Einträge entfernen
-  for (const g of ['tabs', 'widgets', 'devices', 'lamps']){ const o = neu[g] || {}; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; } if (!Object.keys(o).length) delete neu[g]; }
+  if (neu.seitenNeu && !neu.seitenNeu.length) delete neu.seitenNeu;
+  for (const g of ['tabs', 'widgets', 'devices', 'lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung', 'kachelnNeu']){ const o = neu[g] || {}; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; } if (!Object.keys(o).length) delete neu[g]; }
   ANP = neu; const txt = JSON.stringify(ANP);
   LS.set('sdAnp', txt);
   if (socket && !DEMO) socket.emit('setState', ANP_ID, {val: txt, ack: false}, err => { if (err) alert('Speichern in ioBroker fehlgeschlagen: ' + err); });
@@ -6417,11 +6500,14 @@ function anpVonAussen(txt){
   try { ANP = JSON.parse(txt || '{}') || {}; } catch(e){ return; }
   LS.set('sdAnp', txt); anpAnwenden(); neuZeichnen();
 }
-const anpAnzahl = () => ['tabs', 'widgets', 'devices'].reduce((s, g) => s + Object.keys(ANP[g] || {}).length, 0) + Object.values(ANP.lamps || {}).reduce((s, L) => s + Object.keys(L).length, 0);
+const anpAnzahl = () => ['tabs', 'widgets', 'devices', 'kachelnNeu'].reduce((s, g) => s + Object.keys(ANP[g] || {}).length, 0) + ['lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung'].reduce((s, g) => s + Object.values(ANP[g] || {}).reduce((t, L) => t + Object.keys(L).length, 0), 0) + (ANP.seitenNeu || []).length + (ANP.reihenfolge ? 1 : 0);
 
 // ---- Modus an / aus ----
 function edStart(){
   if (!DEMO && !socket){ alert('Bearbeiten geht nur mit Verbindung zu ioBroker.'); return; }
+  pinPruefen(edStartFrei);
+}
+function edStartFrei(){
   EDIT = true; anpUndo = []; document.body.classList.add('editing'); edBar(); navTabs(); if (current) showTab(current);
 }
 function edEnde(){
@@ -6434,19 +6520,36 @@ function edBar(){
   let b = document.getElementById('edBar'); if (!b){ b = el('div'); b.id = 'edBar'; document.body.appendChild(b); }
   b.innerHTML = `${iconHtml('pencil')}<b>Bearbeiten</b><small>Antippen = ändern · gespeichert wird in ioBroker</small><span class="sp"></span>
     <button class="ed-b" data-ed="undo"${anpUndo.length ? '' : ' disabled'}>${iconHtml('undo')}<span>Rückgängig</span></button>
+    <button class="ed-b" data-ed="pin" title="PIN für Bearbeiten">${iconHtml('lock-outline')}<span>PIN</span></button>
     <button class="ed-b" data-ed="seite">${iconHtml('tab')}<span>Seite</span></button>
+    <button class="ed-b gelb" data-ed="neuseite">${iconHtml('plus')}<span>Seite</span></button>
     <button class="ed-b pri" data-ed="fertig">${iconHtml('check')}<span>Fertig</span></button>`;
   b.querySelector('[data-ed=undo]').onclick = () => { if (anpUndo.length) anpSpeichern(JSON.parse(anpUndo.pop()), false); };
   b.querySelector('[data-ed=seite]').onclick = () => edSeite(current);
+  b.querySelector('[data-ed=neuseite]').onclick = () => edSeiteNeu();
+  b.querySelector('[data-ed=pin]').onclick = () => { edOffenUebernehmen(); edPanelZu(); pinEinstellen(); };
   b.querySelector('[data-ed=fertig]').onclick = () => { edOffenUebernehmen(); edEnde(); };
 }
 // Antippen im Bearbeiten-Modus: statt schalten den passenden Editor öffnen
-document.addEventListener('pointerdown', e => { if (EDIT && e.target.closest && e.target.closest('#main')) e.stopPropagation(); }, true);
+document.addEventListener('pointerdown', e => {
+  if (!EDIT || !e.target.closest || !e.target.closest('#main')) return;
+  const dg = e.target.closest('.ed-drag'); if (dg) return zugStart(e, 'lampe', dg.closest('.lr-t'));
+  const lt = !isSmall() && e.target.closest('.lr-t[data-orig]'); if (lt) return zugStart(e, 'lampe', lt);   // Tablet/PC: ganze Lampe ziehen, kurz antippen = bearbeiten
+  const mv = e.target.closest('.ed-move'); if (mv) return zugStart(e, 'zelle', mv);
+  const gr = e.target.closest('.ed-size'); if (gr) return zugStart(e, 'groesse', gr);
+  e.stopPropagation();
+}, true);
 document.addEventListener('click', e => {
   if (!EDIT || !e.target.closest) return;
   if (!e.target.closest('#main') || e.target.closest('.ed-pan')) return;
   e.preventDefault(); e.stopPropagation();
-  const lamp = e.target.closest('.lr-t[data-orig]'); if (lamp) return edLampe(lamp.dataset);
+  if (Date.now() - edNachZug < 400 || e.target.closest('.ed-drag,.ed-move,.ed-size')) return;   // war ein Ziehen, kein Antippen
+  const la = e.target.closest('[data-lr-add]'); if (la) return edLampeNeu(la.dataset.w, la.dataset.lrAdd);
+  const rn = e.target.closest('[data-lr-raumneu]'); if (rn) return edRaumNeu(rn.dataset.lrRaumneu);
+  const ka = e.target.closest('[data-sd-add]'); if (ka) return edKachelNeu(current);
+  const lamp = e.target.closest('.lr-t[data-orig]'); if (lamp) return lamp.dataset.dev.startsWith('anp_') ? edLampeNeu(lamp.dataset.w, lamp.dataset.room, lamp.dataset.dev.slice(4)) : edLampe(lamp.dataset);
+  const rh = e.target.closest('.lr-room[data-rn] .lr-rh'); if (rh) return edRaum(rh.closest('.lr').dataset.w, rh.closest('.lr-room').dataset.rn);
+  const ow = e.target.closest('.widget[data-wid]'); if (ow && (CFG.widgets[ow.dataset.wid] || {})._eigen) return edEigeneKachel(ow.dataset.wid);
   const it = e.target.closest('[data-dev]'); if (it) return edGeraet(it.dataset.dev, it.dataset.key);
   const card = e.target.closest('.widget[data-wid]'); if (card) return edKachel(card.dataset.wid);
 }, true);
@@ -6532,6 +6635,33 @@ function edFeld(f, werte){
     d.appendChild(el('summary', '', esc(f.label)));
     for (const g of f.felder) d.appendChild(edFeld(g, werte));
     return d;
+  } else if (f.t === 'wahl'){
+    const r = el('div', 'ed-chips', f.opts.map(([v, t]) => `<button data-v="${esc(v)}" class="${String(f.v ?? '') === String(v) ? 'on' : ''}">${esc(t)}</button>`).join(''));
+    r.querySelectorAll('button').forEach(b => b.onclick = () => { werte[f.k] = b.dataset.v; r.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }); box.appendChild(r);
+  } else if (f.t === 'area'){
+    const i = el('textarea', 'ed-in mono'); i.rows = 6; i.value = f.v || ''; i.oninput = () => { werte[f.k] = i.value; }; box.appendChild(i);
+  } else if (f.t === 'typen'){
+    const r = el('div', 'ed-typen', Object.entries(KTYP).map(([k, T]) => `<button data-t="${k}">${iconHtml(T.icon)}<b>${esc(T.name)}</b><small>${esc(T.text)}</small></button>`).join(''));
+    r.querySelectorAll('button').forEach(b => b.onclick = () => f.go(b.dataset.t)); box.appendChild(r);
+  } else if (f.t === 'eintraege'){
+    const arr = werte[f.k] = clone(f.v || []);
+    const liste = el('div', 'ed-eintr'); box.appendChild(liste);
+    const zeichne = (offen = -1) => {
+      liste.innerHTML = '';
+      arr.forEach((e, n) => {
+        const d = el('details', 'ed-grp'); d.open = n === offen;
+        const sm = el('summary', '', iconHtml(e.icon || 'drag-vertical') + '<span>' + esc(e.name || e.dp || 'Neuer Eintrag') + '</span>'); d.appendChild(sm);
+        for (const g of f.felder) d.appendChild(edFeld(Object.assign({}, g, { v: e[g.k] }), e));
+        const bar = el('div', 'ed-row ed-eb', `<button class="ed-b" data-m="-1">${iconHtml('arrow-up')}</button><button class="ed-b" data-m="1">${iconHtml('arrow-down')}</button><span style="flex:1"></span><button class="ed-b" data-del>${iconHtml('delete-outline')}Entfernen</button>`);
+        bar.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const j = n + +b.dataset.m; if (j < 0 || j >= arr.length) return; [arr[n], arr[j]] = [arr[j], arr[n]]; zeichne(j); });
+        bar.querySelector('[data-del]').onclick = () => { arr.splice(n, 1); zeichne(); };
+        d.querySelectorAll('input').forEach(i => i.addEventListener('input', () => { sm.querySelector('span').textContent = e.name || e.dp || 'Neuer Eintrag'; }));
+        d.appendChild(bar); liste.appendChild(d);
+      });
+      const add = el('button', 'ed-b ed-add', iconHtml('plus') + 'Eintrag hinzufügen');
+      add.onclick = () => { arr.push(clone(f.neu || {})); zeichne(arr.length - 1); }; liste.appendChild(add);
+    };
+    zeichne(arr.length ? -1 : (arr.push(clone(f.neu || {})), 0));
   } else if (f.t === 'links'){
     const r = el('div', 'ed-links', f.links.map((l, n) => `<button data-n="${n}">${iconHtml(l.icon || 'pencil')}<span>${esc(l.text)}</span>${iconHtml('chevron-right')}</button>`).join(''));
     r.querySelectorAll('button').forEach(b => b.onclick = () => f.links[+b.dataset.n].go()); box.appendChild(r);
@@ -6541,7 +6671,8 @@ function edFeld(f, werte){
 let edOffen = null;   // offenes Feld: { o, werte, vorher }
 // offenes Feld mit Änderungen übernehmen (bei „Fertig“ oder beim Antippen einer anderen Kachel)
 function edOffenUebernehmen(){
-  const x = edOffen; if (!x || JSON.stringify(x.werte) === x.vorher) return false;
+  const x = edOffen; if (!x || x.o.ohneOk || JSON.stringify(x.werte) === x.vorher) return false;
+  if (x.o.pruefen && x.o.pruefen(x.werte)) return false;
   const A = clone(ANP); x.o.speichern(A, x.werte); edPanelZu(); anpSpeichern(A); return true;
 }
 function edPanelZu(){ edOffen = null; const p = document.getElementById('edPan'); if (p) p.remove(); document.querySelectorAll('.ed-sel').forEach(x => x.classList.remove('ed-sel')); }
@@ -6550,12 +6681,18 @@ function edPanel(o){
   if (o.markiere) o.markiere.classList.add('ed-sel');
   const p = el('div', 'ed-pan ' + (isSmall() ? 'sheet' : 'side')); p.id = 'edPan';
   p.innerHTML = `<div class="ed-ph"><div class="ic">${iconHtml(o.icon || 'pencil')}</div><div><b>${esc(o.titel)}</b><small>${esc(o.unter || '')}</small></div><button class="ed-x">${iconHtml('close')}</button></div>
-    <div class="ed-pb"></div><div class="ed-pf">${o.original ? `<button class="ed-b" data-o>${iconHtml('restore')}Original</button>` : ''}<button class="ed-b pri" data-ok>${iconHtml('check')}Übernehmen</button></div>`;
+    <div class="ed-pb"></div><div class="ed-pf">${o.loeschen ? `<button class="ed-b rot" data-del>${iconHtml('delete-outline')}<span>Löschen</span></button>` : ''}${o.original ? `<button class="ed-b" data-o>${iconHtml('restore')}Original</button>` : ''}${o.ohneOk ? '' : `<button class="ed-b pri" data-ok>${iconHtml('check')}${esc(o.okText || 'Übernehmen')}</button>`}</div><div class="ed-err"></div>`;
   const pb = p.querySelector('.ed-pb'), werte = {};
   for (const f of o.felder.filter(Boolean)) pb.appendChild(edFeld(f, werte));
   edOffen = { o, werte, vorher: JSON.stringify(werte) };
   p.querySelector('.ed-x').onclick = edPanelZu;
-  p.querySelector('[data-ok]').onclick = () => { const A = clone(ANP); o.speichern(A, werte); edPanelZu(); anpSpeichern(A); };
+  const ok = p.querySelector('[data-ok]');
+  if (ok) ok.onclick = () => { const f = o.pruefen && o.pruefen(werte); if (f){ p.querySelector('.ed-err').textContent = f; return; } const A = clone(ANP); o.speichern(A, werte); edPanelZu(); anpSpeichern(A); };
+  const dl = p.querySelector('[data-del]');
+  if (dl) dl.onclick = () => {
+    if (typeof o.loeschen === 'string'){ p.querySelector('.ed-err').textContent = o.loeschen; return; }
+    if (!dl.dataset.sicher){ dl.dataset.sicher = 1; dl.querySelector('span').textContent = 'Wirklich löschen?'; return; }
+    const A = clone(ANP); o.loeschen(A); edPanelZu(); anpSpeichern(A); };
   const ob = p.querySelector('[data-o]'); if (ob) ob.onclick = () => { const A = clone(ANP); o.original(A); edPanelZu(); anpSpeichern(A); };
   document.body.appendChild(p);
 }
@@ -6677,12 +6814,14 @@ function edLampe(ds){
 }
 function edSeite(tid){
   const t = (CFG.tabs || []).find(x => x.id === tid), o = (ORIG.tabs || []).find(x => x.id === tid), a = (ANP.tabs || {})[tid] || {};
+  if (t && t._eigen) return edEigeneSeite(tid);
   if (!t || !o) return;
   edPanel({ titel: t.title, unter: 'Seite', icon: t.icon || 'tab',
     felder: [
       { t: 'text', k: 'title', label: 'Name der Seite', v: t.title },
       { t: 'icon', k: 'icon', label: 'Symbol', v: (t.icon || '').replace(/^mdi:/, '') },
       { t: 'toggle', k: 'hide', label: 'Seite ausblenden', v: !!a.hide },
+      reihenFeld(tid),
     ],
     speichern: (A, v) => {
       const e = sub2(A, 'tabs', tid);
@@ -6691,6 +6830,435 @@ function edSeite(tid){
       if (v.hide) e.hide = true; else delete e.hide;
     },
     original: Object.keys(a).length ? A => { delete (A.tabs || {})[tid]; } : null,
+  });
+}
+
+/* ---------- Bearbeiten-Modus (Schritt 5b) ----------
+   Eigene Lampen und Räume, Lampen verschieben, eigene Seiten mit Kacheln (Raster, ziehen, Größe),
+   Reihenfolge der Seiten und PIN-Sperre. Alles liegt ebenfalls in den Anpassungen. */
+const neueId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function anpMergeNeu(cfg, A){
+  // eigene Seiten und Kacheln
+  for (const s of A.seitenNeu || []) if (!cfg.tabs.some(t => t.id === s.id))
+    cfg.tabs.push({ id: s.id, title: s.title || 'Neue Seite', icon: s.icon || 'tab', rowHeight: 50, gap: 10, fitHeight: false, cells: [], mobileCells: [], _eigen: true });
+  for (const [wid, k] of Object.entries(A.kachelnNeu || {})){
+    const t = cfg.tabs.find(x => x.id === k.tab); if (!t) continue;
+    cfg.widgets[wid] = { type: k.type, title: k.title || '', icon: k.icon || '', hideTitle: !k.title, config: clone(k.config || {}), _eigen: true, _hide: k.hide || '' };
+    t.cells.push({ x: k.x | 0, y: k.y | 0, w: Math.max(1, k.w | 0), h: Math.max(1, k.h | 0), valign: 'top', widgets: [wid] });
+  }
+  if (Array.isArray(A.reihenfolge) && A.reihenfolge.length){
+    const pos = id => { const i = A.reihenfolge.indexOf(id); return i < 0 ? 1e4 + cfg.tabs.findIndex(t => t.id === id) : i; };
+    cfg.tabs.sort((a, b) => pos(a.id) - pos(b.id));
+  }
+  // Licht-Seite: eigene Räume, Umbenennen, eigene Lampen, Belegung
+  const lr = wid => { const w = cfg.widgets[wid]; if (!w || w.type !== 'LightRooms') return null; w.config = w.config || {}; w.config.rooms = w.config.rooms || []; return w.config; };
+  for (const [wid, R] of Object.entries(A.raeumeNeu || {})){ const c = lr(wid); if (!c) continue;
+    for (const r of R){ if (c.rooms.some(x => x.name === r.name)) continue;
+      c.rooms.push({ name: r.name, icon: r.icon || 'home-outline', widgets: [], _eigen: true });
+      if ((c.columns || []).length) c.columns[Math.min(r.spalte ?? c.columns.length - 1, c.columns.length - 1)].push(r.name); } }
+  for (const [wid, R] of Object.entries(A.raeume || {})){ const c = lr(wid); if (!c) continue;
+    for (const [nm, a] of Object.entries(R)){ const r = c.rooms.find(x => x.name === nm); if (!r) continue;
+      if (a.name) r.titel = a.name; if (a.icon) r.icon = a.icon; r._hide = !!a.hide; } }
+  for (const [wid, L] of Object.entries(A.lampenNeu || {})){ const c = lr(wid); if (!c) continue; c.lamps = c.lamps || {};
+    for (const l of L){ const r = c.rooms.find(x => x.name === l.room) || c.rooms[0]; if (!r) continue;
+      const dev = 'anp_' + l.id;
+      cfg.devices[dev] = { name: l.name, icon: l.icon, _eigen: true, states: Object.assign({ p: { state: l.st || l.sw, action: l.sw, label: 'Ein/Aus' } }, l.bri ? { b: { state: l.bri, action: l.bri, label: 'Helligkeit' } } : {}) };
+      (r.extra = r.extra || []).push({ device: dev, primary: 'p', body: l.bri ? 'b' : null, bodyElement: l.bri ? 'SaturationSliderBody' : null, orig: dev });
+      c.lamps[dev] = Object.assign({}, c.lamps[dev], { name: l.name || 'Lampe', icon: l.icon || undefined, hide: !!l.hide }); } }
+  for (const [wid, B] of Object.entries(A.belegung || {})){ const c = lr(wid); if (c) c.belegung = clone(B); }
+}
+
+// ---- PIN-Sperre (6 Ziffern, gespeichert als Prüfsumme in dashboard.pin) ----
+const PIN_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.pin';
+function sha256(str){
+  const K = [], H = [], r = (x, n) => (x >>> n) | (x << (32 - n));
+  let n = 2, c = 0; const prim = p => { for (let f = 2; f * f <= p; f++) if (p % f === 0) return false; return true; };
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  while (c < 64){ if (prim(n)){ if (c < 8) H[c] = frac(Math.pow(n, 1 / 2)); K[c++] = frac(Math.pow(n, 1 / 3)); } n++; }
+  const b = unescape(encodeURIComponent(str)), l = b.length, w = [];
+  for (let i = 0; i < l; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+  w[l >> 2] |= 0x80 << (24 - (l % 4) * 8); w[(((l + 8) >> 6) << 4) + 15] = l * 8;
+  const h = H.slice();
+  for (let j = 0; j < w.length; j += 16){
+    const W2 = [], a = h.slice();
+    for (let i = 0; i < 64; i++){
+      if (i < 16) W2[i] = w[j + i] | 0;
+      else { const x = W2[i - 15], y = W2[i - 2]; W2[i] = (W2[i - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + W2[i - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) | 0; }
+      const t1 = (a[7] + (r(a[4], 6) ^ r(a[4], 11) ^ r(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W2[i]) | 0;
+      const t2 = ((r(a[0], 2) ^ r(a[0], 13) ^ r(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+      a.unshift((t1 + t2) | 0); a[4] = (a[4] + t1) | 0; a.pop();
+    }
+    for (let i = 0; i < 8; i++) h[i] = (h[i] + a[i]) | 0;
+  }
+  return h.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+}
+const pinHash = p => sha256('smarthome-dashboard|' + p);
+function pinLesen(cb){
+  if (DEMO || !socket) return cb(LS.get('sdPin') || '');
+  socket.emit('getState', PIN_ID, (e, st) => cb(e || !st ? '' : String(st.val || '')));
+}
+function pinSchreiben(h, cb){
+  if (DEMO || !socket){ LS.set('sdPin', h); return cb && cb(); }
+  socket.emit('setState', PIN_ID, { val: h, ack: false }, err => { if (err) alert('PIN konnte nicht gespeichert werden: ' + err + '\n(Adapter ab Version 0.12.0 nötig)'); else cb && cb(); });
+}
+let pinFehler = 0, pinGesperrtBis = 0, pinFrei = 0;
+// Ziffernblock: titel, fertig(pin) → true = schließen, false = falsch (wackeln)
+function pinBlock(titel, unter, fertig){
+  const o = el('div', 'pin-ovl'); o.innerHTML = `<div class="pin-box"><div class="pin-ic">${iconHtml('lock-outline')}</div><b>${esc(titel)}</b><small>${esc(unter || '')}</small>
+    <div class="pin-dots">${'<i></i>'.repeat(6)}</div><div class="pin-msg"></div>
+    <div class="pin-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-k="${n}">${n}</button>`).join('')}<button data-k="x" class="sm">Abbrechen</button><button data-k="0">0</button><button data-k="b" class="sm">${iconHtml('backspace-outline')}</button></div></div>`;
+  let p = ''; const dots = o.querySelectorAll('.pin-dots i'), msg = o.querySelector('.pin-msg');
+  const zeig = () => dots.forEach((d, i) => d.classList.toggle('on', i < p.length));
+  const zu = () => { o.remove(); document.removeEventListener('keydown', kd, true); };
+  const taste = k => {
+    if (k === 'x') return zu();
+    if (Date.now() < pinGesperrtBis){ msg.textContent = 'Zu viele Versuche – bitte ' + Math.ceil((pinGesperrtBis - Date.now()) / 1000) + ' s warten'; return; }
+    if (k === 'b'){ p = p.slice(0, -1); return zeig(); }
+    if (p.length >= 6) return; p += k; zeig(); msg.textContent = '';
+    if (p.length === 6) setTimeout(() => {
+      const r = fertig(p, t => { msg.textContent = t; });
+      if (r === true) return zu();
+      o.querySelector('.pin-box').classList.add('wackel'); setTimeout(() => o.querySelector('.pin-box') && o.querySelector('.pin-box').classList.remove('wackel'), 450);
+      p = ''; zeig();
+    }, 120);
+  };
+  const kd = e => { if (/^[0-9]$/.test(e.key)) taste(e.key); else if (e.key === 'Backspace') taste('b'); else if (e.key === 'Escape') taste('x'); else return; e.preventDefault(); e.stopPropagation(); };
+  o.querySelectorAll('[data-k]').forEach(b => b.onclick = e => { e.stopPropagation(); taste(b.dataset.k); });
+  document.addEventListener('keydown', kd, true);
+  document.body.appendChild(o);
+}
+// vor dem Bearbeiten: PIN abfragen, falls eine gesetzt ist
+function pinPruefen(weiter){
+  if (Date.now() < pinFrei) return weiter();
+  pinLesen(h => {
+    if (!h) return weiter();
+    pinBlock('PIN eingeben', 'Bearbeiten ist gesperrt', (p, meld) => {
+      if (pinHash(p) === h){ pinFehler = 0; pinFrei = Date.now() + 10000; weiter(); return true; }
+      pinFehler++; if (pinFehler >= 5){ pinGesperrtBis = Date.now() + 60000; pinFehler = 0; meld('Falsch – 1 Minute gesperrt'); } else meld('Falsche PIN');
+      return false;
+    });
+  });
+}
+function pinEinstellen(){
+  pinLesen(h => {
+    const neu = () => { let erst = null;
+      pinBlock('Neue PIN', '6 Ziffern eingeben', (p, meld) => {
+        if (!erst){ erst = p; meld('Zur Bestätigung nochmal eingeben'); return false; }
+        if (p !== erst){ erst = null; meld('Stimmt nicht überein – von vorn'); return false; }
+        pinSchreiben(pinHash(p), () => { edBar(); alert('PIN gespeichert. Ab jetzt wird sie zum Bearbeiten abgefragt.'); }); return true;
+      });
+      setTimeout(() => { const m = document.querySelector('.pin-ovl .pin-msg'); if (m) m.textContent = ''; }, 0);
+    };
+    if (!h) return neu();
+    edPanel({ titel: 'PIN für Bearbeiten', unter: 'gilt auf allen Geräten', icon: 'lock-outline', ohneOk: true,
+      felder: [{ t: 'links', links: [
+        { text: 'PIN ändern', icon: 'lock-reset', go: () => { edPanelZu(); neu(); } },
+        { text: 'PIN entfernen (Bearbeiten ohne PIN)', icon: 'lock-open-variant-outline', go: () => { edPanelZu(); pinSchreiben('', () => { edBar(); alert('PIN entfernt.'); }); } },
+      ] }],
+      speichern: () => {} });
+  });
+}
+
+// ---- Licht-Seite: Lampen und Räume ----
+function lrWid(){ const t = (CFG.tabs || []).find(x => x.id === current); for (const c of (t && t.cells) || []) for (const w of c.widgets) if ((CFG.widgets[w] || {}).type === 'LightRooms') return w; return null; }
+function edLampeNeu(wid, room, id){
+  const L = ((ANP.lampenNeu || {})[wid] || []), l = id ? L.find(x => x.id === id) : null;
+  if (id && !l) return;
+  const c = (CFG.widgets[wid] || {}).config || {};
+  const raeume = (c.rooms || []).map(r => [r.name, r.titel || r.name]);
+  edPanel({ titel: l ? l.name : 'Neue Lampe', unter: l ? 'eigene Lampe' : `Lampe anlegen im Raum „${(raeume.find(r => r[0] === room) || [room, room])[1]}“`, icon: (l && l.icon) || 'lightbulb-on-outline',
+    markiere: id ? document.querySelector(`.lr-t[data-orig="anp_${id}"]`) : null, okText: l ? 'Übernehmen' : 'Anlegen',
+    felder: [
+      { t: 'text', k: 'name', label: 'Name', v: l ? l.name : '' },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: (l && l.icon) || 'lightbulb' },
+      { t: 'dp', k: 'sw', label: 'Schalten (Ein/Aus)', v: l ? l.sw : '' },
+      { t: 'dp', k: 'st', label: 'Status (nur falls anders als Schalten)', v: l && l.st !== l.sw ? l.st : '' },
+      { t: 'dp', k: 'bri', label: 'Helligkeit 0–100 (optional)', v: l ? l.bri || '' : '' },
+      { t: 'wahl', k: 'room', label: 'Raum', v: l ? l.room : room, opts: raeume },
+      l ? { t: 'toggle', k: 'hide', label: 'Lampe ausblenden', v: !!l.hide } : null,
+    ],
+    pruefen: v => !v.sw ? 'Bitte einen Datenpunkt zum Schalten wählen.' : !String(v.name || '').trim() ? 'Bitte einen Namen eingeben.' : '',
+    speichern: (A, v) => {
+      A.lampenNeu = A.lampenNeu || {}; const arr = A.lampenNeu[wid] = A.lampenNeu[wid] || [];
+      const x = { id: id || neueId(''), name: v.name.trim(), icon: v.icon || 'lightbulb', sw: v.sw, st: v.st || v.sw, bri: v.bri || '', room: v.room || room };
+      if (v.hide) x.hide = true;
+      const i = arr.findIndex(y => y.id === x.id); if (i >= 0) arr[i] = x; else arr.push(x);
+    },
+    loeschen: id ? A => { const arr = (A.lampenNeu || {})[wid] || []; const i = arr.findIndex(y => y.id === id); if (i >= 0) arr.splice(i, 1); belegungOhne(A, wid, 'anp_' + id); } : null,
+  });
+}
+function belegungOhne(A, wid, orig){ const B = (A.belegung || {})[wid]; if (!B) return; for (const k of Object.keys(B)) B[k] = B[k].filter(o => o !== orig); }
+function edRaum(wid, name){
+  const c = (CFG.widgets[wid] || {}).config || {}, r = (c.rooms || []).find(x => x.name === name); if (!r) return;
+  const eigen = ((ANP.raeumeNeu || {})[wid] || []).find(x => x.name === name);
+  const a = ((ANP.raeume || {})[wid] || {})[name] || {};
+  const leer = !document.querySelector(`.lr-room[data-rn="${CSS.escape(name)}"] .lr-t[data-orig]`);
+  edPanel({ titel: r.titel || r.name, unter: eigen ? 'eigener Raum' : 'Raum', icon: r.icon || 'home-outline', markiere: document.querySelector(`.lr-room[data-rn="${CSS.escape(name)}"]`),
+    felder: [
+      { t: 'text', k: 'name', label: 'Name', v: r.titel || r.name },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: r.icon || 'home-outline' },
+      eigen ? null : { t: 'toggle', k: 'hide', label: 'Raum ausblenden', v: !!a.hide },
+      { t: 'links', links: [{ text: 'Lampe in diesem Raum anlegen', icon: 'plus', go: () => { edPanelZu(); edLampeNeu(wid, name); } }] },
+    ],
+    speichern: (A, v) => {
+      const R = sub2(A, 'raeume', wid), x = {};
+      if (v.name && v.name !== name) x.name = v.name.trim(); if (v.icon && v.icon !== (eigen ? eigen.icon : (ORIG.widgets[wid].config.rooms.find(y => y.name === name) || {}).icon)) x.icon = v.icon;
+      if (v.hide) x.hide = true;
+      if (Object.keys(x).length) R[name] = x; else delete R[name];
+    },
+    original: !eigen && Object.keys(a).length ? A => { delete ((A.raeume || {})[wid] || {})[name]; } : null,
+    loeschen: eigen ? (leer ? A => { const R = (A.raeumeNeu || {})[wid] || []; const i = R.findIndex(x => x.name === name); if (i >= 0) R.splice(i, 1); delete ((A.raeume || {})[wid] || {})[name]; delete ((A.belegung || {})[wid] || {})[name]; } : 'Zum Löschen zuerst alle Lampen aus dem Raum ziehen.') : null,
+  });
+}
+function edRaumNeu(wid){
+  edPanel({ titel: 'Neuer Raum', unter: 'Licht-Seite', icon: 'home-plus-outline', okText: 'Anlegen',
+    felder: [{ t: 'text', k: 'name', label: 'Name', v: '' }, { t: 'icon', k: 'icon', label: 'Symbol', v: 'home-outline' }],
+    pruefen: v => { const n = String(v.name || '').trim(); if (!n) return 'Bitte einen Namen eingeben.'; if (((CFG.widgets[wid] || {}).config.rooms || []).some(r => r.name === n || r.titel === n)) return 'Diesen Raum gibt es schon.'; return ''; },
+    speichern: (A, v) => { A.raeumeNeu = A.raeumeNeu || {}; (A.raeumeNeu[wid] = A.raeumeNeu[wid] || []).push({ name: v.name.trim(), icon: v.icon || 'home-outline' }); },
+  });
+}
+
+// ---- Ziehen: Lampen zwischen Räumen, Kacheln im Raster ----
+let edZug = null, edNachZug = 0;
+function zugStart(e, art, quelle){
+  if (e.button > 0) return;
+  e.preventDefault(); e.stopPropagation();
+  edZug = { art, quelle, x0: e.clientX, y0: e.clientY, id: e.pointerId, los: false };
+  try { e.target.setPointerCapture(e.pointerId); } catch(_) {}
+}
+document.addEventListener('pointermove', e => {
+  const z = edZug; if (!z || e.pointerId !== z.id) return;
+  const dx = e.clientX - z.x0, dy = e.clientY - z.y0;
+  if (!z.los && Math.hypot(dx, dy) < 6) return;
+  e.preventDefault();
+  if (z.art === 'lampe') lampeZiehen(z, e, dx, dy); else zelleZiehen(z, e, dx, dy);
+}, { passive: false });
+document.addEventListener('pointerup', e => { const z = edZug; if (!z || e.pointerId !== z.id) return; edZug = null; if (!z.los) return; edNachZug = Date.now();
+  if (z.art === 'lampe') lampeAblegen(z, e); else zelleAblegen(z); });
+document.addEventListener('pointercancel', () => { const z = edZug; edZug = null; if (z && z.geist) { z.geist.remove(); z.quelle.classList.remove('ed-zieht'); } if (z && z.art !== 'lampe' && z.los) neuZeichnen(); });
+
+function lampeZiehen(z, e, dx, dy){
+  const t = z.quelle;
+  if (!z.los){ z.los = true; const r = t.getBoundingClientRect(); z.r = r;
+    z.geist = t.cloneNode(true); z.geist.classList.add('ed-geist'); Object.assign(z.geist.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.appendChild(z.geist); t.classList.add('ed-zieht'); }
+  z.geist.style.transform = `translate(${dx}px,${dy}px) rotate(2deg)`;
+  // Einfügestelle anzeigen
+  z.geist.style.display = 'none'; const unter = document.elementFromPoint(e.clientX, e.clientY); z.geist.style.display = '';
+  document.querySelectorAll('.ed-ziel,.ed-vor,.ed-nach').forEach(x => x.classList.remove('ed-ziel', 'ed-vor', 'ed-nach'));
+  z.ziel = null;
+  const tile = unter && unter.closest('.lr-t[data-orig]'), room = unter && unter.closest('.lr-room[data-rn]');
+  if (tile && tile !== t){ const r = tile.getBoundingClientRect(); const nach = e.clientX > r.left + r.width / 2; tile.classList.add(nach ? 'ed-nach' : 'ed-vor'); z.ziel = { tile, nach, room: tile.closest('.lr-room') }; }
+  else if (room){ room.classList.add('ed-ziel'); z.ziel = { room }; }
+}
+function lampeAblegen(z, e){
+  document.querySelectorAll('.ed-ziel,.ed-vor,.ed-nach').forEach(x => x.classList.remove('ed-ziel', 'ed-vor', 'ed-nach'));
+  if (z.geist) z.geist.remove(); z.quelle.classList.remove('ed-zieht');
+  if (!z.ziel) return;
+  const wid = z.quelle.dataset.w, vonRaum = z.quelle.closest('.lr-room'), nachRaum = z.ziel.room;
+  const liste = sec => [...sec.querySelectorAll('.lr-t[data-orig]')].map(x => x.dataset.orig);
+  const a = liste(vonRaum).filter(o => o !== z.quelle.dataset.orig);
+  let b = nachRaum === vonRaum ? a : liste(nachRaum);
+  if (z.ziel.tile){ const i = b.indexOf(z.ziel.tile.dataset.orig); b.splice(i + (z.ziel.nach ? 1 : 0), 0, z.quelle.dataset.orig); }
+  else b.push(z.quelle.dataset.orig);
+  const A = clone(ANP); const B = sub2(A, 'belegung', wid);
+  B[vonRaum.dataset.rn] = nachRaum === vonRaum ? b : a; if (nachRaum !== vonRaum) B[nachRaum.dataset.rn] = b;
+  anpSpeichern(A);
+}
+// Raster-Maße der eigenen Seite
+function rasterMass(){
+  const g = document.querySelector('#main .grid'); const tab = (CFG.tabs || []).find(t => t.id === current);
+  const r = g.getBoundingClientRect(), gap = parseFloat(getComputedStyle(g).columnGap) || 0;
+  return { g, r, gap, sw: (r.width - gap * 11) / 12 + gap, sh: (tab.rowHeight || 50) + gap };
+}
+function zelleZiehen(z, e, dx, dy){
+  const cell = z.quelle.closest('.cell'), wid = cell.dataset.kw, k = ANP.kachelnNeu[wid];
+  if (!z.los){ z.los = true; z.m = rasterMass(); z.k0 = { x: k.x, y: k.y, w: k.w, h: k.h }; cell.classList.add('ed-zieht2'); }
+  const m = z.m, k0 = z.k0;
+  if (z.art === 'zelle'){ z.neu = { x: Math.max(0, Math.min(12 - k0.w, Math.round(k0.x + dx / m.sw))), y: Math.max(0, Math.round(k0.y + dy / m.sh)), w: k0.w, h: k0.h }; }
+  else { z.neu = { x: k0.x, y: k0.y, w: Math.max(2, Math.min(12 - k0.x, Math.round(k0.w + dx / m.sw))), h: Math.max(1, Math.round(k0.h + dy / m.sh)) }; }
+  cell.style.gridColumn = (z.neu.x + 1) + ' / span ' + z.neu.w; cell.style.gridRow = (z.neu.y + 1) + ' / span ' + z.neu.h;
+  const info = cell.querySelector('.ed-mass'); if (info) info.textContent = z.neu.w + ' × ' + z.neu.h;
+}
+function zelleAblegen(z){
+  const wid = z.quelle.closest('.cell').dataset.kw; if (!z.neu) return neuZeichnen();
+  const A = clone(ANP); Object.assign(A.kachelnNeu[wid], z.neu);
+  rasterAufraeumen(A, A.kachelnNeu[wid].tab, wid);
+  anpSpeichern(A);
+}
+// überlappende Kacheln nach unten schieben (die gerade bewegte bleibt, wo sie ist)
+function rasterAufraeumen(A, tab, fest){
+  const K = Object.entries(A.kachelnNeu || {}).filter(([, k]) => k.tab === tab);
+  const ueber = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const reihe = K.sort(([ia, a], [ib, b]) => (ia === fest ? -1 : ib === fest ? 1 : a.y - b.y || a.x - b.x));
+  const platz = [];
+  for (const [, k] of reihe){ let n = 0; while (platz.some(p => ueber(p, k)) && n++ < 200) k.y++; platz.push(k); }
+}
+function freierPlatz(tab, w, h){
+  const K = Object.values(ANP.kachelnNeu || {}).filter(k => k.tab === tab);
+  const ueber = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  for (let y = 0; y < 200; y++) for (let x = 0; x + w <= 12; x++){ const p = { x, y, w, h }; if (!K.some(k => ueber(k, p))) return p; }
+  return { x: 0, y: 0, w, h };
+}
+
+// ---- eigene Seiten ----
+function edSeiteNeu(){
+  edPanel({ titel: 'Neue Seite', unter: 'leere Seite, Kacheln fügst du danach hinzu', icon: 'tab-plus', okText: 'Anlegen',
+    felder: [{ t: 'text', k: 'title', label: 'Name der Seite', v: '' }, { t: 'icon', k: 'icon', label: 'Symbol', v: 'view-dashboard-outline' }],
+    pruefen: v => String(v.title || '').trim() ? '' : 'Bitte einen Namen eingeben.',
+    speichern: (A, v) => { const id = neueId('s_'); (A.seitenNeu = A.seitenNeu || []).push({ id, title: v.title.trim(), icon: v.icon || 'view-dashboard-outline' }); current = id; },
+  });
+}
+function seiteVerschieben(tid, d){
+  const A = clone(ANP); const ids = CFG.tabs.map(t => t.id); const i = ids.indexOf(tid), j = i + d;
+  if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]]; A.reihenfolge = ids;
+  edOffen = null; anpSpeichern(A); edSeite(tid);
+}
+const KTYP = {
+  SdListe: { name: 'Schalter & Werte', icon: 'format-list-checks', text: 'Liste mit Ein/Aus, Tastern und Messwerten', w: 4, h: 4 },
+  SdWert: { name: 'Großer Wert', icon: 'numeric', text: 'eine Zahl groß, z. B. Füllstand', w: 3, h: 3 },
+  SdRollo: { name: 'Rollos', icon: 'window-shutter', text: 'auf / stopp / ab mit Position', w: 4, h: 4 },
+  SdVerlauf: { name: 'Verlauf', icon: 'chart-line', text: 'Kurve aus dem History-Adapter', w: 6, h: 4 },
+  SdWeb: { name: 'Webseite', icon: 'web', text: 'z. B. EVCC, Wetter, Kamera-Seite', w: 6, h: 6 },
+  SdBild: { name: 'Bild / Kamera', icon: 'image-outline', text: 'Bild-Adresse, wird neu geladen', w: 4, h: 4 },
+  SdText: { name: 'Text / HTML', icon: 'text-box-outline', text: 'eigener Inhalt, auch mit Werten', w: 4, h: 2 },
+};
+function edKachelNeu(tab){
+  edPanel({ titel: 'Neue Kachel', unter: 'Art auswählen', icon: 'plus-box-outline', ohneOk: true,
+    felder: [{ t: 'typen', go: typ => {
+      const T = KTYP[typ], wid = neueId('k_'), p = freierPlatz(tab, T.w, T.h);
+      const A = clone(ANP); A.kachelnNeu = A.kachelnNeu || {};
+      A.kachelnNeu[wid] = Object.assign({ tab, type: typ, title: T.name, icon: T.icon, config: typ === 'SdListe' || typ === 'SdRollo' ? { eintraege: [] } : typ === 'SdBild' ? { sek: 10 } : typ === 'SdVerlauf' ? { stunden: 24 } : {} }, p);
+      edOffen = null; edPanelZu(); anpSpeichern(A); edEigeneKachel(wid);
+    } }],
+    speichern: () => {} });
+}
+function edEigeneKachel(wid){
+  const k = (ANP.kachelnNeu || {})[wid]; if (!k) return;
+  const T = KTYP[k.type] || { name: k.type }, c = k.config || {};
+  const ein = c.eintraege || [];
+  const spez = {
+    SdListe: [{ t: 'eintraege', k: 'eintraege', label: 'Einträge', v: ein, neu: { name: '', art: 'schalter' }, felder: [
+      { t: 'text', k: 'name', label: 'Name' }, { t: 'icon', k: 'icon', label: 'Symbol' }, { t: 'dp', k: 'dp', label: 'Datenpunkt' },
+      { t: 'wahl', k: 'art', label: 'Art', opts: [['schalter', 'Ein/Aus'], ['taster', 'Taster'], ['wert', 'nur anzeigen']] },
+      { t: 'text', k: 'einheit', label: 'Einheit (bei Werten, z. B. °C)' }] }],
+    SdWert: [{ t: 'dp', k: 'dp', label: 'Datenpunkt', v: c.dp || '' }, { t: 'text', k: 'einheit', label: 'Einheit', v: c.einheit || '' },
+      { t: 'wahl', k: 'nk', label: 'Nachkommastellen', v: String(c.nk ?? 1), opts: [['0', '0'], ['1', '1'], ['2', '2']] }],
+    SdRollo: [{ t: 'toggle', k: 'umgekehrt', label: '0 % = offen (umgekehrt)', v: !!c.umgekehrt },
+      { t: 'eintraege', k: 'eintraege', label: 'Rollos', v: ein, neu: { name: '' }, felder: [
+        { t: 'text', k: 'name', label: 'Name' }, { t: 'dp', k: 'dp', label: 'Position 0–100' }, { t: 'dp', k: 'stop', label: 'Stopp (optional)' }] }],
+    SdVerlauf: [{ t: 'dp', k: 'dp', label: 'Datenpunkt (mit History)', v: c.dp || '' }, { t: 'text', k: 'einheit', label: 'Einheit', v: c.einheit || '' },
+      { t: 'wahl', k: 'stunden', label: 'Zeitraum', v: String(c.stunden || 24), opts: [['6', '6 Std'], ['24', '24 Std'], ['72', '3 Tage'], ['168', '7 Tage']] }],
+    SdWeb: [{ t: 'text', k: 'url', label: 'Adresse (https://…)', v: c.url || '' }],
+    SdBild: [{ t: 'text', k: 'url', label: 'Bild-Adresse', v: c.url || '' }, { t: 'wahl', k: 'sek', label: 'Neu laden alle', v: String(c.sek ?? 10), opts: [['0', 'nie'], ['2', '2 s'], ['10', '10 s'], ['60', '1 Min']] }],
+    SdText: [{ t: 'area', k: 'html', label: 'Inhalt – Werte mit {{Datenpunkt}}, z. B. {{0_userdata.0.temp}}', v: c.html || '' }],
+  }[k.type] || [];
+  edPanel({ titel: k.title || T.name, unter: 'eigene Kachel · ' + T.name, icon: k.icon || T.icon, markiere: document.querySelector(`.widget[data-wid="${wid}"]`),
+    felder: [
+      { t: 'text', k: 'title', label: 'Überschrift (leer = keine)', v: k.title || '' },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: k.icon || T.icon || '' },
+      ...spez,
+      { t: 'hide', k: 'hide', label: 'Ausblenden', v: k.hide || '' },
+    ],
+    speichern: (A, v) => {
+      const x = A.kachelnNeu[wid]; x.title = (v.title || '').trim(); x.icon = v.icon; if (v.hide) x.hide = v.hide; else delete x.hide;
+      const cfg = x.config = x.config || {};
+      for (const f of spez){ let w = v[f.k]; if (f.k === 'nk' || f.k === 'stunden' || f.k === 'sek') w = +w; if (f.t === 'eintraege') w = (w || []).filter(e => e.dp || e.name); cfg[f.k] = w; }
+    },
+    loeschen: A => { delete A.kachelnNeu[wid]; },
+  });
+}
+
+// ---- Darstellung der eigenen Kacheln ----
+const istAn = v => v === true || v === 1 || v === 'true' || v === '1' || v === 'ON' || v === 'on';
+const zahl = (v, nk = 1) => { const n = Number(v); return v === '' || v == null || isNaN(n) ? (v == null ? '–' : String(v)) : n.toLocaleString('de-DE', { minimumFractionDigits: nk, maximumFractionDigits: nk }); };
+const leerHinweis = (body, t) => body.appendChild(el('div', 'sd-leer', iconHtml('gesture-tap') + '<span>' + esc(t) + '</span>'));
+W.SdListe = (w, body) => {
+  const E = (w.config || {}).eintraege || []; if (!E.length) return leerHinweis(body, 'Noch leer – im Bearbeiten-Modus antippen und Einträge hinzufügen');
+  const box = el('div', 'sd-liste'); body.appendChild(box);
+  E.forEach(e => {
+    const r = el('div', 'sd-z' + (e.art === 'wert' ? '' : ' tap'), `${iconHtml(e.icon || (e.art === 'wert' ? 'gauge' : 'power'))}<span>${esc(e.name || e.dp)}</span><b></b>`);
+    const b = r.querySelector('b');
+    const zeig = st => { const v = st && st.val;
+      if (e.art === 'schalter'){ const an = istAn(v); r.classList.toggle('on', an); b.innerHTML = `<i class="sd-sw${an ? ' on' : ''}"></i>`; }
+      else if (e.art === 'taster') b.innerHTML = '<i class="sd-btn">' + iconHtml('gesture-tap-button') + '</i>';
+      else b.textContent = (typeof v === 'number' || (v != null && v !== '' && !isNaN(Number(v)) && typeof v !== 'boolean') ? zahl(v, Math.abs(Number(v)) >= 100 ? 0 : 1) : v === true ? 'an' : v === false ? 'aus' : v ?? '–') + (v != null && e.einheit ? ' ' + e.einheit : ''); };
+    zeig(values[e.dp]); on(e.dp, zeig);
+    if (e.art !== 'wert') r.onclick = () => { if (e.art === 'taster') setState(e.dp, true); else { const v = val(e.dp); setState(e.dp, typeof v === 'string' ? (/^(ON|OFF)$/.test(v) ? (istAn(v) ? 'OFF' : 'ON') : String(!istAn(v))) : typeof v === 'number' ? (v ? 0 : 1) : !istAn(v)); } r.classList.add('tap2'); setTimeout(() => r.classList.remove('tap2'), 200); };
+    box.appendChild(r);
+  });
+};
+W.SdWert = (w, body) => {
+  const c = w.config || {}; if (!c.dp) return leerHinweis(body, 'Datenpunkt fehlt – im Bearbeiten-Modus antippen');
+  const b = el('div', 'sd-wert', '<b>–</b><small></small>'); body.appendChild(b);
+  on(c.dp, st => { b.querySelector('b').textContent = zahl(st && st.val, c.nk ?? 1); b.querySelector('small').textContent = c.einheit || ''; });
+};
+W.SdRollo = (w, body) => {
+  const c = w.config || {}, E = c.eintraege || []; if (!E.length) return leerHinweis(body, 'Noch leer – im Bearbeiten-Modus antippen und Rollos hinzufügen');
+  const box = el('div', 'sd-liste'); body.appendChild(box);
+  const AUF = c.umgekehrt ? 0 : 100, ZU = c.umgekehrt ? 100 : 0;
+  E.forEach(e => {
+    const r = el('div', 'sd-z sd-ro', `${iconHtml('window-shutter')}<span>${esc(e.name || e.dp)}<small></small></span>
+      <div class="sd-rb"><button data-a="auf">${iconHtml('chevron-up')}</button>${e.stop ? `<button data-a="stop">${iconHtml('stop')}</button>` : ''}<button data-a="ab">${iconHtml('chevron-down')}</button></div>`);
+    on(e.dp, st => { const v = Number(st && st.val); const offen = c.umgekehrt ? 100 - v : v; r.querySelector('small').textContent = isNaN(v) ? '' : (offen >= 99 ? 'offen' : offen <= 1 ? 'zu' : Math.round(offen) + ' % offen'); });
+    r.querySelectorAll('[data-a]').forEach(bt => bt.onclick = () => { const a = bt.dataset.a; if (a === 'stop') setState(e.stop, true); else setState(e.dp, a === 'auf' ? AUF : ZU); });
+    box.appendChild(r);
+  });
+};
+W.SdWeb = (w, body) => {
+  const c = w.config || {}; if (!c.url) return leerHinweis(body, 'Adresse fehlt – im Bearbeiten-Modus antippen');
+  const f = el('iframe', 'sd-web'); f.src = c.url; f.setAttribute('allow', 'fullscreen'); body.appendChild(f);
+};
+W.SdBild = (w, body) => {
+  const c = w.config || {}; if (!c.url) return leerHinweis(body, 'Bild-Adresse fehlt – im Bearbeiten-Modus antippen');
+  const i = el('img', 'sd-bild'); const lade = () => { i.src = c.url + (c.url.includes('?') ? '&' : '?') + '_t=' + Date.now(); }; lade(); body.appendChild(i);
+  if (c.sek > 0) timers.push(setInterval(lade, c.sek * 1000));
+};
+W.SdText = (w, body) => {
+  const c = w.config || {}; if (!c.html) return leerHinweis(body, 'Noch kein Inhalt – im Bearbeiten-Modus antippen');
+  const b = el('div', 'sd-text'); body.appendChild(b);
+  const ids = [...new Set([...String(c.html).matchAll(/\{\{\s*([^}\s]+)\s*\}\}/g)].map(m => m[1]))];
+  const zeig = () => { b.innerHTML = String(c.html).replace(/\{\{\s*([^}\s]+)\s*\}\}/g, (m, id) => { const v = val(id); return esc(typeof v === 'number' ? zahl(v, Math.abs(v) >= 100 ? 0 : 1) : v ?? '–'); }); };
+  zeig(); ids.forEach(id => on(id, zeig));
+};
+W.SdVerlauf = (w, body) => {
+  const c = w.config || {}; if (!c.dp) return leerHinweis(body, 'Datenpunkt fehlt – im Bearbeiten-Modus antippen');
+  const box = el('div', 'sd-vl', '<div class="sd-vk"><b>–</b><small></small></div><svg viewBox="0 0 300 100" preserveAspectRatio="none"></svg><div class="sd-vf"></div>'); body.appendChild(box);
+  on(c.dp, st => { box.querySelector('.sd-vk b').textContent = zahl(st && st.val) + (c.einheit ? ' ' + c.einheit : ''); });
+  const std = c.stunden || 24;
+  const zeichne = pts => {
+    const svg = box.querySelector('svg'), fuss = box.querySelector('.sd-vf');
+    pts = (pts || []).filter(p => p && p.val != null && !isNaN(+p.val)).map(p => ({ t: +p.ts, v: +p.val }));
+    if (pts.length < 2){ fuss.textContent = 'Kein Verlauf – ist für den Datenpunkt ein History-Adapter (history/sql/influxdb) aktiv?'; return; }
+    const t1 = Date.now(), t0 = t1 - std * 3600e3, min = Math.min(...pts.map(p => p.v)), max = Math.max(...pts.map(p => p.v)), sp = max - min || 1;
+    const xy = pts.map(p => [((p.t - t0) / (t1 - t0) * 300).toFixed(1), (95 - (p.v - min) / sp * 88).toFixed(1)]);
+    svg.innerHTML = `<path d="M${xy.map(p => p.join(',')).join('L')}L300,100L0,100Z" fill="rgba(255,179,0,.12)"/><polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="#ffb300" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    fuss.textContent = `min ${zahl(min)} · max ${zahl(max)}${c.einheit ? ' ' + c.einheit : ''} · letzte ${std >= 48 ? std / 24 + ' Tage' : std + ' Std'}`;
+  };
+  const hole = () => {
+    if (DEMO || !socket){ const n = Date.now(); zeichne(Array.from({ length: 60 }, (_, i) => ({ ts: n - (59 - i) * std * 60e3, val: 20 + 5 * Math.sin(i / 8) }))); return; }
+    socket.emit('getHistory', c.dp, { start: Date.now() - std * 3600e3, end: Date.now(), aggregate: 'average', count: 150, ignoreNull: true }, (err, res) => zeichne(err ? [] : res));
+  };
+  hole(); timers.push(setInterval(hole, 5 * 60e3));
+};
+
+function reihenFeld(tid){
+  return { t: 'links', links: [{ text: 'Reiter nach links', icon: 'arrow-left', go: () => seiteVerschieben(tid, -1) }, { text: 'Reiter nach rechts', icon: 'arrow-right', go: () => seiteVerschieben(tid, 1) }] };
+}
+function edEigeneSeite(tid){
+  const s = (ANP.seitenNeu || []).find(x => x.id === tid); if (!s) return;
+  edPanel({ titel: s.title, unter: 'eigene Seite', icon: s.icon || 'tab',
+    felder: [
+      { t: 'text', k: 'title', label: 'Name der Seite', v: s.title },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: s.icon || '' },
+      { t: 'toggle', k: 'hide', label: 'Seite ausblenden', v: !!(((ANP.tabs || {})[tid] || {}).hide) },
+      reihenFeld(tid),
+      { t: 'links', links: [{ text: 'Kachel hinzufügen', icon: 'plus-box-outline', go: () => { edPanelZu(); edKachelNeu(tid); } }] },
+    ],
+    pruefen: v => String(v.title || '').trim() ? '' : 'Bitte einen Namen eingeben.',
+    speichern: (A, v) => { const x = A.seitenNeu.find(y => y.id === tid); x.title = v.title.trim(); x.icon = v.icon || x.icon; const e = sub2(A, 'tabs', tid); if (v.hide) e.hide = true; else delete e.hide; },
+    loeschen: A => { A.seitenNeu = A.seitenNeu.filter(y => y.id !== tid); for (const [k, x] of Object.entries(A.kachelnNeu || {})) if (x.tab === tid) delete A.kachelnNeu[k]; delete (A.tabs || {})[tid]; if (A.reihenfolge) A.reihenfolge = A.reihenfolge.filter(y => y !== tid); current = (CFG.tabs[0] || {}).id; },
   });
 }
 
