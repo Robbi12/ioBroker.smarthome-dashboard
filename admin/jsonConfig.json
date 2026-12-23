@@ -73,21 +73,1104 @@
     },
     "_module": {
       "type": "panel",
-      "label": "Funktionen",
+      "label": "Übersicht",
       "items": {
         "_h": {
           "type": "header",
-          "text": "Funktionen (folgen Schritt für Schritt)",
-          "size": 3
+          "text": "Übersicht aller Funktionen",
+          "size": 2
         },
         "_t": {
           "type": "staticText",
-          "text": "Hier kommen nach und nach Anwesenheit, Tedee/Haustür, TV-Programm, Warmwasser, Heizung, Licht und Tavascan dazu – jeweils einschaltbar. Bis dahin laufen deine bisherigen Scripts unverändert weiter.",
           "newLine": true,
           "xs": 12,
           "sm": 12,
           "md": 12,
-          "lg": 12
+          "lg": 12,
+          "text": "„Im Adapter“ schaltet eine Funktion ein. Mit Probebetrieb rechnet der Adapter nur mit und schreibt nach smarthome-dashboard.0.probe… – die Scripts bleiben zuständig. Ohne Probebetrieb übernimmt der Adapter die Datenpunkte: dann die genannten Scripts stoppen. Einstellungen zu jeder Funktion stehen in ihrem eigenen Reiter. Die Probe-Schalter der Daten-Funktionen gelten gemeinsam."
+        },
+        "_k1": {
+          "type": "staticText",
+          "text": "<b>Funktion</b>",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "_k2": {
+          "type": "staticText",
+          "text": "<b>im Adapter</b>",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_k3": {
+          "type": "staticText",
+          "text": "<b>Probebetrieb</b>",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_k4": {
+          "type": "staticText",
+          "text": "<b>ersetzt diese Scripts</b>",
+          "xs": 12,
+          "sm": 4,
+          "md": 5,
+          "lg": 5
+        },
+        "_n0": {
+          "type": "staticText",
+          "text": "Anwesenheit",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "anwAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "anwProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.anwAktiv"
+        },
+        "_s0": {
+          "type": "staticText",
+          "text": "Anwesenheit_Fritz",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w0": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.anwAktiv && !data.anwProbe)"
+        },
+        "_o0": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.anwAktiv && !data.anwProbe)"
+        },
+        "_n1": {
+          "type": "staticText",
+          "text": "Haustür (Tedee, Doorbird, Türlicht)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "haustuerAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "haustuerProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.haustuerAktiv"
+        },
+        "_s1": {
+          "type": "staticText",
+          "text": "Tedee_Direkt, Tedee_Aktivitaet, Status_Tueroeffner, Türöffnung_Licht_draußen",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w1": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.haustuerAktiv && !data.haustuerProbe)"
+        },
+        "_o1": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.haustuerAktiv && !data.haustuerProbe)"
+        },
+        "_n2": {
+          "type": "staticText",
+          "text": "TV-Programm",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "tvAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "tvProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.tvAktiv"
+        },
+        "_s2": {
+          "type": "staticText",
+          "text": "TV_Programm",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w2": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.tvAktiv && !data.tvProbe)"
+        },
+        "_o2": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.tvAktiv && !data.tvProbe)"
+        },
+        "_n3": {
+          "type": "staticText",
+          "text": "Sommer/Winter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "heizAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "heizProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.heizAktiv"
+        },
+        "_s3": {
+          "type": "staticText",
+          "text": "Heizung.Sommer-_Winterbetrieb",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w3": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.heizAktiv && !data.heizProbe)"
+        },
+        "_o3": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.heizAktiv && !data.heizProbe)"
+        },
+        "_n4": {
+          "type": "staticText",
+          "text": "Warmwasser",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "wwAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "wwProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.wwAktiv"
+        },
+        "_s4": {
+          "type": "staticText",
+          "text": "Warmwasser.Boost",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w4": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.wwAktiv && !data.wwProbe)"
+        },
+        "_o4": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.wwAktiv && !data.wwProbe)"
+        },
+        "_n5": {
+          "type": "staticText",
+          "text": "Zirkulation",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "zirkAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "zirkProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.zirkAktiv"
+        },
+        "_s5": {
+          "type": "staticText",
+          "text": "Zirkulation_Smart",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w5": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.zirkAktiv && !data.zirkProbe)"
+        },
+        "_o5": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.zirkAktiv && !data.zirkProbe)"
+        },
+        "_n6": {
+          "type": "staticText",
+          "text": "Tavascan-Ladesteuerung",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "tavAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "tavProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.tavAktiv"
+        },
+        "_s6": {
+          "type": "staticText",
+          "text": "Tavascan_Ladesteuerung",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w6": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.tavAktiv && !data.tavProbe)"
+        },
+        "_o6": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.tavAktiv && !data.tavProbe)"
+        },
+        "_n7": {
+          "type": "staticText",
+          "text": "Tavascan-Statistik",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "statAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "statProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.statAktiv"
+        },
+        "_s7": {
+          "type": "staticText",
+          "text": "Tavascan_Statistiken",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w7": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.statAktiv && !data.statProbe)"
+        },
+        "_o7": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.statAktiv && !data.statProbe)"
+        },
+        "_n8": {
+          "type": "staticText",
+          "text": "Solar-Prognose",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "solarAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "datenProbe": {
+          "type": "checkbox",
+          "label": "(alle Daten)",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!(data.solarAktiv||data.energieAktiv||data.abregAktiv||data.pollenAktiv||data.kaminAktiv)"
+        },
+        "_s8": {
+          "type": "staticText",
+          "text": "Solar_Prognose",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w8": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.solarAktiv && !data.datenProbe)"
+        },
+        "_o8": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.solarAktiv && !data.datenProbe)"
+        },
+        "_n9": {
+          "type": "staticText",
+          "text": "Energie-Tagesbilanz",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "energieAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_p9": {
+          "type": "staticText",
+          "text": "↑",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_s9": {
+          "type": "staticText",
+          "text": "Energie_Tagesbilanz",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w9": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.energieAktiv && !data.datenProbe)"
+        },
+        "_o9": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.energieAktiv && !data.datenProbe)"
+        },
+        "_n10": {
+          "type": "staticText",
+          "text": "Abregelung",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "abregAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_p10": {
+          "type": "staticText",
+          "text": "↑",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_s10": {
+          "type": "staticText",
+          "text": "Abregelung_Waechter",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w10": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.abregAktiv && !data.datenProbe)"
+        },
+        "_o10": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.abregAktiv && !data.datenProbe)"
+        },
+        "_n11": {
+          "type": "staticText",
+          "text": "Pollenflug",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "pollenAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_p11": {
+          "type": "staticText",
+          "text": "↑",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_s11": {
+          "type": "staticText",
+          "text": "DWD_Pollenflug",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w11": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.pollenAktiv && !data.datenProbe)"
+        },
+        "_o11": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.pollenAktiv && !data.datenProbe)"
+        },
+        "_n12": {
+          "type": "staticText",
+          "text": "Kaminofen-Verlauf",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "kaminAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_p12": {
+          "type": "staticText",
+          "text": "↑",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "_s12": {
+          "type": "staticText",
+          "text": "Kaminofen_Verlauf",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w12": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.kaminAktiv && !data.datenProbe)"
+        },
+        "_o12": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.kaminAktiv && !data.datenProbe)"
+        },
+        "_n13": {
+          "type": "staticText",
+          "text": "Fritzbox",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "fritzAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "fritzProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.fritzAktiv"
+        },
+        "_s13": {
+          "type": "staticText",
+          "text": "Fritz_Direkt",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w13": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.fritzAktiv && !data.fritzProbe)"
+        },
+        "_o13": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.fritzAktiv && !data.fritzProbe)"
+        },
+        "_n14": {
+          "type": "staticText",
+          "text": "Sonos",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "sonosAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "sonosProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.sonosAktiv"
+        },
+        "_s14": {
+          "type": "staticText",
+          "text": "Sonos_Direkt",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w14": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.sonosAktiv && !data.sonosProbe)"
+        },
+        "_o14": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.sonosAktiv && !data.sonosProbe)"
+        },
+        "_n15": {
+          "type": "staticText",
+          "text": "Haushaltsgeräte",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "haushaltAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "haushaltProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.haushaltAktiv"
+        },
+        "_s15": {
+          "type": "staticText",
+          "text": "Waschmaschine, Trockner, Waschküche, Spülmaschine, Hilfsscript",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w15": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.haushaltAktiv && !data.haushaltProbe)"
+        },
+        "_o15": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.haushaltAktiv && !data.haushaltProbe)"
+        },
+        "_n16": {
+          "type": "staticText",
+          "text": "Zähler",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "zaehlerAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "zaehlerProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.zaehlerAktiv"
+        },
+        "_s16": {
+          "type": "staticText",
+          "text": "Tibberlocal_und_Jahreswerte, Wasserzähler, Rundung",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w16": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.zaehlerAktiv && !data.zaehlerProbe)"
+        },
+        "_o16": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.zaehlerAktiv && !data.zaehlerProbe)"
         }
       }
     },
