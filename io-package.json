@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.13.1",
+    "version": "0.13.2",
     "news": {
+      "0.13.2": {
+        "en": "Laundry room: wash traffic light from solar forecast, last run, dryer care reminder",
+        "de": "Waschküche: Waschampel aus Solar-Prognose und Überschuss, letzter Lauf, Flusensieb-Erinnerung"
+      },
       "0.13.1": {
         "en": "Tedee event 46 (charging started)",
         "de": "Tedee-Ereignis 46 „Laden gestartet“ bekannt"
@@ -404,7 +408,13 @@
     "wasserMaxAbweichung": 0.3,
     "rundAktiv": false,
     "rundQuelle": "",
-    "rundZiel": "0_userdata.0.E3DC.Batterie_SoC_gerundet"
+    "rundZiel": "0_userdata.0.E3DC.Batterie_SoC_gerundet",
+    "hhAmpel": true,
+    "hhPrognose": "0_userdata.0.Solar.Prognose",
+    "hhAmpelKw": 1.5,
+    "hhAmpelSoc": 80,
+    "hhWasserHeute": "0_userdata.0.Wasser.Heute",
+    "hhPflegeNach": 5
   },
   "encryptedNative": [
     "fritzPass",

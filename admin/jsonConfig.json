@@ -2579,6 +2579,75 @@
           "label": "zählt ab",
           "unit": "W"
         },
+        "_h5": {
+          "type": "header",
+          "text": "Waschampel (Ruhezustand der Waschküche-Anzeige)",
+          "size": 3,
+          "newLine": true
+        },
+        "hhAmpel": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Waschampel statt „Waschküche bereit“",
+          "newLine": true
+        },
+        "hhPrognose": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Solar-Prognose (JSON)"
+        },
+        "hhAmpelKw": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "grün ab Überschuss",
+          "unit": "kW",
+          "step": 0.1,
+          "newLine": true
+        },
+        "hhAmpelSoc": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "oder Hausakku ab",
+          "unit": "%"
+        },
+        "hhPflegeNach": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Trockner: Flusensieb-Erinnerung nach",
+          "unit": "Läufen"
+        },
+        "hhWasserHeute": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Wasser heute (l)",
+          "newLine": true
+        },
+        "_t5": {
+          "type": "staticText",
+          "text": "Überschuss = Einspeisung + Akkuladung aus dem E3DC (Ordner wie im Reiter „Daten“).",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 8
+        },
         "_h4": {
           "type": "header",
           "text": "Spülmaschine (Home Connect)",
