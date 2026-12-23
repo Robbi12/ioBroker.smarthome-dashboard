@@ -14,7 +14,8 @@
  *  - TV-Programm (lib/tv.js) und Heizung Sommer/Winter (lib/heizung.js)
  * Schritt 4b:
  *  - Warmwasser (Boost, Legionellenschutz) und Zirkulation (lib/warmwasser.js, lib/zirkulation.js)
- * Weitere Funktionen (Tavascan) kommen Schritt für Schritt in lib/.
+ * Schritt 4c:
+ *  - Tavascan-Ladesteuerung über evcc (lib/tavascan.js)
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
@@ -23,6 +24,7 @@ const { TvProgramm, tvAusScript } = require('./lib/tv');
 const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
+const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -53,6 +55,7 @@ class SmarthomeDashboard extends utils.Adapter {
         const zirk = await this.modulStarten('zirkAktiv', 'Zirkulation', () => new Zirkulation(this, this.config));
         const ww = await this.modulStarten('wwAktiv', 'Warmwasser', () => new Warmwasser(this, this.config));
         if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
+        await this.modulStarten('tavAktiv', 'Tavascan', () => new Tavascan(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -221,6 +224,12 @@ class SmarthomeDashboard extends utils.Adapter {
                 if (!ww && !zk) throw new Error('Weder ein Warmwasser- noch ein Zirkulations-Script gefunden.');
                 const native = Object.assign({}, ww ? warmwasserAusScript(ww.common.source) : {}, zk ? zirkulationAusScript(zk.common.source) : {});
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + [ww, zk].filter(Boolean).map(o => o.common.name).join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'tavAusScript') {
+            try {
+                const t = await this.scriptSuchen(/DP_E3DC_BAT_SOC|Tavascan-Ladesteuerung|TAVASCAN-LADESTEUERUNG/);
+                if (!t) throw new Error('Kein Tavascan-Script gefunden.');
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native: tavascanAusScript(t.common.source), result: 'Übernommen aus: ' + t.common.name + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {

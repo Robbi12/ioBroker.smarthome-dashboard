@@ -1,0 +1,98 @@
+// Testet lib/tavascan.js mit nachgebildetem evcc (MQTT-Datenpunkte) – Zeiten stark verkürzt.
+// Aufruf: node test/tav-test.js [Ordner mit den bisherigen Scripts]
+const fs = require('fs'), path = require('path');
+const { Tavascan, tavascanAusScript } = require('../lib/tavascan');
+const fail = m => { console.error('FEHLER: ' + m); process.exit(1); };
+const ok = (b, m) => { if (!b) fail(m); console.log('ok – ' + m); };
+const warte = ms => new Promise(r => setTimeout(r, ms));
+
+const states = {}, objs = {}, logs = [], tg = [];
+const match = (pat, id) => new RegExp('^' + pat.replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$').test(id);
+let M = [];
+const LP = 'mqtt.1.evcc.loadpoints.1';
+const setS = (id, val, ack = true, from = 'system.adapter.mqtt.1') => { const alt = states[id]; states[id] = { val, ack, ts: Date.now(), lc: alt && alt.val === val ? alt.lc : Date.now(), from }; objs[id] = objs[id] || { type: 'state' };
+    M.forEach(m => { if (m.muster.some(p => match(p, id))) m.stateChange(id, states[id]); }); };
+let evccFolgt = true;
+const adapter = {
+    namespace: 'smarthome-dashboard.0',
+    log: { info: m => logs.push(m), warn: m => logs.push('WARN ' + m), error: m => logs.push('ERR ' + m), debug: () => {} },
+    async getForeignObjectsAsync(p, type) { const r = {}; for (const id in objs) if (match(p, id) && (!type || (objs[id].type || 'state') === type)) r[id] = objs[id]; return r; },
+    async getForeignObjectAsync(id) { return objs[id] || null; }, async setForeignObjectAsync(id, o) { objs[id] = o; },
+    async getForeignStatesAsync(p) { const r = {}; for (const id in states) if (match(p, id)) r[id] = states[id]; return r; },
+    async setForeignStateAsync(id, val, ack) {
+        setS(id, val, !!ack, 'system.adapter.smarthome-dashboard.0');
+        if (evccFolgt && /\.set$/.test(id)) setTimeout(() => setS(id.replace(/\.set$/, ''), val), 2);   // evcc übernimmt
+    },
+    async setForeignObjectNotExistsAsync(id, o) { if (!objs[id]) objs[id] = o; },
+    subscribeForeignStates() {}, unsubscribeForeignStates() {},
+    sendTo(inst, cmd, msg) { tg.push(msg.text); },
+};
+const T = 0.001, ALLE = '1,2,3,4,5,6,7,8,9,10,11,12';
+const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSoc'].val;
+
+(async () => {
+    setS(LP + '.connected', false); setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 90); setS(LP + '.alwaysCharge', 'off'); setS(LP + '.vehicleSoc', 40);
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 80); setS('vw.0.soc', 40);
+    objs[LP + '.mode.set'] = { type: 'state', common: { type: 'number' } };
+    setS('0_userdata.0.Tavascan.SoC', 40, true, 'system.adapter.javascript.0'); setS('0_userdata.0.Tavascan.EnergieLadesession', 12.345); setS('0_userdata.0.Tavascan.PreisLadesession', 3.2); setS('0_userdata.0.Tavascan.DauerLadesession', '95 Minuten');
+
+    // ===== Probebetrieb =====
+    const P = new Tavascan(adapter, { tavProbe: true, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [P];
+    await P.start(); await warte(30);
+    ok(logs.some(l => /Probe: würde evcc limitSoc.set auf "100" setzen \(Standby/.test(l)) && mode() === 'pv', 'Probe: Standby nur gemeldet, evcc unverändert');
+    setS(LP + '.connected', true); await warte(200);
+    ok(logs.some(l => /Probe: würde evcc mode.set auf "now" setzen \(Wachrütteln/.test(l)) && logs.some(l => /Probe: würde per Telegram senden: 🔌/.test(l)), 'Probe: Anstecken → Wachrütteln + Telegram nur gemeldet');
+    ok(!tg.length && mode() === 'pv' && objs[LP + '.mode.set'].common.type === 'number', 'Probe: nichts gesendet, nichts korrigiert');
+    await P.stop(); setS(LP + '.connected', false);
+
+    // ===== Echtbetrieb =====
+    logs.length = 0;
+    const L = new Tavascan(adapter, { tavProbe: false, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [L];
+    await L.start(); await warte(30);
+    ok(objs[LP + '.mode.set'].common.type === 'string', 'mode.set auf Typ string korrigiert');
+    ok(mode() === 'now' && limit() === 100, 'nicht angesteckt → Standby now / 100 %');
+    // Anstecken, Winter, 40 % → Wachrütteln, dann Zwangsladung bis 50 %
+    setS(LP + '.connected', true); await warte(10);
+    ok(tg.some(t => /angesteckt/.test(t)), 'Telegram: angesteckt');
+    await warte(150);
+    ok(mode() === 'now' && limit() === 50, 'Winter, 40 % → Zwangsladung now / 50 %');
+    setS(LP + '.vehicleSoc', 50); await warte(20);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === 50 && mode() === 'pv' && limit() === 90, '50 % erreicht → pv, Limit 90 %');
+    setS(LP + '.vehicleSoc', 90); await warte(20);
+    ok(tg.some(t => /Ladelimit von 90% wurde erreicht/.test(t)), 'Telegram: Limit erreicht');
+    // Min+PV und Hysterese
+    setS(LP + '.mode', 'minpv'); setS(LP + '.alwaysCharge', 'on'); await warte(5);
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 50); await warte(20);
+    ok(mode() === 'pv', 'Hysterese: Speicher 50 % ≤ 55 % → pv');
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 72); await warte(20);
+    ok(mode() === 'minpv', 'Hysterese: Speicher 72 % ≥ 70 % → minpv');
+    // Vampir-Schutz
+    setS(LP + '.mode', 'pv'); setS(LP + '.alwaysCharge', 'off'); await warte(5);
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 14); await warte(20);
+    ok(mode() === 'off', 'Vampir-Schutz: Speicher 14 % → off');
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 26); await warte(20);
+    ok(mode() === 'pv', 'Vampir-Schutz: Speicher 26 % → pv');
+    // Abstecken → off, Zusammenfassung, Standby
+    tg.length = 0; setS(LP + '.connected', false); await warte(10);
+    ok(mode() === 'off', 'Abstecken → sofort off');
+    await warte(400);
+    ok(tg.some(t => /ausgesteckt[\s\S]*12\.35 kWh[\s\S]*95 Minuten[\s\S]*3\.20 €/.test(t)), 'Telegram: Zusammenfassung mit kWh, Dauer, Kosten');
+    ok(mode() === 'now' && limit() === 100, 'Standby now / 100 % für das nächste Anstecken');
+    // evcc stellt zurück → Standby wird wiederholt
+    setS(LP + '.mode', 'pv'); await warte(60);
+    ok(mode() === 'now', 'evcc stellt zurück → Standby erneut gesetzt');
+    // unterwegs: VW-Cloud
+    setS('vw.0.soc', 77); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === 77, 'unterwegs: Ladestand aus der VW-Cloud');
+    await L.stop();
+
+    const dir = process.argv[2];
+    if (dir) {
+        const n = tavascanAusScript(fs.readFileSync(path.join(dir, 'Tavascan_Ladesteuerung.js'), 'utf8'));
+        console.log(JSON.stringify(n));
+        ok(n.tavAusWinter === 55 && n.tavAnWinter === 70 && n.tavAusSommer === 40 && n.tavAnSommer === 55 && n.tavVampirAus === 15 && n.tavVampirAn === 25, 'aus Script: Hysterese und Vampir-Schutz');
+        ok(n.tavWinterMonate === '11, 12, 1, 2, 3' && n.tavPrefix === '0_userdata.0.Tavascan' && n.tavLadepunkt === 1 && !!n.tavVwSoc, 'aus Script: Wintermonate, Ordner, Ladepunkt, VW-Datenpunkt');
+    }
+    console.log('\n' + logs.join('\n'));
+    process.exit(0);
+})();

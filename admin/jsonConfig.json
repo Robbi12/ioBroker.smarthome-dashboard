@@ -1389,6 +1389,234 @@
           "lg": 4
         }
       }
+    },
+    "_tavascan": {
+      "type": "panel",
+      "label": "Tavascan",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Tavascan-Ladesteuerung (evcc)",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Tavascan_Ladesteuerung“: Wachrütteln beim Anstecken, Winter-Zwangsladung, Speicher-Hysterese bei Min+PV, Vampir-Schutz, Standby nach dem Abstecken, Telegram-Meldungen. Im Probebetrieb rechnet der Adapter alles mit, sendet aber nichts an evcc und nichts an Telegram – „Probe: würde …“ steht im Log."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "tavAusScript",
+          "label": "Einstellungen aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "tavAktiv": {
+          "type": "checkbox",
+          "label": "Ladesteuerung im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavMqtt": {
+          "type": "text",
+          "label": "MQTT-Instanz (evcc)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavLadepunkt": {
+          "type": "number",
+          "label": "evcc-Ladepunkt",
+          "min": 1,
+          "max": 9,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavTelegram": {
+          "type": "text",
+          "label": "Telegram-Instanz",
+          "help": "leer = keine Meldungen",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavPrefix": {
+          "type": "text",
+          "label": "Ordner Ladestand/Statistik",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "tavBatSoc": {
+          "type": "text",
+          "label": "Ladestand Hausspeicher (%)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "tavVwSoc": {
+          "type": "text",
+          "label": "Ladestand aus der VW-Cloud (unterwegs)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "tavAnladeMin": {
+          "type": "number",
+          "label": "Wachrütteln beim Anstecken",
+          "min": 0,
+          "max": 30,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "newLine": true
+        },
+        "tavVerzMin": {
+          "type": "number",
+          "label": "Zusammenfassung nach Abstecken",
+          "min": 0,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "tavLimit": {
+          "type": "number",
+          "label": "Standard-Ladelimit",
+          "min": 50,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%"
+        },
+        "tavWinterSoc": {
+          "type": "number",
+          "label": "Winter: Zwangsladung bis",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%",
+          "newLine": true
+        },
+        "tavWinterMonate": {
+          "type": "text",
+          "label": "Wintermonate",
+          "help": "1 = Januar … 12 = Dezember",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tavAusWinter": {
+          "type": "number",
+          "label": "Hysterese Winter: pv ab Speicher ≤",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%",
+          "newLine": true
+        },
+        "tavAnWinter": {
+          "type": "number",
+          "label": "… zurück auf minpv ab ≥",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%"
+        },
+        "tavAusSommer": {
+          "type": "number",
+          "label": "Hysterese Sommer: pv ab Speicher ≤",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%",
+          "newLine": true
+        },
+        "tavAnSommer": {
+          "type": "number",
+          "label": "… zurück auf minpv ab ≥",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%"
+        },
+        "tavVampirAus": {
+          "type": "number",
+          "label": "Vampir-Schutz: off ab Speicher ≤",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%",
+          "newLine": true
+        },
+        "tavVampirAn": {
+          "type": "number",
+          "label": "… wieder pv ab ≥",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%"
+        }
+      }
     }
   }
 }

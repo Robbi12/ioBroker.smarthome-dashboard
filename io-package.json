@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "news": {
+      "0.6.0": {
+        "en": "Car charging control via evcc",
+        "de": "Schritt 4c: Tavascan-Ladesteuerung über evcc im Adapter (mit Probebetrieb)"
+      },
       "0.5.0": {
         "en": "Hot water boost, legionella protection, circulation pump",
         "de": "Schritt 4b: Warmwasser (Boost, Legionellenschutz) und Zirkulation im Adapter (mit Probebetrieb)"
@@ -225,7 +229,26 @@
     "zirkRelais": "",
     "zirkTaster": "",
     "zirkUrlaub": "0_userdata.0.Warmwasser.Warmwasser_Urlaub",
-    "zirkPersonen": ""
+    "zirkPersonen": "",
+    "tavAktiv": false,
+    "tavProbe": true,
+    "tavMqtt": "mqtt.1",
+    "tavLadepunkt": 1,
+    "tavPrefix": "0_userdata.0.Tavascan",
+    "tavBatSoc": "mqtt.1.evcc.site.battery.devices.1.soc",
+    "tavVwSoc": "",
+    "tavTelegram": "telegram.0",
+    "tavVerzMin": 5,
+    "tavAnladeMin": 2,
+    "tavLimit": 90,
+    "tavWinterSoc": 50,
+    "tavWinterMonate": "11, 12, 1, 2, 3",
+    "tavAusWinter": 55,
+    "tavAnWinter": 70,
+    "tavAusSommer": 40,
+    "tavAnSommer": 55,
+    "tavVampirAus": 15,
+    "tavVampirAn": 25
   },
   "encryptedNative": [
     "fritzPass",
