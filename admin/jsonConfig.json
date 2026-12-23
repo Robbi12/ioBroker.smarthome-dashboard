@@ -2123,7 +2123,7 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "label": "Weitere Fritzboxen (Gast-WLAN wird mitgeschaltet und angeglichen; gleicher Benutzer/Passwort)",
+          "label": "Weitere Fritzboxen (Gast-WLAN wird mitgeschaltet und angeglichen)",
           "items": [
             {
               "type": "text",
@@ -2140,6 +2140,26 @@
               "default": ""
             }
           ]
+        },
+        "fritzZusatzUser": {
+          "type": "text",
+          "label": "Benutzer der weiteren Fritzboxen",
+          "help": "leer = wie die Hauptbox (Reiter Anwesenheit)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "fritzZusatzPass": {
+          "type": "password",
+          "label": "Passwort der weiteren Fritzboxen",
+          "help": "wird verschlüsselt gespeichert",
+          "visible": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
         }
       }
     },
