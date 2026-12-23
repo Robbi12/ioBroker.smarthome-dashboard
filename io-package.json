@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "news": {
+      "0.4.0": {
+        "en": "TV guide and summer/winter heating mode",
+        "de": "Schritt 4a: TV-Programm und Heizung Sommer/Winter im Adapter (mit Probebetrieb)"
+      },
       "0.3.0": {
         "en": "Front door: Tedee, Doorbird, door lights (test mode)",
         "de": "Schritt 3: Haustür im Adapter – Tedee-Bridge und -Aktivität, Doorbird-Zutritt, Türlicht; Probebetrieb, Übernahme aus den Scripts"
@@ -136,7 +140,58 @@
     "luxGrenze": 150,
     "nachtDp": "0_userdata.0.Nachtcheck",
     "daemmerungMin": 30,
-    "lichter": []
+    "lichter": [],
+    "tvAktiv": false,
+    "tvProbe": true,
+    "tvZiel": "0_userdata.0.TV",
+    "tvSender": [
+      {
+        "name": "Das Erste",
+        "alias": "ARD, Das Erste, Das Erste HD, DasErste"
+      },
+      {
+        "name": "ZDF",
+        "alias": "ZDF, ZDF HD"
+      },
+      {
+        "name": "BR",
+        "alias": "BR, BR Fernsehen, Bayerisches Fernsehen, BR Süd, BR Nord, BR Fernsehen Süd"
+      },
+      {
+        "name": "RTL",
+        "alias": "RTL, RTL HD, RTL Television"
+      },
+      {
+        "name": "SAT.1",
+        "alias": "SAT.1, Sat.1, SAT1, Sat1"
+      },
+      {
+        "name": "ProSieben",
+        "alias": "ProSieben, Pro7, Pro Sieben"
+      },
+      {
+        "name": "VOX",
+        "alias": "VOX"
+      },
+      {
+        "name": "kabel eins",
+        "alias": "kabel eins, Kabel Eins, kabel1, Kabel 1, kabeleins"
+      }
+    ],
+    "tvHauptsender": "Das Erste",
+    "tvXmltvUrl": "https://iptv-epg.org/files/epg-de.xml",
+    "tvStunden": 6,
+    "heizAktiv": false,
+    "heizProbe": true,
+    "heizSchalter": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
+    "heizMqtt": "mqtt.1",
+    "heizTopic": "vito",
+    "heizBetriebsart": "mqtt.1.vito.hk1_betriebsart",
+    "heizSplitter": "mqtt.1.vito.LWT",
+    "heizBaSommer": 1,
+    "heizBaWinter": 2,
+    "heizTado": "",
+    "heizRaeume": ""
   },
   "encryptedNative": [
     "fritzPass",
@@ -253,6 +308,14 @@
       "type": "channel",
       "common": {
         "name": "Haustür (Probebetrieb)"
+      },
+      "native": {}
+    },
+    {
+      "_id": "tv",
+      "type": "channel",
+      "common": {
+        "name": "TV-Programm (Probebetrieb)"
       },
       "native": {}
     }

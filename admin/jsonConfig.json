@@ -757,6 +757,234 @@
           "lg": 3
         }
       }
+    },
+    "_tvheizung": {
+      "type": "panel",
+      "label": "TV & Heizung",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "TV-Programm & Heizung",
+          "size": 2
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "tvHeizAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "_h1": {
+          "type": "header",
+          "text": "TV-Programm",
+          "size": 3,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „TV_Programm“. Im Probebetrieb schreibt der Adapter nach smarthome-dashboard.0.tv.* – das Dashboard liest weiter die Werte vom Script."
+        },
+        "tvAktiv": {
+          "type": "checkbox",
+          "label": "TV-Programm im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tvProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tvZiel": {
+          "type": "text",
+          "label": "Datenpunkte für das Dashboard",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tvSender": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Sender (Reihenfolge = Anzeige)",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "25%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "alias",
+              "title": "Schreibweisen in den Quellen (mit Komma)",
+              "width": "75%",
+              "default": ""
+            }
+          ]
+        },
+        "tvHauptsender": {
+          "type": "text",
+          "label": "Hauptsender (Kachel „Fernseher“)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tvXmltvUrl": {
+          "type": "text",
+          "label": "XMLTV-Adresse (.xml oder .xml.gz)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "tvStunden": {
+          "type": "number",
+          "label": "neu laden alle",
+          "unit": "Std",
+          "min": 1,
+          "max": 24,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Heizung Sommer/Winter",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Heizung_Sommer_Winterbetrieb“. Sommer: alle tado-Räume aus + Therme „Nur Warmwasser“. Winter: tado-Overlays löschen + Therme „Heizen + Warmwasser“. Im Probebetrieb schaltet der Adapter nichts und schreibt nur ins Log, was er tun würde."
+        },
+        "heizAktiv": {
+          "type": "checkbox",
+          "label": "Sommer/Winter im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "heizProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "heizSchalter": {
+          "type": "text",
+          "label": "Schalter Sommer (true) / Winter (false)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "heizTado": {
+          "type": "text",
+          "label": "tado-Räume (…tado.0.<Heim>.Rooms)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "heizRaeume": {
+          "type": "text",
+          "label": "Raum-Nummern (mit Komma)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "heizMqtt": {
+          "type": "text",
+          "label": "MQTT-Instanz des Splitters",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "heizTopic": {
+          "type": "text",
+          "label": "MQTT-Topic",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "heizBetriebsart": {
+          "type": "text",
+          "label": "Datenpunkt Betriebsart (Rückmeldung)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "heizSplitter": {
+          "type": "text",
+          "label": "Datenpunkt Splitter online (LWT)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "heizBaSommer": {
+          "type": "number",
+          "label": "Betriebsart Sommer",
+          "help": "1 = Nur Warmwasser",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "heizBaWinter": {
+          "type": "number",
+          "label": "Betriebsart Winter",
+          "help": "2 = Heizen + Warmwasser",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        }
+      }
     }
   }
 }

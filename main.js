@@ -10,11 +10,15 @@
  *  - Anwesenheit (lib/anwesenheit.js) – UniFi, Fritzbox, radar2, tado, Haustür; mit Probebetrieb
  * Schritt 3:
  *  - Haustür (lib/haustuer.js) – Tedee-Bridge + Cloud-Aktivität, Doorbird-Zutritt, Gang-/Vorhaus- und Außenlicht; mit Probebetrieb
- * Weitere Funktionen (TV, Warmwasser …) kommen Schritt für Schritt in lib/.
+ * Schritt 4a:
+ *  - TV-Programm (lib/tv.js) und Heizung Sommer/Winter (lib/heizung.js)
+ * Weitere Funktionen (Warmwasser, Tavascan) kommen Schritt für Schritt in lib/.
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
 const { Haustuer, ausScriptenLesen } = require('./lib/haustuer');
+const { TvProgramm, tvAusScript } = require('./lib/tv');
+const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -39,6 +43,23 @@ class SmarthomeDashboard extends utils.Adapter {
         this.log.info(`Dashboard: http://<ioBroker-IP>:${port}/smarthome-dashboard/index.html`);
         await this.anwesenheitStarten();
         await this.haustuerStarten();
+        this.module = [];
+        await this.modulStarten('tvAktiv', 'TV-Programm', () => new TvProgramm(this, this.config));
+        await this.modulStarten('heizAktiv', 'Sommer/Winter', () => new SommerWinter(this, this.config));
+    }
+
+    /** kleine Funktion starten, wenn im Admin eingeschaltet */
+    async modulStarten(schalter, name, neu) {
+        if (!this.config[schalter]) { this.log.info(`${name}: im Admin nicht eingeschaltet – das bisherige Script bleibt zuständig`); return; }
+        try { const m = neu(); if (await m.start()) this.module.push(m); else await m.stop(); }
+        catch (e) { this.log.error(`${name}: Start fehlgeschlagen – ${e.message}`); }
+    }
+
+    /** Scripts im javascript-Adapter suchen: das erste (laufende bevorzugt), dessen Text zum Muster passt */
+    async scriptSuchen(re) {
+        const objs = await this.getForeignObjectsAsync('script.js.*', 'script') || {};
+        return Object.values(objs).filter(o => o && o.common && re.test(o.common.source || ''))
+            .sort((a, b) => (b.common.enabled ? 1 : 0) - (a.common.enabled ? 1 : 0))[0] || null;
     }
 
     async haustuerStarten() {
@@ -157,6 +178,7 @@ class SmarthomeDashboard extends utils.Adapter {
     async onStateChange(id, state) {
         if (this.anw) this.anw.stateChange(id, state);
         if (this.tuer) this.tuer.stateChange(id, state);
+        if (this.module) this.module.forEach(m => m.stateChange(id, state));
         if (!state || state.ack) return;
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
@@ -177,6 +199,14 @@ class SmarthomeDashboard extends utils.Adapter {
                 this.log.info('Haustür: Einstellungen gelesen aus ' + r.scripts.join(', '));
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native: r.native, result: 'Übernommen aus: ' + r.scripts.join(', ') + (r.ohne.length ? '. Bitte selbst eintragen: ' + r.ohne.join(', ') : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'tvHeizAusScripten') {
+            try {
+                const tv = await this.scriptSuchen(/XMLTV_URL/), hz = await this.scriptSuchen(/ID_SOMMER_WINTER/);
+                if (!tv && !hz) throw new Error('Weder ein TV-Programm- noch ein Sommer/Winter-Script gefunden.');
+                const native = Object.assign({}, tv ? tvAusScript(tv.common.source) : {}, hz ? heizungAusScript(hz.common.source) : {});
+                const namen = [tv, hz].filter(Boolean).map(o => o.common.name);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {
                 const r = await ausScriptLesen(this);
@@ -187,7 +217,7 @@ class SmarthomeDashboard extends utils.Adapter {
     }
 
     onUnload(callback) {
-        try { if (this.anw) this.anw.stop(); this.setState('info.connection', false, true); } catch (e) { /* egal */ }
+        try { if (this.anw) this.anw.stop(); (this.module || []).forEach(m => m.stop()); this.setState('info.connection', false, true); } catch (e) { /* egal */ }
         // Haustür meldet den Webhook bei der Bridge ab – höchstens 3 s warten
         const fertig = () => { if (!this._weg) { this._weg = true; callback(); } };
         setTimeout(fertig, 3000);
