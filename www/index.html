@@ -1097,6 +1097,53 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .tv-foot{font-size:11px;color:#6d7176;text-align:right;padding:2px 6px}
 .tv-empty{padding:30px;text-align:center;color:#8e9196}
 @media (max-width:800px){ .tv-head,.tv-row{grid-template-columns:48px 1fr} .tv-head b:not(:first-of-type),.tv-row .tv-c:not(.now){display:none} .tv-more{grid-column:1/-1} }
+
+/* ---------- Bearbeiten-Modus ---------- */
+#edBar{position:fixed;left:0;right:0;top:48px;z-index:900;display:flex;align-items:center;gap:10px;padding:7px 12px;background:linear-gradient(90deg,rgba(255,179,0,.2),rgba(30,24,10,.92));border-bottom:1px solid rgba(255,179,0,.45);backdrop-filter:blur(8px);color:#ffe0a3;font-size:14px}
+#edBar>.mdi{font-size:20px;color:#ffb300}#edBar small{color:#c9b58a}#edBar .sp{flex:1}
+body.editing #main{padding-top:60px !important}
+.ed-b{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eee;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.ed-b .mdi{font-size:16px}.ed-b.pri{background:#ffb300;color:#1a1200;border-color:#ffb300;font-weight:600}.ed-b[disabled]{opacity:.35}
+body.editing #main input,body.editing #main button,body.editing #main a,body.editing #main iframe,body.editing #main select{pointer-events:none}
+body.editing #main .widget{outline:1.5px dashed rgba(255,179,0,.35);outline-offset:-2px;cursor:pointer}
+body.editing #main [data-dev],body.editing #main .lr-t{outline:1.5px dashed rgba(255,179,0,.6);outline-offset:-2px;cursor:pointer;position:relative}
+body.editing #main .item[data-dev]::after,body.editing #main .lr-t::after{content:'\F03EB';font-family:'Material Design Icons';position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:10px;background:rgba(20,16,8,.88);border:1px solid rgba(255,179,0,.6);color:#ffb300;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:5}
+body.editing .ed-aus{opacity:.35}
+body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
+.ed-sel{outline:2.5px solid #ffb300 !important;box-shadow:0 0 0 6px rgba(255,179,0,.18)}
+.ed-pan{position:fixed;z-index:950;background:rgba(24,22,20,.98);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.6);color:#eee;font-size:14px;display:flex;flex-direction:column;box-sizing:border-box}
+.ed-pan.side{right:10px;top:104px;bottom:10px;width:380px;border-radius:16px}
+.ed-pan.sheet{left:0;right:0;bottom:0;max-height:78%;border-radius:18px 18px 0 0}
+.ed-ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ed-ph .ic{width:36px;height:36px;flex:none;border-radius:10px;background:rgba(255,179,0,.15);display:flex;align-items:center;justify-content:center;color:#ffb300;font-size:22px}
+.ed-ph b{font-size:16px;font-weight:500;display:block}.ed-ph small{color:#999;font-size:12px}
+.ed-x{margin-left:auto;background:none;border:0;color:#aaa;font-size:22px;cursor:pointer}
+.ed-pb{padding:10px 14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+.ed-f>label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a9a;margin-bottom:5px}
+.ed-pan .ed-in{width:100% !important;max-width:none !important;margin:0 !important;box-sizing:border-box;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#eee;font:inherit;font-size:14px}
+.ed-in.mono,.ed-res .mono{font-family:'Roboto Mono',ui-monospace,monospace;font-size:12px}
+.ed-row{display:flex;gap:8px;align-items:center}.ed-pan .ed-row .ed-in{flex:1 1 auto;width:auto !important;min-width:0}
+.ed-ipv{width:38px;height:38px;flex:none;border-radius:10px;background:rgba(255,179,0,.15);color:#ffb300;font-size:22px;display:flex;align-items:center;justify-content:center}
+.ed-icons{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:6px;max-height:160px;overflow:auto}
+.ed-icons button{height:34px;border-radius:9px;background:rgba(255,255,255,.05);border:0;display:flex;align-items:center;justify-content:center;font-size:19px;color:#ccc;cursor:pointer}
+.ed-icons button.on{background:rgba(255,179,0,.2);color:#ffb300;outline:1.5px solid #ffb300}
+.ed-chips{display:flex;gap:6px;flex-wrap:wrap}.ed-chips button{padding:6px 11px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font:inherit;font-size:12.5px;color:#ccc;cursor:pointer}
+.ed-chips button.on{background:rgba(255,179,0,.18);border-color:#ffb300;color:#ffd27a}
+.ed-tg{display:flex;align-items:center;justify-content:space-between;color:#ddd;cursor:pointer}
+.ed-tg i{width:38px;height:22px;border-radius:11px;background:#555;position:relative;flex:none}.ed-tg i::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#ddd;transition:left .15s}
+.ed-tg i.on{background:#ffb300}.ed-tg i.on::after{left:19px;background:#fff}
+.ed-live{font-size:12px;color:#8bc34a;margin-top:4px;display:flex;align-items:center;gap:3px;min-height:14px}.ed-live .warn{color:#ffab91}
+.ed-pick{margin-top:6px;padding:8px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.ed-res{max-height:220px;overflow:auto;margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.ed-res button{text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;color:#ddd;cursor:pointer;display:flex;flex-direction:column}
+.ed-res button:hover{background:rgba(255,179,0,.12)}.ed-res small{color:#999;font-size:11.5px}
+.ed-grp{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 10px}.ed-grp>summary{cursor:pointer;color:#ffd27a;padding:4px 0}
+.ed-grp[open]>summary{margin-bottom:8px}.ed-grp .ed-f{margin-bottom:10px}
+.ed-links{display:flex;flex-direction:column;gap:4px}.ed-links button{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);border:0;color:#ddd;font:inherit;cursor:pointer;text-align:left}
+.ed-links button span{flex:1}.ed-links .mdi{color:#ffb300}
+.ed-pf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}.ed-pf .ed-b{flex:1;justify-content:center}
+.ed-set{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ed-set small{color:#aaa}
+@media (max-width:800px){ #edBar small,#edBar .ed-b span{display:none} #edBar{top:auto;bottom:0;border-top:1px solid rgba(255,179,0,.45);border-bottom:0} body.editing #main{padding-top:8px !important;padding-bottom:60px} }
 </style>
 <link rel="stylesheet" href="../0_userdata.0/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
@@ -1404,7 +1451,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '220';
+const VERSION = '221';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1421,7 +1468,7 @@ const keepListeners = {};
 function onKeep(id, fn){ if(!id) return; (keepListeners[id] ||= new Set()).add(fn); if(values[id]) fn(values[id]); }
 // kurze Einblend-Animation, wenn sich ein angezeigter Wert ändert (nicht beim ersten Anzeigen)
 function flash(e, key){ if (!e) return; if (e._k !== undefined && e._k !== key){ e.classList.remove('chg'); void e.offsetWidth; e.classList.add('chg'); } e._k = key; }
-function emitState(id, st){ values[id] = st; if (!id.startsWith('virt.')) deriveFrom(id); for (const L of [listeners, keepListeners]) (L[id]||[]).forEach(fn=>{ try{fn(st)}catch(e){console.error(e)} }); }
+function emitState(id, st){ if (id === ANP_ID) { anpVonAussen(st && st.val); return; } values[id] = st; if (!id.startsWith('virt.')) deriveFrom(id); for (const L of [listeners, keepListeners]) (L[id]||[]).forEach(fn=>{ try{fn(st)}catch(e){console.error(e)} }); }
 /* Abgeleitete Werte: z. B. Auto-SoC von evcc, solange angesteckt, sonst Ersatzwert */
 function derivedInputs(d){ return [d.prefer, d.when, d.fallback].filter(Boolean); }
 function deriveFrom(id){
@@ -1474,6 +1521,15 @@ function setState(id, v){
   socket.emit('setState', id, {val:v, ack:false}, err => { if (err) console.warn('setState', id, err); });
 }
 function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+const abonniert = new Set();
+// nach Änderungen im Bearbeiten-Modus: neue Datenpunkte nachträglich abonnieren
+function idsNachladen(){
+  if (!socket || DEMO) return;
+  const neu = allIds().filter(i => !abonniert.has(i)); if (!neu.length) return;
+  neu.forEach(i => abonniert.add(i));
+  socket.emit('subscribe', neu);
+  socket.emit('getStates', neu, (e, r) => { if (!e && r) for (const id in r) if (r[id]) emitState(id, r[id]); });
+}
 async function connect(){
   const conn = document.getElementById('conn');
   if (DEMO){ conn.className='demo'; conn.title='Demo-Modus'; startDemo(); return; }
@@ -1482,7 +1538,7 @@ async function connect(){
   try { await loadScript(url + '/lib/js/socket.io.js'); }
   catch(e){ try { await loadScript(url + '/socket.io/socket.io.js'); } catch(e2){ conn.title='socket.io.js nicht erreichbar: '+url; openSettings(true); return; } }
   socket = io.connect(url, {query:'key=nokey', name:'dashboard', reconnectionDelay:2000, reconnectionDelayMax:10000, 'reconnection limit':10000, 'max reconnection attempts':Infinity});
-  const ids = allIds();
+  const ids = allIds(); ids.push(ANP_ID); ids.forEach(i => abonniert.add(i));
   socket.on('connect', () => {
     conn.className='ok'; conn.title='Verbunden mit '+url;
     socket.emit('subscribe', ids);
@@ -1493,7 +1549,7 @@ async function connect(){
     loadUnits(ids);
     socket.emit('getObject', 'system.config', (e, o) => { if (!e && o) { sysConfig = o.common; document.dispatchEvent(new Event('sysconfig')); } });
   });
-  socket.on('reconnect', () => socket.emit('subscribe', ids));
+  socket.on('reconnect', () => socket.emit('subscribe', [...abonniert]));
   socket.on('disconnect', () => { conn.className=''; conn.title='Verbindung getrennt'; });
   socket.on('stateChange', (id, st) => { lastMsg = Date.now(); if (st) emitState(id, st); });
   // ---- Aufwachen aus dem Tiefschlaf / Bildschirm wieder an: sofort alles neu holen ----
@@ -1502,8 +1558,8 @@ async function connect(){
     if (Date.now() - lastSync < 5000) return; lastSync = Date.now();
     console.info('Dashboard: neu synchronisieren –', grund);
     if (!socket.connected) { try { socket.connect(); } catch(e) {} return; }   // 'connect' holt dann alle Werte
-    socket.emit('subscribe', ids);
-    socket.emit('getStates', ids, (err, res) => { if (!err && res) { lastMsg = Date.now(); for (const id in res) if (res[id]) emitState(id, res[id]); } });
+    socket.emit('subscribe', [...abonniert]);
+    socket.emit('getStates', [...abonniert], (err, res) => { if (!err && res) { lastMsg = Date.now(); for (const id in res) if (res[id]) emitState(id, res[id]); } });
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); return; } if (hiddenAt && Date.now() - hiddenAt > 15000) resync('Seite wieder sichtbar'); });
   window.addEventListener('online', () => resync('Netz wieder da'));
@@ -1680,6 +1736,8 @@ function stateOf(dev, key){
 function renderItem(item, opts={}){
   const dev = CFG.devices[item.device];
   const row = el('div', 'item');
+  row.dataset.dev = item.device || ''; row.dataset.key = item.primary || '';
+  if (dev && dev._hide){ if (versteckt(dev._hide)) { row.style.display = 'none'; return row; } if (EDIT) row.classList.add('ed-aus'); }
   if (!dev){ row.innerHTML = '<span class="ic">'+iconHtml('help-circle-outline')+'</span><div class="txt"><span class="title">Gerät fehlt</span></div>'; return row; }
   const st = stateOf(dev, item.primary) || {};
   const headingOnly = item.primary == null;
@@ -1687,7 +1745,7 @@ function renderItem(item, opts={}){
   const icon = el('span', 'ic');
   const txt = el('div', 'txt');
   const title = el('span', 'title');
-  const label = item.label !== undefined ? item.label : (st.label || dev.label || dev.name);
+  const label = dev._name || (item.label !== undefined ? item.label : (st.label || dev.label || dev.name));
   title.textContent = String(label ?? '').trim();
   txt.appendChild(title);
   if (st.bodyStyle && typeof st.bodyStyle === 'object' && /center/.test(String(st.bodyStyle['text-align'] || st.bodyStyle.textAlign || ''))){ txt.style.alignItems = 'center'; txt.style.textAlign = 'center'; }
@@ -1696,7 +1754,7 @@ function renderItem(item, opts={}){
   // Icon (abhängig vom Wert)
   // eigene Anpassung: Symbol aus einem anderen Datenpunkt des Geräts (z.B. Garagentor-Taster zeigt Öffnungsstatus)
   const iconSt = (st.iconFrom && dev.states && dev.states[st.iconFrom]) || st;
-  const iconSrc = iconSt.icon || st.icon || dev.icon;
+  const iconSrc = dev._icon || iconSt.icon || st.icon || dev.icon;
   const pKey = st.iconFrom || item.primary || Object.keys(dev.states || {})[0];
   const updIcon = () => {
     const v = val(iconSt.state);
@@ -3375,7 +3433,7 @@ function openDoorHistory(H) {
   ov.querySelectorAll('.dh-f button').forEach(b => b.onclick = () => { f = b.dataset.f; ov.querySelectorAll('.dh-f button').forEach(x => x.classList.toggle('on', x === b)); upd(); });
   [H.tedee, H.doorbird].forEach(id => id && ovlSub(id, upd)); upd();
 }
-W.LightRooms = (w, body) => {
+W.LightRooms = (w, body, card, wid) => {
   const c = w.config || {};
   const box = el('div', 'lr'); body.appendChild(box);
   const isOn = v => v === true || v === 1 || v === 'true' || v === '1' || v === 'ON' || v === 'on';
@@ -3392,7 +3450,8 @@ W.LightRooms = (w, body) => {
       const orig = (it.label || d.name || '').trim(), opt = (c.lamps || {})[orig] || {};
       const name = orig.replace(/^(Licht|Steckdose)\s+/i, '');
       const kurz = name.toLowerCase().startsWith(r.name.toLowerCase()) && name.length - r.name.length >= 4 ? name.slice(r.name.length).trim() : name;
-      const entry = { orig, icon: opt.icon, name: opt.name || (kurz.charAt(0).toUpperCase() + kurz.slice(1)), sw: ps.action || ps.state, st: ps.state, dim: bs ? (bs.action || bs.state) : null, dimSt: bs ? bs.state : null, sock: /steckdose|sonoff\.|tablet/i.test(name + ' ' + d.name + ' ' + ps.state) };
+      const entry = { orig, icon: opt.icon, name: opt.name || (kurz.charAt(0).toUpperCase() + kurz.slice(1)), sw: ps.action || ps.state, st: ps.state, dim: bs ? (bs.action || bs.state) : null, dimSt: bs ? bs.state : null, dev: it.device, pk: it.primary, bk: bs ? it.body : null, hide: !!opt.hide, sock: /steckdose|sonoff\.|tablet/i.test(name + ' ' + d.name + ' ' + ps.state) };
+      if (entry.hide && !EDIT) continue;
       if (/^scene\./.test(ps.state) && !it.label) scenes.push(Object.assign(entry, { name: d.name })); else lamps.push(entry);
     }
     if (r.order) { const pos = x => { const i = r.order.indexOf(x.orig); return i < 0 ? 999 : i; }; lamps.sort((a, b) => pos(a) - pos(b)); }
@@ -3412,7 +3471,7 @@ W.LightRooms = (w, body) => {
       <div class="lr-rh"><span class="mdi mdi-${r.icon || 'home-outline'}"></span><b>${esc(r.name)}</b><small data-rc></small>
         ${r.scenes.map((s, si) => `<button class="lr-scene" data-scene="${si}" title="${esc(s.name)}"><span class="mdi mdi-palette-outline"></span>${esc(s.name.replace(r.name, '').trim() || 'Szene')}</button>`).join('')}
         ${r.lamps.some(l => !l.sock) ? '<button class="lr-roff" data-roff title="Alle Lichter im Raum aus"><span class="mdi mdi-power"></span></button>' : ''}</div>
-      <div class="lr-tiles" style="--per:${(c.perRow || 3) * (r.lamps.length % (c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1; return `<div class="lr-t${l.dim ? ' dim' : ''}${l.sock ? ' sock' : ''}" data-l="${li}" style="grid-column:span ${span}">
+      <div class="lr-tiles" style="--per:${(c.perRow || 3) * (r.lamps.length % (c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1; return `<div class="lr-t${l.dim ? ' dim' : ''}${l.sock ? ' sock' : ''}${l.hide ? ' ed-aus' : ''}" data-l="${li}" data-w="${esc(wid || '')}" data-dev="${esc(l.dev)}" data-orig="${esc(l.orig)}" data-pk="${esc(l.pk || '')}" data-bk="${esc(l.bk || '')}" data-name="${esc(l.name)}" data-icon="${esc(l.icon || ICON(l.name, l.dim, l.sock))}" data-room="${esc(r.name)}" style="grid-column:span ${span}">
         <span class="mdi mdi-${l.icon || ICON(l.name, l.dim, l.sock)} lr-ic"></span><span class="lr-n${l.name.length > 10 && !l.name.includes(' ') ? ' long' : ''}">${esc(l.name)}</span><small class="lr-s"></small>
         ${l.dim ? '<input type="range" min="1" max="100" step="1" class="lr-dim">' : ''}</div>`; }).join('')}</div></section>`))}</div>`;
 
@@ -6055,6 +6114,8 @@ function every(fn, ms){ timers.push(setInterval(fn, ms)); }
 function widgetCard(wid){
   const w = CFG.widgets[wid];
   const card = el('div', 'widget');
+  card.dataset.wid = wid;
+  if (w && w._hide){ if (versteckt(w._hide)) { card.style.display = 'none'; return card; } if (EDIT) card.classList.add('ed-aus'); }
   if (!w){ card.innerHTML = '<div class="unsupported">Widget fehlt</div>'; return card; }
   if (!w.hideTitle && w.title){
     card.appendChild(el('div', 'whead', iconHtml(w.icon && w.icon !== 'mdi:home' ? w.icon : null) + '<span>' + esc(w.title) + '</span>'));
@@ -6150,14 +6211,19 @@ function showTab(id){
   main.appendChild(grid);
   requestAnimationFrame(() => requestAnimationFrame(placeKeeps));
 }
-function buildNav(){
+function navTabs(){
   const sc = document.getElementById('tabScroll'); sc.innerHTML = '';
   for (const t of CFG.tabs){
-    const b = el('button', '', iconHtml(t.icon || 'tab') + '<span class="lbl">' + esc(t.title) + '</span>');
+    if (t._hide && !EDIT) continue;
+    const b = el('button', t._hide ? 'ed-aus' : '', iconHtml(t.icon || 'tab') + '<span class="lbl">' + esc(t.title) + '</span>');
     b.dataset.tab = t.id; b.title = t.title;
     b.onclick = () => showTab(t.id);
     sc.appendChild(b);
   }
+  if (current) document.querySelectorAll('#tabs button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === current));
+}
+function buildNav(){
+  navTabs();
   const tools = document.getElementById('tools'); tools.innerHTML = '';
   const set = el('button', '', iconHtml('cog-outline')); set.title = 'Verbindung'; set.onclick = () => openSettings(false);
   const conn = el('div'); conn.id = 'conn';
@@ -6281,6 +6347,14 @@ function openSettings(required){
   { const inp = body.querySelector('#lrGapIn'), apply = () => { const v = inp.value.trim(); if (v === '') { try { localStorage.removeItem('lrGap'); } catch (e) {} } else LS.set('lrGap', String(parseInt(v, 10) || 0)); document.querySelectorAll('.lr').forEach(b => b.__fit && b.__fit()); };
     body.querySelectorAll('[data-g]').forEach(bt => bt.onclick = () => { const d = bt.dataset.g; inp.value = d === 'x' ? '' : Math.max(0, (parseInt(inp.value, 10) || 28) + +d); apply(); });
     inp.onchange = apply; }
+  { const n = anpAnzahl();
+    body.insertAdjacentHTML('afterbegin', '<div id="settings" class="ed-set"><button class="btn pri" id="edGo">' + iconHtml('pencil') + 'Dashboard bearbeiten</button>'
+      + '<small>Namen, Symbole, Datenpunkte ändern und Kacheln ausblenden – gilt auf allen Geräten.' + (n ? ' Eigene Anpassungen: ' + n : '') + '</small>'
+      + (n ? '<button class="btn" id="edReset">' + iconHtml('restore') + 'Alle Anpassungen zurücksetzen</button>' : '') + '</div>');
+    body.querySelector('#edGo').onclick = () => { closePop(); edStart(); };
+    const rb = body.querySelector('#edReset');
+    if (rb) rb.onclick = () => { if (rb.dataset.sicher) { anpSpeichern({}); closePop(); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
+  }
   body.insertAdjacentHTML('beforeend', '<div class="unsupported" style="padding:0 16px 12px">Dashboard-Version ' + VERSION + '</div>');
   document.getElementById('popFoot').style.display = 'none';
   document.getElementById('iobSave').onclick = () => { LS.set('iobUrl', document.getElementById('iobIn').value.trim()); location.search = ''; };
@@ -6303,8 +6377,319 @@ document.addEventListener('click', e => {
   t.style.transform = 'scale(.95)'; setTimeout(() => { t.style.transform = ''; }, 150);
 }, true);
 
+/* ---------- Bearbeiten-Modus (Schritt 5a) ----------
+   Eigene Änderungen (Namen, Symbole, Datenpunkte, Ausblenden) liegen als „Anpassungen“ in ioBroker
+   (smarthome-dashboard.<inst>.dashboard.anpassungen) und werden beim Laden über die Konfiguration gelegt.
+   So bleiben sie erhalten, auch wenn ein neues Dashboard eingespielt wird. */
+let EDIT = false, ORIG = null, ANP = {}, anpUndo = [];
+const ANP_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.anpassungen';
+const clone = o => JSON.parse(JSON.stringify(o));
+function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } catch(e){ ANP = {}; } }
+function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
+function setPath(o, path, v){ const p = path.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ if (x[p[i]] == null || typeof x[p[i]] !== 'object') return; x = x[p[i]]; } x[p[p.length - 1]] = v; }
+function anpMerge(cfg, A){
+  for (const t of cfg.tabs || []){ const a = (A.tabs || {})[t.id]; if (!a) continue; if (a.title) t.title = a.title; if (a.icon) t.icon = a.icon; t._hide = !!a.hide; }
+  for (const [wid, a] of Object.entries(A.widgets || {})){ const w = cfg.widgets[wid]; if (!w) continue;
+    if (a.title != null) w.title = a.title; if (a.icon) w.icon = a.icon; if (a.hideTitle != null) w.hideTitle = a.hideTitle; w._hide = a.hide || '';
+    for (const [p, v] of Object.entries(a.dp || {})) setPath(w, p, v); }
+  for (const [id, a] of Object.entries(A.devices || {})){ const d = cfg.devices[id]; if (!d) continue;
+    if (a.name) d._name = d.name = a.name; if (a.icon) d._icon = d.icon = a.icon; d._hide = a.hide || '';   // auch d.name/icon: eigene Seiten (Rollo, Heizung …) lesen diese direkt
+    for (const [k, s] of Object.entries(a.states || {})){ const st = (d.states || {})[k]; if (!st) continue; if (s.state) st.state = s.state; if (s.action) st.action = s.action; } }
+  for (const [wid, L] of Object.entries(A.lamps || {})){ const w = cfg.widgets[wid]; if (!w) continue; w.config = w.config || {}; w.config.lamps = w.config.lamps || {};
+    for (const [orig, a] of Object.entries(L)) w.config.lamps[orig] = Object.assign({}, w.config.lamps[orig], a); }
+  return cfg;
+}
+function anpAnwenden(){ if (!ORIG) ORIG = clone(CFG); const neu = anpMerge(clone(ORIG), ANP); for (const k of Object.keys(CFG)) delete CFG[k]; Object.assign(CFG, neu); }
+function versteckt(h){ return !EDIT && (h === 'all' || (h === 'phone' && isSmall()) || (h === 'tablet' && !isSmall())); }
+function neuZeichnen(){ navTabs(); idsNachladen(); if (current) showTab(current); }
+function anpSpeichern(neu, mitUndo = true){
+  if (mitUndo){ anpUndo.push(JSON.stringify(ANP)); if (anpUndo.length > 50) anpUndo.shift(); }
+  // leere Einträge entfernen
+  for (const g of ['tabs', 'widgets', 'devices', 'lamps']){ const o = neu[g] || {}; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; } if (!Object.keys(o).length) delete neu[g]; }
+  ANP = neu; const txt = JSON.stringify(ANP);
+  LS.set('sdAnp', txt);
+  if (socket && !DEMO) socket.emit('setState', ANP_ID, {val: txt, ack: false}, err => { if (err) alert('Speichern in ioBroker fehlgeschlagen: ' + err); });
+  anpAnwenden(); neuZeichnen(); edBar();
+}
+function anpVonAussen(txt){
+  if (typeof txt !== 'string' || EDIT) return;   // während des Bearbeitens nicht dazwischenfunken
+  if (txt === JSON.stringify(ANP) || (txt === '' && !Object.keys(ANP).length)) return;
+  try { ANP = JSON.parse(txt || '{}') || {}; } catch(e){ return; }
+  LS.set('sdAnp', txt); anpAnwenden(); neuZeichnen();
+}
+const anpAnzahl = () => ['tabs', 'widgets', 'devices'].reduce((s, g) => s + Object.keys(ANP[g] || {}).length, 0) + Object.values(ANP.lamps || {}).reduce((s, L) => s + Object.keys(L).length, 0);
+
+// ---- Modus an / aus ----
+function edStart(){
+  if (!DEMO && !socket){ alert('Bearbeiten geht nur mit Verbindung zu ioBroker.'); return; }
+  EDIT = true; anpUndo = []; document.body.classList.add('editing'); edBar(); navTabs(); if (current) showTab(current);
+}
+function edEnde(){
+  EDIT = false; document.body.classList.remove('editing'); edPanelZu();
+  const b = document.getElementById('edBar'); if (b) b.remove();
+  navTabs(); if (current) showTab(current);
+}
+function edBar(){
+  if (!EDIT) return;
+  let b = document.getElementById('edBar'); if (!b){ b = el('div'); b.id = 'edBar'; document.body.appendChild(b); }
+  b.innerHTML = `${iconHtml('pencil')}<b>Bearbeiten</b><small>Antippen = ändern · gespeichert wird in ioBroker</small><span class="sp"></span>
+    <button class="ed-b" data-ed="undo"${anpUndo.length ? '' : ' disabled'}>${iconHtml('undo')}<span>Rückgängig</span></button>
+    <button class="ed-b" data-ed="seite">${iconHtml('tab')}<span>Seite</span></button>
+    <button class="ed-b pri" data-ed="fertig">${iconHtml('check')}<span>Fertig</span></button>`;
+  b.querySelector('[data-ed=undo]').onclick = () => { if (anpUndo.length) anpSpeichern(JSON.parse(anpUndo.pop()), false); };
+  b.querySelector('[data-ed=seite]').onclick = () => edSeite(current);
+  b.querySelector('[data-ed=fertig]').onclick = edEnde;
+}
+// Antippen im Bearbeiten-Modus: statt schalten den passenden Editor öffnen
+document.addEventListener('pointerdown', e => { if (EDIT && e.target.closest && e.target.closest('#main')) e.stopPropagation(); }, true);
+document.addEventListener('click', e => {
+  if (!EDIT || !e.target.closest) return;
+  if (!e.target.closest('#main') || e.target.closest('.ed-pan')) return;
+  e.preventDefault(); e.stopPropagation();
+  const lamp = e.target.closest('.lr-t[data-orig]'); if (lamp) return edLampe(lamp.dataset);
+  const it = e.target.closest('[data-dev]'); if (it) return edGeraet(it.dataset.dev, it.dataset.key);
+  const card = e.target.closest('.widget[data-wid]'); if (card) return edKachel(card.dataset.wid);
+}, true);
+
+// ---- Formular ----
+let mdiNamen = null;
+function mdiListe(){
+  if (mdiNamen) return mdiNamen;
+  const s = new Set();
+  for (const sh of document.styleSheets){ let r; try { r = sh.cssRules; } catch(e){ continue; }
+    for (const x of r || []){ const m = /^\.mdi-([a-z0-9-]+)::?before$/.exec(x.selectorText || ''); if (m) s.add(m[1]); } }
+  return mdiNamen = [...s];
+}
+const ICON_VORSCHLAG = ['lightbulb', 'lightbulb-outline', 'floor-lamp', 'lamp', 'ceiling-light', 'led-strip-variant', 'wall-sconce', 'string-lights', 'power-socket-de', 'television', 'sofa-outline',
+  'bed-outline', 'silverware-fork-knife', 'shower', 'toilet', 'garage', 'door', 'window-open-variant', 'window-shutter', 'radiator', 'thermometer', 'water', 'fire', 'fan',
+  'solar-power-variant', 'home-battery-outline', 'car-electric', 'rv-truck', 'speaker', 'washing-machine', 'dishwasher', 'robot-vacuum', 'cctv', 'motion-sensor', 'bell-outline', 'home-outline'];
+const nameVon = n => !n ? '' : typeof n === 'string' ? n : (n.de || n.en || Object.values(n)[0] || '');
+function wertText(v){ if (v === true) return 'an / true'; if (v === false) return 'aus / false'; if (v == null) return '–'; const s = String(v); return s.length > 40 ? s.slice(0, 40) + '…' : s; }
+function wertHolen(id, cb){
+  if (!id) return cb(null);
+  if (values[id]) return cb(values[id].val);
+  if (!socket || DEMO) return cb(undefined);
+  socket.emit('getState', id, (e, st) => cb(e || !st ? undefined : st.val));
+}
+function objSuche(q, cb){
+  q = q.trim(); if (q.length < 2) return cb([]);
+  if (DEMO || !socket) return cb(Object.keys(values).filter(id => id.toLowerCase().includes(q.toLowerCase())).slice(0, 60).map(id => ({ id, name: '' })));
+  const muster = q.includes('*') ? q : '*' + q + '*';
+  socket.emit('getForeignObjects', muster, 'state', (e, res) => {
+    if (e || !res) return cb([]);
+    cb(Object.values(res).filter(o => o && o._id).slice(0, 80).map(o => ({ id: o._id, name: nameVon(o.common && o.common.name) })));
+  });
+}
+function edFeld(f, werte){
+  const box = el('div', 'ed-f'); werte[f.k] = f.v;
+  if (f.label && f.t !== 'toggle') box.appendChild(el('label', '', esc(f.label)));
+  if (f.t === 'text'){
+    const i = el('input', 'ed-in'); i.type = 'text'; i.value = f.v || ''; i.oninput = () => { werte[f.k] = i.value; }; box.appendChild(i);
+  } else if (f.t === 'toggle'){
+    const r = el('div', 'ed-tg', `<span>${esc(f.label)}</span><i class="${f.v ? 'on' : ''}"></i>`);
+    r.onclick = () => { werte[f.k] = !werte[f.k]; r.querySelector('i').classList.toggle('on', werte[f.k]); }; box.appendChild(r);
+  } else if (f.t === 'hide'){
+    const opts = [['', 'nie'], ['all', 'überall'], ['phone', 'nur am Handy'], ['tablet', 'nur am Tablet/PC']];
+    const r = el('div', 'ed-chips', opts.map(([v, t]) => `<button data-v="${v}" class="${(f.v || '') === v ? 'on' : ''}">${t}</button>`).join(''));
+    r.querySelectorAll('button').forEach(b => b.onclick = () => { werte[f.k] = b.dataset.v; r.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }); box.appendChild(r);
+  } else if (f.t === 'icon'){
+    const top = el('div', 'ed-row');
+    const pv = el('span', 'ed-ipv', iconHtml(f.v || 'help')), i = el('input', 'ed-in'); i.type = 'text'; i.value = f.v || ''; i.placeholder = 'Symbol suchen, z. B. lampe → lamp';
+    top.append(pv, i); box.appendChild(top);
+    const grid = el('div', 'ed-icons'); box.appendChild(grid);
+    let getippt = false;
+    const zeig = () => {
+      const q = getippt ? i.value.trim().toLowerCase().replace(/^mdi[:-]/, '') : '';
+      const alle = mdiListe().length ? mdiListe() : ICON_VORSCHLAG;   // Symbol-Liste aus der Schrift; falls nicht lesbar, die Vorschläge
+      const liste = q.length < 2 ? ICON_VORSCHLAG : alle.filter(n => n.includes(q)).sort((a, b) => a.length - b.length).slice(0, 48);
+      grid.innerHTML = liste.map(n => `<button title="${n}" data-n="${n}" class="${n === werte[f.k] ? 'on' : ''}">${iconHtml(n)}</button>`).join('') || '<small>nichts gefunden</small>';
+      grid.querySelectorAll('button').forEach(b => b.onclick = () => { werte[f.k] = b.dataset.n; i.value = b.dataset.n; pv.innerHTML = iconHtml(b.dataset.n); grid.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+    };
+    i.oninput = () => { getippt = true; const v = i.value.trim().replace(/^mdi[:-]/, ''); if (!mdiListe().length || mdiListe().includes(v)) { werte[f.k] = v; pv.innerHTML = iconHtml(v); } zeig(); };
+    zeig();
+  } else if (f.t === 'dp'){
+    const top = el('div', 'ed-row');
+    const i = el('input', 'ed-in mono'); i.type = 'text'; i.value = f.v || ''; i.spellcheck = false;
+    const w = el('button', 'ed-b', iconHtml('file-tree') + 'wählen'); top.append(i, w); box.appendChild(top);
+    const live = el('div', 'ed-live'); box.appendChild(live);
+    const zeigWert = () => wertHolen(i.value.trim(), v => { live.innerHTML = v === undefined ? (i.value.trim() ? '<span class="warn">' + iconHtml('alert-outline') + 'Datenpunkt nicht gefunden</span>' : '') : iconHtml('circle-medium') + 'jetzt: ' + esc(wertText(v)); });
+    i.onchange = () => { werte[f.k] = i.value.trim(); zeigWert(); }; i.oninput = () => { werte[f.k] = i.value.trim(); };
+    zeigWert();
+    const pick = el('div', 'ed-pick'); pick.hidden = true; box.appendChild(pick);
+    w.onclick = () => {
+      pick.hidden = !pick.hidden; if (pick.hidden) return;
+      pick.innerHTML = `<input class="ed-in" type="text" placeholder="suchen – Name oder Teil der ID, z. B. shelly.0 oder Küche"><div class="ed-res"><small>mindestens 2 Zeichen eingeben</small></div>`;
+      const s = pick.querySelector('input'), res = pick.querySelector('.ed-res'); let t = null;
+      s.value = (i.value.split('.').slice(0, 2).join('.') || ''); s.focus();
+      const such = () => objSuche(s.value, l => {
+        res.innerHTML = l.length ? l.map(o => `<button data-id="${esc(o.id)}"><span class="mono">${esc(o.id)}</span>${o.name ? '<small>' + esc(o.name) + '</small>' : ''}</button>`).join('') : '<small>nichts gefunden</small>';
+        res.querySelectorAll('button').forEach(b => b.onclick = () => { i.value = b.dataset.id; werte[f.k] = b.dataset.id; pick.hidden = true; zeigWert(); });
+      });
+      s.oninput = () => { clearTimeout(t); t = setTimeout(such, 350); }; if (s.value.length >= 2) such();
+    };
+  } else if (f.t === 'group'){
+    const d = el('details', 'ed-grp'); if (f.offen) d.open = true;
+    d.appendChild(el('summary', '', esc(f.label)));
+    for (const g of f.felder) d.appendChild(edFeld(g, werte));
+    return d;
+  } else if (f.t === 'links'){
+    const r = el('div', 'ed-links', f.links.map((l, n) => `<button data-n="${n}">${iconHtml(l.icon || 'pencil')}<span>${esc(l.text)}</span>${iconHtml('chevron-right')}</button>`).join(''));
+    r.querySelectorAll('button').forEach(b => b.onclick = () => f.links[+b.dataset.n].go()); box.appendChild(r);
+  }
+  return box;
+}
+function edPanelZu(){ const p = document.getElementById('edPan'); if (p) p.remove(); document.querySelectorAll('.ed-sel').forEach(x => x.classList.remove('ed-sel')); }
+function edPanel(o){
+  edPanelZu();
+  if (o.markiere) o.markiere.classList.add('ed-sel');
+  const p = el('div', 'ed-pan ' + (isSmall() ? 'sheet' : 'side')); p.id = 'edPan';
+  p.innerHTML = `<div class="ed-ph"><div class="ic">${iconHtml(o.icon || 'pencil')}</div><div><b>${esc(o.titel)}</b><small>${esc(o.unter || '')}</small></div><button class="ed-x">${iconHtml('close')}</button></div>
+    <div class="ed-pb"></div><div class="ed-pf">${o.original ? `<button class="ed-b" data-o>${iconHtml('restore')}Original</button>` : ''}<button class="ed-b pri" data-ok>${iconHtml('check')}Übernehmen</button></div>`;
+  const pb = p.querySelector('.ed-pb'), werte = {};
+  for (const f of o.felder.filter(Boolean)) pb.appendChild(edFeld(f, werte));
+  p.querySelector('.ed-x').onclick = edPanelZu;
+  p.querySelector('[data-ok]').onclick = () => { const A = clone(ANP); o.speichern(A, werte); edPanelZu(); anpSpeichern(A); };
+  const ob = p.querySelector('[data-o]'); if (ob) ob.onclick = () => { const A = clone(ANP); o.original(A); edPanelZu(); anpSpeichern(A); };
+  document.body.appendChild(p);
+}
+const sub2 = (A, g, k) => { A[g] = A[g] || {}; return A[g][k] = A[g][k] || {}; };
+const anders = (neu, alt) => neu != null && String(neu) !== String(alt == null ? '' : alt);
+const ID_RE = /^[A-Za-z0-9_-]+\.\d+\.[^\s"'<>]+$/;
+function idPfade(o, pfad = '', aus = []){
+  if (aus.length > 150 || o == null) return aus;
+  if (typeof o === 'string'){ if (ID_RE.test(o) && !/^https?:/.test(o)) aus.push([pfad, o]); return aus; }
+  if (typeof o !== 'object') return aus;
+  for (const [k, v] of Object.entries(o)){ if (/^_/.test(k) || k === 'items') continue; idPfade(v, pfad ? pfad + '.' + k : k, aus); }
+  return aus;
+}
+const pfadLabel = p => p.split('.').filter(x => x !== 'config').slice(-3).join(' › ');
+function textPfade(o, pfad = 'config', aus = []){   // Beschriftungen in der Kachel-Konfiguration (label/name/title)
+  if (aus.length > 80 || !o || typeof o !== 'object') return aus;
+  for (const [k, v] of Object.entries(o)){
+    if (/^_/.test(k)) continue;
+    const p = pfad + '.' + k;
+    if (typeof v === 'string' && ['label', 'name', 'title'].includes(k) && v.trim()) aus.push([p, v]);
+    else if (v && typeof v === 'object') textPfade(v, p, aus);
+  }
+  return aus;
+}
+const textLabel = (w, p) => { const teile = p.split('.'); const eltern = getPath(w, teile.slice(0, -1).join('.')) || {}; return (eltern.icon ? '' : '') + teile.filter(x => x !== 'config' && !/^(label|name|title)$/.test(x)).slice(-2).join(' › '); };
+
+// ---- Editoren ----
+function edKachel(wid){
+  const w = CFG.widgets[wid], o = (ORIG.widgets || {})[wid] || {}, a = (ANP.widgets || {})[wid] || {};
+  if (!w) return;
+  const dps = idPfade(o), texte = textPfade(o.config);
+  // Geräte dieser Kachel: aus den Einträgen und aus der Kachel-Konfiguration (z. B. Rollo-Liste)
+  const devIn = (x, aus) => { if (typeof x === 'string') { if (CFG.devices[x]) aus.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(v => devIn(v, aus)); return aus; };
+  const geraete = [...new Set([...(o.items || []).map(it => it.device), ...devIn(o.config, [])].filter(id => CFG.devices[id]))];
+  const TYP = { HomeStart: 'Startseite', HomeControl: 'Rollo & Heizung', UsagePage: 'Verbrauch', EnergyFlow: 'Energiefluss', DayBalance: 'Tagesbilanz', Weather: 'Wetter', WeatherPage: 'Wetter',
+    WeatherMini: 'Wetter', LightRooms: 'Licht', DoorPage: 'Haustür', CarPanel: 'Auto', CarCharge: 'Laden', RVPage: 'Wohnmobil', Cockpit: 'Energie-Cockpit', BatteryRings: 'Akkuwerte',
+    StateList: 'Liste', StateHTML: 'Anzeige', iFrame: 'Eingebettete Seite', DateTime: 'Datum/Uhrzeit', Map: 'Karte', DisplayImage: 'Bild', Rotator: 'Wechselanzeige', Heating: 'Heizung' };
+  const tab = (CFG.tabs || []).find(t => t.id === current);
+  edPanel({ titel: w.title || TYP[w.type] || (tab && tab.title) || 'Kachel', unter: 'Kachel · ' + (TYP[w.type] || w.type || ''), icon: (w.icon || 'view-dashboard-outline').replace(/^mdi:/, ''), markiere: document.querySelector(`.widget[data-wid="${wid}"]`),
+    felder: [
+      { t: 'text', k: 'title', label: 'Überschrift', v: w.title || '' },
+      { t: 'toggle', k: 'show', label: 'Überschrift anzeigen', v: !w.hideTitle },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: (w.icon || '').replace(/^mdi:/, '') },
+      { t: 'hide', k: 'hide', label: 'Ausblenden', v: a.hide || '' },
+      geraete.length ? { t: 'group', label: `Einträge in dieser Kachel (${geraete.length})`, offen: geraete.length <= 6, felder: [{ t: 'links', links: geraete.map(id => ({ text: CFG.devices[id]._name || CFG.devices[id].name || id, icon: 'pencil', go: () => edGeraet(id) })) }] } : null,
+      texte.length ? { t: 'group', label: `Beschriftungen (${texte.length})`, offen: false, felder: texte.map(([p, v0]) => ({ t: 'text', k: 'tx:' + p, label: v0, v: getPath(w, p) })) } : null,
+      dps.length ? { t: 'group', label: `Datenpunkte (${dps.length})`, offen: dps.length <= 4 && !geraete.length, felder: dps.map(([p]) => ({ t: 'dp', k: 'dp:' + p, label: pfadLabel(p), v: getPath(w, p) })) } : null,
+    ],
+    speichern: (A, v) => {
+      const e = sub2(A, 'widgets', wid);
+      if (anders(v.title, o.title)) e.title = v.title; else delete e.title;
+      if (v.show === !!o.hideTitle) e.hideTitle = !v.show; else delete e.hideTitle;
+      if (v.icon && anders(v.icon, (o.icon || '').replace(/^mdi:/, ''))) e.icon = v.icon; else delete e.icon;
+      if (v.hide) e.hide = v.hide; else delete e.hide;
+      const dp = {}; for (const [p, alt] of dps) { const n = v['dp:' + p]; if (n && n !== alt) dp[p] = n; }
+      for (const [p, alt] of texte) { const n = v['tx:' + p]; if (n != null && n.trim() && n !== alt) dp[p] = n; }
+      if (Object.keys(dp).length) e.dp = dp; else delete e.dp;
+    },
+    original: Object.keys(a).length ? A => { delete (A.widgets || {})[wid]; } : null,
+  });
+}
+function edGeraet(id, key){
+  const d = CFG.devices[id], o = (ORIG.devices || {})[id], a = (ANP.devices || {})[id] || {};
+  if (!d || !o) return;
+  const keys = Object.keys(o.states || {}).sort((x, y) => (y === key) - (x === key));
+  const icon = typeof (d._icon || d.icon) === 'string' ? (d._icon || d.icon).replace(/^mdi:/, '') : '';
+  const felder = [];
+  for (const k of keys){
+    const s = o.states[k], cur = d.states[k];
+    felder.push({ t: 'dp', k: 'st:' + k, label: (s.label || k) + (s.action && s.action !== s.state ? ' (anzeigen)' : ''), v: cur.state || '' });
+    if (s.action && s.action !== s.state) felder.push({ t: 'dp', k: 'ac:' + k, label: (s.label || k) + ' (schalten)', v: cur.action || '' });
+  }
+  edPanel({ titel: d._name || d.name || id, unter: 'Gerät – gilt überall, wo es vorkommt', icon: icon || 'devices', markiere: document.querySelector(`[data-dev="${id}"]`),
+    felder: [
+      { t: 'text', k: 'name', label: 'Name', v: d._name || d.name || '' },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: icon },
+      { t: 'hide', k: 'hide', label: 'Ausblenden', v: a.hide || '' },
+      felder.length ? { t: 'group', label: `Datenpunkte (${felder.length})`, offen: felder.length <= 3, felder } : null,
+    ],
+    speichern: (A, v) => {
+      const e = sub2(A, 'devices', id);
+      if (anders(v.name, o.name)) e.name = v.name; else delete e.name;
+      if (v.icon && anders(v.icon, typeof o.icon === 'string' ? o.icon.replace(/^mdi:/, '') : '')) e.icon = v.icon; else delete e.icon;
+      if (v.hide) e.hide = v.hide; else delete e.hide;
+      const st = {};
+      for (const k of keys){ const s = o.states[k], ns = v['st:' + k], na = v['ac:' + k]; const x = {};
+        if (ns && ns !== s.state){ x.state = ns; if (!s.action || s.action === s.state) x.action = ns; }
+        if (na && na !== s.action) x.action = na;
+        if (Object.keys(x).length) st[k] = x; }
+      if (Object.keys(st).length) e.states = st; else delete e.states;
+    },
+    original: Object.keys(a).length ? A => { delete (A.devices || {})[id]; } : null,
+  });
+}
+function edLampe(ds){
+  const wid = ds.w, orig = ds.orig, d = CFG.devices[ds.dev], o = (ORIG.devices || {})[ds.dev];
+  if (!d || !o) return edKachel(wid);
+  const L = ((ANP.lamps || {})[wid] || {})[orig] || {}, ps = o.states[ds.pk] || {}, bs = ds.bk ? o.states[ds.bk] : null;
+  edPanel({ titel: ds.name || orig, unter: `Lampe im Raum „${ds.room || ''}“`, icon: ds.icon || 'lightbulb', markiere: document.querySelector(`.lr-t[data-orig="${CSS.escape(orig)}"]`),
+    felder: [
+      { t: 'text', k: 'name', label: 'Name', v: ds.name || '' },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: ds.icon || '' },
+      { t: 'dp', k: 'sw', label: 'Schalten (Ein/Aus)', v: d.states[ds.pk].action || d.states[ds.pk].state },
+      bs ? { t: 'dp', k: 'bri', label: 'Helligkeit', v: d.states[ds.bk].action || d.states[ds.bk].state } : null,
+      { t: 'toggle', k: 'hide', label: 'Lampe ausblenden', v: !!L.hide },
+    ],
+    speichern: (A, v) => {
+      const e = sub2(A, 'lamps', wid); const x = Object.assign({}, e[orig]);
+      if (anders(v.name, ds.name) || x.name) x.name = v.name; if (anders(v.icon, ds.icon) || x.icon) x.icon = v.icon;
+      if (v.hide) x.hide = true; else delete x.hide;
+      if (Object.keys(x).length) e[orig] = x; else delete e[orig];
+      const dv = sub2(A, 'devices', ds.dev); dv.states = dv.states || {};
+      const setz = (k, s, neu) => { if (!neu || neu === (s.action || s.state)) { delete dv.states[k]; return; } dv.states[k] = { action: neu, state: s.action && s.action !== s.state ? s.state : neu }; };
+      setz(ds.pk, ps, v.sw); if (bs) setz(ds.bk, bs, v.bri);
+      if (!Object.keys(dv.states).length) delete dv.states;
+    },
+    original: (L && Object.keys(L).length) || (ANP.devices || {})[ds.dev] ? A => { delete ((A.lamps || {})[wid] || {})[orig]; delete (A.devices || {})[ds.dev]; } : null,
+  });
+}
+function edSeite(tid){
+  const t = (CFG.tabs || []).find(x => x.id === tid), o = (ORIG.tabs || []).find(x => x.id === tid), a = (ANP.tabs || {})[tid] || {};
+  if (!t || !o) return;
+  edPanel({ titel: t.title, unter: 'Seite', icon: t.icon || 'tab',
+    felder: [
+      { t: 'text', k: 'title', label: 'Name der Seite', v: t.title },
+      { t: 'icon', k: 'icon', label: 'Symbol', v: (t.icon || '').replace(/^mdi:/, '') },
+      { t: 'toggle', k: 'hide', label: 'Seite ausblenden', v: !!a.hide },
+    ],
+    speichern: (A, v) => {
+      const e = sub2(A, 'tabs', tid);
+      if (anders(v.title, o.title)) e.title = v.title; else delete e.title;
+      if (v.icon && anders(v.icon, (o.icon || '').replace(/^mdi:/, ''))) e.icon = v.icon; else delete e.icon;
+      if (v.hide) e.hide = true; else delete e.hide;
+    },
+    original: Object.keys(a).length ? A => { delete (A.tabs || {})[tid]; } : null,
+  });
+}
+
 /* ---------- Start ---------- */
 function init(){
+  anpLaden(); anpAnwenden();   // eigene Anpassungen über die Konfiguration legen
   const th = CFG.theme || {};
   const r = document.documentElement.style;
   r.setProperty('--primary', th.primary); r.setProperty('--secondary', th.secondary); r.setProperty('--bg', th.background);
