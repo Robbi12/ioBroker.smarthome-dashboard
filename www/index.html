@@ -1026,6 +1026,30 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .tv-c b{font-weight:400;font-size:14px;color:#e6e6e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv-c.now b{font-size:15px;color:#f0d4c2}.tv-c i{font-style:normal;font-size:11.5px;color:#8e9196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv-c.empty{color:#55595e;justify-content:center}
+.ck-sp{position:absolute;top:14px;right:150px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;border:1px solid rgba(184,138,114,.5);background:rgba(184,138,114,.12);color:#f2eeea;font-size:13px;cursor:pointer}.ck-sp .mdi{color:#d9b8a5;font-size:16px}
+.sp{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:12px;max-width:1240px;margin:0 auto;width:100%;min-height:0}
+.sp-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.sp-card h4{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;gap:8px;margin:0;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a29c}.sp-card h4 .mdi{color:#b88a72;font-size:17px}.sp-card h4 span:not(.mdi){margin-left:auto;font:300 20px Roboto,sans-serif;letter-spacing:0;color:#f2eeea;text-transform:none}
+.sp-pv{grid-row:1/3}.sp-bat{grid-row:1/3}.sp-ep{grid-column:3}.sp-why{grid-column:3}.sp-house{width:100%;height:auto}
+.sp-roof{fill:rgb(184,138,114);fill-opacity:var(--g);stroke:#d9b8a5;stroke-width:1.5;filter:drop-shadow(0 0 calc(var(--g)*14px) rgba(255,200,140,var(--g)))}
+.sp-pan line{stroke:rgba(20,22,24,.55);stroke-width:1.2}.sp-wall{fill:#1c1f22;stroke:#3a3d40}.sp-door{fill:#2a2d30}.sp-win{fill:rgba(255,213,158,.12);stroke:#3a3d40}
+.sp-rl{fill:#a8a29c;font:500 12px Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase}.sp-rv{fill:#f2eeea;font:300 24px Roboto,sans-serif}.sp-rs{fill:#8e9196;font:12px Roboto,sans-serif}
+.sp-flow{fill:none;stroke:#ffd59e;stroke-width:2;stroke-dasharray:4 7;opacity:.7;animation:spFlow 1.2s linear infinite}@keyframes spFlow{to{stroke-dashoffset:-22}}
+.sp-strs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp-sr{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03)}.sp-sr b{font-weight:500;color:#e8e4e0;font-size:13px}.sp-sr small{font-size:11px;color:#a8a29c;margin-bottom:2px}.sp-sr span{font-size:12px;color:#8e9196}
+.sp-soh{display:flex;align-items:center;gap:14px}.sp-soh svg{width:84px;height:84px;transform:rotate(-90deg)}.sp-soh circle{fill:none;stroke-width:9}.sp-soh .bg{stroke:rgba(255,255,255,.07)}.sp-soh .fg{stroke:#b88a72;stroke-linecap:round}
+.sp-soh b{display:block;font:300 34px Roboto,sans-serif;color:#f2eeea}.sp-soh b small{font-size:16px;color:#a8a29c}.sp-soh span{font-size:12px;color:#8e9196}
+.sp-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.sp-kv small{display:block;font-size:11px;color:#8e9196}.sp-kv b{font-weight:400;font-size:15px;color:#e8e4e0}.sp-kv .warn b{color:#ffab91}
+.sp-socbar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.07)}.sp-socbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6d5546,#b88a72)}.sp-socbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffab91}
+.sp-restl{display:flex;justify-content:space-between;margin-top:5px;font-size:13px;color:#a8a29c}.sp-restl b{font-weight:500;color:#f2eeea}.sp-rest p{margin:4px 0 0;font-size:13px;color:#a8a29c}.sp-rest p b{color:#d9b8a5;font-weight:500}
+.sp-mods small{font-size:11px;color:#8e9196}.sp-mods>div{display:flex;gap:6px;height:34px;align-items:flex-end;margin-top:4px}.sp-mod{flex:1;height:100%;border-radius:6px;background:rgba(255,255,255,.05);position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.sp-mod i{display:block;width:100%;background:rgba(184,138,114,.55)}.sp-mod small{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#f2eeea;font-size:10px}
+.sp-epst{display:flex;align-items:center;gap:12px}.sp-epst .mdi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(129,199,132,.14);color:#a5d6a7}
+.sp-epst b{display:block;font-weight:500;color:#f2eeea}.sp-epst small{font-size:12px;color:#8e9196}.sp-kv.two{grid-template-columns:1fr 1fr}
+.sp-ep.alarm{border-color:rgba(255,138,101,.6);background:rgba(255,138,101,.08)}.sp-ep.alarm .sp-epst .mdi{background:rgba(255,138,101,.2);color:#ffab91}
+.sp-verdict{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(184,138,114,.1);border:1px solid rgba(184,138,114,.35)}.sp-verdict .mdi{font-size:22px;color:#d9b8a5}.sp-verdict b{font-weight:500;font-size:13px;color:#f2eeea;line-height:1.35}
+.sp-rule{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}.sp-rule:last-child{border-bottom:0}.sp-rule>.mdi{font-size:18px;color:#6d7176;width:22px;text-align:center}.sp-rule.on>.mdi{color:#d9b8a5}
+.sp-rule div{flex:1;min-width:0;display:flex;flex-direction:column}.sp-rule b{font-weight:400;font-size:13px;color:#e8e4e0}.sp-rule small{font-size:11px;color:#8e9196}.sp-rule em{font-style:normal;font-size:13px;color:#a8a29c;white-space:nowrap}.sp-rule.on em{color:#d9b8a5}
+@media (max-width:900px){.sp{grid-template-columns:1fr}.sp-pv,.sp-bat{grid-row:auto}.sp-ep,.sp-why{grid-column:auto}}
 .pd{display:flex;flex-direction:column;gap:14px;max-width:1180px;margin:0 auto;width:100%}
 .pd-head{display:flex;align-items:center;gap:22px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
 .pd-av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:300 38px Roboto,sans-serif;color:#8e9196;border:3px solid #3a3d40;background:#141618}
@@ -1379,7 +1403,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '217';
+const VERSION = '219';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1435,6 +1459,7 @@ function allIds(){
   for (const d of Object.values(CFG.derived || {})) derivedInputs(d).forEach(id => ids.add(id));
   if (CFG.sonos) sonosIds(CFG.sonos).forEach(id => ids.add(id));
   if (CFG.fritz) fritzIds(CFG.fritz).forEach(id => ids.add(id));
+  if (CFG.speicher) speicherIds(CFG.speicher).forEach(id => ids.add(id));
   for (const w of Object.values(CFG.widgets)) if (w.config && w.config.tado) tadoIds(w.config.tado).forEach(id => ids.add(id));
   for (const w of Object.values(CFG.widgets)) if (w.config && w.config.circ) ['Ende', 'Grund', 'Naechster', 'Zeiten', 'Automatik', 'NurAnwesend', 'Heimkommen', 'Laufzeit_Min', 'Sperre_Min', 'Heute_Laeufe', 'Heute_Minuten', 'Letzter'].forEach(k => ids.add(w.config.circ + '.' + k));
   if (CFG.tedee){ const T = CFG.tedee, B = `${T.prefix}.${T.lock}`;
@@ -2024,7 +2049,9 @@ W.iFrame = (w, body, card, wid) => {
 W.EnergyFlow = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
   const box = el('div', 'eflow');
-  if (c.open === 'cockpit') { box.style.cursor = 'pointer'; box.addEventListener('click', openCockpit); }
+  if (c.open === 'cockpit') { box.style.cursor = 'pointer'; box.addEventListener('click', e => {
+    if (CFG.speicher && e.target.closest && e.target.closest('.ef-pv, .ef-bat')) return openSpeicher();
+    openCockpit(); }); }
   // alles in einer SVG-Grafik, damit Linien und Kreise bei jeder Bildschirmgröße exakt zusammenpassen
   // zwei Anordnungen: quer (Tablet/PC) und hoch (Handy)
   const LAY = {
@@ -2567,6 +2594,7 @@ function openCockpit(){
 W.Cockpit = (w, body) => {
   const c = w.config || {}, dp = c.dp || {}, day = c.day || {};
   const box = el('div', 'ck'); body.appendChild(box);
+  if (CFG.speicher) { const sb = el('button', 'ck-sp', iconHtml('home-battery-outline') + 'Hausspeicher & PV-Dach'); sb.onclick = openSpeicher; body.appendChild(sb); }
   const tick = (fn, ms) => { const id = setInterval(() => { if (!box.isConnected) return clearInterval(id); fn(); }, ms); };
   const n = id => { if (!id) return null; const x = parseFloat(val(id)); return isNaN(x) ? null : x; };
   const b1 = id => { const v = val(id); return v === true || v === 'true' || v === 1 || v === '1'; };
@@ -3030,7 +3058,7 @@ W.HomeStart = (w, body, card, wid) => {
     T('shsub', alarms.length ? alarms.map(a => a.label).join(', ') : open.length ? (open.length === 1 ? '1 Hinweis' : open.length + ' Hinweise') : 'sicher');
     K('shico').className = 'mdi mdi-' + (alarms.length ? 'shield-alert-outline' : open.length ? 'shield-half-full' : 'shield-home-outline');
     K('open').innerHTML = open.map(o => `<span class="hs-chip warn">${iconHtml(o.icon || 'window-open-variant')}${esc(o.label)} ${esc(o.openText || 'offen')}</span>`).join('');
-    K('safe').innerHTML = (c.alarms || []).map(a => { const al = truthy(val(a.id)), av = a.avail ? val(a.avail) : true;
+    K('safe').innerHTML = (c.alarms || []).map(a => { const al = truthy(val(a.id)), av = a.avail ? val(a.avail) : true; if (a.hideOk && !al) return '';
       return `<span class="hs-chip ${al ? 'alarm' : av === false ? 'off' : 'ok'}">${iconHtml(a.icon)}${al ? esc(a.alarmText) : av === false ? esc(a.label) + ' offline' : esc(a.okText)}</span>`; }).join('')
       + (c.lockState ? (() => { const st = +val(c.lockState); return isNaN(st) ? '' : `<span class="hs-chip ${st === 6 ? 'ok' : 'info'}">${iconHtml(st === 6 ? 'lock-outline' : 'lock-open-variant-outline')}${st === 6 ? 'Haustür abgesperrt' : 'Haustür aufgesperrt'}</span>`; })() : '');
   };
@@ -5618,6 +5646,114 @@ function openPerson(p){
   const tk = setInterval(upd, 30000);
   [p.id, p.seit, p.quelle, p.naehe, id('WLAN'), id('ZuletztGesehen'), id('tado'), id('Verlauf'), id('UniFi'), id('UniFi_Info'), (p.det || '').replace('Details.', 'Geraete.') + 'Name', p.radar, CFG.tedee && CFG.tedee.openedBy, CFG.tedee && CFG.tedee.openedAt].forEach(x => x && ovlSub(x, upd));
   upd();
+}
+
+
+/* ---------- Hausspeicher & PV-Dach (E3DC) ---------- */
+function speicherIds(S){
+  const P = S.prefix || 'e3dc-rscp.0', E = P + '.EMS.', B = P + '.BAT.BAT_0.', EP = P + '.EP.', V = P + '.PVI.PVI_0.';
+  const ids = ['BAT_SOC','POWER_BAT','POWER_HOME','POWER_PV','POWER_GRID','USED_CHARGE_LIMIT','BAT_CHARGE_LIMIT','MAX_CHARGE_POWER','MAX_DISCHARGE_POWER','USED_DISCHARGE_LIMIT',
+    'WEATHER_REGULATED_CHARGE_ENABLED','POWERSAVE_ENABLED','DERATE_AT_PERCENT_VALUE','DERATE_AT_POWER_VALUE','POWER_LIMITS_USED','EMERGENCY_POWER_STATUS',
+    'DPP_PRICE_BASED_BATTERY_CHARGE_ENABLED','DPP_PRICE_BASED_BATTERY_CHARGE_ACTIVE','DPP_PRICE_LIMIT_BATTERY','DPP_SOC_BATTERY','DPP_MONTHS_ACTIVE','MANUAL_CHARGE_ACTIVE'].map(k => E + k)
+    .concat(['ASOC','CHARGE_CYCLES','FCC','USABLE_CAPACITY','USABLE_REMAINING_CAPACITY','MAX_DCB_CELL_TEMPERATURE','MIN_DCB_CELL_TEMPERATURE','DCB_COUNT','MODULE_VOLTAGE','TRAINING_MODE'].map(k => B + k))
+    .concat([0,1,2,3,4,5].flatMap(i => ['DCB_FULL_CHARGE_CAPACITY','DCB_DESIGN_CAPACITY'].map(k => B + 'DCB_' + i + '.' + k)))
+    .concat(['IS_GRID_CONNECTED','IS_ISLAND_GRID','IS_POSSIBLE','PARAM_EP_RESERVE','PARAM_EP_RESERVE_ENERGY'].map(k => EP + k))
+    .concat((S.strings || [{}, {}]).flatMap((x, i) => ['DC_POWER','DC_VOLTAGE','DC_CURRENT','DC_STRING_ENERGY_ALL'].map(k => V + 'String_' + i + '.' + k)));
+  if (S.price) ids.push(S.price);
+  return ids;
+}
+function openSpeicher(){
+  const S = CFG.speicher; if (!S) return;
+  const P = S.prefix || 'e3dc-rscp.0', E = k => val(P + '.EMS.' + k), B = k => val(P + '.BAT.BAT_0.' + k), EP = k => val(P + '.EP.' + k), V = (i, k) => val(P + '.PVI.PVI_0.String_' + i + '.' + k);
+  const N = x => { const v = parseFloat(x); return isNaN(v) ? null : v; }, T = x => x === true || x === 1 || x === 'true';
+  const kw = w => w == null ? '–' : Math.abs(w) >= 1000 ? (w / 1000).toLocaleString('de-DE', {maximumFractionDigits: 1}) + ' kW' : Math.round(w) + ' W';
+  const f1 = (v, d = 1) => v == null ? '–' : v.toLocaleString('de-DE', {maximumFractionDigits: d, minimumFractionDigits: d});
+  const STR = S.strings || [{name: 'String 1'}, {name: 'String 2'}];
+  const ov = ovlOpen('speicher', 'Hausspeicher <em>& PV-Dach</em>', 'home-battery-outline', '<div class="sp"></div>', '#b88a72');
+  const box = ov.querySelector('.sp');
+  const upd = () => {
+    if (!box.isConnected) return clearInterval(tk);
+    // ---------- PV-Dach ----------
+    const st = STR.map((x, i) => ({...x, p: Math.max(0, N(V(i, 'DC_POWER')) || 0), u: N(V(i, 'DC_VOLTAGE')), a: N(V(i, 'DC_CURRENT')), e: N(V(i, 'DC_STRING_ENERGY_ALL'))}));
+    const pvSum = st.reduce((a, x) => a + x.p, 0), maxKw = S.peakPerString || 7000;
+    const face = (x, pts, lx, ly, anchor) => { const share = pvSum > 0 ? x.p / pvSum : 0, glow = Math.min(1, x.p / (x.kwp ? x.kwp * 1000 * 0.85 : maxKw));
+      return `<polygon points="${pts}" class="sp-roof" style="--g:${(0.12 + glow * 0.75).toFixed(2)}"/>
+        <text x="${lx}" y="${ly}" text-anchor="${anchor}" class="sp-rl">${esc(x.name || '')}</text>
+        <text x="${lx}" y="${ly + 30}" text-anchor="${anchor}" class="sp-rv">${kw(x.p)}</text>
+        <text x="${lx}" y="${ly + 50}" text-anchor="${anchor}" class="sp-rs">${x.p > 0 ? Math.round(share * 100) + ' %' + (x.kwp ? ' · ' + Math.round(x.p / (x.kwp * 10)) + ' % der Spitze' : '') : 'ruht'}</text>`; };
+    // Seitenansicht: linke Dachfläche = String 2, rechte = String 1; Paneel-Raster als Linien
+    const panels = (x0, y0, x1, y1, x2, y2, x3, y3) => { let l = ''; for (let i = 1; i < 6; i++) { const t = i / 6; l += `<line x1="${x0 + (x1 - x0) * t}" y1="${y0 + (y1 - y0) * t}" x2="${x3 + (x2 - x3) * t}" y2="${y3 + (y2 - y3) * t}"/>`; }
+      for (let j = 1; j < 3; j++) { const t = j / 3; l += `<line x1="${x0 + (x3 - x0) * t}" y1="${y0 + (y3 - y0) * t}" x2="${x1 + (x2 - x1) * t}" y2="${y1 + (y2 - y1) * t}"/>`; } return `<g class="sp-pan">${l}</g>`; };
+    const sun = pvSum > 30;
+    const roof = `<svg viewBox="0 0 520 300" class="sp-house">
+      <defs><radialGradient id="spSun"><stop offset="0" stop-color="#ffd59e" stop-opacity=".9"/><stop offset="1" stop-color="#ffd59e" stop-opacity="0"/></radialGradient></defs>
+      ${sun ? `<circle cx="260" cy="34" r="46" fill="url(#spSun)"/><circle cx="260" cy="34" r="13" fill="#ffd59e"/>` : `<path d="M252 22a14 14 0 1 0 16 18a11 11 0 1 1 -16 -18z" fill="#8e9196"/>`}
+      ${face(st[1] || {}, '90,210 260,95 260,120 116,220', 14, 112, 'start')}${panels(96, 206, 254, 100, 254, 118, 118, 214)}
+      ${face(st[0] || {}, '260,95 430,210 404,220 260,120', 506, 112, 'end')}${panels(266, 100, 424, 206, 402, 214, 266, 118)}
+      <rect x="128" y="214" width="264" height="74" rx="4" class="sp-wall"/><rect x="236" y="244" width="48" height="44" rx="3" class="sp-door"/>
+      <rect x="160" y="232" width="44" height="30" rx="3" class="sp-win"/><rect x="316" y="232" width="44" height="30" rx="3" class="sp-win"/>
+      ${st.map((x, i) => x.p > 30 ? `<path class="sp-flow" d="M${i ? 175 : 345} ${i ? 165 : 165} C ${i ? 200 : 320} 250, 260 260, 260 288"/>` : '').join('')}
+    </svg>`;
+    const strRows = st.map(x => `<div class="sp-sr"><b>${esc(x.name || '')}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}<span>${x.u != null ? f1(x.u, 0) + ' V' : '–'} · ${x.a != null ? f1(x.a, 1) + ' A' : '–'}</span><span>gesamt ${x.e != null ? f1(x.e / 1e6, 1) + ' MWh' : '–'}</span></div>`).join('');
+    // ---------- Akku ----------
+    // E3DC liefert die Kapazitäten in Ah → mit der Akkuspannung in kWh umrechnen
+    const uMod = N(B('MODULE_VOLTAGE')), kwh = ah => ah == null || !uMod ? null : ah * uMod / 1000;
+    const soc = N(E('BAT_SOC')), soh = N(B('ASOC')), cyc = N(B('CHARGE_CYCLES')), fcc = kwh(N(B('FCC'))), use = kwh(N(B('USABLE_CAPACITY'))), rest = kwh(N(B('USABLE_REMAINING_CAPACITY')));
+    const tMin = N(B('MIN_DCB_CELL_TEMPERATURE')), tMax = N(B('MAX_DCB_CELL_TEMPERATURE')), pBat = N(E('POWER_BAT')), home = N(E('POWER_HOME')), cnt = N(B('DCB_COUNT')) || 0;
+    let reicht = '';
+    if (pBat != null && pBat < -50 && rest != null) { const h = rest * 1000 / -pBat, bis = new Date(Date.now() + h * 3600e3);
+      reicht = `reicht bei ${kw(-pBat)} Entladung noch ca. <b>${h >= 1 ? f1(h, 1).replace(',0', '') + ' Std' : Math.round(h * 60) + ' Min'}</b> · bis ${bis.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}`; }
+    else if (pBat != null && pBat > 50 && use != null && rest != null) { const h = (use - rest) * 1000 / pBat; reicht = `lädt mit ${kw(pBat)} · voll in ca. <b>${h >= 1 ? f1(h, 1) + ' Std' : Math.round(h * 60) + ' Min'}</b>`; }
+    else if (rest != null && home) reicht = `${f1(rest, 1)} kWh reichen für ca. <b>${f1(rest * 1000 / home, 1)} Std</b> Hausverbrauch`;
+    const mods = Array.from({length: cnt}, (_, i) => { const fc = N(B('DCB_' + i + '.DCB_FULL_CHARGE_CAPACITY')), dc = N(B('DCB_' + i + '.DCB_DESIGN_CAPACITY')), q = fc && dc ? fc / dc * 100 : null;
+      return `<div class="sp-mod"><i style="height:${q == null ? 0 : Math.max(8, Math.min(100, q))}%"></i><small>${i + 1}</small></div>`; }).join('');
+    const tempTxt = tMin == null ? '–' : tMin === tMax ? f1(tMin, 0) + ' °C' : f1(tMin, 0) + '–' + f1(tMax, 0) + ' °C';
+    const tempWarn = tMin != null && (tMin < 5 || tMax > 40);
+    // ---------- Notstrom ----------
+    const insel = T(EP('IS_ISLAND_GRID')), netz = EP('IS_GRID_CONNECTED'), moeglich = T(EP('IS_POSSIBLE')), res = N(EP('PARAM_EP_RESERVE')), resE = N(EP('PARAM_EP_RESERVE_ENERGY'));
+    const epTxt = insel ? 'Inselbetrieb – Stromausfall!' : netz == null ? '–' : T(netz) ? 'Netz verbunden' : 'Netz getrennt';
+    // ---------- Warum lädt der Akku (nicht)? ----------
+    const lim = N(E('USED_CHARGE_LIMIT')), maxC = N(E('MAX_CHARGE_POWER')) || N(E('BAT_CHARGE_LIMIT')), wetter = T(E('WEATHER_REGULATED_CHARGE_ENABLED'));
+    const derate = N(E('DERATE_AT_PERCENT_VALUE')), dppOn = T(E('DPP_PRICE_BASED_BATTERY_CHARGE_ENABLED')), dppAkt = T(E('DPP_PRICE_BASED_BATTERY_CHARGE_ACTIVE'));
+    const dppLim = N(E('DPP_PRICE_LIMIT_BATTERY')), dppSoc = N(E('DPP_SOC_BATTERY')), months = String(E('DPP_MONTHS_ACTIVE') || ''), mon = new Date().getMonth();
+    const monAktiv = months.length === 12 ? months[mon] === months[mon].toUpperCase() : null;
+    let price = S.price ? N(val(S.price)) : null; if (price != null && price < 5) price *= 100;
+    const gedrosselt = lim != null && maxC && lim < maxC * 0.9;
+    const pv = N(E('POWER_PV')) || 0, grid = N(E('POWER_GRID')) || 0;
+    let urteil;
+    if (dppAkt) urteil = ['grid-plus', 'Lädt aus dem Netz – Strom ist gerade günstig' + (price != null ? ` (${f1(price, 1)} ct)` : '')];
+    else if (T(E('MANUAL_CHARGE_ACTIVE'))) urteil = ['hand-back-right-outline', 'Manuelle Ladung läuft'];
+    else if (pBat > 50 && gedrosselt) urteil = ['weather-partly-cloudy', `Lädt gedrosselt mit höchstens ${kw(lim)} – Wetterprognose: voll wird er später am Tag`];
+    else if (pBat > 50) urteil = ['battery-charging', `Lädt mit ${kw(pBat)} aus Sonnen-Überschuss`];
+    else if (pBat < -50) urteil = ['battery-arrow-down-outline', `Liefert ${kw(-pBat)} ins Haus` + (pv < 50 ? ' – keine Sonne' : ' – Sonne reicht nicht')];
+    else if (soc != null && soc >= 99) urteil = ['battery', 'Voll – Überschuss geht ins Netz'];
+    else if (soc != null && res != null && soc <= res + 1) urteil = ['shield-half-full', `Steht auf der Notstrom-Reserve (${f1(res, 0)} %) – wird nicht weiter entladen`];
+    else if (gedrosselt && pv > 50) urteil = ['weather-partly-cloudy', `Lädt gerade nicht – Ladegrenze ${kw(lim)} wegen Wetterprognose`];
+    else urteil = ['pause-circle-outline', 'Ruht' + (pv < 50 ? ' – keine Sonne' : '')];
+    const regel = (ic, name, wert, an, info) => `<div class="sp-rule${an ? ' on' : ''}"><span class="mdi mdi-${ic}"></span><div><b>${name}</b><small>${info || ''}</small></div><em>${wert}</em></div>`;
+    box.innerHTML = `
+      <section class="sp-card sp-pv"><h4>${iconHtml('solar-panel-large')}PV-Dach<span>${kw(pvSum)}</span></h4>${roof}<div class="sp-strs">${strRows}</div></section>
+      <section class="sp-card sp-bat"><h4>${iconHtml('battery-heart-variant')}Akku-Gesundheit</h4>
+        <div class="sp-soh"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" pathLength="100" stroke-dasharray="${soh == null ? 0 : soh} 100"/></svg>
+          <div><b>${soh == null ? '–' : f1(soh, 1)}<small>%</small></b><span>Zustand</span></div></div>
+        <div class="sp-kv"><div><small>Ladezyklen</small><b>${cyc == null ? '–' : Math.round(cyc)}</b></div><div><small>Kapazität</small><b>${f1(fcc, 1)} kWh</b></div>
+          <div><small>nutzbar</small><b>${f1(use, 1)} kWh</b></div><div class="${tempWarn ? 'warn' : ''}"><small>Zellen</small><b>${tempTxt}</b></div></div>
+        <div class="sp-rest"><div class="sp-socbar"><i style="width:${soc == null ? 0 : soc}%"></i>${res != null ? `<u style="left:${res}%"></u>` : ''}</div>
+          <div class="sp-restl"><b>${soc == null ? '–' : Math.round(soc)} %</b><span>${f1(rest, 1)} kWh drin</span></div><p>${reicht}</p></div>
+        ${cnt ? `<div class="sp-mods"><small>${cnt} Module · Kapazität je Modul</small><div>${mods}</div></div>` : ''}</section>
+      <section class="sp-card sp-ep ${insel ? 'alarm' : ''}"><h4>${iconHtml('shield-home-outline')}Notstrom</h4>
+        <div class="sp-epst"><span class="mdi mdi-${insel ? 'transmission-tower-off' : 'transmission-tower'}"></span><div><b>${epTxt}</b><small>${moeglich ? 'Notstrom bereit' : 'Notstrom nicht verfügbar'}</small></div></div>
+        <div class="sp-kv two"><div><small>Reserve</small><b>${f1(res, 0)} %</b></div><div><small>zurückgehalten</small><b>${resE == null ? '–' : f1(resE / 1000, 1) + ' kWh'}</b></div></div></section>
+      <section class="sp-card sp-why"><h4>${iconHtml('help-circle-outline')}Warum macht der Akku das?</h4>
+        <div class="sp-verdict"><span class="mdi mdi-${urteil[0]}"></span><b>${urteil[1]}</b></div>
+        ${regel('weather-partly-cloudy', 'Wetterprognose-Laden', wetter ? (gedrosselt ? 'drosselt' : 'an') : 'aus', wetter && gedrosselt, wetter ? `Ladegrenze jetzt ${kw(lim)} von ${kw(maxC)}` : '')}
+        ${regel('cash-clock', 'Laden bei günstigem Strom', dppAkt ? 'lädt' : dppOn ? (monAktiv === false ? 'Pause' : 'bereit') : 'aus', dppAkt, dppOn ? `unter ${f1(dppLim, 0)} ct bis ${f1(dppSoc, 0)} %` + (price != null ? ` · jetzt ${f1(price, 1)} ct` : '') + (monAktiv === false ? ' · diesen Monat aus' : '') : '')}
+        ${regel('solar-power-variant-outline', 'Einspeise-Begrenzung', derate != null ? f1(derate, 0) + ' %' : '–', false, derate != null ? `ab ${kw(N(E('DERATE_AT_POWER_VALUE')))} wird abgeregelt` : '')}
+        ${regel('leaf', 'Stromsparmodus', T(E('POWERSAVE_ENABLED')) ? 'an' : 'aus', false, 'Wechselrichter schläft nachts')}
+        ${regel('swap-vertical', 'Lade-/Entladeleistung max.', kw(maxC), false, '')}</section>`;
+  };
+  const tk = setInterval(upd, 5000);
+  speicherIds(S).forEach(id => ovlSub(id, upd)); upd();
 }
 
 /* ---------- Sonos ---------- */

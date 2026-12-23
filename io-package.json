@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "news": {
+      "0.1.4": {
+        "en": "Home battery & PV roof view",
+        "de": "Dashboard 219: Hausspeicher & PV-Dach (Akku-Gesundheit, Notstrom, Ladegründe, Dachflächen), Stromausfall-Warnung"
+      },
       "0.1.3": {
         "en": "Images referenced from ioBroker files are copied into the adapter",
         "de": "Bilder aus ioBroker-Dateien (Tavascan, go-e) werden beim Import in den Adapter übernommen – unabhängig vom Admin"
