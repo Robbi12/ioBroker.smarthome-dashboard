@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "news": {
+      "0.7.0": {
+        "en": "Data providers: solar forecast, daily energy, curtailment, pollen, stove history",
+        "de": "Schritt 6a: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug und Kaminofen-Verlauf im Adapter (mit Probebetrieb)"
+      },
       "0.6.0": {
         "en": "Car charging control via evcc",
         "de": "Schritt 4c: Tavascan-Ladesteuerung über evcc im Adapter (mit Probebetrieb)"
@@ -248,7 +252,31 @@
     "tavAusSommer": 40,
     "tavAnSommer": 55,
     "tavVampirAus": 15,
-    "tavVampirAn": 25
+    "tavVampirAn": 25,
+    "datenProbe": true,
+    "solarAktiv": false,
+    "solarPrefix": "0_userdata.0.Solar",
+    "solarFlaechen": [],
+    "solarVon": 5,
+    "solarBis": 21,
+    "energieAktiv": false,
+    "energiePrefix": "0_userdata.0.Energie",
+    "e3dcEms": "e3dc-rscp.0.EMS",
+    "energieWallbox": "mqtt.1.evcc.loadpoints.1.chargePower",
+    "energieOhneWallbox": true,
+    "abregAktiv": false,
+    "abregPrefix": "0_userdata.0.Abregelung",
+    "abregToleranz": 96,
+    "abregAkkuW": 300,
+    "pollenAktiv": false,
+    "pollenPrefix": "0_userdata.0.Pollen",
+    "pollenRegion": 122,
+    "kaminAktiv": false,
+    "kaminPrefix": "0_userdata.0.Kaminofen",
+    "kaminQuelle": "parser.0.Brennraumtemperatur",
+    "kaminTaktMin": 2,
+    "kaminStunden": 24,
+    "kaminAnheizGrad": 80
   },
   "encryptedNative": [
     "fritzPass",

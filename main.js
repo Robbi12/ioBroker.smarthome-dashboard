@@ -16,6 +16,8 @@
  *  - Warmwasser (Boost, Legionellenschutz) und Zirkulation (lib/warmwasser.js, lib/zirkulation.js)
  * Schritt 4c:
  *  - Tavascan-Ladesteuerung über evcc (lib/tavascan.js)
+ * Schritt 6a:
+ *  - Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen-Verlauf (lib/daten.js)
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
@@ -25,6 +27,7 @@ const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
 const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
+const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -56,6 +59,11 @@ class SmarthomeDashboard extends utils.Adapter {
         const ww = await this.modulStarten('wwAktiv', 'Warmwasser', () => new Warmwasser(this, this.config));
         if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
         await this.modulStarten('tavAktiv', 'Tavascan', () => new Tavascan(this, this.config));
+        const solar = await this.modulStarten('solarAktiv', 'Solar-Prognose', () => new SolarPrognose(this, this.config));
+        await this.modulStarten('energieAktiv', 'Energie-Tagesbilanz', () => new EnergieBilanz(this, this.config));
+        await this.modulStarten('abregAktiv', 'Abregelung', () => new Abregelung(this, this.config, solar));
+        await this.modulStarten('pollenAktiv', 'Pollenflug', () => new Pollen(this, this.config));
+        await this.modulStarten('kaminAktiv', 'Kaminofen-Verlauf', () => new Kaminofen(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -230,6 +238,15 @@ class SmarthomeDashboard extends utils.Adapter {
                 const t = await this.scriptSuchen(/DP_E3DC_BAT_SOC|Tavascan-Ladesteuerung|TAVASCAN-LADESTEUERUNG/);
                 if (!t) throw new Error('Kein Tavascan-Script gefunden.');
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native: tavascanAusScript(t.common.source), result: 'Übernommen aus: ' + t.common.name + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'datenAusScripten') {
+            try {
+                const q = {}, namen = [];
+                for (const [k, re] of [['solar', /api\.forecast\.solar/], ['energie', /POWER_HOME[\s\S]*Gestern/], ['abreg', /DERATE_AT_POWER_VALUE/], ['pollen', /s31fg\.json/], ['kamin', /Verlauf_Brennraum/]]) {
+                    const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); }
+                }
+                if (!namen.length) throw new Error('Keines der fünf Scripts gefunden.');
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native: datenAusScripten(q), result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {

@@ -1617,6 +1617,318 @@
           "unit": "%"
         }
       }
+    },
+    "_daten": {
+      "type": "panel",
+      "label": "Daten",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Daten fürs Dashboard",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts Solar_Prognose, Energie_Tagesbilanz, Abregelung_Waechter, DWD_Pollenflug und Kaminofen_Verlauf. Im Probebetrieb schreibt der Adapter nach smarthome-dashboard.0.probe.<Bereich> – die Zähler übernehmen beim ersten Start den Stand der Scripts und zählen dann parallel mit. So kannst du die Werte nebeneinander vergleichen."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "datenAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "datenProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb für alle fünf (Scripts bleiben zuständig)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Solar-Prognose (Forecast.Solar)",
+          "size": 3,
+          "newLine": true
+        },
+        "solarAktiv": {
+          "type": "checkbox",
+          "label": "Solar-Prognose im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "solarPrefix": {
+          "type": "text",
+          "label": "Ordner",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "solarVon": {
+          "type": "number",
+          "label": "abrufen von",
+          "min": 0,
+          "max": 23,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Uhr"
+        },
+        "solarBis": {
+          "type": "number",
+          "label": "bis",
+          "min": 0,
+          "max": 23,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Uhr"
+        },
+        "solarFlaechen": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Dachflächen (Ausrichtung: 0 = Süd, −90 = Ost, 90 = West, ±180 = Nord)",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "34%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "neigung",
+              "title": "Neigung °",
+              "width": "22%",
+              "default": 30
+            },
+            {
+              "type": "number",
+              "attr": "ausrichtung",
+              "title": "Ausrichtung",
+              "width": "22%",
+              "default": 0
+            },
+            {
+              "type": "number",
+              "attr": "kwp",
+              "title": "kWp",
+              "width": "22%",
+              "default": 5
+            }
+          ]
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Energie-Tagesbilanz und Abregelung (E3DC)",
+          "size": 3,
+          "newLine": true
+        },
+        "e3dcEms": {
+          "type": "text",
+          "label": "E3DC EMS-Ordner",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "energieAktiv": {
+          "type": "checkbox",
+          "label": "Energie-Tagesbilanz im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "energiePrefix": {
+          "type": "text",
+          "label": "Ordner",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "energieWallbox": {
+          "type": "text",
+          "label": "Wallbox-Leistung (W)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "energieOhneWallbox": {
+          "type": "checkbox",
+          "label": "Wallbox vom Hausverbrauch abziehen",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "abregAktiv": {
+          "type": "checkbox",
+          "label": "Abregelung im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "abregPrefix": {
+          "type": "text",
+          "label": "Ordner",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "abregToleranz": {
+          "type": "number",
+          "label": "„an der Grenze“ ab",
+          "min": 50,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "%"
+        },
+        "abregAkkuW": {
+          "type": "number",
+          "label": "Akku nimmt noch auf ab",
+          "min": 0,
+          "max": 5000,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "W"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Pollenflug (DWD)",
+          "size": 3,
+          "newLine": true
+        },
+        "pollenAktiv": {
+          "type": "checkbox",
+          "label": "Pollenflug im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "pollenPrefix": {
+          "type": "text",
+          "label": "Ordner",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "pollenRegion": {
+          "type": "number",
+          "label": "DWD-Teilregion",
+          "min": 1,
+          "max": 200,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "help": "z. B. 122 Donauniederungen – Liste im Log"
+        },
+        "_h4": {
+          "type": "header",
+          "text": "Kaminofen-Verlauf",
+          "size": 3,
+          "newLine": true
+        },
+        "kaminAktiv": {
+          "type": "checkbox",
+          "label": "Kaminofen-Verlauf im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "kaminPrefix": {
+          "type": "text",
+          "label": "Ordner",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "kaminQuelle": {
+          "type": "text",
+          "label": "Brennraumtemperatur",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "kaminTaktMin": {
+          "type": "number",
+          "label": "messen alle",
+          "min": 1,
+          "max": 30,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "newLine": true
+        },
+        "kaminStunden": {
+          "type": "number",
+          "label": "Verlauf über",
+          "min": 1,
+          "max": 72,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Std"
+        },
+        "kaminAnheizGrad": {
+          "type": "number",
+          "label": "„angeheizt“ ab",
+          "min": 30,
+          "max": 400,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "°C"
+        }
+      }
     }
   }
 }
