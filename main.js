@@ -22,6 +22,8 @@
  *  - Fritzbox: WLAN/Gast-WLAN/AB schalten, externe IP, Anruflisten, Gast-WLAN-Passwort (lib/fritz.js)
  * Schritt 6c:
  *  - Sonos: Lautsprecher, Gruppen, Favoriten, Ein/Aus-Knopf, Lautstärke-Regel mit Alexa (lib/sonos.js)
+ * Schritt 6d:
+ *  - Tavascan-Statistik: Ladesession, Monat, gesamt, Reichweite, Ersparnis (lib/tavascan_statistik.js)
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
@@ -34,6 +36,7 @@ const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
 const { Fritzbox, fritzAusScript } = require('./lib/fritz');
 const { Sonos, sonosAusScript } = require('./lib/sonos');
+const { TavascanStatistik, statistikAusScript } = require('./lib/tavascan_statistik');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -72,6 +75,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('kaminAktiv', 'Kaminofen-Verlauf', () => new Kaminofen(this, this.config));
         await this.modulStarten('fritzAktiv', 'Fritzbox', () => new Fritzbox(this, this.config));
         await this.modulStarten('sonosAktiv', 'Sonos', () => new Sonos(this, this.config));
+        await this.modulStarten('statAktiv', 'Tavascan-Statistik', () => new TavascanStatistik(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -243,9 +247,10 @@ class SmarthomeDashboard extends utils.Adapter {
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'tavAusScript') {
             try {
-                const t = await this.scriptSuchen(/DP_E3DC_BAT_SOC|Tavascan-Ladesteuerung|TAVASCAN-LADESTEUERUNG/);
-                if (!t) throw new Error('Kein Tavascan-Script gefunden.');
-                if (obj.callback) this.sendTo(obj.from, obj.command, { native: tavascanAusScript(t.common.source), result: 'Übernommen aus: ' + t.common.name + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+                const t = await this.scriptSuchen(/DP_E3DC_BAT_SOC|Tavascan-Ladesteuerung|TAVASCAN-LADESTEUERUNG/), st = await this.scriptSuchen(/HAUSHALTS_STROMPREIS/);
+                if (!t && !st) throw new Error('Kein Tavascan-Script gefunden.');
+                const native = Object.assign({}, t ? tavascanAusScript(t.common.source) : {}, st ? statistikAusScript(st.common.source) : {});
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + [t, st].filter(Boolean).map(o => o.common.name).join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'datenAusScripten') {
             try {

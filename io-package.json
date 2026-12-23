@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.9.0",
+    "version": "0.10.0",
     "news": {
+      "0.10.0": {
+        "en": "Car charging statistics",
+        "de": "Schritt 6d: Tavascan-Statistik (Ladesession, Monat, gesamt, Reichweite, Ersparnis) im Adapter (mit Probebetrieb)"
+      },
       "0.9.0": {
         "en": "Sonos speakers directly (groups, favorites, volume rule)",
         "de": "Schritt 6c: Sonos im Adapter – Lautsprecher, Gruppen, Favoriten, Ein/Aus-Knopf, Lautstärke-Regel mit Alexa (mit Probebetrieb)"
@@ -309,7 +313,13 @@
     "sonosVolAus": 30,
     "sonosAusblenden": "",
     "sonosPollMs": 2500,
-    "sonosOfflineSek": 90
+    "sonosOfflineSek": 90,
+    "statAktiv": false,
+    "statProbe": true,
+    "statVwReichweite": "",
+    "statHausPreis": 0.2582,
+    "statKmProKwh": 6,
+    "statKmProProzent": 4.5
   },
   "encryptedNative": [
     "fritzPass",

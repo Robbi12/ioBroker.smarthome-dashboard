@@ -1615,6 +1615,82 @@
           "md": 4,
           "lg": 3,
           "unit": "%"
+        },
+        "_hs": {
+          "type": "header",
+          "text": "Statistik (vorher Script „Tavascan_Statistiken“)",
+          "size": 3,
+          "newLine": true
+        },
+        "_ts": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ladesession (kWh, €, Dauer, Ersparnis gegenüber dem Haushaltsstrom), Monat, Vormonat, gesamt, Reichweite und Ladegeschwindigkeit. Der Knopf oben übernimmt auch diese Einstellungen. Im Probebetrieb zählt der Adapter unter smarthome-dashboard.0.probe.Tavascan parallel mit (Startstand vom Script)."
+        },
+        "statAktiv": {
+          "type": "checkbox",
+          "label": "Statistik im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "statProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "statVwReichweite": {
+          "type": "text",
+          "label": "Reichweite aus der VW-Cloud (km)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "statHausPreis": {
+          "type": "number",
+          "label": "Haushaltsstrompreis",
+          "unit": "€/kWh",
+          "min": 0,
+          "max": 2,
+          "step": 0.0001,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "statKmProKwh": {
+          "type": "number",
+          "label": "km je kWh (Ladegeschwindigkeit)",
+          "min": 1,
+          "max": 15,
+          "step": 0.1,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "statKmProProzent": {
+          "type": "number",
+          "label": "km je % (falls keine Reichweite)",
+          "min": 1,
+          "max": 15,
+          "step": 0.1,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
         }
       }
     },
