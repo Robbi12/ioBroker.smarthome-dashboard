@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.15.0",
+    "version": "0.15.1",
     "news": {
+      "0.15.1": {
+        "en": "Tedee event 50 (charging finished)",
+        "de": "Tedee-Ereignis 50 „Laden beendet“ bekannt"
+      },
       "0.15.0": {
         "en": "Own tiles below existing dashboard pages",
         "de": "Eigene Kacheln unter den bestehenden Dashboard-Seiten"
