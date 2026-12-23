@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.8.0",
+    "version": "0.8.1",
     "news": {
+      "0.8.1": {
+        "en": "Longer stop timeout",
+        "de": "Mehr Zeit beim Beenden (Tedee-Webhook sauber abmelden, kein SIGKILL)"
+      },
       "0.8.0": {
         "en": "Fritzbox: WLAN switches, call lists, guest WLAN password",
         "de": "Schritt 6b: Fritzbox (WLAN/Gast-WLAN/AB, Anruflisten, externe IP, Gast-Passwort) im Adapter (mit Probebetrieb)"
@@ -109,7 +113,8 @@
         "admin": ">=6.0.0"
       }
     ],
-    "tier": 3
+    "tier": 3,
+    "stopTimeout": 5000
   },
   "native": {
     "importFile": "0_userdata.0/smarthome.html",
