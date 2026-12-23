@@ -2066,6 +2066,165 @@
           ]
         }
       }
+    },
+    "_sonos": {
+      "type": "panel",
+      "label": "Sonos",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Sonos",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Sonos_Direkt“: Wiedergabe, Titel, Cover, Lautstärke, Gruppen, Favoriten, Ein/Aus-Knopf und die Lautstärke-Regel (Start → leise, Stopp → Ansagelautstärke, Alexa im selben Sonos zieht mit). Im Probebetrieb liest der Adapter mit (smarthome-dashboard.0.probe.SonosDirekt), sendet aber keinen Befehl an die Lautsprecher – „Probe: würde …“ im Log."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "sonosAusScript",
+          "label": "Einstellungen aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "sonosAktiv": {
+          "type": "checkbox",
+          "label": "Sonos im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosPlayer": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Lautsprecher",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "20%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "ip",
+              "title": "IP-Adresse",
+              "width": "20%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "alexa",
+              "title": "Alexa im selben Lautsprecher (…Player.volume, optional)",
+              "width": "60%",
+              "default": ""
+            }
+          ]
+        },
+        "sonosKnopfIp": {
+          "type": "text",
+          "label": "Ein/Aus-Knopf steuert (IP)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosVolAn": {
+          "type": "number",
+          "label": "Lautstärke beim Start",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosVolAus": {
+          "type": "number",
+          "label": "Ansagelautstärke nach Stopp",
+          "min": 0,
+          "max": 100,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosAusblenden": {
+          "type": "text",
+          "label": "Favoriten ausblenden (mit Komma)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "sonosPollMs": {
+          "type": "number",
+          "label": "abfragen alle",
+          "min": 1000,
+          "max": 30000,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "ms"
+        },
+        "sonosOfflineSek": {
+          "type": "number",
+          "label": "„offline“ nach",
+          "min": 10,
+          "max": 600,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "s"
+        },
+        "sonosPrefix": {
+          "type": "text",
+          "label": "Ordner Lautsprecher",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sonosKnopfPrefix": {
+          "type": "text",
+          "label": "Ordner Ein/Aus-Knopf",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        }
+      }
     }
   }
 }

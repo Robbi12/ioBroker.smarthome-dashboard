@@ -12,7 +12,7 @@ Tavascan, Wohnmobil, Haustür (Tedee + Doorbird), Anwesenheit und mehr.
 | 3 | Haustür: Tedee (lokal + Cloud-Aktivität), Doorbird-Zutritt, Türlicht – mit Probebetrieb | ab 0.3.0 |
 | 4 | TV-Programm, Warmwasser/Legionellen, Sommer/Winter, Tavascan | TV-Programm, Sommer/Winter ab 0.4.0 · Warmwasser, Zirkulation ab 0.5.0 · Tavascan ab 0.6.0 |
 | 5 | Bearbeiten-Modus im Dashboard | folgt |
-| 6 | Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen (ab 0.7.0) · Fritzbox (ab 0.8.0) · Sonos, Tavascan-Statistik folgen | teilweise |
+| 6 | Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen (ab 0.7.0) · Fritzbox (ab 0.8.0) · Sonos (ab 0.9.0) · Tavascan-Statistik folgt | teilweise |
 
 Bis eine Funktion im Adapter ist, laufen die bisherigen JavaScript-Scripts unverändert weiter.
 

@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.8.1",
+    "version": "0.9.0",
     "news": {
+      "0.9.0": {
+        "en": "Sonos speakers directly (groups, favorites, volume rule)",
+        "de": "Schritt 6c: Sonos im Adapter – Lautsprecher, Gruppen, Favoriten, Ein/Aus-Knopf, Lautstärke-Regel mit Alexa (mit Probebetrieb)"
+      },
       "0.8.1": {
         "en": "Longer stop timeout",
         "de": "Mehr Zeit beim Beenden (Tedee-Webhook sauber abmelden, kein SIGKILL)"
@@ -294,7 +298,18 @@
     "fritzAnrufe": 30,
     "fritzMinuten": 2,
     "gastPwLaenge": 16,
-    "gastBereitSek": 30
+    "gastBereitSek": 30,
+    "sonosAktiv": false,
+    "sonosProbe": true,
+    "sonosPrefix": "0_userdata.0.SonosDirekt",
+    "sonosKnopfPrefix": "0_userdata.0.Sonos_Lautstärke",
+    "sonosPlayer": [],
+    "sonosKnopfIp": "",
+    "sonosVolAn": 11,
+    "sonosVolAus": 30,
+    "sonosAusblenden": "",
+    "sonosPollMs": 2500,
+    "sonosOfflineSek": 90
   },
   "encryptedNative": [
     "fritzPass",

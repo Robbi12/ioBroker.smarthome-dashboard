@@ -20,6 +20,8 @@
  *  - Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen-Verlauf (lib/daten.js)
  * Schritt 6b:
  *  - Fritzbox: WLAN/Gast-WLAN/AB schalten, externe IP, Anruflisten, Gast-WLAN-Passwort (lib/fritz.js)
+ * Schritt 6c:
+ *  - Sonos: Lautsprecher, Gruppen, Favoriten, Ein/Aus-Knopf, Lautstärke-Regel mit Alexa (lib/sonos.js)
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
@@ -31,6 +33,7 @@ const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
 const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
 const { Fritzbox, fritzAusScript } = require('./lib/fritz');
+const { Sonos, sonosAusScript } = require('./lib/sonos');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -68,6 +71,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('pollenAktiv', 'Pollenflug', () => new Pollen(this, this.config));
         await this.modulStarten('kaminAktiv', 'Kaminofen-Verlauf', () => new Kaminofen(this, this.config));
         await this.modulStarten('fritzAktiv', 'Fritzbox', () => new Fritzbox(this, this.config));
+        await this.modulStarten('sonosAktiv', 'Sonos', () => new Sonos(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -258,6 +262,13 @@ class SmarthomeDashboard extends utils.Adapter {
                 if (!f) throw new Error('Kein Fritz_Direkt-Script gefunden.');
                 const native = fritzAusScript(f.common.source);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + f.common.name + (native.fritzPass ? ' (mit Fritzbox-Zugang)' : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'sonosAusScript') {
+            try {
+                const o = await this.scriptSuchen(/ZoneGroupTopology/);
+                if (!o) throw new Error('Kein Sonos_Direkt-Script gefunden.');
+                const native = sonosAusScript(o.common.source);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + o.common.name + ` (${(native.sonosPlayer || []).length} Lautsprecher). Jetzt „Speichern und schließen“.` }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {
