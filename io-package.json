@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.10.1",
+    "version": "0.10.2",
     "news": {
+      "0.10.2": {
+        "en": "Own login for additional Fritzboxes",
+        "de": "Weitere Fritzboxen: eigene Anmeldung (Benutzer/Passwort, verschlüsselt)"
+      },
       "0.10.1": {
         "en": "Solar forecast: no extra call on restart",
         "de": "Solar-Prognose: beim Neustart kein zusätzlicher Abruf, wenn die Prognose noch aktuell ist (Forecast.Solar-Limit)"
@@ -323,17 +327,21 @@
     "statVwReichweite": "",
     "statHausPreis": 0.2582,
     "statKmProKwh": 6,
-    "statKmProProzent": 4.5
+    "statKmProProzent": 4.5,
+    "fritzZusatzUser": "",
+    "fritzZusatzPass": ""
   },
   "encryptedNative": [
     "fritzPass",
     "tedeeToken",
-    "tedeeKey"
+    "tedeeKey",
+    "fritzZusatzPass"
   ],
   "protectedNative": [
     "fritzPass",
     "tedeeToken",
-    "tedeeKey"
+    "tedeeKey",
+    "fritzZusatzPass"
   ],
   "objects": [],
   "instanceObjects": [
