@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.13.0",
+    "version": "0.13.1",
     "news": {
+      "0.13.1": {
+        "en": "Tedee event 46 (charging started)",
+        "de": "Tedee-Ereignis 46 „Laden gestartet“ bekannt"
+      },
       "0.13.0": {
         "en": "Step 7 household appliances, step 8 meters (Tibber, water, rounding)",
         "de": "Schritt 7 Haushaltsgeräte (Waschmaschine, Trockner, Spülmaschine, Waschküche-HTML) und Schritt 8 Zähler (Tibber, Wasser, Rundung)"
