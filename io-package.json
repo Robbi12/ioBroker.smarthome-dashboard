@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.1.1",
+    "version": "0.1.3",
     "news": {
+      "0.1.3": {
+        "en": "Images referenced from ioBroker files are copied into the adapter",
+        "de": "Bilder aus ioBroker-Dateien (Tavascan, go-e) werden beim Import in den Adapter übernommen – unabhängig vom Admin"
+      },
+      "0.1.2": {
+        "en": "Local fonts, icons, map, background and images are loaded from 0_userdata.0",
+        "de": "Symbole, Schrift, Karte, Hintergrund und Bilder (Tavascan, go-e) kommen wieder aus 0_userdata.0 – auch ohne Internet"
+      },
       "0.1.1": {
         "en": "Dashboard version 217",
         "de": "Dashboard-Stand 217: Rollo-Fahrt live, Haustür-Verlauf, Anwesenheits-Details"

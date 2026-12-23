@@ -47,10 +47,12 @@ class SmarthomeDashboard extends utils.Adapter {
         if (!cfg || !cfg.widgets || !cfg.tabs) throw new Error('Konfiguration unvollständig (tabs/widgets fehlen).');
         delete cfg.__adapter;
         const bilder = await this.bilderAuslagern(cfg);
+        this.pfadeAnpassen(cfg, meta, pfad);
+        const kopiert = await this.dateiBilderUebernehmen(cfg);
         const ver = (/const VERSION = '([^']+)'/.exec(html) || [])[1] || '?';
         const txt = JSON.stringify(cfg);
         await this.setStateAsync('dashboard.config', txt, true);
-        const stand = `Version ${ver} aus ${datei}, übernommen ${new Date().toLocaleString('de-DE')} – ${cfg.tabs.length} Seiten, ${Object.keys(cfg.widgets).length} Kacheln` + (bilder ? `, ${bilder} Bilder als Dateien` : '');
+        const stand = `Version ${ver} aus ${datei}, übernommen ${new Date().toLocaleString('de-DE')} – ${cfg.tabs.length} Seiten, ${Object.keys(cfg.widgets).length} Kacheln` + (bilder ? `, ${bilder} Bilder als Dateien` : '') + (kopiert ? `, ${kopiert} Bilder aus ioBroker-Dateien übernommen` : '');
         await this.setStateAsync('dashboard.stand', stand, true);
         this.log.info('Dashboard-Konfiguration übernommen: ' + stand);
         return stand;
@@ -76,6 +78,46 @@ class SmarthomeDashboard extends utils.Adapter {
         };
         await lauf(cfg);
         return fertig.size;
+    }
+
+    /** Bilder, die per Adresse auf ioBroker-Dateien zeigen (z. B. http://…:8081/files/0_userdata.0/Bilder/Bild/auto.webp
+     *  oder ../0_userdata.0/…), in smarthome-dashboard.0/bilder kopieren → hängt nicht mehr am Admin-Port. */
+    async dateiBilderUebernehmen(cfg) {
+        const crypto = require('crypto'), fertig = new Map();
+        const re = /^(?:https?:\/\/[^/]+\/files\/|\.\.\/|\/)([A-Za-z0-9_-]+\.\d+|0_userdata\.0)\/([^?#"'<>\s]+\.(png|jpe?g|webp|gif|svg))(?:\?.*)?$/i;
+        const ersetze = async s => {
+            const m = re.exec(s); if (!m || m[1] === this.namespace) return s;
+            if (fertig.has(s)) return fertig.get(s);
+            try {
+                const res = await this.readFileAsync(m[1], decodeURIComponent(m[2]));
+                const buf = Buffer.isBuffer(res.file) ? res.file : Buffer.from(res.file || '');
+                if (!buf.length) return s;
+                const ext = m[3].toLowerCase().replace('jpeg', 'jpg');
+                const name = 'bilder/' + crypto.createHash('sha1').update(buf).digest('hex').slice(0, 16) + '.' + ext;
+                await this.writeFileAsync(this.namespace, name, buf);
+                const url = `../${this.namespace}/${name}`;
+                fertig.set(s, url); return url;
+            } catch (e) { this.log.info(`Bild ${m[1]}/${m[2]} nicht übernommen (${e.message}) – bleibt als Adresse`); return s; }
+        };
+        const lauf = async v => {
+            if (Array.isArray(v)) { for (let i = 0; i < v.length; i++) v[i] = typeof v[i] === 'string' ? await ersetze(v[i]) : (await lauf(v[i]), v[i]); }
+            else if (v && typeof v === 'object') { for (const k of Object.keys(v)) v[k] = typeof v[k] === 'string' ? await ersetze(v[k]) : (await lauf(v[k]), v[k]); }
+        };
+        await lauf(cfg);
+        return fertig.size;
+    }
+
+    /** Relative Bildpfade der alten Datei (z. B. "Bilder/Bild/auto.webp") zeigen jetzt auf 0_userdata.0 –
+     *  das Dashboard liegt ja nicht mehr neben ihnen. */
+    pfadeAnpassen(cfg, meta, pfad) {
+        const ordner = pfad.includes('/') ? pfad.slice(0, pfad.lastIndexOf('/') + 1) : '';
+        const basis = `../${meta}/${ordner}`;
+        const re = /^(?!https?:|data:|\/|\.\.\/|#)[^\s"'<>()]+\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i;
+        const lauf = v => {
+            if (Array.isArray(v)) v.forEach((x, i) => { if (typeof x === 'string') { if (re.test(x)) v[i] = basis + x; } else lauf(x); });
+            else if (v && typeof v === 'object') Object.keys(v).forEach(k => { const x = v[k]; if (typeof x === 'string') { if (re.test(x)) v[k] = basis + x; } else lauf(x); });
+        };
+        lauf(cfg);
     }
 
     async onStateChange(id, state) {

@@ -10,7 +10,7 @@ class FakeAdapter extends EventEmitter {
     setState(id, val, ack) { states[id] = { val, ack }; }
     async getStateAsync(id) { return states[id] || null; }
     subscribeStates() {}
-    async readFileAsync(meta, p) { if (meta !== '0_userdata.0' || p !== 'smarthome.html') throw new Error('Not exists'); return { file: fs.readFileSync(HTML) }; }
+    async readFileAsync(meta, p) { if (meta === '0_userdata.0' && p === 'smarthome.html') return { file: fs.readFileSync(HTML) }; if (meta === '0_userdata.0' && /^Bilder\//.test(p)) return { file: Buffer.from('bild:' + p) }; throw new Error('Not exists'); }
     async writeFileAsync(meta, p, buf) { logs.push('FILE ' + meta + '/' + p + ' ' + buf.length); }
     sendTo(from, cmd, msg) { logs.push('SENDTO ' + JSON.stringify(msg).slice(0, 120)); }
 }
