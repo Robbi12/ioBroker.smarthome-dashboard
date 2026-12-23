@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.10.0",
+    "version": "0.10.1",
     "news": {
+      "0.10.1": {
+        "en": "Solar forecast: no extra call on restart",
+        "de": "Solar-Prognose: beim Neustart kein zusätzlicher Abruf, wenn die Prognose noch aktuell ist (Forecast.Solar-Limit)"
+      },
       "0.10.0": {
         "en": "Car charging statistics",
         "de": "Schritt 6d: Tavascan-Statistik (Ladesession, Monat, gesamt, Reichweite, Ersparnis) im Adapter (mit Probebetrieb)"
