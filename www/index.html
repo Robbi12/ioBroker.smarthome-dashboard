@@ -160,6 +160,8 @@ input[type=range]:focus,input[type=range]:focus-visible{outline:none}
 .br-r span{font-size:11.5px;line-height:1.2;color:#bdbdbd;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
 .br-r em{font-style:normal;font-size:10px;color:#ef9a9a;text-align:center;line-height:1.1}
 .br-r em:empty{display:none}
+.br-r em.lade{color:#9ccc65;font-weight:500}.br-r b .mdi{color:#ffd54f;font-size:1.05em;margin-right:1px}
+.br-r.laedt .br-r1{animation:brLaden 2s ease-in-out infinite}@keyframes brLaden{50%{opacity:.45}}
 .br-r em.soft{color:#8a8a8a}
 .br-hint{margin-left:auto;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:none;color:#616161}
 .br-groups.br2{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
@@ -1512,7 +1514,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '223';
+const VERSION = '224';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4198,12 +4200,14 @@ function batteryGroups(c){
       const base = st.state.replace(/\.[^.]+$/, ''), zig = st.state.startsWith('zigbee2mqtt.');
       const ls = (d.states.last_seen && d.states.last_seen.state) || (zig ? base + '.last_seen' : null);
       const av = (d.states.available && d.states.available.state) || (zig ? base + '.available' : null);
-      segs[segs.length - 1].push({label: it.label || d.name || key, id: st.state, zig, ls, av, group: src.title});
+      // Ladezustand: eigener Eintrag „charging“ am Gerät oder ein Datenpunkt isCharging/charging daneben (z. B. Tedee-Schloss)
+      const chg = (d.states.charging && d.states.charging.state) || (zig ? null : [base + '.isCharging', base + '.charging']);
+      segs[segs.length - 1].push({label: it.label || d.name || key, id: st.state, zig, ls, av, chg, group: src.title});
     }
     return {title: src.title, icon: src.icon, subs: segs.filter(s => s.length).map((items, i) => ({title: (src.subs || [])[i] || '', items}))};
   });
 }
-function batteryIds(c){ const ids = []; batteryGroups(c).forEach(g => g.subs.forEach(s => s.items.forEach(it => { ids.push(it.id); if (it.ls) ids.push(it.ls); if (it.av) ids.push(it.av); }))); return ids; }
+function batteryIds(c){ const ids = []; batteryGroups(c).forEach(g => g.subs.forEach(s => s.items.forEach(it => { ids.push(it.id); if (it.ls) ids.push(it.ls); if (it.av) ids.push(it.av); if (it.chg) ids.push(...[].concat(it.chg)); }))); return ids; }
 W.BatteryRings = (w, body) => {
   const c = w.config || {};
   const warn = c.warn ?? 25, crit = c.crit ?? 10, staleDays = c.staleDays ?? 3;
@@ -4242,15 +4246,19 @@ W.BatteryRings = (w, body) => {
     const grid = box.querySelector('[data-rings]');
     [...ringItems].sort((a, b) => (pct(a.id) ?? -1) - (pct(b.id) ?? -1)).forEach(it => {
       const e = grid.querySelector(`[data-id="${CSS.escape(it.id)}"]`); if (!e) return; grid.appendChild(e);
-      const p = pct(it.id), age = seenDays(it) ?? ageOf(it.id), stale = age != null && age > staleDays, zero = p === 0;
+      const p = pct(it.id), age = seenDays(it) ?? ageOf(it.id), zero = p === 0;
+      const laedt = [].concat(it.chg || []).some(id => { const v = val(id); return v === true || v === 1 || v === 'true' || v === '1' || v === 'charging'; });
+      const stale = !laedt && age != null && age > staleDays;
+      e.classList.toggle('laedt', laedt);
       e.style.setProperty('--c', col(p));
       e.querySelector('.br-r1').setAttribute('stroke-dasharray', `${p == null ? 0 : Math.max(p, 1.5)} 100`);
       e.querySelector('b').textContent = p == null ? '–' : nf.format(Math.round(p)) + ' %';
-      e.querySelector('em').textContent = zero ? 'Wert evtl. fehlerhaft' : stale ? 'seit ' + Math.floor(age) + ' Tagen still' : '';
-      const isBad = (p != null && p <= crit) || stale;
-      e.classList.toggle('bad', isBad); e.classList.toggle('mid', !isBad && p != null && p <= warn);
+      e.querySelector('b').innerHTML = (laedt ? '<i class="mdi mdi-lightning-bolt"></i>' : '') + (p == null ? '–' : nf.format(Math.round(p)) + ' %');
+      const em = e.querySelector('em'); em.textContent = laedt ? 'lädt' : zero ? 'Wert evtl. fehlerhaft' : stale ? 'seit ' + Math.floor(age) + ' Tagen still' : ''; em.classList.toggle('lade', laedt);
+      const isBad = !laedt && ((p != null && p <= crit) || stale);
+      e.classList.toggle('bad', isBad); e.classList.toggle('mid', !isBad && !laedt && p != null && p <= warn);
       e.title = it.label + (values[it.id] && values[it.id].ts ? ' – zuletzt ' + new Date(values[it.id].ts).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '');
-      if (isBad) bad.push(it); else if (p != null && p <= warn) mid.push(it); else if (p != null) ok.push(it);
+      if (isBad) bad.push(it); else if (!laedt && p != null && p <= warn) mid.push(it); else if (p != null) ok.push(it);
     });
     // Zigbee: erreichbar / still / offline
     zigItems.forEach(it => {
@@ -4285,7 +4293,7 @@ W.BatteryRings = (w, body) => {
   if (!window.__brFit) { window.__brFit = true; window.addEventListener('resize', () => setTimeout(() => { const f = document.querySelector('[data-rings]'); if (f && f.__fit) f.__fit(); }, 250)); }
   box.querySelector('[data-rings]').__fit = fitRings;
   let tmr = null; const sched = () => { clearTimeout(tmr); tmr = setTimeout(upd, 120); };
-  all.forEach(it => { on(it.id, sched); if (it.ls) on(it.ls, sched); if (it.av) on(it.av, sched); });
+  all.forEach(it => { on(it.id, sched); if (it.ls) on(it.ls, sched); if (it.av) on(it.av, sched); [].concat(it.chg || []).forEach(id => on(id, sched)); });
   every(upd, 60000);   // "vor X Min." aktuell halten
   upd();
 };
