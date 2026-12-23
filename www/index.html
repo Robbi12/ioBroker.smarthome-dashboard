@@ -1451,7 +1451,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '221';
+const VERSION = '222';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6438,7 +6438,7 @@ function edBar(){
     <button class="ed-b pri" data-ed="fertig">${iconHtml('check')}<span>Fertig</span></button>`;
   b.querySelector('[data-ed=undo]').onclick = () => { if (anpUndo.length) anpSpeichern(JSON.parse(anpUndo.pop()), false); };
   b.querySelector('[data-ed=seite]').onclick = () => edSeite(current);
-  b.querySelector('[data-ed=fertig]').onclick = edEnde;
+  b.querySelector('[data-ed=fertig]').onclick = () => { edOffenUebernehmen(); edEnde(); };
 }
 // Antippen im Bearbeiten-Modus: statt schalten den passenden Editor öffnen
 document.addEventListener('pointerdown', e => { if (EDIT && e.target.closest && e.target.closest('#main')) e.stopPropagation(); }, true);
@@ -6538,15 +6538,22 @@ function edFeld(f, werte){
   }
   return box;
 }
-function edPanelZu(){ const p = document.getElementById('edPan'); if (p) p.remove(); document.querySelectorAll('.ed-sel').forEach(x => x.classList.remove('ed-sel')); }
+let edOffen = null;   // offenes Feld: { o, werte, vorher }
+// offenes Feld mit Änderungen übernehmen (bei „Fertig“ oder beim Antippen einer anderen Kachel)
+function edOffenUebernehmen(){
+  const x = edOffen; if (!x || JSON.stringify(x.werte) === x.vorher) return false;
+  const A = clone(ANP); x.o.speichern(A, x.werte); edPanelZu(); anpSpeichern(A); return true;
+}
+function edPanelZu(){ edOffen = null; const p = document.getElementById('edPan'); if (p) p.remove(); document.querySelectorAll('.ed-sel').forEach(x => x.classList.remove('ed-sel')); }
 function edPanel(o){
-  edPanelZu();
+  edOffenUebernehmen(); edPanelZu();
   if (o.markiere) o.markiere.classList.add('ed-sel');
   const p = el('div', 'ed-pan ' + (isSmall() ? 'sheet' : 'side')); p.id = 'edPan';
   p.innerHTML = `<div class="ed-ph"><div class="ic">${iconHtml(o.icon || 'pencil')}</div><div><b>${esc(o.titel)}</b><small>${esc(o.unter || '')}</small></div><button class="ed-x">${iconHtml('close')}</button></div>
     <div class="ed-pb"></div><div class="ed-pf">${o.original ? `<button class="ed-b" data-o>${iconHtml('restore')}Original</button>` : ''}<button class="ed-b pri" data-ok>${iconHtml('check')}Übernehmen</button></div>`;
   const pb = p.querySelector('.ed-pb'), werte = {};
   for (const f of o.felder.filter(Boolean)) pb.appendChild(edFeld(f, werte));
+  edOffen = { o, werte, vorher: JSON.stringify(werte) };
   p.querySelector('.ed-x').onclick = edPanelZu;
   p.querySelector('[data-ok]').onclick = () => { const A = clone(ANP); o.speichern(A, werte); edPanelZu(); anpSpeichern(A); };
   const ob = p.querySelector('[data-o]'); if (ob) ob.onclick = () => { const A = clone(ANP); o.original(A); edPanelZu(); anpSpeichern(A); };
