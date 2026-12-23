@@ -6,9 +6,12 @@
  *  - liefert das Dashboard aus (Ordner www/ → http://<ip>:<web-port>/smarthome-dashboard/index.html)
  *  - hält die Dashboard-Konfiguration in ioBroker (smarthome-dashboard.0.dashboard.config)
  *  - übernimmt sie beim ersten Start aus der bisherigen smarthome.html (Dateien → 0_userdata.0)
- * Weitere Funktionen (Anwesenheit, Tedee, TV, Warmwasser …) kommen Schritt für Schritt in lib/.
+ * Schritt 2:
+ *  - Anwesenheit (lib/anwesenheit.js) – UniFi, Fritzbox, radar2, tado, Haustür; mit Probebetrieb
+ * Weitere Funktionen (Tedee, TV, Warmwasser …) kommen Schritt für Schritt in lib/.
  */
 const utils = require('@iobroker/adapter-core');
+const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -31,6 +34,21 @@ class SmarthomeDashboard extends utils.Adapter {
         }
         const port = this.config.webPort || 8082;
         this.log.info(`Dashboard: http://<ioBroker-IP>:${port}/smarthome-dashboard/index.html`);
+        await this.anwesenheitStarten();
+    }
+
+    async anwesenheitStarten() {
+        if (!this.config.anwAktiv) { this.log.info('Anwesenheit: im Admin nicht eingeschaltet – das bisherige Script bleibt zuständig'); return; }
+        try {
+            this.anw = new Anwesenheit(this, this.config);
+            const ok = await this.anw.start();
+            if (!ok) { this.anw.stop(); this.anw = null; return; }
+            if (this.config.anwProbe === false) {
+                // Echtbetrieb: läuft das alte Script noch, schreiben beide in dieselben Datenpunkte
+                const alt = await ausScriptLesen(this).catch(() => null);
+                if (alt && alt.enabled) this.log.warn(`Anwesenheit: das Script „${alt.name}“ läuft noch – bitte im Javascript-Adapter stoppen, sonst schreiben beide in ${this.config.anwZiel || '0_userdata.0.Anwesenheit'}`);
+            }
+        } catch (e) { this.log.error('Anwesenheit: Start fehlgeschlagen – ' + e.message); }
     }
 
     /** Konfiguration aus einer bisherigen smarthome.html übernehmen. datei = "0_userdata.0/smarthome.html" */
@@ -121,6 +139,7 @@ class SmarthomeDashboard extends utils.Adapter {
     }
 
     async onStateChange(id, state) {
+        if (this.anw) this.anw.stateChange(id, state);
         if (!state || state.ack) return;
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
@@ -135,11 +154,17 @@ class SmarthomeDashboard extends utils.Adapter {
             const datei = (obj.message && obj.message.file) || this.config.importFile;
             try { const stand = await this.importieren(datei); if (obj.callback) this.sendTo(obj.from, obj.command, { result: 'Übernommen: ' + stand }, obj.callback); }
             catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'anwAusScript') {
+            try {
+                const r = await ausScriptLesen(this);
+                this.log.info(`Anwesenheit: Einstellungen aus Script „${r.name}“ gelesen – ${r.native.personen.map(p => p.name).join(', ')}`);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native: r.native, result: `Aus „${r.name}“ übernommen: ${r.native.personen.length} Personen` + (r.mitPasswort ? ' und Fritzbox-Zugang' : ' (Fritzbox-Passwort bitte selbst eintragen)') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         }
     }
 
     onUnload(callback) {
-        try { this.setState('info.connection', false, true); } finally { callback(); }
+        try { if (this.anw) this.anw.stop(); this.setState('info.connection', false, true); } finally { callback(); }
     }
 }
 

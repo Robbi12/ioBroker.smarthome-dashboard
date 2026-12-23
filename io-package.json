@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.1.5",
+    "version": "0.2.0",
     "news": {
+      "0.2.0": {
+        "en": "Presence detection inside the adapter (test mode)",
+        "de": "Schritt 2: Anwesenheit im Adapter – Admin-Reiter, verschlüsseltes Fritzbox-Passwort, Probebetrieb mit Vergleich, Übernahme aus dem Script"
+      },
       "0.1.5": {
         "en": "Details tags on PV and battery",
         "de": "Dashboard 220: „Details“-Marken an PV-Anlage und Akku"
@@ -81,10 +85,36 @@
   },
   "native": {
     "importFile": "0_userdata.0/smarthome.html",
-    "webPort": 8082
+    "webPort": 8082,
+    "anwAktiv": false,
+    "anwProbe": true,
+    "anwZiel": "0_userdata.0.Anwesenheit",
+    "fritzIp": "192.168.178.1",
+    "fritzUser": "",
+    "fritzPass": "",
+    "personen": [],
+    "nutzeUnifi": true,
+    "unifiInstanz": "unifi-network.0",
+    "nutzeRadar": true,
+    "nutzeTado": true,
+    "tuerDp": "0_userdata.0.Doorbird.Geöffnet_von",
+    "intervallSek": 60,
+    "karenzMin": 5,
+    "radarWegMin": 5,
+    "nachtMin": 30,
+    "ohneTadoMin": 30,
+    "tuerHalteMin": 20,
+    "tadoAnkunftMin": 30,
+    "tadoMaxAlterMin": 20,
+    "nachtVon": 23,
+    "nachtBis": 7
   },
-  "encryptedNative": [],
-  "protectedNative": [],
+  "encryptedNative": [
+    "fritzPass"
+  ],
+  "protectedNative": [
+    "fritzPass"
+  ],
   "objects": [],
   "instanceObjects": [
     {
@@ -174,6 +204,14 @@
         "read": true,
         "write": false,
         "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "anwesenheit",
+      "type": "channel",
+      "common": {
+        "name": "Anwesenheit (Probebetrieb)"
       },
       "native": {}
     }
