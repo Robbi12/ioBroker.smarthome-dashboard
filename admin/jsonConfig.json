@@ -90,6 +90,332 @@
           "lg": 12
         }
       }
+    },
+    "_anwesenheit": {
+      "type": "panel",
+      "label": "Anwesenheit",
+      "items": {
+        "_h1": {
+          "type": "header",
+          "text": "Anwesenheit",
+          "size": 2
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Anwesenheit_Fritz“. Erst im Probebetrieb laufen lassen: der Adapter schreibt dann nach smarthome-dashboard.0.anwesenheit.* und vergleicht mit dem Script – Abweichungen stehen im Log und in smarthome-dashboard.0.anwesenheit.Vergleich. Passt alles, Probebetrieb ausschalten und das Script stoppen."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "anwAusScript",
+          "label": "Einstellungen aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 8,
+          "md": 6,
+          "lg": 4
+        },
+        "anwAktiv": {
+          "type": "checkbox",
+          "label": "Anwesenheit im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "anwProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)",
+          "help": "aus = Adapter schreibt in die Datenpunkte unten, Script dann stoppen",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "anwZiel": {
+          "type": "text",
+          "label": "Datenpunkte für Dashboard und Scripts",
+          "help": "wie bisher – nichts anderes muss angepasst werden",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Fritzbox",
+          "size": 3,
+          "newLine": true
+        },
+        "fritzIp": {
+          "type": "text",
+          "label": "Adresse",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "fritzUser": {
+          "type": "text",
+          "label": "Benutzer",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "fritzPass": {
+          "type": "password",
+          "label": "Passwort",
+          "help": "wird verschlüsselt gespeichert",
+          "visible": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Personen",
+          "size": 3,
+          "newLine": true
+        },
+        "personen": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "",
+          "showSecondAddAt": 5,
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "12%",
+              "filter": false,
+              "sort": false,
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "ip",
+              "title": "IP Handy",
+              "width": "13%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "mac",
+              "title": "MAC (fest)",
+              "width": "14%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "geraet",
+              "title": "Gerätename (optional)",
+              "width": "13%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "radar",
+              "title": "radar2-Datenpunkt",
+              "width": "22%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "tado",
+              "title": "tado-Handy (…Mobile_Devices.<id>)",
+              "width": "26%",
+              "default": ""
+            }
+          ]
+        },
+        "_h4": {
+          "type": "header",
+          "text": "Quellen",
+          "size": 3,
+          "newLine": true
+        },
+        "nutzeUnifi": {
+          "type": "checkbox",
+          "label": "UniFi (Echtzeit)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "unifiInstanz": {
+          "type": "instance",
+          "adapter": "unifi-network",
+          "label": "UniFi-Instanz",
+          "long": true,
+          "hidden": "!data.nutzeUnifi",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "nutzeRadar": {
+          "type": "checkbox",
+          "label": "radar2",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "nutzeTado": {
+          "type": "checkbox",
+          "label": "tado-Geofencing",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tuerDp": {
+          "type": "objectId",
+          "label": "Haustür-Text (wer hat geöffnet)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "_h5": {
+          "type": "header",
+          "text": "Zeiten",
+          "size": 3,
+          "newLine": true
+        },
+        "karenzMin": {
+          "type": "number",
+          "label": "Karenzzeit bis abwesend",
+          "min": 1,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "newLine": true
+        },
+        "radarWegMin": {
+          "type": "number",
+          "label": "Radar gilt als weg nach",
+          "min": 1,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "ohneTadoMin": {
+          "type": "number",
+          "label": "ohne tado-Bestätigung abwesend nach",
+          "min": 5,
+          "max": 240,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "intervallSek": {
+          "type": "number",
+          "label": "Abfrage alle",
+          "min": 15,
+          "max": 600,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "s"
+        },
+        "nachtVon": {
+          "type": "number",
+          "label": "Nacht von",
+          "min": 0,
+          "max": 23,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Uhr",
+          "newLine": true
+        },
+        "nachtBis": {
+          "type": "number",
+          "label": "Nacht bis",
+          "min": 0,
+          "max": 23,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Uhr"
+        },
+        "nachtMin": {
+          "type": "number",
+          "label": "nachts abwesend erst nach",
+          "min": 5,
+          "max": 240,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "tuerHalteMin": {
+          "type": "number",
+          "label": "Haustür hält anwesend",
+          "min": 1,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "newLine": true
+        },
+        "tadoAnkunftMin": {
+          "type": "number",
+          "label": "tado „zu Hause“ zählt als Ankunft",
+          "min": 5,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "tadoMaxAlterMin": {
+          "type": "number",
+          "label": "tado-Werte höchstens alt",
+          "min": 5,
+          "max": 240,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        }
+      }
     }
   }
 }
