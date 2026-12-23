@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "news": {
+      "0.8.0": {
+        "en": "Fritzbox: WLAN switches, call lists, guest WLAN password",
+        "de": "Schritt 6b: Fritzbox (WLAN/Gast-WLAN/AB, Anruflisten, externe IP, Gast-Passwort) im Adapter (mit Probebetrieb)"
+      },
       "0.7.0": {
         "en": "Data providers: solar forecast, daily energy, curtailment, pollen, stove history",
         "de": "Schritt 6a: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug und Kaminofen-Verlauf im Adapter (mit Probebetrieb)"
@@ -276,7 +280,16 @@
     "kaminQuelle": "parser.0.Brennraumtemperatur",
     "kaminTaktMin": 2,
     "kaminStunden": 24,
-    "kaminAnheizGrad": 80
+    "kaminAnheizGrad": 80,
+    "fritzAktiv": false,
+    "fritzProbe": true,
+    "fritzPrefix": "0_userdata.0.Fritz",
+    "gastPrefix": "0_userdata.0.GastWLAN",
+    "fritzZusatz": [],
+    "fritzAnrufe": 30,
+    "fritzMinuten": 2,
+    "gastPwLaenge": 16,
+    "gastBereitSek": 30
   },
   "encryptedNative": [
     "fritzPass",

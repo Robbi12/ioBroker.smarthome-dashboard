@@ -18,6 +18,8 @@
  *  - Tavascan-Ladesteuerung über evcc (lib/tavascan.js)
  * Schritt 6a:
  *  - Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen-Verlauf (lib/daten.js)
+ * Schritt 6b:
+ *  - Fritzbox: WLAN/Gast-WLAN/AB schalten, externe IP, Anruflisten, Gast-WLAN-Passwort (lib/fritz.js)
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
@@ -28,6 +30,7 @@ const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
 const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
+const { Fritzbox, fritzAusScript } = require('./lib/fritz');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -64,6 +67,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('abregAktiv', 'Abregelung', () => new Abregelung(this, this.config, solar));
         await this.modulStarten('pollenAktiv', 'Pollenflug', () => new Pollen(this, this.config));
         await this.modulStarten('kaminAktiv', 'Kaminofen-Verlauf', () => new Kaminofen(this, this.config));
+        await this.modulStarten('fritzAktiv', 'Fritzbox', () => new Fritzbox(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -247,6 +251,13 @@ class SmarthomeDashboard extends utils.Adapter {
                 }
                 if (!namen.length) throw new Error('Keines der fünf Scripts gefunden.');
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native: datenAusScripten(q), result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'fritzAusScript') {
+            try {
+                const f = await this.scriptSuchen(/GetCallList/);
+                if (!f) throw new Error('Kein Fritz_Direkt-Script gefunden.');
+                const native = fritzAusScript(f.common.source);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + f.common.name + (native.fritzPass ? ' (mit Fritzbox-Zugang)' : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {
