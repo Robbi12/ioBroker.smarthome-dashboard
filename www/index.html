@@ -1335,6 +1335,7 @@ main .grid{animation:fadeIn .28s ease-out}
 .ef-node.on .glow{opacity:.35;animation:efPulse 3s ease-in-out infinite}
 @keyframes efPulse{50%{opacity:.08}}
 .ef-node.idle{opacity:.42}
+.ef-tag{cursor:pointer}.ef-tag rect{fill:#1f1b18;stroke:rgba(217,184,165,.55);stroke-width:1}.ef-tag text{fill:#e6cbbb;font-size:11px;font-weight:500;text-anchor:middle;letter-spacing:.3px}.ef-tag:hover rect{fill:#2c2420}
 .ef-node.idle .tint{opacity:.04}
 .ef-in{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;color:var(--c)}
 .ef-in .mdi{font-size:36px;line-height:1;color:var(--c);transition:color .5s}
@@ -1403,7 +1404,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '219';
+const VERSION = '220';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2050,7 +2051,7 @@ W.EnergyFlow = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
   const box = el('div', 'eflow');
   if (c.open === 'cockpit') { box.style.cursor = 'pointer'; box.addEventListener('click', e => {
-    if (CFG.speicher && e.target.closest && e.target.closest('.ef-pv, .ef-bat')) return openSpeicher();
+    if (CFG.speicher && e.target.closest && e.target.closest('.ef-pv, .ef-bat, .ef-tag')) return openSpeicher();
     openCockpit(); }); }
   // alles in einer SVG-Grafik, damit Linien und Kreise bei jeder Bildschirmgröße exakt zusammenpassen
   // zwei Anordnungen: quer (Tablet/PC) und hoch (Handy)
@@ -2078,6 +2079,9 @@ W.EnergyFlow = (w, body) => {
       <foreignObject x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"><div xmlns="http://www.w3.org/1999/xhtml" class="ef-in">
         <span class="mdi mdi-${ic}"></span><b data-v="${k}">–</b><small data-s="${k}">${lab}</small></div></foreignObject></g>`;
   };
+  // „Details“-Marke unter PV und Akku → zeigt, dass dort die Speicher-Ansicht aufgeht
+  const tag = (k, [x,y,r]) => !(c.open === 'cockpit' && CFG.speicher && (k === 'pv' || k === 'bat')) ? '' :
+    `<g class="ef-tag" data-tag="${k}"><rect x="${x-34}" y="${y+r-5}" width="68" height="20" rx="10"/><text x="${x}" y="${y+r+9}">Details ›</text></g>`;
   box.innerHTML = `
   <div class="ef-stage"></div>
   <div class="ef-legend"><span><i style="background:${SRC.pv}"></i>Sonne</span><span><i style="background:${SRC.bat}"></i>Batterie</span><span><i style="background:${SRC.grid}"></i>Netz</span><span style="color:#757575">– Herkunft Hausstrom</span></div>
@@ -2094,7 +2098,7 @@ W.EnergyFlow = (w, body) => {
     stage.innerHTML = `<svg viewBox="${L.vb}" preserveAspectRatio="xMidYMid meet" class="ef-svg">
       <defs><radialGradient id="efBg" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#070707"/></radialGradient></defs>
       ${Object.entries(P).map(([k,[x1,y1,x2,y2]]) => `<path class="ef-line" d="M${x1} ${y1} L${x2} ${y2}"/><path class="ef-track" data-t="${k}" d="M${x1} ${y1} L${x2} ${y2}"/><path class="ef-flow" data-k="${k}" d="M${x1} ${y1} L${x2} ${y2}"/>`).join('')}
-      ${Object.entries(L.N).map(([k,v]) => node(k, v)).join('')}
+      ${Object.entries(L.N).map(([k,v]) => node(k, v)).join('')}${Object.entries(L.N).map(([k,v]) => tag(k, v)).join('')}
     </svg>`; };
   body.appendChild(box);
   const kw = v => (Math.abs(v) >= 10000 ? nf.format(Math.round(v / 100) / 10) : nf.format(Math.round(v / 10) / 100)) + ' kW';
