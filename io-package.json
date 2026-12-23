@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "news": {
+      "0.1.5": {
+        "en": "Details tags on PV and battery",
+        "de": "Dashboard 220: „Details“-Marken an PV-Anlage und Akku"
+      },
       "0.1.4": {
         "en": "Home battery & PV roof view",
         "de": "Dashboard 219: Hausspeicher & PV-Dach (Akku-Gesundheit, Notstrom, Ladegründe, Dachflächen), Stromausfall-Warnung"
