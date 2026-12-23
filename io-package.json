@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.13.3",
+    "version": "0.14.0",
     "news": {
+      "0.14.0": {
+        "en": "Backup of dashboard customizations: file download/upload, nightly 7 versions",
+        "de": "Sicherung der Dashboard-Anpassungen: als Datei herunterladen/einspielen, jede Nacht 7 Stände im Adapter"
+      },
       "0.13.3": {
         "en": "Admin: overview tab with all functions",
         "de": "Admin: Reiter „Übersicht“ mit allen Funktionen, Probebetrieb und zu stoppenden Scripts"

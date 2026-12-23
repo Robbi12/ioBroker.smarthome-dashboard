@@ -39,6 +39,7 @@ const { Sonos, sonosAusScript } = require('./lib/sonos');
 const { TavascanStatistik, statistikAusScript } = require('./lib/tavascan_statistik');
 const { Haushalt, haushaltAusScripten } = require('./lib/haushalt');
 const { Zaehler, zaehlerAusScripten } = require('./lib/zaehler');
+const { Sicherung } = require('./lib/sicherung');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -54,6 +55,10 @@ class SmarthomeDashboard extends utils.Adapter {
         this.subscribeStates('dashboard.importieren');
         // PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN) – zum Zurücksetzen den Wert leeren
         await this.setObjectNotExistsAsync('dashboard.pin', { type: 'state', common: { role: 'text', name: 'PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)', type: 'string', read: true, write: true, def: '' }, native: {} });
+
+        this.sicherung = new Sicherung(this);
+        await this.sicherung.start().catch(e => this.log.warn('Sicherung: ' + e.message));
+        this.subscribeStates('dashboard.sicherung.vorher');
 
         const cfg = await this.getStateAsync('dashboard.config');
         if (!cfg || !cfg.val || cfg.val === '{}') {
@@ -216,6 +221,7 @@ class SmarthomeDashboard extends utils.Adapter {
         if (this.anw) this.anw.stateChange(id, state);
         if (this.tuer) this.tuer.stateChange(id, state);
         if (this.module) this.module.forEach(m => m.stateChange(id, state));
+        if (this.sicherung && state) this.sicherung.stateChange(id);
         if (!state || state.ack) return;
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
@@ -302,7 +308,7 @@ class SmarthomeDashboard extends utils.Adapter {
     }
 
     onUnload(callback) {
-        try { if (this.anw) this.anw.stop(); (this.module || []).forEach(m => m.stop()); this.setState('info.connection', false, true); } catch (e) { /* egal */ }
+        try { if (this.sicherung) this.sicherung.stop(); if (this.anw) this.anw.stop(); (this.module || []).forEach(m => m.stop()); this.setState('info.connection', false, true); } catch (e) { /* egal */ }
         // Haustür meldet den Webhook bei der Bridge ab – höchstens 3 s warten
         const fertig = () => { if (!this._weg) { this._weg = true; callback(); } };
         setTimeout(fertig, 3000);

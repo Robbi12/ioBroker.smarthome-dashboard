@@ -15,6 +15,7 @@ Tavascan, Wohnmobil, Haustür (Tedee + Doorbird), Anwesenheit und mehr.
 | 6 | Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen (ab 0.7.0) · Fritzbox (ab 0.8.0) · Sonos (ab 0.9.0) · Tavascan-Statistik (ab 0.10.0) | ab 0.7.0 |
 | 7 | Haushaltsgeräte: Waschmaschine, Trockner (Knitterschutz), Waschküche-Anzeige für Jarvis, Spülmaschine (Home Connect), Diagnose – mit Probebetrieb | ab 0.13.0 |
 | 8 | Zähler: Tibber Pulse lokal (Jahreswerte ab 01.03.), Wasserzähler (Tag/Woche/Monat/Jahr), Rundung – mit Probebetrieb | ab 0.13.0 |
+| – | Sicherung der Dashboard-Anpassungen: Datei herunterladen/einspielen, jede Nacht 7 Stände (dashboard.sicherung.*) | ab 0.14.0 |
 
 Bis eine Funktion im Adapter ist, laufen die bisherigen JavaScript-Scripts unverändert weiter.
 

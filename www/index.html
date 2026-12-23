@@ -1206,6 +1206,10 @@ body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
 .ed-links button span{flex:1}.ed-links .mdi{color:#ffb300}
 .ed-pf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}.ed-pf .ed-b{flex:1;justify-content:center}
 .ed-set{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ed-set small{color:#aaa}
+.sich{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.sich>b{display:flex;align-items:center;gap:6px;font-weight:500}.sich>b .mdi{color:#ffb300;font-size:18px}
+.sich-k{display:flex;gap:8px;flex-wrap:wrap}.sich-l{display:flex;flex-direction:column;gap:6px;width:100%}
+.sich-z{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
+.sich-z span{display:flex;flex-direction:column}.sich-z span .mdi{display:none}.sich-z small{font-size:12px}
 @media (max-width:800px){ #edBar small,#edBar .ed-b span{display:none} #edBar{top:auto;bottom:0;border-top:1px solid rgba(255,179,0,.45);border-bottom:0} body.editing #main{padding-top:8px !important;padding-bottom:60px} }
 </style>
 <link rel="stylesheet" href="../0_userdata.0/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
@@ -1514,7 +1518,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '224';
+const VERSION = '225';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6441,8 +6445,9 @@ function openSettings(required){
       + '<small>Namen, Symbole, Datenpunkte ändern und Kacheln ausblenden – gilt auf allen Geräten.' + (n ? ' Eigene Anpassungen: ' + n : '') + '</small>'
       + (n ? '<button class="btn" id="edReset">' + iconHtml('restore') + 'Alle Anpassungen zurücksetzen</button>' : '') + '</div>');
     body.querySelector('#edGo').onclick = () => { closePop(); edStart(); };
+    sichBereich(body.querySelector('.ed-set'));
     const rb = body.querySelector('#edReset');
-    if (rb) rb.onclick = () => { if (rb.dataset.sicher) { closePop(); pinPruefen(() => anpSpeichern({})); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
+    if (rb) rb.onclick = () => { if (rb.dataset.sicher) { closePop(); pinPruefen(() => { vorherMerken(); anpSpeichern({}); }); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
   }
   body.insertAdjacentHTML('beforeend', '<div class="unsupported" style="padding:0 16px 12px">Dashboard-Version ' + VERSION + '</div>');
   document.getElementById('popFoot').style.display = 'none';
@@ -7251,6 +7256,62 @@ W.SdVerlauf = (w, body) => {
   hole(); timers.push(setInterval(hole, 5 * 60e3));
 };
 
+// ---- Sicherung der Anpassungen (Datei und Stände im Adapter) ----
+const SICH = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.';
+function sichUmfang(A){ A = A || {}; const n = o => Object.keys(o || {}).length, t = o => Object.values(o || {}).reduce((s, x) => s + (Array.isArray(x) ? x.length : n(x)), 0);
+  return { seiten: (A.seitenNeu || []).length, kacheln: n(A.kachelnNeu), aenderungen: ['tabs', 'widgets', 'devices', 'kachelnNeu'].reduce((s, g) => s + n(A[g]), 0) + ['lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung'].reduce((s, g) => s + t(A[g]), 0) + (A.reihenfolge ? 1 : 0) + (A.seitenNeu || []).length }; }
+const sichText = u => `${u.aenderungen} Änderung${u.aenderungen === 1 ? '' : 'en'}` + (u.seiten ? ` · ${u.seiten} eigene Seite${u.seiten === 1 ? '' : 'n'}` : '') + (u.kacheln ? ` · ${u.kacheln} Kachel${u.kacheln === 1 ? '' : 'n'}` : '');
+const sichDatum = t => { const d = new Date(t), h = new Date(), g = new Date(Date.now() - 864e5), z = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === h.toDateString() ? 'heute ' + z : d.toDateString() === g.toDateString() ? 'gestern ' + z : d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ' + z; };
+function vorherMerken(){
+  const txt = JSON.stringify({ datum: Date.now(), anpassungen: ANP });
+  if (DEMO || !socket) LS.set('sdVorher', txt); else socket.emit('setState', SICH + 'sicherung.vorher', { val: txt, ack: false }, () => {});
+}
+function sichEinspielen(anp, wo){
+  pinPruefen(() => { vorherMerken(); anpSpeichern(clone(anp)); closePop(); alert('Sicherung ' + wo + ' eingespielt. Der vorige Stand liegt unter „vor dem letzten Einspielen“.'); });
+}
+function sichHerunterladen(){
+  const d = new Date(), name = `Dashboard-Sicherung ${d.toLocaleDateString('sv-SE')}.json`;
+  const daten = { typ: 'smarthome-dashboard-sicherung', version: VERSION, datum: Date.now(), anpassungen: ANP, geraet: { idleMin: LS.get('idleMin'), lrGap: LS.get('lrGap') } };
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(daten, null, 1)], { type: 'application/json' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function sichDatei(f){
+  const r = new FileReader();
+  r.onload = () => {
+    let d; try { d = JSON.parse(r.result); } catch(e){ return alert('Die Datei ist keine gültige Sicherung.'); }
+    const anp = d && d.typ === 'smarthome-dashboard-sicherung' ? d.anpassungen : d && (d.tabs || d.widgets || d.seitenNeu || d.lamps) ? d : null;
+    if (!anp || typeof anp !== 'object') return alert('Die Datei ist keine Sicherung des Dashboards.');
+    if (!confirm(`Sicherung${d.datum ? ' vom ' + new Date(d.datum).toLocaleString('de-DE') : ''} einspielen?\n${sichText(sichUmfang(anp))}\n\nDeine jetzigen Anpassungen werden ersetzt (sie bleiben unter „vor dem letzten Einspielen“ erhalten).`)) return;
+    if (d.geraet){ if (d.geraet.idleMin != null) LS.set('idleMin', d.geraet.idleMin); if (d.geraet.lrGap != null) LS.set('lrGap', d.geraet.lrGap); }
+    sichEinspielen(anp, 'aus der Datei');
+  };
+  r.readAsText(f);
+}
+function sichBereich(box){
+  if (!box) return;
+  const s = el('div', 'sich', `<b>${iconHtml('backup-restore')}Sicherung</b>
+    <div class="sich-k"><button class="btn" data-sl>${iconHtml('download')}Sicherung herunterladen</button><button class="btn" data-se>${iconHtml('upload')}Sicherung einspielen</button><input type="file" accept=".json,application/json" hidden></div>
+    <small>Der Adapter sichert deine Anpassungen außerdem jede Nacht (die letzten 7 Stände):</small><div class="sich-l"><small>wird geladen …</small></div>`);
+  box.appendChild(s);
+  const inp = s.querySelector('input[type=file]');
+  s.querySelector('[data-sl]').onclick = sichHerunterladen;
+  s.querySelector('[data-se]').onclick = () => inp.click();
+  inp.onchange = () => { if (inp.files[0]) sichDatei(inp.files[0]); inp.value = ''; };
+  const liste = s.querySelector('.sich-l');
+  const zeig = l => {
+    if (!l.length){ liste.innerHTML = '<small>noch keine – die erste entsteht heute Nacht um 03:15</small>'; return; }
+    liste.innerHTML = l.map(x => `<div class="sich-z"><span>${x.nr === 'vorher' ? iconHtml('history') + 'vor dem letzten Einspielen' : iconHtml('calendar-clock') + esc(sichDatum(x.datum))}<small>${esc(sichText(x))}</small></span><button class="btn" data-nr="${esc(x.nr)}">zurückholen</button></div>`).join('');
+    liste.querySelectorAll('[data-nr]').forEach(b => b.onclick = () => {
+      if (!b.dataset.sicher){ b.dataset.sicher = 1; b.textContent = 'Sicher? Nochmal tippen'; return; }
+      const nr = b.dataset.nr, nimm = txt => { let j; try { j = JSON.parse(txt); } catch(e){ j = null; } if (!j || !j.anpassungen) return alert('Dieser Stand ist nicht lesbar.'); sichEinspielen(j.anpassungen, nr === 'vorher' ? '„vor dem letzten Einspielen“' : 'vom ' + sichDatum(j.datum)); };
+      if (DEMO || !socket) return nimm(LS.get('sdVorher'));
+      socket.emit('getState', SICH + 'sicherung.' + nr, (e, st) => nimm(st && st.val));
+    });
+  };
+  if (DEMO || !socket){ const v = LS.get('sdVorher'); let j = null; try { j = JSON.parse(v); } catch(e){} zeig(j ? [Object.assign({ nr: 'vorher', datum: j.datum }, sichUmfang(j.anpassungen))] : []); return; }
+  socket.emit('getState', SICH + 'sicherungen', (e, st) => { let l = []; try { l = JSON.parse(st && st.val || '[]') || []; } catch(_){} if (e || !st) liste.innerHTML = '<small>Stände im Adapter erst ab Version 0.14.0</small>'; else zeig(l); });
+}
 function reihenFeld(tid){
   return { t: 'links', links: [{ text: 'Reiter nach links', icon: 'arrow-left', go: () => seiteVerschieben(tid, -1) }, { text: 'Reiter nach rechts', icon: 'arrow-right', go: () => seiteVerschieben(tid, 1) }] };
 }
