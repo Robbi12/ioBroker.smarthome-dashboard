@@ -13,6 +13,8 @@ Tavascan, Wohnmobil, Haustür (Tedee + Doorbird), Anwesenheit und mehr.
 | 4 | TV-Programm, Warmwasser/Legionellen, Sommer/Winter, Tavascan | TV-Programm, Sommer/Winter ab 0.4.0 · Warmwasser, Zirkulation ab 0.5.0 · Tavascan ab 0.6.0 |
 | 5 | Bearbeiten-Modus im Dashboard: 5a Namen, Symbole, Datenpunkte, Ausblenden (ab 0.11.0) · 5b Lampen, Räume, Seiten und Kacheln anlegen, verschieben, PIN-Sperre (ab 0.12.0) | erledigt |
 | 6 | Datenlieferanten: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen (ab 0.7.0) · Fritzbox (ab 0.8.0) · Sonos (ab 0.9.0) · Tavascan-Statistik (ab 0.10.0) | ab 0.7.0 |
+| 7 | Haushaltsgeräte: Waschmaschine, Trockner (Knitterschutz), Waschküche-Anzeige für Jarvis, Spülmaschine (Home Connect), Diagnose – mit Probebetrieb | ab 0.13.0 |
+| 8 | Zähler: Tibber Pulse lokal (Jahreswerte ab 01.03.), Wasserzähler (Tag/Woche/Monat/Jahr), Rundung – mit Probebetrieb | ab 0.13.0 |
 
 Bis eine Funktion im Adapter ist, laufen die bisherigen JavaScript-Scripts unverändert weiter.
 

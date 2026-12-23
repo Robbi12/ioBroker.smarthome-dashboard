@@ -37,6 +37,8 @@ const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScr
 const { Fritzbox, fritzAusScript } = require('./lib/fritz');
 const { Sonos, sonosAusScript } = require('./lib/sonos');
 const { TavascanStatistik, statistikAusScript } = require('./lib/tavascan_statistik');
+const { Haushalt, haushaltAusScripten } = require('./lib/haushalt');
+const { Zaehler, zaehlerAusScripten } = require('./lib/zaehler');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -78,6 +80,8 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('fritzAktiv', 'Fritzbox', () => new Fritzbox(this, this.config));
         await this.modulStarten('sonosAktiv', 'Sonos', () => new Sonos(this, this.config));
         await this.modulStarten('statAktiv', 'Tavascan-Statistik', () => new TavascanStatistik(this, this.config));
+        await this.modulStarten('haushaltAktiv', 'Haushaltsgeräte', () => new Haushalt(this, this.config));
+        await this.modulStarten('zaehlerAktiv', 'Zähler', () => new Zaehler(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -262,6 +266,17 @@ class SmarthomeDashboard extends utils.Adapter {
                 }
                 if (!namen.length) throw new Error('Keines der fünf Scripts gefunden.');
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native: datenAusScripten(q), result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'haushaltAusScripten' || obj.command === 'zaehlerAusScripten') {
+            try {
+                const hh = obj.command === 'haushaltAusScripten';
+                const muster = hh ? [['wm', /ID_WM_STATE/], ['tr', /ID_TROCKNER_STATE/], ['wk', /ID_ZIEL_HTML/], ['sp', /BSH_Common_Option_RemainingProgramTime/], ['diag', /Waschkueche_Diagnose|MIN_BETRIEBS_WATT/]]
+                    : [['tibber', /node_data\.json/], ['wasser', /mqttZaehlerstand/], ['rund', /Batterie_SoC_gerundet|RUNDUNGS-SKRIPT/]];
+                const q = {}, namen = [];
+                for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
+                if (!namen.length) throw new Error('Keines der Scripts gefunden.');
+                const native = hh ? haushaltAusScripten(q) : zaehlerAusScripten(q);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + (native.tibberPass ? ' (mit Bridge-Passwort, verschlüsselt)' : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'fritzAusScript') {
             try {

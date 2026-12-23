@@ -2321,6 +2321,522 @@
           "lg": 3
         }
       }
+    },
+    "_haushalt": {
+      "type": "panel",
+      "label": "Haushalt",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Haushaltsgeräte",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts Waschmaschine, Trockner, Waschküche (HTML für Jarvis bleibt gleich), Spülmaschine und Hilfsscript. Die Datenpunkte bleiben dieselben. Im Probebetrieb schreibt der Adapter nach smarthome-dashboard.0.probe.Haushalt und sagt nichts über Alexa an."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "haushaltAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "haushaltAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Haushaltsgeräte im Adapter",
+          "newLine": true
+        },
+        "haushaltProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)",
+          "newLine": false
+        },
+        "hhAlexa": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Alexa-Ansage (speak-Datenpunkt)",
+          "newLine": true
+        },
+        "hhAutoAusMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "gilt als ausgeräumt nach",
+          "unit": "Min"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Waschmaschine",
+          "size": 3,
+          "newLine": true
+        },
+        "wmAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Waschmaschine",
+          "newLine": true
+        },
+        "wmPower": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Leistung (W)"
+        },
+        "wmEnergy": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Energie gesamt (kWh)"
+        },
+        "wmOrdner": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner der Datenpunkte",
+          "newLine": true
+        },
+        "wmGrenzW": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "läuft ab",
+          "unit": "W"
+        },
+        "wmWarteMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "fertig nach",
+          "unit": "Min"
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Trockner",
+          "size": 3,
+          "newLine": true
+        },
+        "trAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Trockner",
+          "newLine": true
+        },
+        "trPower": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Leistung (W)"
+        },
+        "trEnergy": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Energie gesamt (kWh)"
+        },
+        "trOrdner": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner der Datenpunkte",
+          "newLine": true
+        },
+        "trGrenzW": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "läuft ab",
+          "unit": "W"
+        },
+        "trNeustartW": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "echter Neustart ab (Knitterschutz darunter)",
+          "unit": "W"
+        },
+        "trWarteMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "fertig nach",
+          "unit": "Min"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Waschküche-Anzeige (Jarvis) und Diagnose",
+          "size": 3,
+          "newLine": true
+        },
+        "hhHtml": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "HTML-Datenpunkt",
+          "newLine": true
+        },
+        "hhWwTemp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Warmwasser-Temperatur"
+        },
+        "hhWwSommer": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Sommerzeit (true/false)"
+        },
+        "hhWwPumpe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Speicherladepumpe"
+        },
+        "hhDiagnose": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Diagnose: Leistungsspitzen merken",
+          "newLine": true
+        },
+        "hhDiagOrdner": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner"
+        },
+        "hhDiagMinW": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "zählt ab",
+          "unit": "W"
+        },
+        "_h4": {
+          "type": "header",
+          "text": "Spülmaschine (Home Connect)",
+          "size": 3,
+          "newLine": true
+        },
+        "spAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Spülmaschine",
+          "newLine": true
+        },
+        "spGeraet": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Home-Connect-Gerät (z. B. homeconnect.0.SIEMENS-…)"
+        },
+        "spOrdner": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner der Datenpunkte"
+        }
+      }
+    },
+    "_zaehler": {
+      "type": "panel",
+      "label": "Zähler",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Zähler",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts Tibberlocal_und_Jahreswerte, Wasserzähler und Rundung. Die Datenpunkte bleiben dieselben. Im Probebetrieb schreibt der Adapter nach smarthome-dashboard.0.probe.Zaehler, übernimmt Stände und Basiswerte beim ersten Start von den Scripts und fragt die Tibber-Bridge nur jede Minute ab."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "zaehlerAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "zaehlerAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Zähler im Adapter",
+          "newLine": true
+        },
+        "zaehlerProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)",
+          "newLine": false
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Tibber Pulse (lokal)",
+          "size": 3,
+          "newLine": true
+        },
+        "tibberAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Tibber Pulse",
+          "newLine": true
+        },
+        "tibberIp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "IP der Bridge"
+        },
+        "tibberUser": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Benutzer"
+        },
+        "tibberPass": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "password",
+          "label": "Passwort der Bridge (verschlüsselt)",
+          "newLine": true,
+          "repeat": false
+        },
+        "tibberNode": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "node_id"
+        },
+        "tibberIntervall": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Abruf alle",
+          "unit": "s"
+        },
+        "tibberSml": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner Zählerstände (SML)",
+          "newLine": true
+        },
+        "tibberBasis": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner Jahreswerte"
+        },
+        "tibberStartBezug": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Startwert Stand Bezug (nur falls noch keiner da)",
+          "newLine": true,
+          "unit": "kWh"
+        },
+        "tibberStartEinsp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Startwert Stand Einspeisung",
+          "unit": "kWh"
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Wasserzähler",
+          "size": 3,
+          "newLine": true
+        },
+        "wasserAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Wasserzähler",
+          "newLine": true
+        },
+        "wasserZaehler": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Zählerstand (m³)"
+        },
+        "wasserOrdner": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner"
+        },
+        "wasserMaxSprung": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "max. Sprung",
+          "newLine": true,
+          "unit": "m³"
+        },
+        "wasserMaxAbweichung": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "max. Abweichung um Mitternacht",
+          "unit": "m³"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Rundung (Jarvis)",
+          "size": 3,
+          "newLine": true
+        },
+        "rundAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "E3DC-Akkustand runden",
+          "newLine": true
+        },
+        "rundQuelle": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Quelle"
+        },
+        "rundZiel": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ziel"
+        }
+      }
     }
   }
 }

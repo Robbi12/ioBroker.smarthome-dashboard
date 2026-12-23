@@ -1,12 +1,28 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.12.2",
+    "version": "0.13.0",
     "news": {
-      "0.12.2": {"en": "Battery rings show charging (e.g. Tedee lock)", "de": "Akku-Ringe zeigen „lädt“ an (z. B. Tedee-Schloss)"},
-      "0.12.1": {"en": "Presence: take the phone MAC from UniFi for the Fritzbox check", "de": "Anwesenheit: MAC des Handys aus UniFi auch für die Fritzbox verwenden (z. B. nach Umstellung auf feste MAC)"},
-      "0.12.0": {"en": "Step 5b: add lamps, rooms, pages and tiles; drag & resize; PIN lock for edit mode", "de": "Schritt 5b: Lampen, Räume, Seiten und Kacheln anlegen; ziehen und Größe ändern; PIN-Sperre fürs Bearbeiten"},
-      "0.11.1": {"en": "Edit mode: open changes are applied on Done", "de": "Bearbeiten: offene Änderungen werden bei „Fertig“ übernommen"},
+      "0.13.0": {
+        "en": "Step 7 household appliances, step 8 meters (Tibber, water, rounding)",
+        "de": "Schritt 7 Haushaltsgeräte (Waschmaschine, Trockner, Spülmaschine, Waschküche-HTML) und Schritt 8 Zähler (Tibber, Wasser, Rundung)"
+      },
+      "0.12.2": {
+        "en": "Battery rings show charging (e.g. Tedee lock)",
+        "de": "Akku-Ringe zeigen „lädt“ an (z. B. Tedee-Schloss)"
+      },
+      "0.12.1": {
+        "en": "Presence: take the phone MAC from UniFi for the Fritzbox check",
+        "de": "Anwesenheit: MAC des Handys aus UniFi auch für die Fritzbox verwenden (z. B. nach Umstellung auf feste MAC)"
+      },
+      "0.12.0": {
+        "en": "Step 5b: add lamps, rooms, pages and tiles; drag & resize; PIN lock for edit mode",
+        "de": "Schritt 5b: Lampen, Räume, Seiten und Kacheln anlegen; ziehen und Größe ändern; PIN-Sperre fürs Bearbeiten"
+      },
+      "0.11.1": {
+        "en": "Edit mode: open changes are applied on Done",
+        "de": "Bearbeiten: offene Änderungen werden bei „Fertig“ übernommen"
+      },
       "0.11.0": {
         "en": "Edit mode in the dashboard",
         "de": "Schritt 5a: Bearbeiten-Modus im Dashboard (Namen, Symbole, Datenpunkte, Ausblenden; gespeichert in dashboard.anpassungen)"
@@ -337,19 +353,68 @@
     "statKmProKwh": 6,
     "statKmProProzent": 4.5,
     "fritzZusatzUser": "",
-    "fritzZusatzPass": ""
+    "fritzZusatzPass": "",
+    "haushaltAktiv": false,
+    "haushaltProbe": true,
+    "hhAlexa": "",
+    "hhAutoAusMin": 60,
+    "hhHtml": "0_userdata.0.Waschkueche_Anzeige_HTML",
+    "hhWwTemp": "",
+    "hhWwSommer": "",
+    "hhWwPumpe": "",
+    "hhDiagnose": true,
+    "hhDiagOrdner": "0_userdata.0.Waschkueche_Diagnose",
+    "hhDiagMinW": 1.5,
+    "wmAktiv": true,
+    "wmPower": "",
+    "wmEnergy": "",
+    "wmOrdner": "0_userdata.0.Waschmaschine",
+    "wmGrenzW": 5,
+    "wmWarteMin": 7,
+    "trAktiv": true,
+    "trPower": "",
+    "trEnergy": "",
+    "trOrdner": "0_userdata.0.Trockner",
+    "trGrenzW": 35,
+    "trNeustartW": 300,
+    "trWarteMin": 5,
+    "spAktiv": true,
+    "spGeraet": "",
+    "spOrdner": "0_userdata.0.Spülmaschine",
+    "zaehlerAktiv": false,
+    "zaehlerProbe": true,
+    "tibberAktiv": false,
+    "tibberIp": "",
+    "tibberUser": "admin",
+    "tibberPass": "",
+    "tibberNode": 1,
+    "tibberSml": "0_userdata.0.TibberPulse-test.SML",
+    "tibberBasis": "0_userdata.0.Stromzähler",
+    "tibberStartBezug": 0,
+    "tibberStartEinsp": 0,
+    "tibberIntervall": 30,
+    "wasserAktiv": false,
+    "wasserZaehler": "",
+    "wasserOrdner": "0_userdata.0.Wasser",
+    "wasserMaxSprung": 1.0,
+    "wasserMaxAbweichung": 0.3,
+    "rundAktiv": false,
+    "rundQuelle": "",
+    "rundZiel": "0_userdata.0.E3DC.Batterie_SoC_gerundet"
   },
   "encryptedNative": [
     "fritzPass",
     "tedeeToken",
     "tedeeKey",
-    "fritzZusatzPass"
+    "fritzZusatzPass",
+    "tibberPass"
   ],
   "protectedNative": [
     "fritzPass",
     "tedeeToken",
     "tedeeKey",
-    "fritzZusatzPass"
+    "fritzZusatzPass",
+    "tibberPass"
   ],
   "objects": [],
   "instanceObjects": [
