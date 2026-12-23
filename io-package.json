@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "news": {
+      "0.2.1": {
+        "en": "No Fritzbox warning when UniFi sees the phone",
+        "de": "Keine Fritzbox-Warnung mehr, wenn UniFi das Handy sieht"
+      },
       "0.2.0": {
         "en": "Presence detection inside the adapter (test mode)",
         "de": "Schritt 2: Anwesenheit im Adapter – Admin-Reiter, verschlüsseltes Fritzbox-Passwort, Probebetrieb mit Vergleich, Übernahme aus dem Script"
