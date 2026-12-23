@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.10.2",
+    "version": "0.11.0",
     "news": {
+      "0.11.0": {
+        "en": "Edit mode in the dashboard",
+        "de": "Schritt 5a: Bearbeiten-Modus im Dashboard (Namen, Symbole, Datenpunkte, Ausblenden; gespeichert in dashboard.anpassungen)"
+      },
       "0.10.2": {
         "en": "Own login for additional Fritzboxes",
         "de": "Weitere Fritzboxen: eigene Anmeldung (Benutzer/Passwort, verschlüsselt)"
@@ -401,7 +405,7 @@
       "type": "state",
       "common": {
         "role": "json",
-        "name": "Eigene Anpassungen aus dem Bearbeiten-Modus",
+        "name": "Eigene Anpassungen aus dem Bearbeiten-Modus (JSON)",
         "type": "string",
         "read": true,
         "write": true,
