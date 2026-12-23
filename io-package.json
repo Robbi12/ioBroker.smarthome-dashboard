@@ -1,8 +1,9 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.12.1",
+    "version": "0.12.2",
     "news": {
+      "0.12.2": {"en": "Battery rings show charging (e.g. Tedee lock)", "de": "Akku-Ringe zeigen „lädt“ an (z. B. Tedee-Schloss)"},
       "0.12.1": {"en": "Presence: take the phone MAC from UniFi for the Fritzbox check", "de": "Anwesenheit: MAC des Handys aus UniFi auch für die Fritzbox verwenden (z. B. nach Umstellung auf feste MAC)"},
       "0.12.0": {"en": "Step 5b: add lamps, rooms, pages and tiles; drag & resize; PIN lock for edit mode", "de": "Schritt 5b: Lampen, Räume, Seiten und Kacheln anlegen; ziehen und Größe ändern; PIN-Sperre fürs Bearbeiten"},
       "0.11.1": {"en": "Edit mode: open changes are applied on Done", "de": "Bearbeiten: offene Änderungen werden bei „Fertig“ übernommen"},
