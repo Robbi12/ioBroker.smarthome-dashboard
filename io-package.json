@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.14.1",
+    "version": "0.15.0",
     "news": {
+      "0.15.0": {
+        "en": "Own tiles below existing dashboard pages",
+        "de": "Eigene Kacheln unter den bestehenden Dashboard-Seiten"
+      },
       "0.14.1": {
         "en": "No longer creates the empty probe folders on install",
         "de": "Leere Probe-Ordner (anwesenheit, probe, tv) werden bei der Installation nicht mehr angelegt"
