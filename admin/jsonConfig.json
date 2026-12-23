@@ -416,6 +416,347 @@
           "unit": "Min"
         }
       }
+    },
+    "_haustuer": {
+      "type": "panel",
+      "label": "Haustür",
+      "items": {
+        "_h1": {
+          "type": "header",
+          "text": "Haustür",
+          "size": 2
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts Tedee_Direkt, Tedee_Aktivitaet, Status_Tueroeffner, Lichtschaltung_Gang_Vorhaus und Tueroeffnung_Licht_draussen. Im Probebetrieb fragt der Adapter das Schloss mit ab (eigener Webhook, Port unten), schaltet aber nichts und zieht keine Falle – was er tun würde, steht im Log („Probe: …“), Abweichungen in smarthome-dashboard.0.probe.Vergleich."
+        },
+        "_imp": {
+          "type": "sendTo",
+          "command": "tuerAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 8,
+          "md": 6,
+          "lg": 4
+        },
+        "haustuerAktiv": {
+          "type": "checkbox",
+          "label": "Haustür im Adapter einschalten",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "haustuerProbe": {
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)",
+          "help": "aus = Adapter schaltet Licht und Schloss, Scripts dann stoppen",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Tedee-Bridge (lokal)",
+          "size": 3,
+          "newLine": true
+        },
+        "tedeeIp": {
+          "type": "text",
+          "label": "Adresse der Bridge",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tedeeToken": {
+          "type": "password",
+          "label": "API-Token (Tedee-App → Bridge → Local API)",
+          "help": "wird verschlüsselt gespeichert",
+          "visible": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tedeeVerschluesselt": {
+          "type": "checkbox",
+          "label": "Token verschlüsselt senden (Encrypted)",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "webhookPort": {
+          "type": "number",
+          "label": "Webhook-Port (Echtzeit)",
+          "min": 1024,
+          "max": 65535,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "newLine": true,
+          "help": "frei wählbar, nicht 8097 (Script)"
+        },
+        "iobrokerIp": {
+          "type": "text",
+          "label": "ioBroker-Adresse",
+          "help": "leer = automatisch",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tedeeAbfrageSek": {
+          "type": "number",
+          "label": "zusätzlich abfragen alle",
+          "min": 15,
+          "max": 600,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "s"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Tedee-Cloud: wer hat geöffnet",
+          "size": 3,
+          "newLine": true
+        },
+        "tedeeKey": {
+          "type": "password",
+          "label": "Personal Access Key (portal.tedee.com)",
+          "help": "Berechtigung DeviceActivity – Read; verschlüsselt gespeichert",
+          "visible": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "tedeeDeviceId": {
+          "type": "number",
+          "label": "Schloss-Nummer",
+          "help": "0 = erstes Schloss der Bridge",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tedeeNamen": {
+          "type": "text",
+          "label": "Namen umbenennen",
+          "help": "z. B. Benni=Ben, Anni=Anna",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "aktivitaetMin": {
+          "type": "number",
+          "label": "zusätzlich nachsehen alle",
+          "min": 5,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min"
+        },
+        "_h4": {
+          "type": "header",
+          "text": "Doorbird-Zutritt",
+          "size": 3,
+          "newLine": true
+        },
+        "fallePerDoorbird": {
+          "type": "checkbox",
+          "label": "bei Fingerabdruck/Chip die Falle ziehen",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "doorbirdZutritte": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "",
+          "items": [
+            {
+              "type": "text",
+              "attr": "dp",
+              "title": "Datenpunkt (wird true)",
+              "width": "50%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "text",
+              "title": "Text „zuletzt geöffnet …“",
+              "width": "40%",
+              "default": "zuletzt geöffnet mit Fingerabdruck von "
+            },
+            {
+              "type": "number",
+              "attr": "nr",
+              "title": "Nr.",
+              "width": "10%",
+              "default": 0
+            }
+          ]
+        },
+        "_h5": {
+          "type": "header",
+          "text": "Licht",
+          "size": 3,
+          "newLine": true
+        },
+        "_t5": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Mit Bewegungsmelder: an bei Bewegung (wenn dunkel), aus nach der Nachlaufzeit ohne Bewegung; wer von Hand einschaltet, pausiert die Automatik bis zum Ausschalten. Ohne Bewegungsmelder (Außenlicht): beim Öffnen der Haustür für die Nachlaufzeit an. „Lux“ = auch der Helligkeitssensor zählt (sonst nur Nachtcheck und Dämmerung)."
+        },
+        "lichter": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "14%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "licht",
+              "title": "Licht (Schalter)",
+              "width": "30%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "bwm",
+              "title": "Bewegungsmelder",
+              "width": "28%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "nachlaufSek",
+              "title": "Nachlauf s",
+              "width": "10%",
+              "default": 90
+            },
+            {
+              "type": "checkbox",
+              "attr": "tuer",
+              "title": "Haustür",
+              "width": "9%",
+              "default": true
+            },
+            {
+              "type": "checkbox",
+              "attr": "lux",
+              "title": "Lux",
+              "width": "9%",
+              "default": true
+            }
+          ]
+        },
+        "luxDp": {
+          "type": "text",
+          "label": "Helligkeitssensor",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "luxGrenze": {
+          "type": "number",
+          "label": "dunkel unter",
+          "min": 1,
+          "max": 2000,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "lx"
+        },
+        "nachtDp": {
+          "type": "text",
+          "label": "Nachtcheck-Datenpunkt",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "daemmerungMin": {
+          "type": "number",
+          "label": "Dämmerung ± um Sonnenauf-/untergang",
+          "min": 0,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "unit": "Min",
+          "help": "Standort aus den ioBroker-Systemeinstellungen"
+        },
+        "_h6": {
+          "type": "header",
+          "text": "Datenpunkte im Echtbetrieb",
+          "size": 3,
+          "newLine": true
+        },
+        "tedeePrefix": {
+          "type": "text",
+          "label": "Schloss",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "doorbirdPrefix": {
+          "type": "text",
+          "label": "„zuletzt geöffnet“ / Verlauf",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        }
+      }
     }
   }
 }

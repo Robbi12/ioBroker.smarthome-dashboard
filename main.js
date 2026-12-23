@@ -8,10 +8,13 @@
  *  - übernimmt sie beim ersten Start aus der bisherigen smarthome.html (Dateien → 0_userdata.0)
  * Schritt 2:
  *  - Anwesenheit (lib/anwesenheit.js) – UniFi, Fritzbox, radar2, tado, Haustür; mit Probebetrieb
- * Weitere Funktionen (Tedee, TV, Warmwasser …) kommen Schritt für Schritt in lib/.
+ * Schritt 3:
+ *  - Haustür (lib/haustuer.js) – Tedee-Bridge + Cloud-Aktivität, Doorbird-Zutritt, Gang-/Vorhaus- und Außenlicht; mit Probebetrieb
+ * Weitere Funktionen (TV, Warmwasser …) kommen Schritt für Schritt in lib/.
  */
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
+const { Haustuer, ausScriptenLesen } = require('./lib/haustuer');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -35,6 +38,19 @@ class SmarthomeDashboard extends utils.Adapter {
         const port = this.config.webPort || 8082;
         this.log.info(`Dashboard: http://<ioBroker-IP>:${port}/smarthome-dashboard/index.html`);
         await this.anwesenheitStarten();
+        await this.haustuerStarten();
+    }
+
+    async haustuerStarten() {
+        if (!this.config.haustuerAktiv) { this.log.info('Haustür: im Admin nicht eingeschaltet – die bisherigen Scripts bleiben zuständig'); return; }
+        try {
+            this.tuer = new Haustuer(this, this.config);
+            if (!(await this.tuer.start())) { await this.tuer.stop(); this.tuer = null; return; }
+            if (this.config.haustuerProbe === false) {
+                const r = await ausScriptenLesen(this).catch(() => null);
+                if (r && r.laufend.length) this.log.warn('Haustür: diese Scripts laufen noch – bitte im Javascript-Adapter stoppen, sonst schalten beide: ' + r.laufend.join(', '));
+            }
+        } catch (e) { this.log.error('Haustür: Start fehlgeschlagen – ' + e.message); }
     }
 
     async anwesenheitStarten() {
@@ -140,6 +156,7 @@ class SmarthomeDashboard extends utils.Adapter {
 
     async onStateChange(id, state) {
         if (this.anw) this.anw.stateChange(id, state);
+        if (this.tuer) this.tuer.stateChange(id, state);
         if (!state || state.ack) return;
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
@@ -154,6 +171,12 @@ class SmarthomeDashboard extends utils.Adapter {
             const datei = (obj.message && obj.message.file) || this.config.importFile;
             try { const stand = await this.importieren(datei); if (obj.callback) this.sendTo(obj.from, obj.command, { result: 'Übernommen: ' + stand }, obj.callback); }
             catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'tuerAusScripten') {
+            try {
+                const r = await ausScriptenLesen(this);
+                this.log.info('Haustür: Einstellungen gelesen aus ' + r.scripts.join(', '));
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native: r.native, result: 'Übernommen aus: ' + r.scripts.join(', ') + (r.ohne.length ? '. Bitte selbst eintragen: ' + r.ohne.join(', ') : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'anwAusScript') {
             try {
                 const r = await ausScriptLesen(this);
@@ -164,7 +187,11 @@ class SmarthomeDashboard extends utils.Adapter {
     }
 
     onUnload(callback) {
-        try { if (this.anw) this.anw.stop(); this.setState('info.connection', false, true); } finally { callback(); }
+        try { if (this.anw) this.anw.stop(); this.setState('info.connection', false, true); } catch (e) { /* egal */ }
+        // Haustür meldet den Webhook bei der Bridge ab – höchstens 3 s warten
+        const fertig = () => { if (!this._weg) { this._weg = true; callback(); } };
+        setTimeout(fertig, 3000);
+        (this.tuer ? this.tuer.stop() : Promise.resolve()).catch(() => {}).finally(fertig);
     }
 }
 

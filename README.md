@@ -9,7 +9,7 @@ Tavascan, Wohnmobil, Haustür (Tedee + Doorbird), Anwesenheit und mehr.
 |---|---|---|
 | 1 | Adapter liefert das Dashboard aus, Konfiguration liegt in ioBroker | **0.1.0** |
 | 2 | Anwesenheit (Fritzbox, UniFi, Radar, tado, Haustür) als Funktion im Adapter – mit Probebetrieb | ab 0.2.0 |
-| 3 | Tedee-Aktivität, Türöffner-Status, Licht beim Türöffnen | folgt |
+| 3 | Haustür: Tedee (lokal + Cloud-Aktivität), Doorbird-Zutritt, Türlicht – mit Probebetrieb | ab 0.3.0 |
 | 4 | TV-Programm, Warmwasser/Legionellen, Sommer/Winter, Tavascan | folgt |
 | 5 | Bearbeiten-Modus im Dashboard | folgt |
 

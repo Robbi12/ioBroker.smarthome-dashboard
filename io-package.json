@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.2.1",
+    "version": "0.3.0",
     "news": {
+      "0.3.0": {
+        "en": "Front door: Tedee, Doorbird, door lights (test mode)",
+        "de": "Schritt 3: Haustür im Adapter – Tedee-Bridge und -Aktivität, Doorbird-Zutritt, Türlicht; Probebetrieb, Übernahme aus den Scripts"
+      },
       "0.2.1": {
         "en": "No Fritzbox warning when UniFi sees the phone",
         "de": "Keine Fritzbox-Warnung mehr, wenn UniFi das Handy sieht"
@@ -111,13 +115,38 @@
     "tadoAnkunftMin": 30,
     "tadoMaxAlterMin": 20,
     "nachtVon": 23,
-    "nachtBis": 7
+    "nachtBis": 7,
+    "haustuerAktiv": false,
+    "haustuerProbe": true,
+    "tedeeIp": "",
+    "tedeeToken": "",
+    "tedeeVerschluesselt": true,
+    "webhookPort": 8098,
+    "iobrokerIp": "",
+    "tedeeAbfrageSek": 60,
+    "tedeeKey": "",
+    "tedeeDeviceId": 0,
+    "tedeeNamen": "",
+    "aktivitaetMin": 15,
+    "tedeePrefix": "0_userdata.0.Tedee",
+    "doorbirdPrefix": "0_userdata.0.Doorbird",
+    "doorbirdZutritte": [],
+    "fallePerDoorbird": true,
+    "luxDp": "",
+    "luxGrenze": 150,
+    "nachtDp": "0_userdata.0.Nachtcheck",
+    "daemmerungMin": 30,
+    "lichter": []
   },
   "encryptedNative": [
-    "fritzPass"
+    "fritzPass",
+    "tedeeToken",
+    "tedeeKey"
   ],
   "protectedNative": [
-    "fritzPass"
+    "fritzPass",
+    "tedeeToken",
+    "tedeeKey"
   ],
   "objects": [],
   "instanceObjects": [
@@ -216,6 +245,14 @@
       "type": "channel",
       "common": {
         "name": "Anwesenheit (Probebetrieb)"
+      },
+      "native": {}
+    },
+    {
+      "_id": "probe",
+      "type": "channel",
+      "common": {
+        "name": "Haustür (Probebetrieb)"
       },
       "native": {}
     }

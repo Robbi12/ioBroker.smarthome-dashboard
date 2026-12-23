@@ -1,0 +1,98 @@
+// Testet lib/anwesenheit.js mit nachgebildetem Adapter und nachgebildeter Fritzbox (TR-064 auf 127.0.0.1:49000).
+const http = require('http'), fs = require('fs'), path = require('path');
+const { Anwesenheit, ausScriptLesen } = require('../lib/anwesenheit');
+const fail = m => { console.error('FEHLER: ' + m); process.exit(1); };
+const ok = (b, m) => { if (!b) fail(m); console.log('ok – ' + m); };
+
+const aktiv = new Set();   // aktive IPs in der „Fritzbox“
+const srv = http.createServer((req, res) => {
+    let b = ''; req.on('data', c => b += c); req.on('end', () => {
+        const ip = (/<NewIPAddress>([^<]*)/.exec(b) || [])[1];
+        if (/GetHostListPath/.test(b)) return res.end('<NewX_AVM-DE_HostListPath>/liste.xml</NewX_AVM-DE_HostListPath>');
+        if (req.url === '/liste.xml') return res.end('<List></List>');
+        if (ip) return res.end(`<NewMACAddress>AA:BB:CC:00:00:0${ip.slice(-1)}</NewMACAddress><NewHostName>handy${ip.slice(-1)}</NewHostName><NewActive>${aktiv.has(ip) ? 1 : 0}</NewActive>`);
+        res.statusCode = 500; res.end('<errorCode>714</errorCode>');
+    });
+});
+
+const states = {}, objs = {}, logs = [], subs = [];
+const match = (pat, id) => new RegExp('^' + pat.replace(/[.]/g, '\\.').replace(/\*/g, '.*') + '$').test(id);
+let A;
+const setS = (id, val, ext = {}) => { const alt = states[id]; const now = ext.ts || Date.now();
+    states[id] = { val, ack: true, ts: now, lc: alt && alt.val === val ? alt.lc : now, from: ext.from || 'system.adapter.test.0' };
+    objs[id] = objs[id] || { type: 'state' };
+    if (A && subs.some(p => match(p, id))) A.stateChange(id, states[id]); };
+const adapter = {
+    namespace: 'smarthome-dashboard.0',
+    log: { info: m => logs.push(m), warn: m => logs.push('WARN ' + m), error: m => logs.push('ERR ' + m), debug: () => {} },
+    async getForeignObjectsAsync(p, type) { const r = {}; for (const id in objs) if (match(p, id) && (!type || objs[id].type === type)) r[id] = objs[id]; return r; },
+    async getForeignStatesAsync(p) { const r = {}; for (const id in states) if (match(p, id)) r[id] = states[id]; return r; },
+    async getForeignStateAsync(id) { return states[id] || null; },
+    async setForeignStateAsync(id, val) { setS(id, val, { from: 'system.adapter.smarthome-dashboard.0' }); },
+    async setForeignObjectNotExistsAsync(id, o) { if (!objs[id]) objs[id] = o; },
+    subscribeForeignStates(p) { subs.push(p); }, unsubscribeForeignStates() {},
+};
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const T = '0_userdata.0.Anwesenheit', N = 'smarthome-dashboard.0.anwesenheit';
+
+srv.listen(49000, '127.0.0.1', async () => {
+    // Umgebung: UniFi-Client von Anna online, tado für Ben, radar für Ben, altes Script-Ergebnis
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.is_online', true);
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.ap_name', 'Flur');
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.essid', 'Haus');
+    setS('tado.0.1.Mobile_Devices.7.location.atHome', true, { ts: Date.now() - 3600e3 });
+    setS('tado.0.1.Mobile_Devices.7.location.stale', false);
+    setS('radar2.0.Ben._here', false);
+    setS(T + '.Anna', false); setS(T + '.Ben', true);
+    setS('0_userdata.0.Doorbird.Geöffnet_von', '');
+    aktiv.add('10.0.0.2');   // Bens Handy im Fritz-WLAN
+
+    A = new Anwesenheit(adapter, { anwProbe: true, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600,
+        tuerDp: '0_userdata.0.Doorbird.Geöffnet_von',
+        personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }, { name: 'Ben', ip: '10.0.0.2', radar: 'radar2.0.Ben._here', tado: 'tado.0.1.Mobile_Devices.7' }] });
+    ok(await A.start(), 'Start im Probebetrieb');
+    ok(states[N + '.Anna'].val === true && states[N + '.Details.Anna_Quelle'].val === 'UniFi', 'Anna anwesend über UniFi');
+    ok(states[N + '.Ben'].val === true && states[N + '.Details.Ben_Quelle'].val === 'WLAN', 'Ben anwesend über Fritzbox');
+    ok(!states[T + '.Anna'].from.includes('smarthome'), 'Script-Datenpunkte bleiben im Probebetrieb unberührt');
+    ok(logs.some(l => /Vergleich Anna: Adapter anwesend, Script abwesend/.test(l)), 'Abweichung zum Script wird gemeldet');
+    ok(/Anna: abweichend/.test(states[N + '.Vergleich'].val), 'Vergleich-Datenpunkt');
+
+    // Ben geht: tado wechselt frisch auf unterwegs, Fritzbox hinkt (Handy noch „aktiv“) → sofort abwesend
+    setS('tado.0.1.Mobile_Devices.7.location.atHome', false);
+    await A.lauf();
+    ok(states[N + '.Ben'].val === false, 'Ben sofort abwesend über tado, obwohl die Fritzbox noch hinkt');
+    // Anna: UniFi offline → Echtzeit-Lauf, bleibt erst in der Karenzzeit anwesend
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.is_online', false);
+    await warte(50); await A.lauf();
+    ok(states[N + '.Anna'].val === true, 'Anna bleibt während der Karenzzeit anwesend');
+    // Haustür per Fingerabdruck von Ben → anwesend; per App → zählt nicht
+    aktiv.delete('10.0.0.2');
+    setS('0_userdata.0.Doorbird.Geöffnet_von', 'Haustür per App geöffnet von Ben'); await warte(50);
+    ok(states[N + '.Ben'].val === false, 'Öffnen per App zählt nicht');
+    setS('0_userdata.0.Doorbird.Geöffnet_von', 'Haustür geöffnet mit Fingerabdruck von Ben'); await warte(100);
+    ok(states[N + '.Ben'].val === true && states[N + '.Details.Ben_Quelle'].val === 'Haustür', 'Ben anwesend über Haustür');
+    const v = JSON.parse(states[N + '.Details.Ben_Verlauf'].val);
+    ok(v.length === 3 && v[1].q === 'tado' && v[2].q === 'Haustür', 'Verlauf: ' + v.map(x => (x.da ? '+' : '-') + x.q).join(' '));
+    A.stop();
+
+    // Echtbetrieb schreibt in die Script-Datenpunkte
+    const B = new Anwesenheit(adapter, { anwProbe: false, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600, personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }] });
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.is_online', true);
+    await B.start(); B.stop();
+    ok(states[T + '.Anna'].val === true && states[T + '.Anna'].from.includes('smarthome'), 'Echtbetrieb schreibt nach ' + T);
+
+    // ohne Passwort kein Start
+    ok(!(await new Anwesenheit(adapter, { personen: [{ name: 'X' }] }).start()), 'ohne Fritzbox-Zugang kein Start');
+
+    // Einstellungen aus dem Script lesen (Script-Datei als Argument: node test/anw-test.js Anwesenheit_Fritz.js)
+    if (!process.argv[2]) { console.log('(Script-Übernahme nicht getestet – keine Datei angegeben)'); srv.close(); process.exit(0); }
+    const src = fs.readFileSync(process.argv[2], 'utf8');
+    objs['script.js.common.Anwesenheit_Fritz'] = { _id: 'script.js.common.Anwesenheit_Fritz', type: 'script', common: { name: 'Anwesenheit_Fritz', enabled: true, source: src } };
+    const r = await ausScriptLesen(adapter);
+    ok(r.native.personen.length === 3 && r.native.personen.every(p => p.name && p.tado), 'aus Script: ' + r.native.personen.map(p => p.name).join(', '));
+    ok(r.native.karenzMin === 5 && r.native.nachtVon === 23 && r.native.nachtBis === 7 && r.native.nutzeUnifi === true, 'aus Script: Zeiten und Schalter');
+    ok(!r.native.fritzPass, 'Platzhalter-Passwort wird nicht übernommen');
+
+    console.log('\n' + logs.filter(l => !/^Fritzbox meldet/.test(l)).join('\n'));
+    srv.close(); process.exit(0);
+});
