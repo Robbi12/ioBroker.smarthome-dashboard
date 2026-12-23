@@ -1125,6 +1125,11 @@ body.editing #main .lr-rh{cursor:pointer;border-radius:10px;outline:1.5px dashed
 .ed-zieht{opacity:.3}.ed-ziel{outline:2.5px solid #ffb300!important}
 .lr-t.ed-vor{box-shadow:-4px 0 0 #ffb300}.lr-t.ed-nach{box-shadow:4px 0 0 #ffb300}
 .grid.eigen{padding:0 10px 10px;box-sizing:border-box}
+.grid.streifen{margin-top:10px;padding-top:0}
+.grid.eigen .widget{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(184,138,114,.14);border-radius:22px;overflow:hidden}
+.grid.eigen .widget>.whead{background:none;border:0;padding:14px 16px 4px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#8e9196}
+.grid.eigen .widget>.whead .mdi{color:var(--g,#b88a72);font-size:16px}
+.streifen-k{display:flex;align-items:center;gap:8px;margin:16px 12px 6px;padding-top:12px;border-top:1.5px dashed rgba(255,179,0,.45);color:#ffd27a;font-size:13px}.streifen-k .mdi{font-size:18px}
 .grid.eigen .widget{border-radius:18px}
 .grid.raster{background-image:linear-gradient(rgba(255,179,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,179,0,.09) 1px,transparent 1px);background-size:calc((100% - 20px) / 12) 60px;background-position:10px 0}
 .grid.eigen .cell{position:relative}
@@ -1518,7 +1523,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '225';
+const VERSION = '226';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6302,6 +6307,22 @@ function showTab(id){
   }
   main.style.paddingTop = (tab.padTop ?? 8) + 'px';
   main.appendChild(grid);
+  // eigene Kacheln unter einer bestehenden Seite
+  if (!tab._eigen && ((tab.streifen || []).length || EDIT)){
+    const st = el('div', 'grid eigen streifen'); st.style.gap = '10px'; if (!small) st.style.gridAutoRows = '50px';
+    if (EDIT) main.appendChild(el('div', 'streifen-k', iconHtml('view-grid-plus-outline') + '<span>Eigene Kacheln unter dieser Seite</span>'));
+    for (const c of [...(tab.streifen || [])].sort((a, b) => a.y - b.y || a.x - b.x)){
+      const cell = el('div', 'cell'); cell.style.gap = '10px';
+      if (!small){ cell.style.gridColumn = (c.x + 1) + ' / span ' + c.w; cell.style.gridRow = (c.y + 1) + ' / span ' + c.h; }
+      cell.dataset.valign = 'top'; cell.dataset.kw = c.widgets[0];
+      cell.appendChild(widgetCard(c.widgets[0]));
+      if (EDIT && !small) cell.insertAdjacentHTML('beforeend', `<div class="ed-move" title="ziehen">${iconHtml('drag')}<span>ziehen</span></div><div class="ed-size" title="Größe ändern">${iconHtml('resize-bottom-right')}</div><div class="ed-mass">${c.w} × ${c.h}</div>`);
+      st.appendChild(cell);
+    }
+    if (EDIT){ const p = freierPlatz(tab.id, 4, 2), cell = el('div', 'cell sd-addc', `<button data-sd-add>${iconHtml('plus')}<span>Kachel unter dieser Seite anfügen</span></button>`);
+      if (!small){ cell.style.gridColumn = (p.x + 1) + ' / span 4'; cell.style.gridRow = (p.y + 1) + ' / span 2'; st.classList.add('raster'); } st.appendChild(cell); }
+    main.appendChild(st);
+  }
   requestAnimationFrame(() => requestAnimationFrame(placeKeeps));
 }
 function navTabs(){
@@ -6857,7 +6878,8 @@ function anpMergeNeu(cfg, A){
   for (const [wid, k] of Object.entries(A.kachelnNeu || {})){
     const t = cfg.tabs.find(x => x.id === k.tab); if (!t) continue;
     cfg.widgets[wid] = { type: k.type, title: k.title || '', icon: k.icon || '', hideTitle: !k.title, config: clone(k.config || {}), _eigen: true, _hide: k.hide || '' };
-    t.cells.push({ x: k.x | 0, y: k.y | 0, w: Math.max(1, k.w | 0), h: Math.max(1, k.h | 0), valign: 'top', widgets: [wid] });
+    const zelle = { x: k.x | 0, y: k.y | 0, w: Math.max(1, k.w | 0), h: Math.max(1, k.h | 0), valign: 'top', widgets: [wid] };
+    if (t._eigen) t.cells.push(zelle); else (t.streifen = t.streifen || []).push(zelle);   // bestehende Seite: Streifen unterhalb
   }
   if (Array.isArray(A.reihenfolge) && A.reihenfolge.length){
     const pos = id => { const i = A.reihenfolge.indexOf(id); return i < 0 ? 1e4 + cfg.tabs.findIndex(t => t.id === id) : i; };
@@ -7079,14 +7101,14 @@ function lampeAblegen(z, e){
   anpSpeichern(A);
 }
 // Raster-Maße der eigenen Seite
-function rasterMass(){
-  const g = document.querySelector('#main .grid'); const tab = (CFG.tabs || []).find(t => t.id === current);
+function rasterMass(g){
+  g = g || document.querySelector('#main .grid.eigen'); const tab = (CFG.tabs || []).find(t => t.id === current);
   const r = g.getBoundingClientRect(), gap = parseFloat(getComputedStyle(g).columnGap) || 0;
-  return { g, r, gap, sw: (r.width - gap * 11) / 12 + gap, sh: (tab.rowHeight || 50) + gap };
+  return { g, r, gap, sw: (r.width - gap * 11) / 12 + gap, sh: (g.classList.contains('streifen') ? 50 : (tab.rowHeight || 50)) + gap };
 }
 function zelleZiehen(z, e, dx, dy){
   const cell = z.quelle.closest('.cell'), wid = cell.dataset.kw, k = ANP.kachelnNeu[wid];
-  if (!z.los){ z.los = true; z.m = rasterMass(); z.k0 = { x: k.x, y: k.y, w: k.w, h: k.h }; cell.classList.add('ed-zieht2'); }
+  if (!z.los){ z.los = true; z.m = rasterMass(cell.closest('.grid')); z.k0 = { x: k.x, y: k.y, w: k.w, h: k.h }; cell.classList.add('ed-zieht2'); }
   const m = z.m, k0 = z.k0;
   if (z.art === 'zelle'){ z.neu = { x: Math.max(0, Math.min(12 - k0.w, Math.round(k0.x + dx / m.sw))), y: Math.max(0, Math.round(k0.y + dy / m.sh)), w: k0.w, h: k0.h }; }
   else { z.neu = { x: k0.x, y: k0.y, w: Math.max(2, Math.min(12 - k0.x, Math.round(k0.w + dx / m.sw))), h: Math.max(1, Math.round(k0.h + dy / m.sh)) }; }
