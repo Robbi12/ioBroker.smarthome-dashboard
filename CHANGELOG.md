@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.5
+
+- Sicherungsliste: eindeutigere Beschriftung („enthält 2 Anpassungen“, Uhrzeit = Zeitpunkt der Sicherung)
+
 ## 0.20.4
 
 - Verbrauchsseite: eindeutigere Zeitangabe „Zähler gelesen …“, Tageswert nur wenn länger unverändert

@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.4",
+    "version": "0.20.5",
     "news": {
+      "0.20.5": {
+        "en": "Backup list: clearer wording (time of backup, number of customisations contained)",
+        "de": "Sicherungsliste: eindeutigere Beschriftung („enthält 2 Anpassungen“, Uhrzeit = Zeitpunkt der Sicherung)"
+      },
       "0.20.4": {
         "en": "Usage page: clearer meter timestamp",
         "de": "Verbrauchsseite: eindeutigere Zeitangabe „Zähler gelesen …“, Tageswert nur wenn länger unverändert"

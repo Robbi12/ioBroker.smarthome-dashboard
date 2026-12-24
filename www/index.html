@@ -1580,7 +1580,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '250';
+const VERSION = '251';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7633,7 +7633,7 @@ W.SdVerlauf = (w, body) => {
 const SICH = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.';
 function sichUmfang(A){ A = A || {}; const n = o => Object.keys(o || {}).length, t = o => Object.values(o || {}).reduce((s, x) => s + (Array.isArray(x) ? x.length : n(x)), 0);
   return { seiten: (A.seitenNeu || []).length, kacheln: n(A.kachelnNeu), aenderungen: ['tabs', 'widgets', 'devices', 'kachelnNeu'].reduce((s, g) => s + n(A[g]), 0) + ['lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung'].reduce((s, g) => s + t(A[g]), 0) + (A.reihenfolge ? 1 : 0) + (A.seitenNeu || []).length }; }
-const sichText = u => `${u.aenderungen} Änderung${u.aenderungen === 1 ? '' : 'en'}` + (u.seiten ? ` · ${u.seiten} eigene Seite${u.seiten === 1 ? '' : 'n'}` : '') + (u.kacheln ? ` · ${u.kacheln} Kachel${u.kacheln === 1 ? '' : 'n'}` : '');
+const sichText = u => `enthält ${u.aenderungen} Anpassung${u.aenderungen === 1 ? '' : 'en'}` + (u.seiten ? ` · ${u.seiten} eigene Seite${u.seiten === 1 ? '' : 'n'}` : '') + (u.kacheln ? ` · ${u.kacheln} Kachel${u.kacheln === 1 ? '' : 'n'}` : '');
 const sichDatum = t => { const d = new Date(t), h = new Date(), g = new Date(Date.now() - 864e5), z = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
   return d.toDateString() === h.toDateString() ? 'heute ' + z : d.toDateString() === g.toDateString() ? 'gestern ' + z : d.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ' + z; };
 function vorherMerken(){
@@ -7665,7 +7665,7 @@ function sichBereich(box){
   if (!box) return;
   const s = el('div', 'sich', `<b>${iconHtml('backup-restore')}Sicherung</b>
     <div class="sich-k"><button class="btn" data-sl>${iconHtml('download')}Sicherung herunterladen</button><button class="btn" data-se>${iconHtml('upload')}Sicherung einspielen</button><input type="file" accept=".json,application/json" hidden></div>
-    <small>Der Adapter sichert deine Anpassungen außerdem jede Nacht (die letzten 7 Stände):</small><div class="sich-l"><small>wird geladen …</small></div>`);
+    <small>Der Adapter sichert deine Anpassungen außerdem jede Nacht um 3:15 Uhr – aber nur, wenn sich seit der letzten Sicherung etwas geändert hat (die letzten 7 Stände). Die Uhrzeit ist der Zeitpunkt der Sicherung, nicht der Änderung:</small><div class="sich-l"><small>wird geladen …</small></div>`);
   box.appendChild(s);
   const inp = s.querySelector('input[type=file]');
   s.querySelector('[data-sl]').onclick = sichHerunterladen;
