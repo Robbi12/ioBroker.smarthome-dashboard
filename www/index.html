@@ -1574,7 +1574,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '247';
+const VERSION = '248';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3360,6 +3360,15 @@ W.HomeStart = (w, body, card, wid) => {
       const filled = v != null && String(v).trim() !== '';
       if (d.textFrom && (!d.onNonEmpty || filled)) { const t = val(d.textFrom); if (t) txt = (d.onNonEmpty && filled ? String(v).trim() + ' – ' : '') + String(t); }
       let st = 'off'; if (d.on && d.on.includes(String(v))) st = 'on'; if (d.onNonEmpty && filled) st = 'on';
+      // Sonos: alle Lautsprecher berücksichtigen (nicht nur den, dem der Hilfs-Datenpunkt folgt)
+      if (d.open === 'sonos' && CFG.sonos && CFG.sonos.players) { const S = CFG.sonos, g = (pl, k) => val(`${S.prefix}.${pl.id}.${k}`);
+        const laeuft = S.players.filter(pl => g(pl, 'alive') !== false && (truthy(g(pl, 'state_simple')) || String(g(pl, 'state')) === 'play'));
+        if (laeuft.length) { st = 'on';
+          // gruppierte Lautsprecher nur einmal: nach Koordinator zusammenfassen
+          const grp = {}; laeuft.forEach(pl => { const k = g(pl, 'coordinator') || pl.id; (grp[k] = grp[k] || []).push(pl); });
+          txt = Object.entries(grp).map(([k, ps]) => { const pl = ps.find(x => x.id === k && g(x, 'current_title')) || ps.find(x => g(x, 'current_title') || g(x, 'current_station')) || ps[0], ti = g(pl, 'current_title'), ar = g(pl, 'current_artist'), sta = g(pl, 'current_station');
+            return ps.map(x => x.name).join(' + ') + ' · ' + ([ar, ti].filter(Boolean).join(' – ') || sta || 'spielt'); }).join(' | '); }
+        else if (!filled) txt = 'aus'; }
       if (d.power && st === 'off' && String(val(d.power.id)) === d.power.on) { st = 'on'; if (!d.on.includes(String(v))) txt = txt && txt !== '–' ? txt : 'eingeschaltet'; } if (d.done && d.done.includes(String(v))) st = 'done';
       let pct = null;
       if (d.progress && st === 'on') { const p = parseFloat(val(d.progress)); if (!isNaN(p)) { pct = Math.max(0, Math.min(100, p));
@@ -3399,6 +3408,7 @@ W.HomeStart = (w, body, card, wid) => {
         const ft = fv ? d.flag.on : auto ? (d.flag.onAuto || 'Notbetrieb · Ofen meldet sich nicht') : (String(v) === 'false' && d.flag.offBlocked) ? d.flag.offBlocked : d.flag.off; if (ft) txt += (txt ? ' · ' : '') + ft; }
       e.classList.toggle('on', st === 'on'); e.classList.toggle('done', st === 'done'); e.querySelector('small').textContent = txt || '–';
       let bar = e.querySelector('.hs-pb'); if (pct != null) { if (!bar) { bar = el('i', 'hs-pb'); e.appendChild(bar); } bar.style.width = pct + '%'; } else if (bar) bar.remove(); };
+    if (d.open === 'sonos' && CFG.sonos && CFG.sonos.players) CFG.sonos.players.forEach(pl => ['state', 'state_simple', 'current_title', 'current_artist', 'current_station', 'coordinator', 'alive'].forEach(k => sub(`${CFG.sonos.prefix}.${pl.id}.${k}`, up)));
     sub(d.id, up); sub(d.textFrom, up); sub(d.progress, up); sub(d.remaining, up); if (d.flag) { sub(d.flag.id, up); sub(d.flag.auto, up); } if (d.watt) sub(d.watt.id, up); if (d.tv && d.tv.now) sub(d.tv.now, up);
     // eigener Schalter zum Antippen (z. B. Dunstabzugschaltung Kaminofen an/aus)
     if (d.flag && d.flag.toggle) { e.classList.add('hs-click'); e.onclick = () => { setState(d.flag.id, !truthy(val(d.flag.id))); e.classList.add('tap'); setTimeout(() => e.classList.remove('tap'), 250); }; }
