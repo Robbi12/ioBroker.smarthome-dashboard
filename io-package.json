@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.0",
+    "version": "0.17.1",
     "news": {
+      "0.17.1": {
+        "en": "Stove page: all values loaded, layout fix, last read time",
+        "de": "Kaminofen-Seite: alle Werte werden geladen, Karte läuft nicht mehr über, „Messwert vor …“ zeigt letzte Abfrage"
+      },
       "0.17.0": {
         "en": "Own stove page instead of fire+ iframe; usage page shows today's power curve; stove history records chimney draft",
         "de": "Eigene Kaminofen-Seite statt fire+-Einbettung; Verbrauchsseite zeigt Strom-Tagesverlauf statt Kaminofen; Verlauf zeichnet Kaminzug mit auf"

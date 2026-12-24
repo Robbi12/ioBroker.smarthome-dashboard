@@ -886,7 +886,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .us{box-sizing:border-box;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto minmax(0,1fr);gap:16px;height:calc(100vh - 74px);padding:12px 4px 8px}
 .us-card{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;min-height:0}
 .us-water{grid-row:1 / 3}.us-day{display:flex;flex-direction:column;gap:8px}.us-dc{flex:1;width:100%;min-height:140px}.us-dc .gr line{stroke:rgba(255,255,255,.07)}.us-dc .ax text{fill:#777;font-size:11px}
-.ko{box-sizing:border-box;display:grid;grid-template-columns:1.25fr .5fr .5fr;grid-template-rows:auto auto auto minmax(0,1fr);gap:12px;height:calc(100vh - 74px);padding:12px 4px 8px}
+.ko{box-sizing:border-box;display:grid;grid-template-columns:1.25fr .5fr .5fr;grid-template-rows:auto auto auto 1fr;gap:12px;min-height:calc(100vh - 74px);padding:12px 4px 8px}
 .ko-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:14px 18px;min-width:0;position:relative}
 .ko-hero{grid-row:1 / 5;display:flex;flex-direction:column}.ko-zug,.ko-luft,.ko-modi{grid-column:2 / 4}.ko-ml{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:8px}.ko-ml div{display:flex;justify-content:space-between;font-size:13px;color:#8e9196;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}.ko-ml b{font-weight:500;color:#ccc}.ko-ml b.an{color:#ffb74d}
 .ch-ax{position:relative;height:16px;font-size:11px;color:#777}.ch-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -1557,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '233';
+const VERSION = '234';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3480,11 +3480,12 @@ W.UsagePage = (w, body) => {
   Object.values(dp).forEach(id => id && on(id, upd)); upd(); timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
 };
 /* ---------- Kaminofen (selbst gebaut aus den Parser-Werten statt der schweren fire+-Seite) ---------- */
+const KOFEN_DP = (P => ({ temp: P + 'Brennraumtemperatur', zug: P + 'Kaminzug', led: P + 'LED Status', kw: P + 'Leistung 4/8 KW', stufe: P + 'Leistungswert',
+  luft: P + 'Luftschieber', ledHell: P + 'LED Helligkeit', laut: P + 'Lautstärke', betrieb: P + 'Kaminofenbetrieb', glut: P + 'Gluterhaltung/Glutabbrand', fern: P + 'Fernbedienung',
+  verlauf: '0_userdata.0.Kaminofen.Verlauf_Brennraum', max: '0_userdata.0.Kaminofen.Max_Heute', seit: '0_userdata.0.Kaminofen.Angeheizt_Um', flag: '0_userdata.0.Kaminofen.Kaminkehrer' }))('parser.0.');
 W.KaminofenPage = (w, body) => {
-  const c = w.config || {}, P = 'parser.0.', U = '0_userdata.0.Kaminofen.';
-  const dp = Object.assign({ temp: P + 'Brennraumtemperatur', zug: P + 'Kaminzug', led: P + 'LED Status', kw: P + 'Leistung 4/8 KW', stufe: P + 'Leistungswert',
-    luft: P + 'Luftschieber', ledHell: P + 'LED Helligkeit', laut: P + 'Lautstärke', betrieb: P + 'Kaminofenbetrieb', glut: P + 'Gluterhaltung/Glutabbrand', fern: P + 'Fernbedienung',
-    verlauf: U + 'Verlauf_Brennraum', max: U + 'Max_Heute', seit: U + 'Angeheizt_Um', flag: U + 'Kaminkehrer' }, c.dp || {});
+  const c = w.config || {};
+  const dp = Object.assign({}, KOFEN_DP, c.dp || {});
   const N = k => { const n = parseFloat(String(val(dp[k]) ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
   const de = (n, d = 1) => n == null ? '–' : n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
   const MAX = c.maxTemp || 600, STD = c.stunden || 12;
@@ -3525,7 +3526,7 @@ W.KaminofenPage = (w, body) => {
     const heute = mp && new Date(mp[0] * 1000).toDateString() === new Date().toDateString();
     K('txt').innerHTML = [m ? `Höchstwert heute <b>${Math.round(m)} °C</b>${heute && Math.round(mp[1]) === Math.round(m) ? ' um ' + hm(mp[0] * 1000) : ''}` : '',
       mz ? (brennt ? `angeheizt um ${hm(mz)} · brennt seit ${(() => { const mi = Math.round((Date.now() - mz) / 60000); return mi >= 60 ? Math.floor(mi / 60) + ':' + String(mi % 60).padStart(2, '0') + ' h' : mi + ' Min'; })()}` : 'zuletzt angeheizt ' + vorWann(mz)) : '',
-      stZeit(dp.temp) ? '<span class="ko-ts">Messwert ' + vorWann(stZeit(dp.temp)) + '</span>' : ''].filter(Boolean).join('<br>');
+      stZeit(dp.temp, 'ts') ? '<span class="ko-ts">Messwert ' + vorWann(stZeit(dp.temp, 'ts')) + '</span>' : ''].filter(Boolean).join('<br>');
     // Kaminzug (Unterdruck, kommt negativ)
     const z = N('zug'), za = z == null ? null : Math.abs(z), ZM = c.zugMax || 30;
     T('zug', z == null ? '–' : de(z));
@@ -3536,9 +3537,9 @@ W.KaminofenPage = (w, body) => {
     K('kw').innerHTML = kw == null ? '–' : `${kw} <small>kW</small>`; T('kws', kw == null ? '' : `Betriebsart ${kw} kW gewählt`);
     K('st').innerHTML = st == null ? '–' : `${de(st, 0)}`; K('stb').style.width = Math.max(0, Math.min(100, (st || 0) / (c.stufeMax || 8) * 100)) + '%';
     K('luft').innerHTML = lu == null ? '–' : `${Math.round(lu)} <small>% offen</small>`; K('luftb').style.width = Math.max(0, Math.min(100, lu || 0)) + '%';
-    { const ja = x => x === 1, li = [['Kaminofenbetrieb', ja(betrieb)], ['Gluterhaltung / Glutabbrand', ja(glut)], ['Fernbedienung', ja(N('fern'))]];
+    { const ja = x => x == null ? null : x === 1, li = [['Kaminofenbetrieb', ja(betrieb)], ['Gluterhaltung / Glutabbrand', ja(glut)], ['Fernbedienung', ja(N('fern'))]];
       const ex = [['LED', led || '–'], ['LED-Helligkeit', val(dp.ledHell) ?? '–'], ['Lautstärke', val(dp.laut) ?? '–']];
-      K('modi').innerHTML = li.map(([n, a]) => `<div><span>${n}</span><b class="${a ? 'an' : ''}">${a ? 'an' : 'aus'}</b></div>`).join('') + ex.map(([n, v]) => `<div><span>${n}</span><b>${esc(String(v))}</b></div>`).join(''); }
+      K('modi').innerHTML = li.map(([n, a]) => `<div><span>${n}</span><b class="${a ? 'an' : ''}">${a == null ? '–' : a ? 'an' : 'aus'}</b></div>`).join('') + ex.map(([n, v]) => `<div><span>${n}</span><b>${esc(String(v))}</b></div>`).join(''); }
     const fern = N('fern'); T('mods', [betrieb === 1 ? 'Kaminofenbetrieb an' : '', glut === 1 ? 'Gluterhaltung aktiv' : '', fern === 1 ? 'Fernbedienung aktiv' : ''].filter(Boolean).join(' · ') || 'Automatik regelt die Verbrennungsluft');
     // Verlauf
     const now = Date.now() / 1000, span = STD * 3600; pts = pts.filter(p => p[0] >= now - span);
@@ -6697,6 +6698,8 @@ function cfgNachziehen(cfg){
   // Kaminofen: schwere fire+-Seite (iFrame :10680) durch die selbst gebaute Seite ersetzen; Original bleibt per Knopf erreichbar
   for (const w of Object.values(cfg.widgets || {})) if (w.type === 'iFrame' && /:10680\b/.test((w.config || {}).url || '')) {
     w.type = 'KaminofenPage'; w.config = { url: w.config.url, frameFilter: w.config.frameFilter }; w.hideTitle = true; }
+  // alle Datenpunkte der Kaminofen-Seite in die Konfiguration, damit sie beim Start geladen und abonniert werden
+  for (const w of Object.values(cfg.widgets || {})) if (w.type === 'KaminofenPage') { w.config = w.config || {}; w.config.dp = Object.assign({}, KOFEN_DP, w.config.dp || {}); }
   return cfg;
 }
 function anpMerge(cfg, A){
