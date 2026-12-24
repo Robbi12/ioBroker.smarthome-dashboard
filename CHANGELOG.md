@@ -2,11 +2,15 @@
 
 Alle Versionen des Adapters mit den wichtigsten Änderungen (neueste oben).
 
-Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angelegt ist): in ioBroker unter *Adapter* → GitHub-Symbol → *Von eigener URL*:
+Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angelegt ist): in ioBroker unter *Adapter* → GitHub-Symbol → *Von eigener URL* (Tag ohne „v“):
 
 ```
-https://github.com/Robbi12/ioBroker.smarthome-dashboard/archive/refs/tags/v<Version>.tar.gz
+https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
+
+## 0.19.1
+
+- Geräte-Kacheln: kürzerer Fortschrittstext (z. B. Spülmaschine „73 % · noch 24 Min“), Kacheln wachsen statt überzulaufen
 
 ## 0.19.0
 

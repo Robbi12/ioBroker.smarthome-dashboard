@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.19.0",
+    "version": "0.19.1",
     "news": {
+      "0.19.1": {
+        "en": "Device tiles: shorter progress text, tiles grow instead of overflowing",
+        "de": "Geräte-Kacheln: kürzerer Fortschrittstext (z. B. Spülmaschine „73 % · noch 24 Min“), Kacheln wachsen statt überzulaufen"
+      },
       "0.19.0": {
         "en": "Start page house card: plain text what is open, airing clock per window, clear \"all closed\" with front door lock state",
         "de": "Startseite, Haus-Karte: Klartext was offen ist, Lüftungs-Uhr je Fenster, klares „Alles zu“ mit Schließzustand der Haustür"
