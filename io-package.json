@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.15.3",
+    "version": "0.16.1",
     "news": {
+      "0.16.1": {
+        "en": "Cooker hood: detects light together with fan stage",
+        "de": "Dunstabzug: erkennt Licht zusätzlich zur Lüfterstufe"
+      },
+      "0.16.0": {
+        "en": "Energy module records daily PV/house curve; storage page with \"today\" card; timestamps on RV and power tiles",
+        "de": "Energie-Modul zeichnet Tageskurve PV/Haus auf; Hausspeicher-Seite mit Karte „Heute“; Zeitstempel auf Wohnmobil- und Strom-Kacheln"
+      },
       "0.15.3": {
         "en": "Hidden embedded pages are closed after 1 minute (faster on tablets)",
         "de": "Unsichtbare eingebettete Seiten (EVCC, Kaminofen, Wohnmobil) werden nach 1 Minute geschlossen – Tablet reagiert schneller"

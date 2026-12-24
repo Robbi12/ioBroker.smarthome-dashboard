@@ -62,6 +62,8 @@ srv.listen(18095, async () => {
     // Energie
     ok(states[PR + '.Energie.Heute.PV'].val > 5.5 && states['0_userdata.0.Energie.Heute.PV'].val === 5.5, 'Energie: Probe übernimmt 5,5 kWh vom Script und zählt weiter');
     ok(EN.summe.Einspeisung > 0 && EN.summe.Wallbox > 0 && Math.abs(EN.summe.Hausverbrauch / EN.summe.Wallbox - 2) < 0.1, 'Energie: Einspeisung und Wallbox gezählt, Haus ohne Wallbox (1000 W : 500 W)');
+    { EN.eimer = { min: -5, pv: 3000, home: 1000, n: 2 }; await EN.takt(); const v = JSON.parse(states[PR + '.Energie.Heute.Verlauf'].val);
+      ok(v.some(x => x[0] === -5 && x[1] === 1500 && x[2] === 500) && states[PR + '.Energie.Gestern.Verlauf'], 'Energie: Tagesverlauf in 5-Minuten-Schritten (PV/Haus)'); }
     // Abregelung
     ok(states[PR + '.Abregelung.Aktiv'].val === true && states[PR + '.Abregelung.Heute_Minuten'].val > 0, 'Abregelung: Einspeisung an der Grenze erkannt');
     ok(states[PR + '.Abregelung.Jahr_kWh'].val > 42.1 && states[PR + '.Abregelung.Gesamt_kWh'].val > 99.9, 'Abregelung: Verlust (Prognose ≈ 9 kW − 7 kW) zum Jahres-/Gesamtstand des Scripts addiert');

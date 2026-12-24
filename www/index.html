@@ -879,6 +879,8 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .rv-k{padding:10px 13px;display:flex;flex-direction:column;gap:3px}.rv-k small{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#78909c;display:flex;align-items:center;gap:6px}.rv-k small .mdi{font-size:15px;color:#4dd0e1}
 .rv-k b{font-size:21px;font-weight:300;white-space:nowrap}.rv-k span{font-size:11.5px;color:#90a4ae}
+.rv-ts{font-style:normal;font-size:10.5px;color:#607d8b;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv-ts:empty{display:none}
+.us-ts{font-style:normal;font-size:11px;letter-spacing:0;text-transform:none;color:#78909c;margin-left:auto;font-weight:400}
 .rv-b{height:5px;border-radius:3px;background:#263238;overflow:hidden;margin-top:3px}.rv-b i{display:block;height:100%;border-radius:3px;background:#4dd0e1;transition:width .8s}
 .rv-sig{display:flex;gap:3px;align-items:flex-end;height:22px}.rv-sig i{width:7px;border-radius:2px;background:#4dd0e1}.rv-sig i:nth-child(1){height:30%}.rv-sig i:nth-child(2){height:48%}.rv-sig i:nth-child(3){height:66%}.rv-sig i:nth-child(4){height:84%}.rv-sig i:nth-child(5){height:100%}.rv-sig i.off{background:#263238}
 .us{box-sizing:border-box;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto minmax(0,1fr);gap:16px;height:calc(100vh - 74px);padding:12px 4px 8px}
@@ -1029,7 +1031,15 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .tv-c.now b{font-size:15px;color:#f0d4c2}.tv-c i{font-style:normal;font-size:11.5px;color:#8e9196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv-c.empty{color:#55595e;justify-content:center}
 .ck-sp{position:absolute;top:14px;right:150px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;border:1px solid rgba(184,138,114,.5);background:rgba(184,138,114,.12);color:#f2eeea;font-size:13px;cursor:pointer}.ck-sp .mdi{color:#d9b8a5;font-size:16px}
-.sp{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:12px;max-width:1240px;margin:0 auto;width:100%;min-height:0}
+.sp{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto auto;gap:12px;max-width:1240px;margin:0 auto;width:100%;min-height:0}
+.sp-heute{grid-column:1/-1;padding-bottom:12px}.sp-card.sp-heute h4 .sp-leg{margin-left:auto;font-size:11px;letter-spacing:0;text-transform:none;color:#9aa0a6;display:flex;align-items:center;gap:5px;font-weight:400}
+.sp-card.sp-heute h4 .sp-leg .sp-li{display:inline-block;width:14px!important;height:3px!important;border-radius:2px;margin:0 0 0 10px;padding:0;position:static}.sp-li.pv{background:#ffb74d}.sp-li.pr{background:repeating-linear-gradient(90deg,#ffe0b2 0 4px,transparent 4px 7px)}.sp-li.hs{background:#81d4fa}
+.sp-hb{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}.sp-chart{position:relative;min-width:0}.sp-chart em{position:absolute;left:0;right:0;top:40%;text-align:center;font-style:normal;font-size:12px;color:#8e9196}
+.sp-tc{width:100%;height:120px;display:block;overflow:visible}.sp-tc text{font-size:11px;fill:#6f747a}.sp-tc .g{stroke:rgba(255,255,255,.05)}
+.sp-tc .pv{fill:rgba(255,183,77,.22)}.sp-tc .pvl{fill:none;stroke:#ffb74d;stroke-width:2;vector-effect:non-scaling-stroke}.sp-tc .pr{fill:none;stroke:#ffe0b2;stroke-width:1.5;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;opacity:.8}
+.sp-tc .hs{fill:none;stroke:#81d4fa;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.85}.sp-tc .now{stroke:#fff;opacity:.6;vector-effect:non-scaling-stroke}
+.sp-hk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.sp-hk>div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:6px 9px;display:flex;flex-direction:column;gap:0;min-width:0}
+.sp-hk small{font-size:11px;color:#8e9196;display:flex;align-items:center;gap:5px}.sp-hk small .mdi{font-size:14px;color:#b88a72}.sp-hk b{font-size:16px;font-weight:400;white-space:nowrap}.sp-hk span{font-size:10px;color:#6f747a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .sp-card h4{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;gap:8px;margin:0;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a29c}.sp-card h4 .mdi{color:#b88a72;font-size:17px}.sp-card h4 span:not(.mdi){margin-left:auto;font:300 20px Roboto,sans-serif;letter-spacing:0;color:#f2eeea;text-transform:none}
 .sp-pv{grid-row:1/3}.sp-bat{grid-row:1/3}.sp-ep{grid-column:3}.sp-why{grid-column:3}.sp-house{width:100%;height:auto}
@@ -1051,7 +1061,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .sp-verdict{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(184,138,114,.1);border:1px solid rgba(184,138,114,.35)}.sp-verdict .mdi{font-size:22px;color:#d9b8a5}.sp-verdict b{font-weight:500;font-size:13px;color:#f2eeea;line-height:1.35}
 .sp-rule{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}.sp-rule:last-child{border-bottom:0}.sp-rule>.mdi{font-size:18px;color:#6d7176;width:22px;text-align:center}.sp-rule.on>.mdi{color:#d9b8a5}
 .sp-rule div{flex:1;min-width:0;display:flex;flex-direction:column}.sp-rule b{font-weight:400;font-size:13px;color:#e8e4e0}.sp-rule small{font-size:11px;color:#8e9196}.sp-rule em{font-style:normal;font-size:13px;color:#a8a29c;white-space:nowrap}.sp-rule.on em{color:#d9b8a5}
-@media (max-width:900px){.sp{grid-template-columns:1fr}.sp-pv,.sp-bat{grid-row:auto}.sp-ep,.sp-why{grid-column:auto}}
+@media (max-width:900px){.sp-hb{grid-template-columns:1fr}.sp{grid-template-columns:1fr}.sp-pv,.sp-bat{grid-row:auto}.sp-ep,.sp-why{grid-column:auto}}
 .pd{display:flex;flex-direction:column;gap:14px;max-width:1180px;margin:0 auto;width:100%}
 .pd-head{display:flex;align-items:center;gap:22px;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
 .pd-av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:300 38px Roboto,sans-serif;color:#8e9196;border:3px solid #3a3d40;background:#141618}
@@ -1526,7 +1536,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '228';
+const VERSION = '230';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3274,9 +3284,10 @@ W.HomeStart = (w, body, card, wid) => {
       if (d.progress && st === 'on') { const p = parseFloat(val(d.progress)); if (!isNaN(p)) { pct = Math.max(0, Math.min(100, p)); txt += ' · ' + Math.round(pct) + ' %'; } }
       if (d.remaining && st === 'on') { const r = parseFloat(val(d.remaining)); if (r > 0) txt += ' · noch\u00a0' + (r >= 60 ? Math.floor(r / 60) + ':' + String(Math.round(r % 60)).padStart(2, '0') + '\u00a0h' : Math.round(r) + '\u00a0Min'); }
       if (d.watt) { const w = parseFloat(val(d.watt.id));
-        const stufe = (d.watt.stages || []).filter(x => w >= x[0]).pop();   // [ab Watt, Name, Drehzeit s]
+        const stufe = (d.watt.stages || []).filter(x => w >= x[0]).pop();   // [ab Watt, Name, Drehzeit s, Lüfter ohne Licht W]
         const fan = stufe ? true : (!d.watt.stages && w >= d.watt.fan), light = !fan && w >= d.watt.light;
-        if (truthy(v0) && (fan || light)) { txt = (fan ? (stufe ? stufe[1] : 'Lüfter läuft') : 'Licht an') + ' · ' + Math.round(w) + ' W'; st = 'on'; }
+        const mitLicht = fan && stufe && stufe[3] != null && w >= stufe[3] + (d.watt.lightMin || 4);   // Licht zieht 7–11 W zusätzlich
+        if (truthy(v0) && (fan || light)) { txt = (fan ? (stufe ? stufe[1] : 'Lüfter läuft') + (mitLicht ? ' + Licht' : '') : 'Licht an') + ' · ' + Math.round(w) + ' W'; st = 'on'; }
         const ic0 = e.querySelector('.mdi'); if (ic0) ic0.style.animationDuration = stufe && stufe[2] ? stufe[2] + 's' : '';
         e.classList.toggle('spin', truthy(v0) && fan); e.querySelector('.hs-di, .mdi').className = (e.querySelector('.hs-di, .mdi').className.replace(/mdi-[\w-]+/, 'mdi-' + (fan ? 'fan' : light ? 'lightbulb-on-outline' : truthy(v0) ? 'fan' : 'fan-off'))); }
       if (d.tv && d.tv.now && st === 'on') { const n = val(d.tv.now); if (n) txt = String(n) + (d.tv.mainName ? ' · ' + tvKurz(d.tv.mainName) : ''); }
@@ -3307,11 +3318,11 @@ W.RVPage = (w, body) => {
       <section class="rv-card rv-hero"><div class="rv-top">${iconHtml('rv-truck')}<h2>${esc(c.title || 'Wohnmobil')}</h2><span class="rv-st" data-k="st"></span></div>
         ${c.image ? `<img src="${c.image}" alt="">` : ''}<div class="rv-sub" data-k="last"></div></section>
       <div class="rv-grid">
-        <section class="rv-card rv-k"><small>${iconHtml('car-battery')}Bordbatterie</small><b data-k="pow">–</b><span data-k="powt"></span><div class="rv-b"><i data-k="powb"></i></div></section>
-        <section class="rv-card rv-k"><small>${iconHtml('speedometer')}Tempo</small><b data-k="spd">–</b><span data-k="spdt"></span></section>
-        <section class="rv-card rv-k"><small>${iconHtml('counter')}Gefahren</small><b data-k="km">–</b><span>laut Tracker</span></section>
-        <section class="rv-card rv-k"><small>${iconHtml('battery-60')}Tracker-Akku</small><b data-k="bat">–</b><span data-k="batt"></span><div class="rv-b"><i data-k="batb"></i></div></section>
-        <section class="rv-card rv-k"><small>${iconHtml('signal')}Mobilfunk</small><div class="rv-sig" data-k="sig">${'<i></i>'.repeat(5)}</div><span data-k="sigt"></span></section>
+        <section class="rv-card rv-k"><small>${iconHtml('car-battery')}Bordbatterie</small><b data-k="pow">–</b><span data-k="powt"></span><div class="rv-b"><i data-k="powb"></i></div><em class="rv-ts" data-ts="power"></em></section>
+        <section class="rv-card rv-k"><small>${iconHtml('speedometer')}Tempo</small><b data-k="spd">–</b><span data-k="spdt"></span><em class="rv-ts" data-ts="speed"></em></section>
+        <section class="rv-card rv-k"><small>${iconHtml('counter')}Gefahren</small><b data-k="km">–</b><span>laut Tracker</span><em class="rv-ts" data-ts="km"></em></section>
+        <section class="rv-card rv-k"><small>${iconHtml('battery-60')}Tracker-Akku</small><b data-k="bat">–</b><span data-k="batt"></span><div class="rv-b"><i data-k="batb"></i></div><em class="rv-ts" data-ts="battery"></em></section>
+        <section class="rv-card rv-k"><small>${iconHtml('signal')}Mobilfunk</small><div class="rv-sig" data-k="sig">${'<i></i>'.repeat(5)}</div><span data-k="sigt"></span><em class="rv-ts" data-ts="rssi"></em></section>
         <section class="rv-card rv-k"><small>${iconHtml('cloud-check-outline')}Tracker</small><b data-k="on">–</b><span data-k="ont"></span></section>
       </div>
     </div>`;
@@ -3339,6 +3350,8 @@ W.RVPage = (w, body) => {
       else if (age != null && age <= iv * 3) { st = 'verspätet'; col = '#ffcc80'; sub = 'fällig seit ' + hm(lu + iv * 60000); }
       else { st = 'keine Meldung'; col = '#ffab91'; sub = age == null ? 'noch keine Daten' : 'seit ' + (age < 2880 ? Math.round(age / 60) + ' Std' : Math.round(age / 1440) + ' Tagen'); }
       T('on', st); K('on').style.color = col; T('ont', sub); }
+    // je Kachel: wann sich der Wert zuletzt geändert hat (Zeitstempel des Datenpunkts in ioBroker)
+    box.querySelectorAll('[data-ts]').forEach(e => { const t = stZeit(dp[e.dataset.ts]); e.textContent = t ? 'geändert ' + vorWann(t) : ''; });
     const sat = N('sat'); K('sat').innerHTML = sat == null ? '' : sat > 0 ? `${iconHtml('crosshairs-gps')}<b>${sat}</b> Satelliten` : `${iconHtml('crosshairs-question')}kein GPS · letzte Position`; K('sat').style.display = sat == null ? 'none' : '';
     if (lat != null && lon != null) {
       K('gm').onclick = ev => { ev.preventDefault();
@@ -3359,6 +3372,15 @@ W.RVPage = (w, body) => {
   Object.values(dp).forEach(id => id && on(id, upd)); upd(); setInterval(() => { if (box.isConnected) upd(); }, 60000);
 };
 
+// „vor 5 Min“ / „vor 2 Std“ / „gestern 18:20“ – für Zeitstempel von Datenpunkten
+function vorWann(t){
+  if (!t) return ''; const m = (Date.now() - t) / 60000;
+  if (m < 1.5) return 'gerade eben'; if (m < 60) return 'vor ' + Math.round(m) + ' Min'; if (m < 12 * 60) return 'vor ' + Math.round(m / 60) + ' Std';
+  const d = new Date(t), g = new Date(Date.now() - 864e5), z = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? 'heute ' + z : d.toDateString() === g.toDateString() ? 'gestern ' + z : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }) + ' ' + z;
+}
+const stZeit = (id, art = 'lc') => { const s = id && values[id]; return s ? (s[art] || s.ts) : null; };
+
 /* ---------- Verbrauch ---------- */
 W.UsagePage = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
@@ -3374,7 +3396,7 @@ W.UsagePage = (w, body) => {
       <div class="us-hg"><div><i data-k="gb"></i><b data-k="gl">–</b><small>gestern</small></div><div class="t"><i data-k="hb"></i><b data-k="hl">–</b><small>heute bis jetzt</small></div>
         <div class="z">${iconHtml('counter')}<small>Zählerstand</small><b data-k="zs">–</b></div></div>
     </section>
-    <section class="us-card us-power"><div class="us-lbl">${iconHtml('flash')}Strom seit <span data-k="since">01.03.</span></div>
+    <section class="us-card us-power"><div class="us-lbl">${iconHtml('flash')}Strom seit <span data-k="since">01.03.</span><em class="us-ts" data-k="pts"></em></div>
       <div class="us-kv"><div><small>Bezug aus dem Netz</small><b data-k="pin">–</b></div><div><small>Einspeisung</small><b data-k="pout" style="color:#a5d6a7">–</b></div></div>
       <div><div class="us-split"><i data-k="spi" style="background:#90a4ae"></i><i data-k="spo" style="background:linear-gradient(90deg,#66bb6a,#a5d6a7)"></i></div>
         <div class="us-leg" style="margin-top:6px;justify-content:space-between"><span data-k="spil"></span><span data-k="spol"></span></div></div>
@@ -3399,6 +3421,8 @@ W.UsagePage = (w, body) => {
     const mx = Math.max(h || 0, g || 0) || 1; K('gb').style.height = (g || 0) / mx * 100 + '%'; K('hb').style.height = (h || 0) / mx * 100 + '%';
     T('gl', g == null ? '–' : Math.round(g) + ' l'); T('hl', h == null ? '–' : Math.round(h) + ' l');
     const zb = N('wZaehler'); T('zs', zb == null ? '–' : de(zb + (h || 0) / 1000, 1) + ' m³');
+    { const lz = parseFloat(val(dp.pLast || '0_userdata.0.TibberPulse-test.SML.LastSuccess')), t = lz > 1e12 ? lz : stZeit(dp.pIn, 'ts');
+      const th = stZeit(dp.dHome, 'ts'); K('pts').textContent = t ? 'Zähler ' + vorWann(t) + (th ? ' · heute ' + vorWann(th) : '') : ''; }
     const pi = N('pIn'), po = N('pOut'); T('pin', pi == null ? '–' : Math.round(pi).toLocaleString('de-DE') + ' kWh'); T('pout', po == null ? '–' : Math.round(po).toLocaleString('de-DE') + ' kWh');
     const tot = (pi || 0) + (po || 0) || 1; K('spi').style.width = (pi || 0) / tot * 100 + '%'; K('spo').style.width = (po || 0) / tot * 100 + '%';
     K('spil').innerHTML = `<i style="background:#90a4ae"></i>Bezug ${Math.round((pi || 0) / tot * 100)} %`; K('spol').innerHTML = `<i style="background:#81c784"></i>Einspeisung ${Math.round((po || 0) / tot * 100)} %`;
@@ -3428,7 +3452,7 @@ W.UsagePage = (w, body) => {
       K('curve').innerHTML = `<path d="${d} L300 70 L${xy[0][0]} 70Z" fill="rgba(255,112,67,.13)"/><path d="${d}" fill="none" stroke="#ff7043" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
       T('ctxt', `Brennraum letzte ${c.curveHours || 6} Std`); } else { K('curve').innerHTML = ''; T('ctxt', dp.fVerlauf ? 'Verlauf wird aufgezeichnet …' : ''); }
   };
-  Object.values(dp).forEach(id => id && on(id, upd)); upd();
+  Object.values(dp).forEach(id => id && on(id, upd)); upd(); timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
 };
 /* ---------- Haustür: Bilder ---------- */
 W.DoorPage = (w, body) => {
@@ -5830,7 +5854,39 @@ function speicherIds(S){
     .concat(['IS_GRID_CONNECTED','IS_ISLAND_GRID','IS_POSSIBLE','PARAM_EP_RESERVE','PARAM_EP_RESERVE_ENERGY'].map(k => EP + k))
     .concat((S.strings || [{}, {}]).flatMap((x, i) => ['DC_POWER','DC_VOLTAGE','DC_CURRENT','DC_STRING_ENERGY_ALL'].map(k => V + 'String_' + i + '.' + k)));
   if (S.price) ids.push(S.price);
+  const EN = S.energie || '0_userdata.0.Energie';
+  ids.push(S.prognose || '0_userdata.0.Solar.Prognose', EN + '.Heute.Verlauf', ...['PV', 'Hausverbrauch', 'Netzbezug', 'Einspeisung', 'AkkuGeladen', 'AkkuEntladen'].map(k => EN + '.Heute.' + k));
   return ids;
+}
+// „Heute“-Karte: Sonnenkurve (Prognose gestrichelt, echt als Fläche), Hausverbrauch, Tageswerte
+function speicherHeute(S, kw, f1){
+  const EN = S.energie || '0_userdata.0.Energie', H = k => { const v = parseFloat(val(EN + '.Heute.' + k)); return isNaN(v) ? null : v; };
+  let prog = null; try { prog = JSON.parse(val(S.prognose || '0_userdata.0.Solar.Prognose') || 'null'); } catch (e) {}
+  let verl = []; try { verl = JSON.parse(val(EN + '.Heute.Verlauf') || '[]') || []; } catch (e) {}
+  const heute = new Date().toLocaleDateString('sv-SE'), jetzt = new Date(), jm = jetzt.getHours() * 60 + jetzt.getMinutes();
+  const pr = prog && prog.watts ? Object.entries(prog.watts).filter(([k]) => k.startsWith(heute)).map(([k, w]) => { const d = new Date(k.replace(' ', 'T')); return [d.getHours() * 60 + d.getMinutes(), +w || 0]; }).sort((a, b) => a[0] - b[0]) : [];
+  // Zeitfenster: von der ersten bis zur letzten Sonne (Prognose oder Messung), mindestens 7–19 Uhr
+  const sonne = [...pr.filter(x => x[1] > 0), ...verl.filter(x => x[1] > 20)].map(x => x[0]);
+  const m0 = Math.min(7 * 60, ...sonne.map(m => Math.floor(m / 60) * 60)), m1 = Math.max(19 * 60, ...sonne.map(m => Math.ceil(m / 60) * 60));
+  const W = 1000, Hh = 110, maxW = Math.max(1000, ...pr.map(x => x[1]), ...verl.map(x => Math.max(x[1], x[2])));
+  const X = m => ((m - m0) / (m1 - m0) * W).toFixed(1), Y = w => (Hh - 6 - w / maxW * (Hh - 16)).toFixed(1);
+  const linie = (pts, i) => pts.filter(x => x[0] >= m0 && x[0] <= m1).map(x => X(x[0]) + ',' + Y(x[i])).join(' ');
+  const pvPts = linie(verl, 1), hausPts = linie(verl, 2), prPts = linie(pr, 1), vIn = verl.filter(x => x[0] >= m0 && x[0] <= m1);
+  const stunden = []; for (let m = m0; m <= m1; m += 120) stunden.push(`<text x="${X(m)}" y="${Hh + 14}" text-anchor="middle">${m / 60}</text><line x1="${X(m)}" x2="${X(m)}" y1="0" y2="${Hh}" class="g"/>`);
+  const svg = `<svg viewBox="0 -4 ${W} ${Hh + 20}" preserveAspectRatio="none" class="sp-tc">${stunden.join('')}
+    ${pvPts ? `<polygon points="${X(vIn[0][0])},${Hh} ${pvPts} ${X(vIn[vIn.length - 1][0])},${Hh}" class="pv"/><polyline points="${pvPts}" class="pvl"/>` : ''}
+    ${prPts ? `<polyline points="${prPts}" class="pr"/>` : ''}${hausPts ? `<polyline points="${hausPts}" class="hs"/>` : ''}
+    ${jm >= m0 && jm <= m1 ? `<line x1="${X(jm)}" x2="${X(jm)}" y1="0" y2="${Hh}" class="now"/>` : ''}</svg>`;
+  const pv = H('PV'), haus = H('Hausverbrauch'), bez = H('Netzbezug'), ein = H('Einspeisung'), ag = H('AkkuGeladen'), ae = H('AkkuEntladen');
+  const aut = haus ? Math.max(0, Math.min(100, (1 - (bez || 0) / haus) * 100)) : null, eig = pv ? Math.max(0, Math.min(100, (1 - (ein || 0) / pv) * 100)) : null;
+  const kwh = v => v == null ? '–' : f1(v, v >= 10 ? 0 : 1) + ' kWh';
+  const progH = prog && prog.heute != null ? +prog.heute : null;
+  const kv = (ic, t, v, sub, farbe) => `<div><small>${iconHtml(ic)}${t}</small><b${farbe ? ` style="color:${farbe}"` : ''}>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  return `<section class="sp-card sp-heute"><h4>${iconHtml('chart-areaspline')}Heute<div class="sp-leg"><i class="sp-li pv"></i>Sonne<i class="sp-li pr"></i>Prognose<i class="sp-li hs"></i>Haus</div></h4>
+    <div class="sp-hb"><div class="sp-chart">${svg}${!verl.length ? '<em>Kurve füllt sich ab jetzt alle 5 Minuten</em>' : ''}</div>
+      <div class="sp-hk">${kv('white-balance-sunny', 'Ertrag', kwh(pv), progH != null ? 'Prognose ' + kwh(progH) : '', '#ffd59e')}${kv('home-lightning-bolt-outline', 'Haus', kwh(haus), '')}
+        ${kv('shield-sun-outline', 'Autarkie', aut == null ? '–' : Math.round(aut) + ' %', 'ohne Netzstrom', '#a5d6a7')}${kv('recycle', 'Eigenverbrauch', eig == null ? '–' : Math.round(eig) + ' %', 'vom Sonnenstrom')}
+        ${kv('battery-sync-outline', 'Akku', ag == null ? '–' : '+' + f1(ag, 1) + ' / −' + f1(ae || 0, 1), 'kWh geladen / entladen')}${kv('transmission-tower', 'Netz', bez == null ? '–' : '↓' + f1(bez, 1) + ' / ↑' + f1(ein || 0, 1), 'kWh Bezug / Einspeisung')}</div></div></section>`;
 }
 function openSpeicher(){
   const S = CFG.speicher; if (!S) return;
@@ -5920,7 +5976,8 @@ function openSpeicher(){
         ${regel('cash-clock', 'Laden bei günstigem Strom', dppAkt ? 'lädt' : dppOn ? (monAktiv === false ? 'Pause' : 'bereit') : 'aus', dppAkt, dppOn ? `unter ${f1(dppLim, 0)} ct bis ${f1(dppSoc, 0)} %` + (price != null ? ` · jetzt ${f1(price, 1)} ct` : '') + (monAktiv === false ? ' · diesen Monat aus' : '') : '')}
         ${regel('solar-power-variant-outline', 'Einspeise-Begrenzung', derate != null ? f1(derate, 0) + ' %' : '–', false, derate != null ? `ab ${kw(N(E('DERATE_AT_POWER_VALUE')))} wird abgeregelt` : '')}
         ${regel('leaf', 'Stromsparmodus', T(E('POWERSAVE_ENABLED')) ? 'an' : 'aus', false, 'Wechselrichter schläft nachts')}
-        ${regel('swap-vertical', 'Lade-/Entladeleistung max.', kw(maxC), false, '')}</section>`;
+        ${regel('swap-vertical', 'Lade-/Entladeleistung max.', kw(maxC), false, '')}</section>
+      ${speicherHeute(S, kw, f1)}`;
   };
   const tk = setInterval(upd, 5000);
   speicherIds(S).forEach(id => ovlSub(id, upd)); upd();
@@ -6521,7 +6578,18 @@ const clone = o => JSON.parse(JSON.stringify(o));
 function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } catch(e){ ANP = {}; } }
 function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
 function setPath(o, path, v){ const p = path.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ if (x[p[i]] == null || typeof x[p[i]] !== 'object') return; x = x[p[i]]; } x[p[p.length - 1]] = v; }
+// Konfiguration nachziehen, die in ioBroker (dashboard.config) noch im alten Stand liegt
+function cfgNachziehen(cfg){
+  // Dunstabzug: Stufen mit Lüfter-Leistung ohne Licht (gemessen 24.12.: 97/120/142/196 W, Licht +7…10 W)
+  for (const w of Object.values(cfg.widgets || {})) for (const d of ((w.config || {}).devices || [])) {
+    const st = d.watt && d.watt.stages;
+    if (st && st.length === 4 && st[0][0] === 40 && st[1][0] === 118 && st.every(x => x.length < 4))
+      d.watt.stages = [[40, 'Stufe 1', 1.6, 97], [112, 'Stufe 2', 1.1, 120], [136, 'Stufe 3', 0.7, 142], [174, 'Booster', 0.4, 196]];
+  }
+  return cfg;
+}
 function anpMerge(cfg, A){
+  cfgNachziehen(cfg);
   anpMergeNeu(cfg, A);
   for (const t of cfg.tabs || []){ const a = (A.tabs || {})[t.id]; if (!a) continue; if (a.title) t.title = a.title; if (a.icon) t.icon = a.icon; t._hide = !!a.hide; }
   for (const [wid, a] of Object.entries(A.widgets || {})){ const w = cfg.widgets[wid]; if (!w) continue;
