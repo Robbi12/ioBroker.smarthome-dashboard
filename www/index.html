@@ -1557,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '240';
+const VERSION = '241';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1594,7 +1594,7 @@ function deriveFrom(id){
 function val(id){ return values[id] ? values[id].val : undefined; }
 
 /* ---------- ioBroker-Verbindung ---------- */
-let socket = null, sysConfig = null;
+let socket = null, sysConfig = null; const HAUBE = {};
 function iobUrl(){
   const p = qs.get('iob') || LS.get('iobUrl');
   if (p) return p.replace(/\/$/,'');
@@ -1698,13 +1698,13 @@ function startDemo(){
     if (s.actionElement==='SwitchAction' || /\.(on|power|switch|state)$/i.test(s.state)) v = Math.random()>.5;
     else if (keys.length) v = keys[Math.floor(Math.random()*keys.length)];
     else if (s.actionElement==='BlindLevelAction' || s.bodyElement==='LevelBody') v = Math.round(Math.random()*100);
-    else if (/position/i.test(s.state)) v = '48.677,10.804';
+    else if (/position/i.test(s.state)) v = '51.2,10.4';
     else if (/html|bild|image|dashboard/i.test(s.state)) v = '<div style="padding:12px;color:#888">HTML-Inhalt von<br><code>'+s.state+'</code></div>';
     else v = Math.round(Math.random()*1000)/10;
     if (keys.length && /^(true|false)$/.test(String(v))) v = v==='true';
     values[s.state] = {val:v, ts:now - Math.random()*7200e3, lc:now - Math.random()*86400e3, ack:true};
   }
-  sysConfig = {latitude:48.68, longitude:10.80, city:'Demo'};
+  sysConfig = {latitude:51.2, longitude:10.4, city:'Demo'};
 }
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -2986,10 +2986,10 @@ W.HomeControl = (w, body) => {
     K('move').textContent = m ? m + ' in Bewegung' : [z ? z + ' geschlossen' : '', o ? o + ' offen' : '', cards.length - z - o - m > 0 ? (cards.length - z - o - m) + ' halb' : ''].filter(Boolean).join(', '); };
   // Tag / Dämmerung / Nacht für die Fenster und die Markise
   const phase = () => { const now = new Date(); let ph = now.getHours() >= 7 && now.getHours() < 17 ? 'day' : 'night';
-    if (typeof sysConfig !== 'undefined' && sysConfig && sysConfig.latitude) { const r = sunTimes(now, +sysConfig.latitude, +sysConfig.longitude);
+    const ko = ortKoord(); if (ko) { const r = sunTimes(now, ko[0], ko[1]);
       if (r) { const t = +now, d = 40 * 60000; ph = t < +r.rise - d || t > +r.set + d ? 'night' : (Math.abs(t - r.rise) <= d || Math.abs(t - r.set) <= d) ? 'dusk' : 'day'; } }
     box.classList.remove('ph-day', 'ph-dusk', 'ph-night'); box.classList.add('ph-' + ph); };
-  phase(); { const pt = setInterval(() => { if (!box.isConnected) return clearInterval(pt); phase(); }, 300000); }
+  phase(); { const pt = setInterval(() => { if (!box.isConnected) return clearInterval(pt); phase(); }, 60000); }
   blinds.forEach((b, i) => {
     const card = box.querySelector(`[data-b="${i}"]`);
     // Shelly meldet die Position erst nach dem Stillstand → während der Fahrt schätzen (Richtung/Ziel kommen sofort)
@@ -3314,10 +3314,28 @@ W.HomeStart = (w, body, card, wid) => {
       if (d.progress && st === 'on') { const p = parseFloat(val(d.progress)); if (!isNaN(p)) { pct = Math.max(0, Math.min(100, p)); txt += ' · ' + Math.round(pct) + ' %'; } }
       if (d.remaining && st === 'on') { const r = parseFloat(val(d.remaining)); if (r > 0) txt += ' · noch\u00a0' + (r >= 60 ? Math.floor(r / 60) + ':' + String(Math.round(r % 60)).padStart(2, '0') + '\u00a0h' : Math.round(r) + '\u00a0Min'); }
       if (d.watt) { const w = parseFloat(val(d.watt.id));
-        const stufe = (d.watt.stages || []).filter(x => w >= x[0]).pop();   // [ab Watt, Name, Drehzeit s, Lüfter ohne Licht W]
-        const fan = stufe ? true : (!d.watt.stages && w >= d.watt.fan), light = !fan && w >= d.watt.light;
-        const basis = stufe ? (stufe[3] ?? {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[stufe[1]]) : null;   // Lüfter ohne Licht
-        const mitLicht = fan && basis != null && w >= basis + (d.watt.lightMin || 4);   // Licht zieht 7–11 W zusätzlich
+        // Dunstabzug: nächstliegender Zustand (Stufe ohne/mit Licht) statt fester Schwellen; geglättet (Median der letzten 3 Werte)
+        // und mit Haltezone, damit die Anzeige bei schwankender Leistung nicht hin und her springt
+        let stufe = null, fan, light, mitLicht = false;
+        if (d.watt.stages && isFinite(w)) {
+          // Der Lüfter schwankt langsam (bei dir Stufe 2 mit Licht 120–131 W), das Licht schaltet dagegen als Sprung von ~7–11 W.
+          // Deshalb: Stufe nach nächstliegendem Wert, Licht an/aus nur bei einem solchen Sprung zwischen zwei Messungen.
+          const H = HAUBE[d.watt.id] || (HAUBE[d.watt.id] = { last: null, wahl: null });
+          const LW = d.watt.lightW || 9, kand = [{ k: 'aus', w: 0 }, { k: 'licht', w: LW }];
+          for (const x of d.watt.stages) { const b = x[3] ?? {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[x[1]] ?? x[0]; kand.push({ k: x[1], st: x, w: b }, { k: x[1] + '+L', st: x, w: b + LW, l: true }); }
+          const naechst = () => kand.reduce((a, c) => Math.abs(c.w - w) < Math.abs(a.w - w) ? c : a);
+          if (w !== H.last) {
+            const diff = H.last == null ? null : w - H.last, c = H.wahl;
+            if (!c || !c.st || diff == null || Math.abs(diff) > 25) {   // Stufenwechsel: Licht-Zustand möglichst beibehalten
+              const gleich = c && c.st ? kand.filter(x => x.st && !!x.l === !!c.l).reduce((a, x) => Math.abs(x.w - w) < Math.abs(a.w - w) ? x : a) : null;
+              H.wahl = gleich && Math.abs(gleich.w - w) <= 8 ? gleich : naechst(); }
+            else if (c.st && diff >= 6 && diff <= 14 && !c.l) H.wahl = kand.find(x => x.k === c.st[1] + '+L');
+            else if (c.st && diff <= -6 && diff >= -14 && c.l) H.wahl = kand.find(x => x.k === c.st[1]);
+            else if (Math.abs(w - c.w) > 16) H.wahl = naechst();   // weit weg vom bisherigen Zustand → neu einordnen
+            H.last = w;
+          }
+          const c = H.wahl; stufe = c.st || null; fan = !!stufe; light = !fan && c.k === 'licht'; mitLicht = !!c.l;
+        } else { stufe = null; fan = w >= d.watt.fan; light = !fan && w >= d.watt.light; }
         let bz = e.querySelector('.hs-licht'); if (!bz) { bz = document.createElement('span'); bz.className = 'hs-licht mdi mdi-lightbulb-on'; e.appendChild(bz); }
         bz.classList.toggle('an', truthy(v0) && !!mitLicht);
         if (truthy(v0) && (fan || light)) { txt = (fan ? (stufe ? stufe[1] : 'Lüfter läuft') + (mitLicht ? ' + Licht' : '') : 'Licht an') + ' · ' + Math.round(w) + ' W'; st = 'on'; }
@@ -3396,7 +3414,7 @@ W.RVPage = (w, body) => {
     }
   };
   ensureLeaflet().then(() => { if (!box.isConnected) return;
-    const lat = N('lat') ?? 48.68, lon = N('lon') ?? 10.8;
+    const lat = N('lat') ?? 51.2, lon = N('lon') ?? 10.4;
     map = L.map(K('map'), {zoomControl: false, attributionControl: true}).setView([lat, lon], c.zoom || 14);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, className: 'wp-base', attribution: '© OpenStreetMap'}).addTo(map);
     mk = L.marker([lat, lon], {icon: L.divIcon({className: 'rv-pin', html: `<div>${iconHtml('rv-truck')}</div><i></i>`, iconSize: [46, 60], iconAnchor: [23, 60]})}).addTo(map);
@@ -6389,6 +6407,13 @@ function fmtDate(d, f){
   return f.replace(/yyyy|yy|MMMM|MMM|MM|M|dddd|EEEE|EEE|dd|d|HH|H|mm|ss/g, t => map[t]);
 }
 function isoWeek(d){ const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y) / 864e5 + 1) / 7); }
+// Standort: ioBroker-Systemeinstellungen → Koordinaten aus einer Wetter-Kachel → Mitte Deutschlands (±20 Min genau)
+function ortKoord(){
+  const z = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : null; };
+  if (sysConfig && z(sysConfig.latitude) != null && z(sysConfig.longitude) != null) return [z(sysConfig.latitude), z(sysConfig.longitude)];
+  for (const w of Object.values((CFG && CFG.widgets) || {})) { const c = w.config || {}; if (z(c.latitude) != null && z(c.longitude) != null) return [z(c.latitude), z(c.longitude)]; }
+  return [51.2, 10.4];
+}
 function sunTimes(date, lat, lng){
   const rad = Math.PI / 180, J = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 12) / 864e5 + 2440587.5;
   const n = Math.round(J - 2451545 - 0.0009 + lng / 360);

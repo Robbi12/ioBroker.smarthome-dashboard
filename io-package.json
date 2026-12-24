@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.10",
+    "version": "0.17.11",
     "news": {
+      "0.17.11": {
+        "en": "Cooker hood: light detected by power step, no flicker; blinds: correct sun phase without system coordinates",
+        "de": "Dunstabzug: Licht wird am Leistungssprung erkannt, kein Hin-und-her mehr; Rollo: richtige Tageszeit auch ohne Systemkoordinaten"
+      },
       "0.17.10": {
         "en": "Battery: usable energy down to the real floor (reserve + 4 %), emergency power runtime",
         "de": "Hausspeicher: nutzbare Energie bis zur echten Untergrenze (Reserve + 4 %), Notstrom-Reichweite"
