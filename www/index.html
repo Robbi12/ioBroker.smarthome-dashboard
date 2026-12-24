@@ -1526,7 +1526,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '227';
+const VERSION = '228';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2063,6 +2063,21 @@ function hideFrameScrollbar(fr){
    iFrames werden nicht bei jedem Tab-Wechsel neu geladen: Sie liegen in einer eigenen Ebene
    und werden nur über ihre Kachel gelegt bzw. ausgeblendet. */
 const keeps = {};
+/* Eingebettete Seiten, die gerade nicht zu sehen sind, laufen im Hintergrund weiter (eigene Skripte, Live-Daten).
+   Auf Tablets bremst das spürbar (sie teilen sich den Rechenkern mit dem Dashboard). Einstellung je Gerät im Zahnrad:
+   'offen' = immer offen halten (und beim Start vorladen), '60' = nach 1 Minute schließen, '0' = sofort schließen. */
+const keepModus = () => LS.get('keepModus') || '60';
+function keepEntladen(k){ if (k.iv) clearInterval(k.iv); k.iv = null; k.wrap.innerHTML = ''; k.frame = null; k.html = null; k.weg = 0; }
+setInterval(() => {
+  const m = keepModus(); if (m === 'offen') return;
+  for (const id in keeps){
+    const k = keeps[id];
+    if (k.wrap.classList.contains('shown')){ k.weg = 0; continue; }
+    if (!k.frame && !k.html) continue;
+    if (!k.weg){ k.weg = Date.now(); if (m !== '0') continue; }
+    if (Date.now() - k.weg >= +m * 1000) keepEntladen(k);
+  }
+}, 5000);
 function keepOf(id){
   if (!keeps[id]){ const wrap = el('div', 'keepwrap'); document.getElementById('keep').appendChild(wrap); keeps[id] = {wrap}; }
   return keeps[id];
@@ -2165,7 +2180,7 @@ W.iFrame = (w, body, card, wid) => {
     k.wrap.appendChild(f);
     if (c.url) f.src = c.url;
     const min = parseFloat(c.refresh);
-    if (min > 0 && c.url) setInterval(() => { f.src = c.url; }, min * 60000);
+    if (min > 0 && c.url) k.iv = setInterval(() => { f.src = c.url; }, min * 60000);
   }
   const f = k.frame;
   const it = (w.items || [])[0];
@@ -6260,7 +6275,7 @@ function preloadOne(wid){
   });
 }
 function preloadKeeps(){
-  if (qs.get('vorladen') === '0') return;
+  if (qs.get('vorladen') === '0' || keepModus() !== 'offen') return;
   PRELOAD.forEach(p => setTimeout(() => { try { preloadOne(p.id); } catch (e) { console.error('Vorladen', e); } }, p.delay || 0));
 }
 function isSmall(){ return window.innerWidth <= (CFG.theme.smallBreakpoint || 800); }
@@ -7361,8 +7376,13 @@ function tempoBereich(box){
     ['Auslastung letzte Minute', 'PerformanceObserver' in window ? `${lang.length} Hänger, zusammen ${langMs} ms` : 'nicht messbar', ampel(langMs, 500, 3000), langMs > 3000 ? 'die Seite war oft blockiert' : ''],
     ['Bildschirm', `${screen.width}×${screen.height} · Pixeldichte ${window.devicePixelRatio}`, '', ''],
   ];
-  const d = el('div', 'tempo', `<b>${iconHtml('speedometer')}Tempo dieses Geräts</b>` + zeilen.map(([k, v, a, h]) => `<div class="tempo-z ${a}"><span>${k}</span><span>${v}${h ? `<small>${h}</small>` : ''}</span></div>`).join('') + `<small>Zum Messen: Zahnrad schließen, ein paar Mal Reiter wechseln und Lampen schalten, dann wieder öffnen.</small>`);
+  const offen = Object.values(keeps).filter(k => k.frame || k.html).length;
+  const d = el('div', 'tempo', `<b>${iconHtml('speedometer')}Tempo dieses Geräts</b>` + zeilen.map(([k, v, a, h]) => `<div class="tempo-z ${a}"><span>${k}</span><span>${v}${h ? `<small>${h}</small>` : ''}</span></div>`).join('')
+    + `<div class="tempo-z"><span>Eingebettete Seiten</span><span>${offen} gerade geladen (EVCC, Kaminofen, Wohnmobil …)<small style="color:#aaa!important">Sie laufen unsichtbar weiter und kosten Rechenzeit. Im Hintergrund:</small>
+       <div class="ed-chips" style="margin-top:6px">${[['offen', 'immer offen halten'], ['60', 'nach 1 Min. schließen'], ['0', 'sofort schließen']].map(([v, t]) => `<button data-km="${v}" class="${keepModus() === v ? 'on' : ''}">${t}</button>`).join('')}</div></span></div>`
+    + `<small>Zum Messen: Zahnrad schließen, ein paar Mal Reiter wechseln und Lampen schalten, dann wieder öffnen.</small>`);
   box.appendChild(d);
+  d.querySelectorAll('[data-km]').forEach(b => b.onclick = () => { LS.set('keepModus', b.dataset.km); d.querySelectorAll('[data-km]').forEach(x => x.classList.toggle('on', x === b)); });
 }
 function reihenFeld(tid){
   return { t: 'links', links: [{ text: 'Reiter nach links', icon: 'arrow-left', go: () => seiteVerschieben(tid, -1) }, { text: 'Reiter nach rechts', icon: 'arrow-right', go: () => seiteVerschieben(tid, 1) }] };
