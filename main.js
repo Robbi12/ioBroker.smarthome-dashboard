@@ -43,6 +43,7 @@ const { Sicherung } = require('./lib/sicherung');
 const { Kaminschutz, kschutzAusScript } = require('./lib/kaminschutz');
 const { Ganglicht, ganglichtAusScript } = require('./lib/ganglicht');
 const { Fensterheizung, fensterheizungAusScripten } = require('./lib/fensterheizung');
+const { Eingang, eingangAusScripten } = require('./lib/eingang');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -99,6 +100,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('kschutzAktiv', 'Kaminofen-Schutz', () => new Kaminschutz(this, this.config));
         await this.modulStarten('glAktiv', 'Gang-Licht', () => new Ganglicht(this, this.config));
         await this.modulStarten('fhAktiv', 'Fenster & Heizung', () => new Fensterheizung(this, this.config));
+        await this.modulStarten('egAktiv', 'Eingang & Nacht', () => new Eingang(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -303,6 +305,15 @@ class SmarthomeDashboard extends utils.Adapter {
                 if (!l.length) throw new Error('Keine Scripts „Heizungssteuerung …“ gefunden.');
                 const native = fensterheizungAusScripten(l.map(o => o.common.source));
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: `${native.fhRaeume.length} Räume übernommen aus: ${l.map(o => o.common.name).join(', ')}. Jetzt „Speichern und schließen“.` }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'eingangAusScripten') {
+            try {
+                const muster = [['nacht', /nachtcheckId|isAstroDay\(\)/], ['tuer', /ID_KELLERTUER|ID_HAUSTUER\s*=/], ['post', /ID_B_EINWURF|BRIEFKASTEN/], ['door', /dpDoorbirdTrigger|Doorbell\.1\.trigger/]];
+                const q = {}, namen = [];
+                for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
+                if (!namen.length) throw new Error('Keines der Scripts gefunden (Nachtcheck, Türstatus, Briefkasten, Doorbird).');
+                const native = eingangAusScripten(q);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'ganglichtAusScript') {
             try {

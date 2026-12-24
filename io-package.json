@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.21.0",
+    "version": "0.22.0",
     "news": {
+      "0.22.0": {
+        "en": "Entrance & night module replaces Nachtcheck, door status, mailbox and Doorbird scripts",
+        "de": "Eingang & Nacht im Adapter: ersetzt die Scripts „Nachtcheck“, „Türstatus bei Anwesenheit offen“, „Briefkasten“ und „Doorbird“ (Türwächter nutzt jetzt die Anwesenheit aller Personen); Funktionen des Adapters sehen jetzt gegenseitig ihre Werte (z. B. Gang-Licht den Nachtcheck)"
+      },
       "0.21.0": {
         "en": "Window & heating module replaces the 6 heating scripts",
         "de": "Fenster & Heizung im Adapter: ersetzt die 6 Scripts „Heizungssteuerung …“ (Räume in einer Tabelle, kein „zurück im Zeitplan“ mehr nach kurzem Lüften)"
@@ -611,7 +615,31 @@
     "fhBrennraum": "parser.0.Brennraumtemperatur",
     "fhKaminDp": "0_userdata.0.Kaminofen.Kaminofenbetrieb_Temperatur",
     "fhKaminAn": 75,
-    "fhKaminAus": 65
+    "fhKaminAus": 65,
+    "egAktiv": false,
+    "egProbe": true,
+    "egTelegram": "telegram.0",
+    "egPushover": "pushover.0",
+    "egNachtAn": true,
+    "egNachtDp": "0_userdata.0.Nachtcheck",
+    "egTuerAn": true,
+    "egJemand": "",
+    "egTueren": [],
+    "egPostAn": true,
+    "egPostBewegung": "",
+    "egPostKlappe": "",
+    "egPostPrefix": "0_userdata.0.Briefkasten",
+    "egPostFilterSek": 6,
+    "egKlingelAn": true,
+    "egKlingelDp": "doorbird.0.Doorbell.1.trigger",
+    "egDbBewegungDp": "doorbird.0.Motion.trigger",
+    "egBilderPrefix": "0_userdata.0.Doorbird_History",
+    "egBildPfad": "/opt/iobroker/iobroker-data/files/doorbird.0/Doorbell1_1.jpg",
+    "egFully": "fullybrowser.0.Tablet_Panel",
+    "egApp": "com.doorbird.doorbird",
+    "egAnsage": "Es steht jemand an der Haustür",
+    "egZone": "0_userdata.0.FP400.Tablet_Zone",
+    "egZurueckSek": 60
   },
   "encryptedNative": [
     "fritzPass",

@@ -1357,6 +1357,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.fhAktiv && !data.fhProbe)"
+        },
+        "_n20": {
+          "type": "staticText",
+          "text": "Eingang & Nacht",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "egAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "egProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.egAktiv"
+        },
+        "_s20": {
+          "type": "staticText",
+          "text": "Nachtcheck, Türstatus bei Anwesenheit offen, Briefkasten, Doorbird",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w20": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.egAktiv && !data.egProbe)"
+        },
+        "_o20": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.egAktiv && !data.egProbe)"
         }
       }
     },
@@ -4689,6 +4751,338 @@
           "lg": 4,
           "type": "objectId",
           "label": "Sommer-/Winterbetrieb (true = Sommer)"
+        }
+      }
+    },
+    "_eingang": {
+      "type": "panel",
+      "label": "Eingang & Nacht",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Eingang & Nacht",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts „Nachtcheck“, „Türstatus bei Anwesenheit offen“, „Briefkasten“ und „Doorbird“. Im Probebetrieb wird nichts gemeldet und nichts am Tablet geschaltet – alles steht nur im Log, Werte landen unter smarthome-dashboard.0.probe.Eingang."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "eingangAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "egAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Eingang & Nacht im Adapter",
+          "newLine": true
+        },
+        "egProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)"
+        },
+        "egTelegram": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Telegram-Instanz (leer = aus)",
+          "newLine": true
+        },
+        "egPushover": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Pushover-Instanz (leer = aus)"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Nachtcheck",
+          "size": 3,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "true ab Sonnenuntergang, false ab Ende des Sonnenaufgangs – nach dem Standort in den ioBroker-Systemeinstellungen. Wird jede Minute neu berechnet (stimmt nach Neustart und Zeitumstellung von selbst)."
+        },
+        "egNachtAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Nachtcheck setzen",
+          "newLine": true
+        },
+        "egNachtDp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Datenpunkt",
+          "disabled": "!data.egNachtAn"
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Türwächter",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Tür geht auf, während niemand zu Hause ist → Telegram „<Tür> offen“. „Niemand zu Hause“ kommt aus der Anwesenheit (alle Personen)."
+        },
+        "egTuerAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Türwächter",
+          "newLine": true
+        },
+        "egJemand": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "„Jemand zu Hause“-Datenpunkt (leer = aus der Anwesenheit)",
+          "disabled": "!data.egTuerAn"
+        },
+        "egTueren": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Türen",
+          "hidden": "!data.egTuerAn",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name (Text der Meldung)",
+              "width": "30%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "dp",
+              "title": "Kontakt (true = offen)",
+              "width": "70%",
+              "default": ""
+            }
+          ]
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Briefkasten",
+          "size": 3,
+          "newLine": true
+        },
+        "_t3": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Bewegung an der kleinen Klappe → nach der Wartezeit „Post ist da“; große Klappe auf → „Briefkasten wurde geleert“. Solange die große Klappe offen ist und 3 s danach wird nichts gezählt."
+        },
+        "egPostAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Briefkasten",
+          "newLine": true
+        },
+        "egPostFilterSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Wartezeit nach Bewegung (s)",
+          "min": 1,
+          "max": 60,
+          "disabled": "!data.egPostAn"
+        },
+        "egPostBewegung": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Bewegungsmelder kleine Klappe",
+          "newLine": true,
+          "disabled": "!data.egPostAn"
+        },
+        "egPostKlappe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Kontakt große Klappe",
+          "disabled": "!data.egPostAn"
+        },
+        "egPostPrefix": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner für Briefeinwurf / Briefeinwurf_Zeit",
+          "disabled": "!data.egPostAn"
+        },
+        "_h4": {
+          "type": "header",
+          "text": "Doorbird",
+          "size": 3,
+          "newLine": true
+        },
+        "_t4": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Klingeln → Tablet an, Doorbird-App, Pushover mit Kamerabild, Ansage; zurück zum Dashboard nach der Zeit oder wenn niemand mehr vorm Tablet steht. Bewegung draußen → die letzten 3 Bilder für das Dashboard."
+        },
+        "egKlingelAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Doorbird",
+          "newLine": true
+        },
+        "egZurueckSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "zurück zum Dashboard nach (s)",
+          "min": 10,
+          "max": 600,
+          "disabled": "!data.egKlingelAn"
+        },
+        "egKlingelDp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Klingel-Datenpunkt",
+          "newLine": true,
+          "disabled": "!data.egKlingelAn"
+        },
+        "egDbBewegungDp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Bewegung draußen",
+          "disabled": "!data.egKlingelAn"
+        },
+        "egBilderPrefix": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner der Bilder fürs Dashboard",
+          "disabled": "!data.egKlingelAn"
+        },
+        "egFully": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Tablet (Fully-Gerät)",
+          "newLine": true,
+          "disabled": "!data.egKlingelAn"
+        },
+        "egApp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "App beim Klingeln (leer = keine)",
+          "disabled": "!data.egKlingelAn"
+        },
+        "egAnsage": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ansage am Tablet (leer = keine)",
+          "disabled": "!data.egKlingelAn"
+        },
+        "egZone": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "„Jemand vorm Tablet“ (FP400-Zone)",
+          "newLine": true,
+          "disabled": "!data.egKlingelAn"
+        },
+        "egBildPfad": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Kamerabild für Pushover (Dateipfad)",
+          "disabled": "!data.egKlingelAn"
         }
       }
     }

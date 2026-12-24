@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.22.0
+
+- Eingang & Nacht im Adapter: ersetzt die Scripts „Nachtcheck“, „Türstatus bei Anwesenheit offen“, „Briefkasten“ und „Doorbird“ (Türwächter nutzt jetzt die Anwesenheit aller Personen); Funktionen des Adapters sehen jetzt gegenseitig ihre Werte (z. B. Gang-Licht den Nachtcheck)
+
 ## 0.21.0
 
 - Fenster & Heizung im Adapter: ersetzt die 6 Scripts „Heizungssteuerung …“ (Räume in einer Tabelle, kein „zurück im Zeitplan“ mehr nach kurzem Lüften)
