@@ -1162,7 +1162,7 @@ body.editing #main .lr-rh{cursor:pointer;border-radius:10px;outline:1.5px dashed
 .streifen-k{display:flex;align-items:center;gap:8px;margin:16px 12px 6px;padding-top:12px;border-top:1.5px dashed rgba(255,179,0,.45);color:#ffd27a;font-size:13px}.streifen-k .mdi{font-size:18px}
 .grid.eigen .widget{border-radius:18px}
 .grid.raster{background-image:linear-gradient(rgba(255,179,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,179,0,.09) 1px,transparent 1px);background-size:calc((100% - 20px) / 12) 60px;background-position:10px 0}
-.grid.eigen .cell{position:relative}
+.grid.eigen .cell{position:relative}.cell.ed-zelle{position:relative;outline:1px dashed rgba(255,179,0,.35);outline-offset:-1px;border-radius:12px}.cell.ed-zelle .ed-move{top:4px}
 .ed-move{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;background:#ffb300;color:#1a1200;border-radius:12px;padding:3px 12px 3px 8px;font-size:12px;font-weight:600;touch-action:none;cursor:grab}
 .ed-move .mdi{font-size:16px}
 .ed-size{position:absolute;right:4px;bottom:4px;z-index:8;width:28px;height:28px;border-radius:8px;background:#ffb300;color:#1a1200;display:flex;align-items:center;justify-content:center;font-size:18px;touch-action:none;cursor:nwse-resize}
@@ -1557,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '235';
+const VERSION = '236';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3698,11 +3698,11 @@ W.LightRooms = (w, body, card, wid) => {
   box.style.setProperty('--per', c.perRow || 3); box.dataset.w = wid || '';
   box.innerHTML = `<div class="lr-top"><span class="mdi mdi-lightbulb-group"></span><b data-cnt></b>
       <button class="lr-alloff" data-alloff><span class="mdi mdi-lightbulb-off-outline"></span>Alle Lichter aus</button></div>
-    <div class="lr-grid" style="--cols:${(c.columns || []).length || 4}">${colsHtml(rooms.map((r, ri) => `<section class="lr-room${r._hide ? ' ed-aus' : ''}" data-r="${ri}" data-rn="${esc(r.name)}" style="--rows:${(() => { const per = c.perRow || 3, rows = Math.ceil(r.lamps.length / per); let dimRows = 0; for (let i = 0; i < rows; i++) if (r.lamps.slice(i * per, i * per + per).some(l => l.dim)) dimRows++; return rows + dimRows * .45; })()}">
+    <div class="lr-grid" style="--cols:${(c.columns || []).length || 4}">${colsHtml(rooms.map((r, ri) => `<section class="lr-room${r._hide ? ' ed-aus' : ''}" data-r="${ri}" data-rn="${esc(r.name)}" style="--rows:${(() => { const per = r.per || c.perRow || 3, rows = Math.ceil(r.lamps.length / per); let dimRows = 0; for (let i = 0; i < rows; i++) if (r.lamps.slice(i * per, i * per + per).some(l => l.dim)) dimRows++; return rows + dimRows * .45; })()}">
       <div class="lr-rh"><span class="mdi mdi-${r.icon || 'home-outline'}"></span><b>${esc(r.titel || r.name)}</b><small data-rc></small>
         ${r.scenes.map((s, si) => `<button class="lr-scene" data-scene="${si}" title="${esc(s.name)}"><span class="mdi mdi-palette-outline"></span>${esc(s.name.replace(r.name, '').trim() || 'Szene')}</button>`).join('')}
         ${EDIT ? `<button class="lr-addb" data-lr-add="${esc(r.name)}" data-w="${esc(wid || '')}"><span class="mdi mdi-plus"></span>Lampe</button>` : ''}${r.lamps.some(l => !l.sock && !l.neu) ? '<button class="lr-roff" data-roff title="Alle Lichter im Raum aus"><span class="mdi mdi-power"></span></button>' : ''}</div>
-      <div class="lr-tiles" style="--per:${(c.perRow || 3) * (r.lamps.length % (c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1;
+      <div class="lr-tiles" style="--per:${(r.per || c.perRow || 3) * (r.lamps.length % (r.per || c.perRow || 3) || 1)}">${r.lamps.map((l, li) => { const per = r.per || c.perRow || 3, rest = r.lamps.length % per || per, lastRow = li >= r.lamps.length - (r.lamps.length % per); const span = r.lamps.length % per ? (lastRow ? per : rest) : 1;
         if (l.neu) return `<div class="lr-t lr-add" data-lr-add="${esc(r.name)}" data-w="${esc(wid || '')}" style="grid-column:span ${span}"><span class="mdi mdi-plus lr-ic"></span><span class="lr-n">Lampe</span><small class="lr-s">hinzufügen</small></div>`;
         return `<div class="lr-t${l.dim ? ' dim' : ''}${l.sock ? ' sock' : ''}${l.hide ? ' ed-aus' : ''}" data-l="${li}" data-w="${esc(wid || '')}" data-dev="${esc(l.dev)}" data-orig="${esc(l.orig)}" data-pk="${esc(l.pk || '')}" data-bk="${esc(l.bk || '')}" data-name="${esc(l.name)}" data-icon="${esc(l.icon || ICON(l.name, l.dim, l.sock))}" data-room="${esc(r.name)}" style="grid-column:span ${span}">
         <span class="mdi mdi-${l.icon || ICON(l.name, l.dim, l.sock)} lr-ic"></span><span class="lr-n${l.name.length > 10 && !l.name.includes(' ') ? ' long' : ''}">${esc(l.name)}</span><small class="lr-s"></small>
@@ -6478,6 +6478,8 @@ function showTab(id){
     cell.style.gridRow = (c.y + 1) + ' / span ' + c.h;
     cell.dataset.valign = c.valign || 'middle';
     for (const wid of c.widgets) cell.appendChild(widgetCard(wid));
+    if (!tab._eigen && EDIT && !small && cells.length > 1 && c.widgets.length){ cell.dataset.zw = c.widgets[0]; cell.classList.add('ed-zelle');
+      cell.insertAdjacentHTML('beforeend', `<div class="ed-move" title="ziehen">${iconHtml('drag')}<span>ziehen</span></div><div class="ed-size" title="Größe ändern">${iconHtml('resize-bottom-right')}</div><div class="ed-mass">${c.w} × ${c.h}</div>`); }
     if (tab._eigen){ cell.dataset.kw = c.widgets[0];
       if (EDIT && !small) cell.insertAdjacentHTML('beforeend', `<div class="ed-move" title="ziehen">${iconHtml('drag')}<span>ziehen</span></div><div class="ed-size" title="Größe ändern">${iconHtml('resize-bottom-right')}</div><div class="ed-mass">${c.w} × ${c.h}</div>`); }
     grid.appendChild(cell);
@@ -6723,7 +6725,7 @@ function anpSpeichern(neu, mitUndo = true){
   if (mitUndo){ anpUndo.push(JSON.stringify(ANP)); if (anpUndo.length > 50) anpUndo.shift(); }
   // leere Einträge entfernen
   if (neu.seitenNeu && !neu.seitenNeu.length) delete neu.seitenNeu;
-  for (const g of ['tabs', 'widgets', 'devices', 'lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung', 'kachelnNeu']){ const o = neu[g] || {}; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; } if (!Object.keys(o).length) delete neu[g]; }
+  for (const g of ['tabs', 'widgets', 'devices', 'lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung', 'kachelnNeu', 'zellen']){ const o = neu[g] || {}; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object' && !Object.keys(o[k]).length) delete o[k]; } if (!Object.keys(o).length) delete neu[g]; }
   ANP = neu; const txt = JSON.stringify(ANP);
   LS.set('sdAnp', txt);
   if (socket && !DEMO) socket.emit('setState', ANP_ID, {val: txt, ack: false}, err => { if (err) alert('Speichern in ioBroker fehlgeschlagen: ' + err); });
@@ -6735,7 +6737,7 @@ function anpVonAussen(txt){
   try { ANP = JSON.parse(txt || '{}') || {}; } catch(e){ return; }
   LS.set('sdAnp', txt); anpAnwenden(); neuZeichnen();
 }
-const anpAnzahl = () => ['tabs', 'widgets', 'devices', 'kachelnNeu'].reduce((s, g) => s + Object.keys(ANP[g] || {}).length, 0) + ['lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung'].reduce((s, g) => s + Object.values(ANP[g] || {}).reduce((t, L) => t + Object.keys(L).length, 0), 0) + (ANP.seitenNeu || []).length + (ANP.reihenfolge ? 1 : 0);
+const anpAnzahl = () => ['tabs', 'widgets', 'devices', 'kachelnNeu'].reduce((s, g) => s + Object.keys(ANP[g] || {}).length, 0) + ['lamps', 'raeume', 'raeumeNeu', 'lampenNeu', 'belegung', 'zellen'].reduce((s, g) => s + Object.values(ANP[g] || {}).reduce((t, L) => t + Object.keys(L).length, 0), 0) + (ANP.seitenNeu || []).length + (ANP.reihenfolge ? 1 : 0);
 
 // ---- Modus an / aus ----
 function edStart(){
@@ -7082,6 +7084,9 @@ function anpMergeNeu(cfg, A){
     const zelle = { x: k.x | 0, y: k.y | 0, w: Math.max(1, k.w | 0), h: Math.max(1, k.h | 0), valign: 'top', widgets: [wid] };
     if (t._eigen) t.cells.push(zelle); else (t.streifen = t.streifen || []).push(zelle);   // bestehende Seite: Streifen unterhalb
   }
+  // bestehende Kacheln: eigene Position/Größe ({ tabId: { erstesWidget: {x,y,w,h} } })
+  for (const [tid, Z] of Object.entries(A.zellen || {})){ const t = cfg.tabs.find(x => x.id === tid); if (!t) continue;
+    for (const c of t.cells || []){ const z = Z[(c.widgets || [])[0]]; if (z) Object.assign(c, { x: z.x | 0, y: z.y | 0, w: Math.max(1, z.w | 0), h: Math.max(1, z.h | 0) }); } }
   if (Array.isArray(A.reihenfolge) && A.reihenfolge.length){
     const pos = id => { const i = A.reihenfolge.indexOf(id); return i < 0 ? 1e4 + cfg.tabs.findIndex(t => t.id === id) : i; };
     cfg.tabs.sort((a, b) => pos(a.id) - pos(b.id));
@@ -7094,7 +7099,7 @@ function anpMergeNeu(cfg, A){
       if ((c.columns || []).length) c.columns[Math.min(r.spalte ?? c.columns.length - 1, c.columns.length - 1)].push(r.name); } }
   for (const [wid, R] of Object.entries(A.raeume || {})){ const c = lr(wid); if (!c) continue;
     for (const [nm, a] of Object.entries(R)){ const r = c.rooms.find(x => x.name === nm); if (!r) continue;
-      if (a.name) r.titel = a.name; if (a.icon) r.icon = a.icon; r._hide = !!a.hide; } }
+      if (a.name) r.titel = a.name; if (a.icon) r.icon = a.icon; r._hide = !!a.hide; if (a.per) r.per = +a.per; } }
   for (const [wid, L] of Object.entries(A.lampenNeu || {})){ const c = lr(wid); if (!c) continue; c.lamps = c.lamps || {};
     for (const l of L){ const r = c.rooms.find(x => x.name === l.room) || c.rooms[0]; if (!r) continue;
       const dev = 'anp_' + l.id;
@@ -7233,13 +7238,14 @@ function edRaum(wid, name){
     felder: [
       { t: 'text', k: 'name', label: 'Name', v: r.titel || r.name },
       { t: 'icon', k: 'icon', label: 'Symbol', v: r.icon || 'home-outline' },
+      { t: 'wahl', k: 'per', label: 'Lampen pro Reihe (kleiner = mehr pro Reihe)', v: String(a.per || ''), opts: [['', 'wie bisher (' + (c.perRow || 3) + ')'], ['2', '2 – groß'], ['3', '3'], ['4', '4'], ['5', '5 – klein'], ['6', '6 – sehr klein']] },
       eigen ? null : { t: 'toggle', k: 'hide', label: 'Raum ausblenden', v: !!a.hide },
       { t: 'links', links: [{ text: 'Lampe in diesem Raum anlegen', icon: 'plus', go: () => { edPanelZu(); edLampeNeu(wid, name); } }] },
     ],
     speichern: (A, v) => {
       const R = sub2(A, 'raeume', wid), x = {};
       if (v.name && v.name !== name) x.name = v.name.trim(); if (v.icon && v.icon !== (eigen ? eigen.icon : (ORIG.widgets[wid].config.rooms.find(y => y.name === name) || {}).icon)) x.icon = v.icon;
-      if (v.hide) x.hide = true;
+      if (v.hide) x.hide = true; if (v.per) x.per = +v.per;
       if (Object.keys(x).length) R[name] = x; else delete R[name];
     },
     original: !eigen && Object.keys(a).length ? A => { delete ((A.raeume || {})[wid] || {})[name]; } : null,
@@ -7305,19 +7311,34 @@ function lampeAblegen(z, e){
 function rasterMass(g){
   g = g || document.querySelector('#main .grid.eigen'); const tab = (CFG.tabs || []).find(t => t.id === current);
   const r = g.getBoundingClientRect(), gap = parseFloat(getComputedStyle(g).columnGap) || 0;
-  return { g, r, gap, sw: (r.width - gap * 11) / 12 + gap, sh: (g.classList.contains('streifen') ? 50 : (tab.rowHeight || 50)) + gap };
+  return { g, r, gap, sw: (r.width - gap * 11) / 12 + gap, sh: (g.classList.contains('streifen') ? 50 : (parseFloat(g.style.gridAutoRows) || tab.rowHeight || 50)) + gap };
 }
 function zelleZiehen(z, e, dx, dy){
-  const cell = z.quelle.closest('.cell'), wid = cell.dataset.kw, k = ANP.kachelnNeu[wid];
+  const cell = z.quelle.closest('.cell'), wid = cell.dataset.kw || cell.dataset.zw;
+  const k = cell.dataset.kw ? ANP.kachelnNeu[wid] : ((CFG.tabs.find(t => t.id === current) || {}).cells || []).find(c => (c.widgets || [])[0] === wid);
   if (!z.los){ z.los = true; z.m = rasterMass(cell.closest('.grid')); z.k0 = { x: k.x, y: k.y, w: k.w, h: k.h }; cell.classList.add('ed-zieht2'); }
   const m = z.m, k0 = z.k0;
   if (z.art === 'zelle'){ z.neu = { x: Math.max(0, Math.min(12 - k0.w, Math.round(k0.x + dx / m.sw))), y: Math.max(0, Math.round(k0.y + dy / m.sh)), w: k0.w, h: k0.h }; }
-  else { z.neu = { x: k0.x, y: k0.y, w: Math.max(2, Math.min(12 - k0.x, Math.round(k0.w + dx / m.sw))), h: Math.max(1, Math.round(k0.h + dy / m.sh)) }; }
+  else { z.neu = { x: k0.x, y: k0.y, w: Math.max(cell.dataset.zw ? 1 : 2, Math.min(12 - k0.x, Math.round(k0.w + dx / m.sw))), h: Math.max(1, Math.round(k0.h + dy / m.sh)) }; }
   cell.style.gridColumn = (z.neu.x + 1) + ' / span ' + z.neu.w; cell.style.gridRow = (z.neu.y + 1) + ' / span ' + z.neu.h;
   const info = cell.querySelector('.ed-mass'); if (info) info.textContent = z.neu.w + ' × ' + z.neu.h;
 }
 function zelleAblegen(z){
-  const wid = z.quelle.closest('.cell').dataset.kw; if (!z.neu) return neuZeichnen();
+  const cz = z.quelle.closest('.cell');
+  if (cz.dataset.zw){ if (!z.neu) return neuZeichnen();   // bestehende Kachel
+    const A = clone(ANP), tid = current, tab = CFG.tabs.find(t => t.id === tid), Z = sub2(A, 'zellen', tid);
+    // aktuelle Lage aller Kacheln der Seite, die bewegte bekommt die neue; Überlappungen nach unten schieben
+    const L = (tab.cells || []).filter(c => (c.widgets || []).length).map(c => ({ id: c.widgets[0], x: c.x, y: c.y, w: c.w, h: c.h }));
+    const me = L.find(c => c.id === cz.dataset.zw); Object.assign(me, z.neu);
+    const ueber = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const fertig = [me];
+    for (const c of L.filter(c => c !== me).sort((a, b) => a.y - b.y || a.x - b.x)){ while (fertig.some(f => ueber(f, c))) c.y++; fertig.push(c); }
+    const O = ORIG.tabs.find(t => t.id === tid) || { cells: [] };
+    for (const c of L){ const o = O.cells.find(x => (x.widgets || [])[0] === c.id);
+      if (o && o.x === c.x && o.y === c.y && o.w === c.w && o.h === c.h) delete Z[c.id]; else Z[c.id] = { x: c.x, y: c.y, w: c.w, h: c.h }; }
+    if (!Object.keys(Z).length) delete A.zellen[tid];
+    return anpSpeichern(A); }
+  const wid = cz.dataset.kw; if (!z.neu) return neuZeichnen();
   const A = clone(ANP); Object.assign(A.kachelnNeu[wid], z.neu);
   rasterAufraeumen(A, A.kachelnNeu[wid].tab, wid);
   anpSpeichern(A);

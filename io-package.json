@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.3",
+    "version": "0.17.4",
     "news": {
+      "0.17.4": {
+        "en": "Edit mode: lamps per row per room; move/resize tiles on pages with several tiles",
+        "de": "Bearbeiten: Lampen pro Reihe je Raum; Kacheln auf Seiten mit mehreren Kacheln verschieben und Größe ändern"
+      },
       "0.17.3": {
         "en": "Blind and awning cards: sun drawn with rays",
         "de": "Rollo- und Markisen-Karten: Sonne mit Strahlen gezeichnet"
