@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.3",
+    "version": "0.20.4",
     "news": {
+      "0.20.4": {
+        "en": "Usage page: clearer meter timestamp",
+        "de": "Verbrauchsseite: eindeutigere Zeitangabe „Zähler gelesen …“, Tageswert nur wenn länger unverändert"
+      },
       "0.20.3": {
         "en": "Light page: dimmer tiles show name and state in one line, no overlapping text",
         "de": "Licht-Seite: Lampen mit Dimmer zeigen Name und Zustand in einer Zeile, keine überlappende Schrift mehr; Gang-Licht „Auto“/„Hand“"

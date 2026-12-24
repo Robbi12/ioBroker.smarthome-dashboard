@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.4
+
+- Verbrauchsseite: eindeutigere Zeitangabe „Zähler gelesen …“, Tageswert nur wenn länger unverändert
+
 ## 0.20.3
 
 - Licht-Seite: Lampen mit Dimmer zeigen Name und Zustand in einer Zeile, keine überlappende Schrift mehr; Gang-Licht „Auto“/„Hand“
