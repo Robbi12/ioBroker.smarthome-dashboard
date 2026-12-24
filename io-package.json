@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.23.3",
+    "version": "0.24.0",
     "news": {
+      "0.24.0": {
+        "en": "Shutters & awning module replaces Rolloschaltung, Bad Rolloschaltung and Markise scripts",
+        "de": "Rollos & Markise im Adapter: ersetzt die Scripts „Rolloschaltung“, „Bad Rolloschaltung“ und „Markise“ (Alle schließen mit Aussperrschutz, Taster, Markise mit Volant-Sperre)"
+      },
       "0.23.3": {
         "en": "Water: misreadings of the camera meter reader are filtered",
         "de": "Wasser: Fehlablesungen der Kamera (AI-on-the-Edge) werden abgefangen – rückwärts laufende Werte verworfen, unmögliche Sprünge erst nach Bestätigung übernommen, Tageswechsel immer mit dem letzten gültigen Stand"
@@ -676,7 +680,28 @@
     "wtLadeBis": 80,
     "wtAppsAn": true,
     "wtApps": [],
-    "wasserMaxFluss": 30
+    "wasserMaxFluss": 30,
+    "roAktiv": false,
+    "roProbe": true,
+    "roAlleAn": true,
+    "roKnopf": "0_userdata.0.Rollo.Alle_Schliessen",
+    "roTuer": "",
+    "roRollos": [],
+    "roTasterAn": true,
+    "roAussenTaster": "",
+    "roAussenCover": "",
+    "roAussenWert": "",
+    "roZbTaster": "",
+    "roZbCover": "",
+    "roZbAuf": 90,
+    "roZbZu": 30,
+    "roZbLaufSek": 15,
+    "roMarkiseAn": true,
+    "roMarkiseCover": "",
+    "roMarkiseTaster": "",
+    "roMarkiseFenster": "",
+    "roMarkiseVolant": "0_userdata.0.Markise.Volant",
+    "roMarkiseMaxSek": 60
   },
   "encryptedNative": [
     "fritzPass",

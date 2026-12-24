@@ -1481,6 +1481,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.wtAktiv && !data.wtProbe)"
+        },
+        "_n22": {
+          "type": "staticText",
+          "text": "Rollos & Markise",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "roAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "roProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.roAktiv"
+        },
+        "_s22": {
+          "type": "staticText",
+          "text": "Rolloschaltung, Bad Rolloschaltung, Markise",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w22": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.roAktiv && !data.roProbe)"
+        },
+        "_o22": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.roAktiv && !data.roProbe)"
         }
       }
     },
@@ -5445,6 +5507,315 @@
               "default": ""
             }
           ]
+        }
+      }
+    },
+    "_rollos": {
+      "type": "panel",
+      "label": "Rollos & Markise",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Rollos & Markise",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts „Rolloschaltung“, „Bad Rolloschaltung“ und „Markise“. Im Probebetrieb fährt nichts – „Probe: würde …“ steht im Log, die Rückmeldung des Knopfs unter smarthome-dashboard.0.probe.Rollos."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "rollosAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "roAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Rollos & Markise im Adapter",
+          "newLine": true
+        },
+        "roProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Alle Rollos",
+          "size": 3,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Knopf an → jedes Rollo auf seine Zu-Position, aus → alle auf 100 %. Das Terrassenrollo fährt nicht zu, solange die Terrassentür offen ist. Der Knopf zeigt danach an, ob alle offen sind."
+        },
+        "roAlleAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Alle Rollos",
+          "newLine": true
+        },
+        "roKnopf": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Knopf „Alle schließen“",
+          "disabled": "!data.roAlleAn"
+        },
+        "roTuer": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Terrassentür-Kontakt (Aussperrschutz)",
+          "disabled": "!data.roAlleAn"
+        },
+        "roRollos": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Rollos",
+          "hidden": "!data.roAlleAn",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "20%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "id",
+              "title": "Position-Datenpunkt",
+              "width": "55%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "zu",
+              "title": "Zu-Position %",
+              "width": "13%",
+              "default": 0
+            },
+            {
+              "type": "checkbox",
+              "attr": "terrasse",
+              "title": "Terrasse",
+              "width": "12%",
+              "default": false
+            }
+          ]
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Taster",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Außenrollo (Shelly): oben = hoch, unten = runter, während der Fahrt = Stopp. Zigbee-Rollo: auf/zu fährt auf die eingestellte Position, während der Fahrt = Stopp."
+        },
+        "roTasterAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Taster",
+          "newLine": true
+        },
+        "roAussenTaster": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Außenrollo: Zigbee-Schalter (Gerät)",
+          "newLine": true,
+          "disabled": "!data.roTasterAn"
+        },
+        "roAussenCover": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Außenrollo: Shelly (…Cover0)",
+          "disabled": "!data.roTasterAn"
+        },
+        "roAussenWert": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Außenrollo: Schalterwert-Datenpunkt (optional)",
+          "disabled": "!data.roTasterAn"
+        },
+        "roZbTaster": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Zigbee-Rollo: Taster (Gerät)",
+          "newLine": true,
+          "disabled": "!data.roTasterAn"
+        },
+        "roZbCover": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Zigbee-Rollo: Rollo (Gerät)",
+          "disabled": "!data.roTasterAn"
+        },
+        "roZbLaufSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Fahrzeit (s)",
+          "min": 3,
+          "max": 120,
+          "disabled": "!data.roTasterAn"
+        },
+        "roZbAuf": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Position „auf“ %",
+          "newLine": true,
+          "min": 0,
+          "max": 100,
+          "disabled": "!data.roTasterAn"
+        },
+        "roZbZu": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Position „zu“ %",
+          "min": 0,
+          "max": 100,
+          "disabled": "!data.roTasterAn"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Markise",
+          "size": 3,
+          "newLine": true
+        },
+        "_t3": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Wipptaster rechts = runter, links = hoch, nochmal drücken oder loslassen = Stopp. Gesperrt, solange das Fenster offen ist (Volant)."
+        },
+        "roMarkiseAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Markise",
+          "newLine": true
+        },
+        "roMarkiseCover": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Shelly der Markise (…Cover0)",
+          "disabled": "!data.roMarkiseAn"
+        },
+        "roMarkiseTaster": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Zigbee-Wipptaster (Gerät)",
+          "disabled": "!data.roMarkiseAn"
+        },
+        "roMarkiseFenster": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Fenster-Kontakt (Volant-Sperre)",
+          "newLine": true,
+          "disabled": "!data.roMarkiseAn"
+        },
+        "roMarkiseVolant": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Volant-Datenpunkt",
+          "disabled": "!data.roMarkiseAn"
+        },
+        "roMarkiseMaxSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "max. Fahrzeit (s)",
+          "min": 10,
+          "max": 300,
+          "disabled": "!data.roMarkiseAn"
         }
       }
     }
