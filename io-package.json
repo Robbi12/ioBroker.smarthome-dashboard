@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.23.0",
+    "version": "0.23.1",
     "news": {
+      "0.23.1": {
+        "en": "Water: missed midnight rollover is caught up",
+        "de": "Wasser: Lief der Adapter um Mitternacht nicht (Update, Neustart), wird der Tageswechsel jetzt nachgeholt – „Heute“ zeigte sonst noch den Verbrauch von gestern"
+      },
       "0.23.0": {
         "en": "Wall tablet module replaces FP400_Tablet_Zone, Wandtablet and Manuell Tablet scripts",
         "de": "Wandtablet im Adapter: ersetzt die Scripts „FP400_Tablet_Zone“, „Wandtablet“ und „Manuell Tablet“ (Tablet-Zone, Wecken/Helligkeit, Tiefschlaf, Laden 20–80 %, App-Knöpfe)"

@@ -78,6 +78,12 @@ srv.listen(18097, async () => {
     setS(PR + '.Wasser.Heute', 0, true, 'system.adapter.javascript.0'); setS(PR + '.Wasser.Gestern', 222, true, 'system.adapter.javascript.0');
     await Z.wasserMitternacht(new Date(2027, 1, 2, 0, 0)); await warte(10);
     ok(states[PR + '.Wasser.Gestern'].val === 222 && logs.some(l => /anderen Script auf 0 gesetzt/.test(l)), 'Reset durch altes Script erkannt – Gestern bleibt');
+    // Adapter lief um Mitternacht nicht (Update/Neustart) → Tageswechsel wird beim nächsten Minutentakt nachgeholt
+    setS(PR + '.Wasser.Heute', 116); setS(PR + '.Wasser.Gestern', 250); setS(PR + '.Wasser.Zaehlerstand_Basis_Tag', 1234.504); setS(PR + '.Wasser.Letzter_Tageswechsel', '2027-02-02');
+    tick(Z, new Date(2027, 1, 3, 0, 26)); await warte(50);
+    ok(states[PR + '.Wasser.Gestern'].val === 116 && states[PR + '.Wasser.Heute'].val === 0 && states[PR + '.Wasser.Letzter_Tageswechsel'].val === '2027-02-03' && logs.some(l => /nachgeholt/.test(l)), 'verpasster Tageswechsel um 0:26 nachgeholt');
+    const nl = logs.length; tick(Z, new Date(2027, 1, 3, 0, 27)); await warte(20);
+    ok(!logs.slice(nl).some(l => /nachgeholt/.test(l)), 'nur einmal nachgeholt');
     await Z.stop();
 
     // Echtbetrieb + Stichtag 01.03.

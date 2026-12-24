@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.23.1
+
+- Wasser: Lief der Adapter um Mitternacht nicht (Update, Neustart), wird der Tageswechsel jetzt nachgeholt – „Heute“ zeigte sonst noch den Verbrauch von gestern
+
 ## 0.23.0
 
 - Wandtablet im Adapter: ersetzt die Scripts „FP400_Tablet_Zone“, „Wandtablet“ und „Manuell Tablet“ (Tablet-Zone, Wecken/Helligkeit, Tiefschlaf, Laden 20–80 %, App-Knöpfe)
