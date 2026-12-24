@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.2
+
+- Anwesenheit: eingetragene feste MAC ist maßgeblich – ein anderes Gerät mit derselben IP oder demselben Namen zählt nicht mehr
+
 ## 0.20.1
 
 - Startseite: Sonos-Kachel zeigt alle Lautsprecher (auch Wohnzimmer), Gruppen zusammengefasst
