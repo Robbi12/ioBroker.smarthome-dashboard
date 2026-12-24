@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.2",
+    "version": "0.20.3",
     "news": {
+      "0.20.3": {
+        "en": "Light page: dimmer tiles show name and state in one line, no overlapping text",
+        "de": "Licht-Seite: Lampen mit Dimmer zeigen Name und Zustand in einer Zeile, keine überlappende Schrift mehr; Gang-Licht „Auto“/„Hand“"
+      },
       "0.20.2": {
         "en": "Presence: a fixed MAC entered in the settings is authoritative – another device holding the IP or name no longer counts",
         "de": "Anwesenheit: eingetragene feste MAC ist maßgeblich – ein anderes Gerät mit derselben IP oder demselben Namen zählt nicht mehr"

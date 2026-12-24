@@ -533,6 +533,12 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .lr-col .lr-t.row .lr-n{font-size:calc(12.5px * var(--lz,1))}.lr-col .lr-t.row .lr-n.long{font-size:calc(11.5px * var(--lz,1))}
 .lr-col .lr-t .lr-n{font-size:calc(13.5px * var(--lz,1))}
 .lr-col .lr-t.row .lr-dim{grid-column:1 / 3}
+/* Lampen mit Dimmer: Name und Zustand in einer Zeile, damit bei wenig Höhe nichts übereinander läuft */
+.lr-col .lr-t.row:has(.lr-dim){grid-template-columns:23px auto minmax(0,1fr);align-content:space-evenly;row-gap:2px}
+.lr-col .lr-t.row:has(.lr-dim) .lr-ic{grid-row:1}
+.lr-col .lr-t.row:has(.lr-dim) .lr-n{grid-column:2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;height:auto;max-height:none;line-height:1.25;-webkit-line-clamp:unset;min-height:1.25em;font-size:max(11px,calc(12.5px * var(--lz,1)))}.lr-col .lr-t.row:has(.lr-dim) .lr-s{min-height:1.25em;font-size:max(10px,calc(11px * var(--lz,1)))}
+.lr-col .lr-t.row:has(.lr-dim) .lr-s{grid-column:3;grid-row:1;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.lr-col .lr-t.row:has(.lr-dim) .lr-dim{grid-column:1 / 4}
 .lr-col .lr-t .lr-ic{position:absolute;top:calc(8px * var(--lz,1));left:10px}
 .lr-col .lr-t .lr-dim{margin:calc(4px * var(--lz,1)) 0 -4px}
 .lr-room{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;isolation:isolate;background:#141619;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:12px}
@@ -1574,7 +1580,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '248';
+const VERSION = '249';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3801,7 +3807,7 @@ W.LightRooms = (w, body, card, wid) => {
         const t = sec.querySelector(`[data-l="${li}"]`), on = isOn(val(l.st)); if (on && !l.sock) an++;
         t.classList.toggle('on', on);
         const lvl = l.dimSt != null ? Math.round(+val(l.dimSt) || 0) : null;
-        const mv = l.modus ? val(l.modus) : null, mt = mv == null ? '' : (mv === true || mv === 'true' ? ' · Automatik' : ' · von Hand');
+        const mv = l.modus ? val(l.modus) : null, mt = mv == null ? '' : (mv === true || mv === 'true' ? ' · Auto' : ' · Hand');
         t.querySelector('.lr-s').textContent = (on ? (lvl != null ? lvl + ' %' : 'an') : 'aus') + mt; t.classList.toggle('hand', mv === false || mv === 'false');
         if (l.dim) { const inp = t.querySelector('.lr-dim'); if (document.activeElement !== inp && lvl != null) inp.value = Math.max(1, lvl); t.style.setProperty('--lv', on && lvl != null ? lvl / 100 : 1); }
       });

@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.3
+
+- Licht-Seite: Lampen mit Dimmer zeigen Name und Zustand in einer Zeile, keine überlappende Schrift mehr; Gang-Licht „Auto“/„Hand“
+
 ## 0.20.2
 
 - Anwesenheit: eingetragene feste MAC ist maßgeblich – ein anderes Gerät mit derselben IP oder demselben Namen zählt nicht mehr
