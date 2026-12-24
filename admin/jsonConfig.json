@@ -1419,6 +1419,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.egAktiv && !data.egProbe)"
+        },
+        "_n21": {
+          "type": "staticText",
+          "text": "Wandtablet",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "wtAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "wtProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.wtAktiv"
+        },
+        "_s21": {
+          "type": "staticText",
+          "text": "FP400_Tablet_Zone, Wandtablet, Manuell Tablet",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w21": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.wtAktiv && !data.wtProbe)"
+        },
+        "_o21": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.wtAktiv && !data.wtProbe)"
         }
       }
     },
@@ -5083,6 +5145,295 @@
           "type": "text",
           "label": "Kamerabild für Pushover (Dateipfad)",
           "disabled": "!data.egKlingelAn"
+        }
+      }
+    },
+    "_tablet": {
+      "type": "panel",
+      "label": "Wandtablet",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Wandtablet",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts „FP400_Tablet_Zone“, „Wandtablet“ und „Manuell Tablet“. Im Probebetrieb wird am Tablet und am Ladestecker nichts geschaltet; die Tablet-Zone steht dann unter smarthome-dashboard.0.probe.Wandtablet."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "wandtabletAusScripten",
+          "label": "Einstellungen aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "wtAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Wandtablet im Adapter",
+          "newLine": true
+        },
+        "wtProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)"
+        },
+        "wtFully": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Tablet (Fully-Gerät)",
+          "newLine": true
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Tablet-Zone (FP400)",
+          "size": 3,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Jemand vor dem Tablet = Sensor-Zone ODER Position im Bereich. Verlassen: bei höchstens „vollständig bis“ Personen entscheiden die Positionen (ca. 2 s), sonst zusätzlich die Sensor-Zone."
+        },
+        "wtZoneAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Tablet-Zone berechnen",
+          "newLine": true
+        },
+        "wtFp400Prefix": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Ordner für Tablet_Zone / Helligkeit / Quelle",
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtMqtt": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "MQTT-Datenpunkt mit der FP400-Meldung (JSON)",
+          "newLine": true,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtZ2m": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "ersatzweise zigbee2mqtt-Gerät",
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtYMax": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Bereich nach vorn (cm)",
+          "newLine": true,
+          "min": 10,
+          "max": 600,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtXMax": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Bereich zur Seite ± (cm)",
+          "min": 10,
+          "max": 600,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtVollBis": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Positionen vollständig bis … Personen",
+          "min": 1,
+          "max": 5,
+          "disabled": "!data.wtZoneAn"
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Wachhalten",
+          "size": 3,
+          "newLine": true
+        },
+        "wtWachAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Tablet wecken und wach halten",
+          "newLine": true
+        },
+        "wtHelligkeit": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Helligkeit nach Lux („bis Lux:Helligkeit; … ; sonst“)",
+          "disabled": "!data.wtWachAn"
+        },
+        "wtWachSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Bewegung an Fully alle … s",
+          "min": 3,
+          "max": 120,
+          "disabled": "!data.wtWachAn"
+        },
+        "wtSchlafMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Tiefschlaf nach … Min Bildschirmschoner",
+          "newLine": true,
+          "min": 1,
+          "max": 120,
+          "disabled": "!data.wtWachAn"
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Laden",
+          "size": 3,
+          "newLine": true
+        },
+        "wtLadeAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Akku per Steckdose laden",
+          "newLine": true
+        },
+        "wtLader": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Schalter der Ladesteckdose",
+          "disabled": "!data.wtLadeAn"
+        },
+        "wtLadeAb": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "an bei … %",
+          "newLine": true,
+          "min": 5,
+          "max": 90,
+          "disabled": "!data.wtLadeAn"
+        },
+        "wtLadeBis": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "aus bei … %",
+          "min": 20,
+          "max": 100,
+          "disabled": "!data.wtLadeAn"
+        },
+        "_h4": {
+          "type": "header",
+          "text": "App-Knöpfe",
+          "size": 3,
+          "newLine": true
+        },
+        "_t4": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Datenpunkt auf true → App am Tablet starten, nach 58 s Bildschirm wecken, nach 118 s zurück zum Dashboard; der Datenpunkt wird gleich wieder auf false gesetzt."
+        },
+        "wtAppsAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "App-Knöpfe",
+          "newLine": true
+        },
+        "wtApps": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Apps",
+          "hidden": "!data.wtAppsAn",
+          "items": [
+            {
+              "type": "text",
+              "attr": "dp",
+              "title": "Knopf-Datenpunkt",
+              "width": "60%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "app",
+              "title": "App (Paketname)",
+              "width": "40%",
+              "default": ""
+            }
+          ]
         }
       }
     }

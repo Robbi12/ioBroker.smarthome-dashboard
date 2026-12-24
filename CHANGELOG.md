@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.23.0
+
+- Wandtablet im Adapter: ersetzt die Scripts „FP400_Tablet_Zone“, „Wandtablet“ und „Manuell Tablet“ (Tablet-Zone, Wecken/Helligkeit, Tiefschlaf, Laden 20–80 %, App-Knöpfe)
+
 ## 0.22.0
 
 - Eingang & Nacht im Adapter: ersetzt die Scripts „Nachtcheck“, „Türstatus bei Anwesenheit offen“, „Briefkasten“ und „Doorbird“ (Türwächter nutzt jetzt die Anwesenheit aller Personen); Funktionen des Adapters sehen jetzt gegenseitig ihre Werte (z. B. Gang-Licht den Nachtcheck)

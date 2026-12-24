@@ -44,6 +44,7 @@ const { Kaminschutz, kschutzAusScript } = require('./lib/kaminschutz');
 const { Ganglicht, ganglichtAusScript } = require('./lib/ganglicht');
 const { Fensterheizung, fensterheizungAusScripten } = require('./lib/fensterheizung');
 const { Eingang, eingangAusScripten } = require('./lib/eingang');
+const { Wandtablet, wandtabletAusScripten } = require('./lib/wandtablet');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -101,6 +102,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('glAktiv', 'Gang-Licht', () => new Ganglicht(this, this.config));
         await this.modulStarten('fhAktiv', 'Fenster & Heizung', () => new Fensterheizung(this, this.config));
         await this.modulStarten('egAktiv', 'Eingang & Nacht', () => new Eingang(this, this.config));
+        await this.modulStarten('wtAktiv', 'Wandtablet', () => new Wandtablet(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -313,6 +315,15 @@ class SmarthomeDashboard extends utils.Adapter {
                 for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
                 if (!namen.length) throw new Error('Keines der Scripts gefunden (Nachtcheck, Türstatus, Briefkasten, Doorbird).');
                 const native = eingangAusScripten(q);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'wandtabletAusScripten') {
+            try {
+                const muster = [['zone', /occupancy_3[\s\S]*Tablet_Zone|DP_ZONE/], ['wand', /dpShellySwitch|isInScreensaver/], ['apps', /steuereTabletApp/]];
+                const q = {}, namen = [];
+                for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
+                if (!namen.length) throw new Error('Keines der Scripts gefunden (FP400_Tablet_Zone, Wandtablet, Manuell Tablet).');
+                const native = wandtabletAusScripten(q);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'ganglichtAusScript') {

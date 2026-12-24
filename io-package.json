@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.22.0",
+    "version": "0.23.0",
     "news": {
+      "0.23.0": {
+        "en": "Wall tablet module replaces FP400_Tablet_Zone, Wandtablet and Manuell Tablet scripts",
+        "de": "Wandtablet im Adapter: ersetzt die Scripts „FP400_Tablet_Zone“, „Wandtablet“ und „Manuell Tablet“ (Tablet-Zone, Wecken/Helligkeit, Tiefschlaf, Laden 20–80 %, App-Knöpfe)"
+      },
       "0.22.0": {
         "en": "Entrance & night module replaces Nachtcheck, door status, mailbox and Doorbird scripts",
         "de": "Eingang & Nacht im Adapter: ersetzt die Scripts „Nachtcheck“, „Türstatus bei Anwesenheit offen“, „Briefkasten“ und „Doorbird“ (Türwächter nutzt jetzt die Anwesenheit aller Personen); Funktionen des Adapters sehen jetzt gegenseitig ihre Werte (z. B. Gang-Licht den Nachtcheck)"
@@ -639,7 +643,27 @@
     "egApp": "com.doorbird.doorbird",
     "egAnsage": "Es steht jemand an der Haustür",
     "egZone": "0_userdata.0.FP400.Tablet_Zone",
-    "egZurueckSek": 60
+    "egZurueckSek": 60,
+    "wtAktiv": false,
+    "wtProbe": true,
+    "wtFully": "fullybrowser.0.Tablet_Panel",
+    "wtZoneAn": true,
+    "wtMqtt": "",
+    "wtZ2m": "",
+    "wtFp400Prefix": "0_userdata.0.FP400",
+    "wtYMax": 70,
+    "wtXMax": 70,
+    "wtVollBis": 2,
+    "wtWachAn": true,
+    "wtHelligkeit": "5:10; 30:30; 80:70; 120",
+    "wtWachSek": 10,
+    "wtSchlafMin": 2,
+    "wtLadeAn": true,
+    "wtLader": "",
+    "wtLadeAb": 20,
+    "wtLadeBis": 80,
+    "wtAppsAn": true,
+    "wtApps": []
   },
   "encryptedNative": [
     "fritzPass",
