@@ -1295,6 +1295,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.glAktiv && !data.glProbe)"
+        },
+        "_n19": {
+          "type": "staticText",
+          "text": "Fenster & Heizung",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "fhAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "fhProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.fhAktiv"
+        },
+        "_s19": {
+          "type": "staticText",
+          "text": "Heizungssteuerung Bad, Bügelzimmer, Gästezimmer, Schlafzimmer, Toilette, Wohnzimmer",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w19": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.fhAktiv && !data.fhProbe)"
+        },
+        "_o19": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.fhAktiv && !data.fhProbe)"
         }
       }
     },
@@ -4402,6 +4464,231 @@
           "min": 1,
           "max": 600,
           "newLine": true
+        }
+      }
+    },
+    "_fenster": {
+      "type": "panel",
+      "label": "Fenster & Heizung",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Fenster & Heizung",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Scripts „Heizungssteuerung …“. Im Winterbetrieb: Fenster länger als die Wartezeit offen → tado-Raum AUS, Telegram; solange offen alle 15 Min erneut AUS und – wenn es draußen kalt ist und die Temperaturansage an ist – Erinnerung per Alexa und Telegram. Fenster zu → tado zurück in den Zeitplan (nur, wenn die Heizung vorher ausgeschaltet wurde). Raum mit Kaminofen: Heizung auch AUS, solange der Ofen heiß ist."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "fensterheizungAusScripten",
+          "label": "Räume aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "fhAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Fenster & Heizung im Adapter",
+          "newLine": true
+        },
+        "fhProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)"
+        },
+        "fhRaeume": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Räume",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Raum",
+              "width": "14%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "fenster",
+              "title": "Fenster-/Tür-Kontakt",
+              "width": "34%",
+              "default": ""
+            },
+            {
+              "type": "select",
+              "attr": "offen",
+              "title": "offen =",
+              "width": "10%",
+              "default": "true",
+              "options": [
+                {
+                  "label": "true",
+                  "value": "true"
+                },
+                {
+                  "label": "1",
+                  "value": "1"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "attr": "tado",
+              "title": "tado-Raum (…Rooms.N)",
+              "width": "24%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "verzMin",
+              "title": "Warten Min",
+              "width": "9%",
+              "default": 1
+            },
+            {
+              "type": "checkbox",
+              "attr": "kamin",
+              "title": "Kaminofen",
+              "width": "9%",
+              "default": false
+            }
+          ]
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Erinnerung",
+          "size": 3,
+          "newLine": true
+        },
+        "fhErinnerMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Erinnerung alle … Min",
+          "min": 1,
+          "max": 120,
+          "newLine": true
+        },
+        "fhAussenMax": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "nur wenn draußen unter (°C)",
+          "min": -20,
+          "max": 30
+        },
+        "fhTelegram": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Telegram-Instanz (leer = aus)"
+        },
+        "fhAussen": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Außentemperatur",
+          "newLine": true
+        },
+        "fhAnsage": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Temperaturansage an/aus"
+        },
+        "fhAlexa": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Alexa speak-Datenpunkt"
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Kaminofen",
+          "size": 3,
+          "newLine": true
+        },
+        "fhBrennraum": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Brennraumtemperatur",
+          "newLine": true
+        },
+        "fhKaminAn": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Ofen heizt ab (°C)",
+          "min": 30,
+          "max": 300
+        },
+        "fhKaminAus": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "… und nicht mehr unter (°C)",
+          "min": 20,
+          "max": 300
+        },
+        "fhKaminDp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Ofen heizt (wird geschrieben)",
+          "newLine": true
+        },
+        "fhSommer": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Sommer-/Winterbetrieb (true = Sommer)"
         }
       }
     }

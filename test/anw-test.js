@@ -49,7 +49,7 @@ srv.listen(49000, '127.0.0.1', async () => {
 
     A = new Anwesenheit(adapter, { anwProbe: true, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600,
         tuerDp: '0_userdata.0.Doorbird.Geöffnet_von',
-        personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }, { name: 'Ben', ip: '10.0.0.2', radar: 'radar2.0.Ben._here', tado: 'tado.0.1.Mobile_Devices.7' }] });
+        nachtVon: 0, nachtBis: 0, personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }, { name: 'Ben', ip: '10.0.0.2', radar: 'radar2.0.Ben._here', tado: 'tado.0.1.Mobile_Devices.7' }] });
     ok(await A.start(), 'Start im Probebetrieb');
     ok(states[N + '.Anna'].val === true && states[N + '.Details.Anna_Quelle'].val === 'UniFi', 'Anna anwesend über UniFi');
     ok(states[N + '.Ben'].val === true && states[N + '.Details.Ben_Quelle'].val === 'WLAN', 'Ben anwesend über Fritzbox');
@@ -91,7 +91,7 @@ srv.listen(49000, '127.0.0.1', async () => {
     A.stop();
 
     // Echtbetrieb schreibt in die Script-Datenpunkte
-    const B = new Anwesenheit(adapter, { anwProbe: false, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600, personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }] });
+    const B = new Anwesenheit(adapter, { anwProbe: false, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600, nachtVon: 0, nachtBis: 0, personen: [{ name: 'Anna', ip: '10.0.0.1', mac: 'AA:BB:CC:00:00:01' }] });
     setS('unifi-network.0.clients.aa_bb_cc_00_00_01.is_online', true);
     await B.start(); B.stop();
     ok(states[T + '.Anna'].val === true && states[T + '.Anna'].from.includes('smarthome'), 'Echtbetrieb schreibt nach ' + T);

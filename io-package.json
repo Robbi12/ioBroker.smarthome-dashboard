@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.9",
+    "version": "0.21.0",
     "news": {
+      "0.21.0": {
+        "en": "Window & heating module replaces the 6 heating scripts",
+        "de": "Fenster & Heizung im Adapter: ersetzt die 6 Scripts „Heizungssteuerung …“ (Räume in einer Tabelle, kein „zurück im Zeitplan“ mehr nach kurzem Lüften)"
+      },
       "0.20.9": {
         "en": "Device tiles: equal height within the available space, slightly smaller text so two lines fit",
         "de": "Geräte-Kacheln: gleich hoch im vorhandenen Platz, etwas kleinere Schrift, damit zwei Zeilen passen – nichts wird mehr verdeckt"
@@ -593,7 +597,21 @@
     "glNachtProzent": 8,
     "glHandProzent": 50,
     "glNachlaufSek": 5,
-    "glHandRueckMin": 30
+    "glHandRueckMin": 30,
+    "fhAktiv": false,
+    "fhProbe": true,
+    "fhRaeume": [],
+    "fhSommer": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
+    "fhAussen": "",
+    "fhAnsage": "0_userdata.0.Temperaturansage",
+    "fhAlexa": "",
+    "fhTelegram": "telegram.0",
+    "fhErinnerMin": 15,
+    "fhAussenMax": 15,
+    "fhBrennraum": "parser.0.Brennraumtemperatur",
+    "fhKaminDp": "0_userdata.0.Kaminofen.Kaminofenbetrieb_Temperatur",
+    "fhKaminAn": 75,
+    "fhKaminAus": 65
   },
   "encryptedNative": [
     "fritzPass",
