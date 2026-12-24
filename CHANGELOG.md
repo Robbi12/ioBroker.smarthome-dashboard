@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.9
+
+- Geräte-Kacheln: gleich hoch im vorhandenen Platz, etwas kleinere Schrift, damit zwei Zeilen passen – nichts wird mehr verdeckt
+
 ## 0.20.8
 
 - Geräte-Kacheln alle gleich hoch (Platz für zwei Zeilen), nichts springt mehr

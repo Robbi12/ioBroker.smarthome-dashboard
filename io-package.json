@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.8",
+    "version": "0.20.9",
     "news": {
+      "0.20.9": {
+        "en": "Device tiles: equal height within the available space, slightly smaller text so two lines fit",
+        "de": "Geräte-Kacheln: gleich hoch im vorhandenen Platz, etwas kleinere Schrift, damit zwei Zeilen passen – nichts wird mehr verdeckt"
+      },
       "0.20.8": {
         "en": "Device tiles all the same height (room for two lines), no jumping",
         "de": "Geräte-Kacheln alle gleich hoch (Platz für zwei Zeilen), nichts springt mehr"

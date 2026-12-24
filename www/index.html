@@ -834,7 +834,8 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .hs-bat .r0{fill:none;stroke:#23262a;stroke-width:4}.hs-bat .r1{fill:none;stroke:#81c784;stroke-width:4;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s}
 .hs-bat b{font-size:14px;font-weight:500}.hs-bat small{font-size:10.5px;color:#8e9196;white-space:nowrap}
 .hs-devs{flex:1;display:flex;flex-direction:column;min-height:0}
-.hs-dg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(58px,1fr);gap:8px;flex:1;min-height:0}.hs-dg .hs-d{min-height:58px;box-sizing:border-box}.hs-dg .hs-d>div{min-width:0}.hs-dg .hs-d>div>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-dg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:8px;flex:1;min-height:0}.hs-dg .hs-d{min-height:0;box-sizing:border-box;padding:5px 10px}
+.hs-dg .hs-d>div>span{font-size:12.5px;line-height:1.15}.hs-dg .hs-d small{font-size:10.5px;line-height:1.15}.hs-dg .hs-d>div{min-width:0}.hs-dg .hs-d>div>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs-d{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:15px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:13px;min-width:0}
 .hs-d>div{display:flex;flex-direction:column;min-width:0}.hs-d span:not(.mdi){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs-d .mdi{font-size:21px;color:#6f6b64;flex:none}.hs-d small{font-size:11px;color:#8e9196;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1581,7 +1582,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '254';
+const VERSION = '255';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
