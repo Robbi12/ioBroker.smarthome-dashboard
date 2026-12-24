@@ -71,6 +71,13 @@ srv.listen(18097, async () => {
     ok(states[PR + '.Wasser.Gestern'].val === 370 && states[PR + '.Wasser.Heute'].val === 0 && states[PR + '.Wasser.Zaehlerstand_Basis_Tag'].val === 1234.62, 'Mitternacht: Tageswechsel');
     ok(states[PR + '.Wasser.Vorherige_Woche'].val === 1.62 && states[PR + '.Wasser.Diese_Woche'].val === 0 && states[PR + '.Wasser.Vorheriger_Monat'].val === 4.62, 'Montag/Monatserster: Woche und Monat gewechselt');
     ok(states[PR + '.Wasser.Dieses_Jahr'].val === 134.62, 'kein Jahreswechsel am 1. Februar');
+    // zweiter Lauf am selben Tag (z. B. Neustart um Mitternacht) darf „Gestern“ nicht mit 0 überschreiben
+    await Z.wasserMitternacht(mo); await warte(10);
+    ok(states[PR + '.Wasser.Gestern'].val === 370 && logs.some(l => /heute schon erledigt/.test(l)), 'Tageswechsel nur einmal pro Tag');
+    // altes Script setzt „Heute“ kurz vorher auf 0 → Adapter lässt „Gestern“ stehen
+    setS(PR + '.Wasser.Heute', 0, true, 'system.adapter.javascript.0'); setS(PR + '.Wasser.Gestern', 222, true, 'system.adapter.javascript.0');
+    await Z.wasserMitternacht(new Date(2027, 1, 2, 0, 0)); await warte(10);
+    ok(states[PR + '.Wasser.Gestern'].val === 222 && logs.some(l => /anderen Script auf 0 gesetzt/.test(l)), 'Reset durch altes Script erkannt – Gestern bleibt');
     await Z.stop();
 
     // Echtbetrieb + Stichtag 01.03.

@@ -1,0 +1,225 @@
+# Änderungen
+
+Alle Versionen des Adapters mit den wichtigsten Änderungen (neueste oben).
+
+Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angelegt ist): in ioBroker unter *Adapter* → GitHub-Symbol → *Von eigener URL*:
+
+```
+https://github.com/Robbi12/ioBroker.smarthome-dashboard/archive/refs/tags/v<Version>.tar.gz
+```
+
+## 0.18.3
+
+- Wasser: Tageswechsel nur einmal pro Tag, erkennt Zurücksetzen durch altes Script („Gestern“ wird nicht mehr mit 0 überschrieben)
+
+## 0.18.2
+
+- Stromausfall als gelber Hinweis statt Vollbild-Alarm
+
+## 0.18.1
+
+- Vollbild-Alarm: Melder wecken das Tablet (Fully) und zeigen formatfüllend ALARM in Rot
+
+## 0.18.0
+
+- Kaminofen-Schutz (ersetzt Script Kaminofenschaltung): Dunstabzug bei brennendem Ofen nur mit offenem Fenster, automatischer Notbetrieb wenn der Ofen sich 2 Min nicht meldet
+
+## 0.17.11
+
+- Dunstabzug: Licht wird am Leistungssprung erkannt, kein Hin-und-her mehr; Rollo: richtige Tageszeit auch ohne Systemkoordinaten
+
+## 0.17.10
+
+- Hausspeicher: nutzbare Energie bis zur echten Untergrenze (Reserve + 4 %), Notstrom-Reichweite
+
+## 0.17.9
+
+- Hausspeicher: richtige Begründung (Reserve / Sonne reicht nicht), Modul-Kapazität mit Werten
+
+## 0.17.8
+
+- Protokollstufe standardmäßig „error“; bestehende Instanz wird einmalig umgestellt
+
+## 0.17.7
+
+- PV-Dach: Stromfluss zeigt die Stärke (Dicke, Leuchten, Tempo, Punkte)
+
+## 0.17.6
+
+- Tavascan: nach dem Abstecken direkt now/100 % ohne „off“, Standby wird bis zur Annahme wiederholt; PV-Dach mit Blick nach Norden, Sonne mit Strahlen und Tageslauf
+
+## 0.17.5
+
+- Tavascan: kurze evcc-Störungen schalten den Ladepunkt nicht mehr auf „off“ (Abstecken 1 Min, Vampir-Schutz 3 Min bestätigt, ungültige Werte ignoriert)
+
+## 0.17.4
+
+- Bearbeiten: Lampen pro Reihe je Raum; Kacheln auf Seiten mit mehreren Kacheln verschieben und Größe ändern
+
+## 0.17.3
+
+- Rollo- und Markisen-Karten: Sonne mit Strahlen gezeichnet
+
+## 0.17.2
+
+- Anwesenheit: Radar hält nach Verlassen des UniFi-WLANs nicht mehr fest – Gehen wird schneller erkannt
+
+## 0.17.1
+
+- Kaminofen-Seite: alle Werte werden geladen, Karte läuft nicht mehr über, „Messwert vor …“ zeigt letzte Abfrage
+
+## 0.17.0
+
+- Eigene Kaminofen-Seite statt fire+-Einbettung; Verbrauchsseite zeigt Strom-Tagesverlauf statt Kaminofen; Verlauf zeichnet Kaminzug mit auf
+
+## 0.16.3
+
+- Eingebettete Seiten: Offenhalten je Seite einstellbar
+
+## 0.16.2
+
+- Dunstabzug: Lampen-Symbol, wenn bei laufendem Lüfter das Licht an ist
+
+## 0.16.1
+
+- Dunstabzug: erkennt Licht zusätzlich zur Lüfterstufe
+
+## 0.16.0
+
+- Energie-Modul zeichnet Tageskurve PV/Haus auf; Hausspeicher-Seite mit Karte „Heute“; Zeitstempel auf Wohnmobil- und Strom-Kacheln
+
+## 0.15.3
+
+- Unsichtbare eingebettete Seiten (EVCC, Kaminofen, Wohnmobil) werden nach 1 Minute geschlossen – Tablet reagiert schneller
+
+## 0.15.2
+
+- Tempo-Messung des Geräts im Zahnrad (WebView-Version, Reaktionszeit, Auslastung)
+
+## 0.15.1
+
+- Tedee-Ereignis 50 „Laden beendet“ bekannt
+
+## 0.15.0
+
+- Eigene Kacheln unter den bestehenden Dashboard-Seiten
+
+## 0.14.1
+
+- Leere Probe-Ordner (anwesenheit, probe, tv) werden bei der Installation nicht mehr angelegt
+
+## 0.14.0
+
+- Sicherung der Dashboard-Anpassungen: als Datei herunterladen/einspielen, jede Nacht 7 Stände im Adapter
+
+## 0.13.3
+
+- Admin: Reiter „Übersicht“ mit allen Funktionen, Probebetrieb und zu stoppenden Scripts
+
+## 0.13.2
+
+- Waschküche: Waschampel aus Solar-Prognose und Überschuss, letzter Lauf, Flusensieb-Erinnerung
+
+## 0.13.1
+
+- Tedee-Ereignis 46 „Laden gestartet“ bekannt
+
+## 0.13.0
+
+- Schritt 7 Haushaltsgeräte (Waschmaschine, Trockner, Spülmaschine, Waschküche-HTML) und Schritt 8 Zähler (Tibber, Wasser, Rundung)
+
+## 0.12.2
+
+- Akku-Ringe zeigen „lädt“ an (z. B. Tedee-Schloss)
+
+## 0.12.1
+
+- Anwesenheit: MAC des Handys aus UniFi auch für die Fritzbox verwenden (z. B. nach Umstellung auf feste MAC)
+
+## 0.12.0
+
+- Schritt 5b: Lampen, Räume, Seiten und Kacheln anlegen; ziehen und Größe ändern; PIN-Sperre fürs Bearbeiten
+
+## 0.11.1
+
+- Bearbeiten: offene Änderungen werden bei „Fertig“ übernommen
+
+## 0.11.0
+
+- Schritt 5a: Bearbeiten-Modus im Dashboard (Namen, Symbole, Datenpunkte, Ausblenden; gespeichert in dashboard.anpassungen)
+
+## 0.10.2
+
+- Weitere Fritzboxen: eigene Anmeldung (Benutzer/Passwort, verschlüsselt)
+
+## 0.10.1
+
+- Solar-Prognose: beim Neustart kein zusätzlicher Abruf, wenn die Prognose noch aktuell ist (Forecast.Solar-Limit)
+
+## 0.10.0
+
+- Schritt 6d: Tavascan-Statistik (Ladesession, Monat, gesamt, Reichweite, Ersparnis) im Adapter (mit Probebetrieb)
+
+## 0.9.0
+
+- Schritt 6c: Sonos im Adapter – Lautsprecher, Gruppen, Favoriten, Ein/Aus-Knopf, Lautstärke-Regel mit Alexa (mit Probebetrieb)
+
+## 0.8.1
+
+- Mehr Zeit beim Beenden (Tedee-Webhook sauber abmelden, kein SIGKILL)
+
+## 0.8.0
+
+- Schritt 6b: Fritzbox (WLAN/Gast-WLAN/AB, Anruflisten, externe IP, Gast-Passwort) im Adapter (mit Probebetrieb)
+
+## 0.7.0
+
+- Schritt 6a: Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug und Kaminofen-Verlauf im Adapter (mit Probebetrieb)
+
+## 0.6.0
+
+- Schritt 4c: Tavascan-Ladesteuerung über evcc im Adapter (mit Probebetrieb)
+
+## 0.5.0
+
+- Schritt 4b: Warmwasser (Boost, Legionellenschutz) und Zirkulation im Adapter (mit Probebetrieb)
+
+## 0.4.0
+
+- Schritt 4a: TV-Programm und Heizung Sommer/Winter im Adapter (mit Probebetrieb)
+
+## 0.3.0
+
+- Schritt 3: Haustür im Adapter – Tedee-Bridge und -Aktivität, Doorbird-Zutritt, Türlicht; Probebetrieb, Übernahme aus den Scripts
+
+## 0.2.1
+
+- Keine Fritzbox-Warnung mehr, wenn UniFi das Handy sieht
+
+## 0.2.0
+
+- Schritt 2: Anwesenheit im Adapter – Admin-Reiter, verschlüsseltes Fritzbox-Passwort, Probebetrieb mit Vergleich, Übernahme aus dem Script
+
+## 0.1.5
+
+- Dashboard 220: „Details“-Marken an PV-Anlage und Akku
+
+## 0.1.4
+
+- Dashboard 219: Hausspeicher & PV-Dach (Akku-Gesundheit, Notstrom, Ladegründe, Dachflächen), Stromausfall-Warnung
+
+## 0.1.3
+
+- Bilder aus ioBroker-Dateien (Tavascan, go-e) werden beim Import in den Adapter übernommen – unabhängig vom Admin
+
+## 0.1.2
+
+- Symbole, Schrift, Karte, Hintergrund und Bilder (Tavascan, go-e) kommen wieder aus 0_userdata.0 – auch ohne Internet
+
+## 0.1.1
+
+- Dashboard-Stand 217: Rollo-Fahrt live, Haustür-Verlauf, Anwesenheits-Details
+
+## 0.1.0
+
+- Erste Version: Dashboard wird vom Adapter ausgeliefert, Konfiguration liegt in ioBroker

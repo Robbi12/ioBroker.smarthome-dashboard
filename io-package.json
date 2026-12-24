@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.18.2",
+    "version": "0.18.3",
     "news": {
+      "0.18.3": {
+        "en": "Water: day change only once per day, detects reset by old script (yesterday no longer overwritten with 0)",
+        "de": "Wasser: Tageswechsel nur einmal pro Tag, erkennt Zurücksetzen durch altes Script („Gestern“ wird nicht mehr mit 0 überschrieben)"
+      },
       "0.18.2": {
         "en": "Power outage shown as yellow info bar instead of full-screen alarm",
         "de": "Stromausfall als gelber Hinweis statt Vollbild-Alarm"
