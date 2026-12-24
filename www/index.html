@@ -1574,7 +1574,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '246';
+const VERSION = '247';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1637,6 +1637,13 @@ function allIds(){
   if (CFG.tedee){ const T = CFG.tedee, B = `${T.prefix}.${T.lock}`;
     ['state', 'jammed', 'isConnected', 'batteryLevel', 'isCharging', 'autoLock', 'autoLockDelay', 'lastChange'].forEach(k => ids.add(B + '.' + k));
     ['bridge.isConnected', 'bridge.webhook'].forEach(k => ids.add(T.prefix + '.' + k)); if (T.openedBy) ids.add(T.openedBy); if (T.openedAt) ids.add(T.openedAt); }
+  // Startseite & Co.: Datenpunkte, die nicht in config.dp stehen (Außentemperatur, Notbetrieb, Geräte, Fenster, Melder)
+  for (const w of Object.values(CFG.widgets)) { const c = w.config || {}; if (!c) continue;
+    if (c.weather && typeof c.weather.outsideTemp === 'string') ids.add(c.weather.outsideTemp);
+    if (typeof c.lockState === 'string') ids.add(c.lockState);
+    for (const o of c.openings || []) if (o.id) ids.add(o.id);
+    for (const a of c.alarms || []) { if (a.id) ids.add(a.id); if (a.avail) ids.add(a.avail); }
+    for (const d of c.devices || []) { [d.id, d.textFrom, d.progress, d.remaining, d.flag && d.flag.id, d.flag && d.flag.auto, d.watt && d.watt.id].forEach(x => typeof x === 'string' && x && ids.add(x)); } }
   return [...ids].filter(id => !id.startsWith('virt.'));
 }
 function setState(id, v){
@@ -3741,7 +3748,7 @@ W.LightRooms = (w, body, card, wid) => {
       const orig = (it.orig || it.label || d.name || '').trim(), opt = (c.lamps || {})[orig] || {};
       const name = orig.replace(/^(Licht|Steckdose)\s+/i, '');
       const kurz = name.toLowerCase().startsWith(r.name.toLowerCase()) && name.length - r.name.length >= 4 ? name.slice(r.name.length).trim() : name;
-      const entry = { orig, icon: opt.icon, name: opt.name || (kurz.charAt(0).toUpperCase() + kurz.slice(1)), sw: ps.action || ps.state, st: ps.state, dim: bs ? (bs.action || bs.state) : null, dimSt: bs ? bs.state : null, dev: it.device, pk: it.primary, bk: bs ? it.body : null, hide: !!opt.hide, sock: /steckdose|sonoff\.|tablet/i.test(name + ' ' + d.name + ' ' + ps.state) };
+      const entry = { orig, icon: opt.icon, name: opt.name || (kurz.charAt(0).toUpperCase() + kurz.slice(1)), sw: ps.action || ps.state, st: ps.state, modus: d.states.modus && d.states.modus.state, dim: bs ? (bs.action || bs.state) : null, dimSt: bs ? bs.state : null, dev: it.device, pk: it.primary, bk: bs ? it.body : null, hide: !!opt.hide, sock: /steckdose|sonoff\.|tablet/i.test(name + ' ' + d.name + ' ' + ps.state) };
       if (it.orig) entry.sock = false;
       if (entry.hide && !EDIT) continue;
       if (/^scene\./.test(ps.state) && !it.label && !it.orig) scenes.push(Object.assign(entry, { name: d.name })); else lamps.push(entry);
@@ -3784,7 +3791,8 @@ W.LightRooms = (w, body, card, wid) => {
         const t = sec.querySelector(`[data-l="${li}"]`), on = isOn(val(l.st)); if (on && !l.sock) an++;
         t.classList.toggle('on', on);
         const lvl = l.dimSt != null ? Math.round(+val(l.dimSt) || 0) : null;
-        t.querySelector('.lr-s').textContent = on ? (lvl != null ? lvl + ' %' : 'an') : 'aus';
+        const mv = l.modus ? val(l.modus) : null, mt = mv == null ? '' : (mv === true || mv === 'true' ? ' · Automatik' : ' · von Hand');
+        t.querySelector('.lr-s').textContent = (on ? (lvl != null ? lvl + ' %' : 'an') : 'aus') + mt; t.classList.toggle('hand', mv === false || mv === 'false');
         if (l.dim) { const inp = t.querySelector('.lr-dim'); if (document.activeElement !== inp && lvl != null) inp.value = Math.max(1, lvl); t.style.setProperty('--lv', on && lvl != null ? lvl / 100 : 1); }
       });
       r.scenes.forEach((s, si) => sec.querySelector(`[data-scene="${si}"]`).classList.toggle('on', isOn(val(s.st))));
@@ -3795,7 +3803,7 @@ W.LightRooms = (w, body, card, wid) => {
     box.querySelector('[data-cnt]').textContent = total ? `${total} ${total === 1 ? 'Licht' : 'Lichter'} an` : 'Alle Lichter aus';
     box.querySelector('[data-alloff]').style.visibility = total ? '' : 'hidden';
   };
-  rooms.forEach(r => [...r.lamps, ...r.scenes].forEach(l => { if (l.neu) return; on(l.st, upd); if (l.dimSt) on(l.dimSt, upd); }));
+  rooms.forEach(r => [...r.lamps, ...r.scenes].forEach(l => { if (l.neu) return; on(l.st, upd); if (l.dimSt) on(l.dimSt, upd); if (l.modus) on(l.modus, upd); }));
   upd();
   // Tablet/PC: alles auf eine Seite – bei Bedarf Kacheln stufenweise kleiner machen
   const fit = () => {
@@ -6802,6 +6810,8 @@ function cfgNachziehen(cfg){
   for (const w of Object.values(cfg.widgets || {})) for (const d of ((w.config || {}).devices || [])) {
     if (d.flag && /Kaminkehrer$/.test(d.flag.id || '')) { if (!d.flag.on || d.flag.on === 'Dauersperre') d.flag.on = 'Notbetrieb · nur bei offenem Fenster'; d.flag.auto = d.flag.auto || d.flag.id.replace(/Kaminkehrer$/, 'Notbetrieb'); }
   }
+  // Gang-Licht (Adapter-Modul Ganglicht): Automatik/Handbetrieb an der Lampe anzeigen
+  for (const d of Object.values(cfg.devices || {})) { const p = d.states && d.states.power; if (p && /Schalter_von_Jarvis$/.test(p.state || '') && !d.states.modus) d.states.modus = { state: p.state.replace(/Schalter_von_Jarvis$/, 'Automatik') }; }
   // alle Datenpunkte der Kaminofen-Seite in die Konfiguration, damit sie beim Start geladen und abonniert werden
   for (const w of Object.values(cfg.widgets || {})) if (w.type === 'KaminofenPage') { w.config = w.config || {}; w.config.dp = Object.assign({}, KOFEN_DP, w.config.dp || {}); }
   return cfg;

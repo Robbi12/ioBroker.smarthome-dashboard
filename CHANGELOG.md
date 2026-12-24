@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.0
+
+- Gang-Licht mit Präsenzmelder im Adapter (ersetzt Script Lichtschaltung_Gang_1__OG): Automatik kommt nach dem Ausschalten immer zurück, vergessener Handbetrieb endet von selbst, Anzeige „Automatik/von Hand“ an der Lampe; Startseite lädt Außentemperatur und Notbetrieb zuverlässig
+
 ## 0.19.1
 
 - Geräte-Kacheln: kürzerer Fortschrittstext (z. B. Spülmaschine „73 % · noch 24 Min“), Kacheln wachsen statt überzulaufen

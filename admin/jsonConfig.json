@@ -1233,6 +1233,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.kschutzAktiv && !data.kschutzProbe)"
+        },
+        "_n18": {
+          "type": "staticText",
+          "text": "Gang-Licht",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "glAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "glProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.glAktiv"
+        },
+        "_s18": {
+          "type": "staticText",
+          "text": "Lichtschaltung_Gang_1__OG",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w18": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.glAktiv && !data.glProbe)"
+        },
+        "_o18": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.glAktiv && !data.glProbe)"
         }
       }
     },
@@ -4201,6 +4263,144 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
+          "newLine": true
+        }
+      }
+    },
+    "_licht": {
+      "type": "panel",
+      "label": "Gang-Licht",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Gang-Licht mit Präsenzmelder",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Lichtschaltung_Gang_1__OG“. Nachts bei Präsenz gedimmt ein, ohne Präsenz aus. Wandschalter oder Dashboard EIN = Handbetrieb. Neu: Wird das Licht auf irgendeinem Weg ausgeschaltet, ist die Automatik wieder an; ein vergessener Handbetrieb endet nach der eingestellten Zeit ohne Präsenz; wird es Nacht, während jemand da ist, geht das Licht trotzdem an. Der Datenpunkt „Automatik“ neben dem Jarvis-Schalter zeigt den Zustand im Dashboard."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "ganglichtAusScript",
+          "label": "Einstellungen aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "glAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Gang-Licht im Adapter",
+          "newLine": true
+        },
+        "glProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Datenpunkte",
+          "size": 3,
+          "newLine": true
+        },
+        "glPraesenz": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Präsenzmelder (presence)",
+          "newLine": true
+        },
+        "glNacht": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Nacht-Datenpunkt (true = Nacht)"
+        },
+        "glJarvis": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Schalter fürs Dashboard (Schalter_von_Jarvis)"
+        },
+        "glShelly": {
+          "type": "text",
+          "label": "Shelly-Dimmer (Präfix bis …#1)",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 8,
+          "newLine": true
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Verhalten",
+          "size": 3,
+          "newLine": true
+        },
+        "glNachtProzent": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Helligkeit nachts bei Präsenz (%)",
+          "min": 1,
+          "max": 100,
+          "newLine": true
+        },
+        "glHandProzent": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Helligkeit von Hand (%)",
+          "min": 1,
+          "max": 100
+        },
+        "glNachlaufSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Nachlaufzeit ohne Präsenz (s)",
+          "min": 1,
+          "max": 600
+        },
+        "glHandRueckMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Handbetrieb endet nach … Min ohne Präsenz",
+          "min": 1,
+          "max": 600,
           "newLine": true
         }
       }
