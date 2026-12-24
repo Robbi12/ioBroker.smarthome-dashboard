@@ -1066,7 +1066,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .sp-roof{fill:rgb(184,138,114);fill-opacity:var(--g);stroke:#d9b8a5;stroke-width:1.5;filter:drop-shadow(0 0 calc(var(--g)*14px) rgba(255,200,140,var(--g)))}
 .sp-pan line{stroke:rgba(20,22,24,.55);stroke-width:1.2}.sp-wall{fill:#1c1f22;stroke:#3a3d40}.sp-door{fill:#2a2d30}.sp-win{fill:rgba(255,213,158,.12);stroke:#3a3d40}
 .sp-rl{fill:#a8a29c;font:500 12px Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase}.sp-rv{fill:#f2eeea;font:300 24px Roboto,sans-serif}.sp-rs{fill:#8e9196;font:12px Roboto,sans-serif}
-.sp-flow{fill:none;stroke:#ffd59e;stroke-width:2;stroke-dasharray:4 7;opacity:.7;animation:spFlow 1.2s linear infinite}@keyframes spFlow{to{stroke-dashoffset:-22}}
+.sp-flow{fill:none;stroke:#ffd59e;stroke-width:2;stroke-dasharray:4 7;stroke-linecap:round;opacity:.7;animation:spFlow 1.2s linear infinite}.sp-flowg{fill:none;stroke:#ffd59e;stroke-linecap:round}.sp-dot{fill:#fff3dc;filter:drop-shadow(0 0 4px #ffd59e)}@keyframes spFlow{to{stroke-dashoffset:-22}}
 .sp-strs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp-sr{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03)}.sp-sr b{font-weight:500;color:#e8e4e0;font-size:13px}.sp-sr small{font-size:11px;color:#a8a29c;margin-bottom:2px}.sp-sr span{font-size:12px;color:#8e9196}
 .sp-soh{display:flex;align-items:center;gap:14px}.sp-soh svg{width:84px;height:84px;transform:rotate(-90deg)}.sp-soh circle{fill:none;stroke-width:9}.sp-soh .bg{stroke:rgba(255,255,255,.07)}.sp-soh .fg{stroke:#b88a72;stroke-linecap:round}
 .sp-soh b{display:block;font:300 34px Roboto,sans-serif;color:#f2eeea}.sp-soh b small{font-size:16px;color:#a8a29c}.sp-soh span{font-size:12px;color:#8e9196}
@@ -1557,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '236';
+const VERSION = '238';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6016,18 +6016,30 @@ function openSpeicher(){
         <text x="${lx}" y="${ly}" text-anchor="${anchor}" class="sp-rl">${esc(x.name || '')}</text>
         <text x="${lx}" y="${ly + 30}" text-anchor="${anchor}" class="sp-rv">${kw(x.p)}</text>
         <text x="${lx}" y="${ly + 50}" text-anchor="${anchor}" class="sp-rs">${x.p > 0 ? Math.round(share * 100) + ' %' + (x.kwp ? ' · ' + Math.round(x.p / (x.kwp * 10)) + ' % der Spitze' : '') : 'ruht'}</text>`; };
-    // Seitenansicht: linke Dachfläche = String 2, rechte = String 1; Paneel-Raster als Linien
+    // Ansicht wie vom Tablet aus (Blick nach Norden): Westen links, Osten rechts → Dach Südwest links (String 1), Nordost rechts (String 2)
     const panels = (x0, y0, x1, y1, x2, y2, x3, y3) => { let l = ''; for (let i = 1; i < 6; i++) { const t = i / 6; l += `<line x1="${x0 + (x1 - x0) * t}" y1="${y0 + (y1 - y0) * t}" x2="${x3 + (x2 - x3) * t}" y2="${y3 + (y2 - y3) * t}"/>`; }
       for (let j = 1; j < 3; j++) { const t = j / 3; l += `<line x1="${x0 + (x3 - x0) * t}" y1="${y0 + (y3 - y0) * t}" x2="${x1 + (x2 - x1) * t}" y2="${y1 + (y2 - y1) * t}"/>`; } return `<g class="sp-pan">${l}</g>`; };
     const sun = pvSum > 30;
+    // Sonnenstand: geht rechts (Osten) auf und links (Westen) unter; Tageslänge grob für ~48,5° Nord
+    const sunXY = (() => { const d = new Date(), doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+      const L = 12 + 4.1 * Math.sin(2 * Math.PI * (doy - 80) / 365), noon = 12.3 + (-d.getTimezoneOffset() / 60 - 1);
+      const h = d.getHours() + d.getMinutes() / 60, f = Math.max(0, Math.min(1, (h - (noon - L / 2)) / L));
+      return [400 - f * 280, 88 - Math.sin(f * Math.PI) * 54]; })();
+    const ray = (cx, cy) => [...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<line x1="${(cx + 19 * Math.cos(a)).toFixed(1)}" y1="${(cy + 19 * Math.sin(a)).toFixed(1)}" x2="${(cx + 29 * Math.cos(a)).toFixed(1)}" y2="${(cy + 29 * Math.sin(a)).toFixed(1)}"/>`; }).join('');
     const roof = `<svg viewBox="0 0 520 300" class="sp-house">
       <defs><radialGradient id="spSun"><stop offset="0" stop-color="#ffd59e" stop-opacity=".9"/><stop offset="1" stop-color="#ffd59e" stop-opacity="0"/></radialGradient></defs>
-      ${sun ? `<circle cx="260" cy="34" r="46" fill="url(#spSun)"/><circle cx="260" cy="34" r="13" fill="#ffd59e"/>` : `<path d="M252 22a14 14 0 1 0 16 18a11 11 0 1 1 -16 -18z" fill="#8e9196"/>`}
-      ${face(st[1] || {}, '90,210 260,95 260,120 116,220', 14, 112, 'start')}${panels(96, 206, 254, 100, 254, 118, 118, 214)}
-      ${face(st[0] || {}, '260,95 430,210 404,220 260,120', 506, 112, 'end')}${panels(266, 100, 424, 206, 402, 214, 266, 118)}
+      ${sun ? `<circle cx="${sunXY[0]}" cy="${sunXY[1]}" r="50" fill="url(#spSun)"/><g stroke="#ffd59e" stroke-width="4" stroke-linecap="round">${ray(sunXY[0], sunXY[1])}</g><circle cx="${sunXY[0]}" cy="${sunXY[1]}" r="13" fill="#ffd59e"/>` : `<path d="M252 22a14 14 0 1 0 16 18a11 11 0 1 1 -16 -18z" fill="#8e9196"/>`}
+      ${face(st[0] || {}, '90,210 260,95 260,120 116,220', 14, 112, 'start')}${panels(96, 206, 254, 100, 254, 118, 118, 214)}
+      ${face(st[1] || {}, '260,95 430,210 404,220 260,120', 506, 112, 'end')}${panels(266, 100, 424, 206, 402, 214, 266, 118)}
       <rect x="128" y="214" width="264" height="74" rx="4" class="sp-wall"/><rect x="236" y="244" width="48" height="44" rx="3" class="sp-door"/>
-      <rect x="160" y="232" width="44" height="30" rx="3" class="sp-win"/><rect x="316" y="232" width="44" height="30" rx="3" class="sp-win"/>
-      ${st.map((x, i) => x.p > 30 ? `<path class="sp-flow" d="M${i ? 175 : 345} ${i ? 165 : 165} C ${i ? 200 : 320} 250, 260 260, 260 288"/>` : '').join('')}
+      <rect x="160" y="232" width="44" height="30" rx="3" class="sp-win"/><rect x="316" y="232" width="44" height="30" rx="3" class="sp-win"/><text x="8" y="296" class="sp-rs">W</text><text x="512" y="296" text-anchor="end" class="sp-rs">O</text>
+      ${st.map((x, i) => { if (x.p <= 30) return '';
+        // Stärke 0…1 im Verhältnis zur Spitzenleistung des Strings: dicker, heller, schneller, mehr Punkte
+        const r = Math.min(1, x.p / (x.kwp ? x.kwp * 1000 * 0.85 : maxKw)), d = `M${i ? 345 : 175} 165 C ${i ? 320 : 200} 250, 260 260, 260 288`;
+        const dur = +(2.8 - r * 2).toFixed(2), n = 1 + Math.round(r * 4), ph = (Date.now() / 1000) % dur;
+        return `<path class="sp-flowg" d="${d}" style="stroke-width:${(6 + r * 14).toFixed(1)};opacity:${(0.05 + r * 0.18).toFixed(2)}"/>`
+          + `<path class="sp-flow" d="${d}" style="stroke-width:${(1.2 + r * 3.8).toFixed(1)};opacity:${(0.35 + r * 0.6).toFixed(2)};animation-duration:${dur}s;animation-delay:-${ph.toFixed(2)}s"/>`
+          + [...Array(n)].map((_, k) => `<circle r="${(2.5 + r * 3).toFixed(1)}" class="sp-dot"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="-${(ph + k * dur / n).toFixed(2)}s" path="${d}"/></circle>`).join(''); }).join('')}
     </svg>`;
     const strRows = st.map(x => `<div class="sp-sr"><b>${esc(x.name || '')}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}<span>${x.u != null ? f1(x.u, 0) + ' V' : '–'} · ${x.a != null ? f1(x.a, 1) + ' A' : '–'}</span><span>gesamt ${x.e != null ? f1(x.e / 1e6, 1) + ' MWh' : '–'}</span></div>`).join('');
     // ---------- Akku ----------

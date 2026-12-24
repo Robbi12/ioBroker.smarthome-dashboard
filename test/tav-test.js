@@ -68,16 +68,33 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(mode() === 'minpv', 'Hysterese: Speicher 72 % ≥ 70 % → minpv');
     // Vampir-Schutz
     setS(LP + '.mode', 'pv'); setS(LP + '.alwaysCharge', 'off'); await warte(5);
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', ''); await warte(20);
+    ok(mode() === 'pv' && logs.some(l => /Hausspeicher-Wert ungültig/.test(l)), 'evcc-Störung: leerer Speicherwert wird ignoriert');
+    setS('mqtt.1.evcc.site.battery.devices.1.soc', 0); await warte(20); setS('mqtt.1.evcc.site.battery.devices.1.soc', 60); await warte(250);
+    ok(mode() === 'pv', 'kurzer Ausreißer auf 0 % → kein Vampir-Schutz');
     setS('mqtt.1.evcc.site.battery.devices.1.soc', 14); await warte(20);
-    ok(mode() === 'off', 'Vampir-Schutz: Speicher 14 % → off');
+    ok(mode() === 'pv', 'Vampir-Schutz wartet 3 Min auf Bestätigung');
+    await warte(250);
+    ok(mode() === 'off', 'Vampir-Schutz: Speicher 14 % (bestätigt) → off');
     setS('mqtt.1.evcc.site.battery.devices.1.soc', 26); await warte(20);
     ok(mode() === 'pv', 'Vampir-Schutz: Speicher 26 % → pv');
-    // Abstecken → off, Zusammenfassung, Standby
-    tg.length = 0; setS(LP + '.connected', false); await warte(10);
-    ok(mode() === 'off', 'Abstecken → sofort off');
+    // kurzer evcc-Aussetzer: connected false → true innerhalb 1 Min → nichts passiert
+    setS(LP + '.connected', false); await warte(20); setS(LP + '.connected', true); await warte(100);
+    ok(mode() === 'pv' && logs.some(l => /nur kurzer Aussetzer/.test(l)), 'kurzer evcc-Aussetzer → kein off');
+    // Abstecken → nach 1 Min off, Zusammenfassung, Standby
+    tg.length = 0; setS(LP + '.connected', false); await warte(20);
+    ok(mode() === 'pv', 'Abstecken: erst 1 Min Bestätigung');
+    await warte(80);
+    ok(mode() === 'now' && limit() === 100, 'Abstecken bestätigt → direkt Standby now / 100 % (kein „off“ mehr)');
     await warte(400);
     ok(tg.some(t => /ausgesteckt[\s\S]*12\.35 kWh[\s\S]*95 Minuten[\s\S]*3\.20 €/.test(t)), 'Telegram: Zusammenfassung mit kWh, Dauer, Kosten');
     ok(mode() === 'now' && limit() === 100, 'Standby now / 100 % für das nächste Anstecken');
+    // evcc nimmt den Standby lange nicht an → nach 6 Versuchen Warnung, aber weiter versuchen
+    { const orig = adapter.setForeignStateAsync; let n = 0; adapter.setForeignStateAsync = async () => { n++; };
+      setS(LP + '.mode', 'off'); L.standby('Test', 1); await warte(400);
+      ok(logs.some(l => /versuche es alle 5 Min weiter/.test(l)), 'nach 6 Versuchen Warnung');
+      const n1 = n; await warte(400); ok(n > n1, 'versucht es danach weiter');
+      adapter.setForeignStateAsync = orig; clearTimeout(L.standbyTimer); L.standby('Test', 1); await warte(20); }
     // evcc stellt zurück → Standby wird wiederholt
     setS(LP + '.mode', 'pv'); await warte(60);
     ok(mode() === 'now', 'evcc stellt zurück → Standby erneut gesetzt');
