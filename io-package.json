@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.15.2",
+    "version": "0.15.3",
     "news": {
+      "0.15.3": {
+        "en": "Hidden embedded pages are closed after 1 minute (faster on tablets)",
+        "de": "Unsichtbare eingebettete Seiten (EVCC, Kaminofen, Wohnmobil) werden nach 1 Minute geschlossen – Tablet reagiert schneller"
+      },
       "0.15.2": {
         "en": "Speed check of the device in the settings dialog",
         "de": "Tempo-Messung des Geräts im Zahnrad (WebView-Version, Reaktionszeit, Auslastung)"
