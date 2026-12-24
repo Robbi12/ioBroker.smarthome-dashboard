@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/archive/refs/tags/v<Version>.tar.gz
 ```
 
+## 0.19.0
+
+- Startseite, Haus-Karte: Klartext was offen ist, Lüftungs-Uhr je Fenster, klares „Alles zu“ mit Schließzustand der Haustür
+
 ## 0.18.3
 
 - Wasser: Tageswechsel nur einmal pro Tag, erkennt Zurücksetzen durch altes Script („Gestern“ wird nicht mehr mit 0 überschrieben)

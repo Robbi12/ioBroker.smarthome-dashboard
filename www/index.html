@@ -799,7 +799,15 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .hs-row.warn .hs-ic{background:rgba(144,202,249,.12);color:#90caf9}
 .hs-muell{display:flex;flex-direction:column;gap:9px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(184,138,114,.16)}.hs-muell::before{content:'Abfall';font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:#8e9196;margin-bottom:-2px}.hs-muell:empty{display:none}.hs-muell .html{max-height:120px;overflow:hidden}.hs-bin .bin{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.hs-row.hl em{color:#ffd54f}
 .hs-fuel{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#8e9196;border-top:1px solid rgba(184,138,114,.1);padding-top:8px}.hs-fuel b{color:#efeff0;font-weight:400}.hs-fuel .mdi{color:var(--g);margin-right:3px}
-.hs-house{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}.hs-house .hs-lbl{align-self:flex-start}
+.hs-house{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}
+.hs-htop{display:flex;align-items:center;gap:16px;width:100%;justify-content:center}.hs-htop .hs-shield{width:150px;height:150px}.hs-htop .hs-shield .mdi{font-size:48px}.hs-htop .hs-shield b{font-size:17px}
+.hs-hhead{flex:1;min-width:0}.hs-hhead b{display:block;font-size:22px;font-weight:400;line-height:1.2;color:#efeff0}.hs-hhead small{display:block;font-size:13px;color:#9aa0a6;margin-top:5px;line-height:1.35}
+.hs-hhead.alarm b{color:#ef9a9a}
+.hs-luft{width:100%;display:flex;flex-direction:column;gap:8px}.hs-luft:empty{display:none}
+.hs-lf{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 12px}.hs-lf>div{display:flex;justify-content:space-between;align-items:baseline}.hs-lf>div b{font-size:14.5px;font-weight:500}.hs-lf>div em{font-style:normal;color:#ffcc80;font-size:13.5px}
+.hs-lfb{display:block;position:relative;height:7px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.hs-lfb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#81c784 0,#ffd54f 16%,#ffb74d 40%,#e57373 70%);background-repeat:no-repeat}
+.hs-lfb u{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.75)}.hs-lf small{display:block;font-size:12px;color:#9aa0a6;margin-top:5px}.hs-lf small b{color:#e57373;font-weight:500}.hs-lf.ueber{border-color:rgba(229,115,115,.35)}
+.hs-lfmehr{font-size:12px;color:#9aa0a6;text-align:center}.hs-house .hs-lbl{align-self:flex-start}
 .hs-shield{width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;--sc:129,199,132;
  background:radial-gradient(circle,rgba(var(--sc),.14),rgba(var(--sc),0) 70%);border:1px solid rgba(var(--sc),.38);box-shadow:0 0 40px -10px rgba(var(--sc),.55),inset 0 0 30px -14px rgba(var(--sc),.6);transition:all .6s}
 .hs-shield.warn{--sc:255,183,77}.hs-shield.alarm{--sc:239,83,80;animation:hsAl 1.2s infinite}@keyframes hsAl{50%{box-shadow:0 0 60px 0 rgba(239,83,80,.7)}}
@@ -1566,7 +1574,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '244';
+const VERSION = '245';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3182,8 +3190,9 @@ W.HomeStart = (w, body, card, wid) => {
   </div>
   <div class="hs-col hs-mid">
     <div class="hs-card hs-house"><div class="hs-lbl">${iconHtml('home-outline')}Haus</div>
-      <div class="hs-shield" data-k="shield"><span class="mdi mdi-shield-home-outline" data-k="shico"></span><b data-k="shtxt">–</b><small data-k="shsub"></small></div>
-      <div class="hs-chips" data-k="open"></div>
+      <div class="hs-htop"><div class="hs-shield" data-k="shield"><span class="mdi mdi-shield-home-outline" data-k="shico"></span><b data-k="shtxt">–</b><small data-k="shsub"></small></div>
+        <div class="hs-hhead"><b data-k="hhead"></b><small data-k="hsub"></small></div></div>
+      <div class="hs-luft" data-k="open"></div>
       <div class="hs-chips" data-k="safe"></div>
       <div class="hs-motion" data-k="motion"></div>
       <div class="hs-motion hs-opened hs-click" data-k="opened"></div>
@@ -3252,19 +3261,45 @@ W.HomeStart = (w, body, card, wid) => {
 
   // Haus
   const isOpen = it => { const v = val(it.id); return v != null && (it.openVals || ['true', '1']).includes(String(v)); };
+  // Lüftungs-Uhr: wie lange reicht Lüften bei dieser Außentemperatur?
+  const tAussenId = c.outsideTemp || (c.weather && c.weather.outsideTemp) || (c.dp && c.dp.tOut);
+  const N_ = id => { const n = parseFloat(String(val(id) ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+  const luftMin = t => t == null ? null : t < 0 ? 5 : t < 10 ? 10 : t < 20 ? 20 : null;
+  const dauer = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + ' Std ' + (m % 60 ? m % 60 + ' Min' : '') : m + ' Min'; };
   const upHouse = () => {
     const open = (c.openings || []).filter(isOpen);
     const alarms = (c.alarms || []).filter(a => truthy(val(a.id)));
     const sh = K('shield'); sh.classList.toggle('warn', open.length > 0 && !alarms.length); sh.classList.toggle('alarm', alarms.length > 0);
-    T('shtxt', alarms.length ? 'ALARM' : open.length ? 'Offen' : 'Alles zu');
-    T('shsub', alarms.length ? alarms.map(a => a.label).join(', ') : open.length ? (open.length === 1 ? '1 Hinweis' : open.length + ' Hinweise') : 'sicher');
-    K('shico').className = 'mdi mdi-' + (alarms.length ? 'shield-alert-outline' : open.length ? 'shield-half-full' : 'shield-home-outline');
-    K('open').innerHTML = open.map(o => `<span class="hs-chip warn">${iconHtml(o.icon || 'window-open-variant')}${esc(o.label)} ${esc(o.openText || 'offen')}</span>`).join('');
+    const tA = tAussenId ? N_(tAussenId) : null, lim = luftMin(tA), jetzt = Date.now();
+    const seit = o => { const s = values[o.id]; return s ? (s.lc || s.ts || jetzt) : jetzt; };
+    const offenTxt = o => (o.label + ' ' + (o.openText || 'offen')).replace(/^(.*?)( offen| gekippt)$/, (m, a, b) => a + b);
+    T('shtxt', alarms.length ? 'ALARM' : open.length ? open.length + ' offen' : 'Alles zu');
+    T('shsub', alarms.length ? alarms.map(a => a.label).join(', ') : open.length ? (open.length === 1 ? 'sonst alles zu' : 'Fenster/Türen') : 'sicher');
+    K('shico').className = 'mdi mdi-' + (alarms.length ? 'shield-alert-outline' : open.length ? 'shield-half-full' : 'shield-check-outline');
+    // Klartext neben dem Schild
+    const lk = c.lockState ? +val(c.lockState) : NaN, lkTs = c.lockState && values[c.lockState] ? values[c.lockState].lc : null;
+    const lockTxt = isNaN(lk) ? '' : (lk === 6 ? 'Haustür abgeschlossen' : 'Haustür nur aufgesperrt') + (lkTs ? ' · seit ' + new Date(lkTs).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}) : '');
+    if (alarms.length) { T('hhead', alarms.map(a => a.alarmText || a.label).join(' · ')); T('hsub', 'Bitte sofort prüfen'); }
+    else if (open.length === 1) { T('hhead', offenTxt(open[0])); T('hsub', 'seit ' + dauer(jetzt - seit(open[0])) + (tA != null ? ' · draußen ' + de(tA, 0) + ' °C' : '')); }
+    else if (open.length > 1) { T('hhead', open.length + ' Fenster/Türen offen'); T('hsub', open.map(o => o.label).join(', ') + (tA != null ? ' · draußen ' + de(tA, 0) + ' °C' : '')); }
+    else { T('hhead', 'Fenster und Türen zu'); T('hsub', lockTxt); }
+    K('hhead').parentElement.className = 'hs-hhead' + (alarms.length ? ' alarm' : open.length ? ' warn' : ' ok');
+    // je offenem Fenster ein Balken (grün → gelb → rot); Markierung = empfohlene Lüftungsdauer
+    const zeig = open.slice().sort((a, b) => seit(a) - seit(b)).slice(0, 3);
+    const lueften = o => o.lueften != null ? !!o.lueften : !/tor\b|tür|tuer|door|garage/i.test(o.label + ' ' + (o.icon || ''));
+    K('open').innerHTML = zeig.map(o => { const ms = jetzt - seit(o), min = ms / 60000;
+      if (!lueften(o)) return `<div class="hs-lf"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><small>${esc(o.openText || 'offen')}</small></div>`;
+      if (!lim) return `<div class="hs-lf"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><small>${o.openText ? esc(o.openText) : 'offen'}${tA != null ? ' · bei ' + de(tA, 0) + ' °C kein Zeitlimit' : ''}</small></div>`;
+      const ueber = min - lim, w = Math.min(100, min / (lim * 2.5) * 100);
+      return `<div class="hs-lf${ueber > 0 ? ' ueber' : ''}"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><span class="hs-lfb"><i style="width:${w.toFixed(1)}%;background-size:${(10000 / Math.max(w, 1)).toFixed(0)}% 100%"></i><u style="left:40%"></u></span>
+        <small>Bei ${de(tA, 0)} °C reichen etwa ${lim} Min Lüften – ${ueber > 0 ? `<b>schon ${dauer(ueber * 60000)} drüber</b>` : 'noch ' + dauer((lim - min) * 60000)}</small></div>`; }).join('')
+      + (open.length > zeig.length ? `<small class="hs-lfmehr">+ ${open.length - zeig.length} weitere offen</small>` : '');
     K('safe').innerHTML = (c.alarms || []).map(a => { const al = truthy(val(a.id)), av = a.avail ? val(a.avail) : true; if (a.hideOk && !al) return '';
       return `<span class="hs-chip ${al ? 'alarm' : av === false ? 'off' : 'ok'}">${iconHtml(a.icon)}${al ? esc(a.alarmText) : av === false ? esc(a.label) + ' offline' : esc(a.okText)}</span>`; }).join('')
-      + (c.lockState ? (() => { const st = +val(c.lockState); return isNaN(st) ? '' : `<span class="hs-chip ${st === 6 ? 'ok' : 'info'}">${iconHtml(st === 6 ? 'lock-outline' : 'lock-open-variant-outline')}${st === 6 ? 'Haustür abgesperrt' : 'Haustür aufgesperrt'}</span>`; })() : '');
+      + (c.lockState ? (() => { const st = +val(c.lockState); return isNaN(st) ? '' : `<span class="hs-chip ${st === 6 ? 'ok' : 'warn'}">${iconHtml(st === 6 ? 'lock-outline' : 'lock-open-variant-outline')}${st === 6 ? 'Haustür abgeschlossen' : 'Haustür aufgesperrt'}</span>`; })() : '');
   };
-  (c.openings || []).forEach(o => sub(o.id, upHouse)); (c.alarms || []).forEach(a => { sub(a.id, upHouse); sub(a.avail, upHouse); }); sub(c.lockState, upHouse);
+  (c.openings || []).forEach(o => sub(o.id, upHouse)); (c.alarms || []).forEach(a => { sub(a.id, upHouse); sub(a.avail, upHouse); }); sub(c.lockState, upHouse); sub(tAussenId, upHouse);
+  timers.push(setInterval(() => { if (K('open').isConnected) upHouse(); }, 30000));   // Lüftungs-Uhr weiterzählen
   const upMotion = () => {
     let best = null, active = [];
     (c.motion || []).forEach(m => { const s = values[m.id]; if (!s) return;
