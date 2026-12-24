@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.23.3
+
+- Wasser: Fehlablesungen der Kamera (AI-on-the-Edge) werden abgefangen – rückwärts laufende Werte verworfen, unmögliche Sprünge erst nach Bestätigung übernommen, Tageswechsel immer mit dem letzten gültigen Stand
+
+## 0.23.2
+
+- Wasser: Datum im Format des alten Scripts „Wasserzähler“ wird erkannt – kein doppelter Tageswechsel
+
 ## 0.23.1
 
 - Wasser: Lief der Adapter um Mitternacht nicht (Update, Neustart), wird der Tageswechsel jetzt nachgeholt – „Heute“ zeigte sonst noch den Verbrauch von gestern

@@ -38,7 +38,7 @@ const adapter = {
 const PR = 'smarthome-dashboard.0.probe.Zaehler', S = '0_userdata.0.Stromzähler', WQ = 'mqtt.1.Wasserzaehler.main.value', W = '0_userdata.0.Wasser';
 const sj = (d => d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1)(new Date());
 const cfg = probe => ({ zaehlerProbe: probe, tibberAktiv: true, tibberIp: '127.0.0.1', _tibberPort: 18097, tibberPass: 'geheim', tibberIntervall: 30,
-    wasserAktiv: true, wasserZaehler: WQ, rundAktiv: true, rundQuelle: 'mqtt.1.evcc.site.battery.devices.1.soc' });
+    wasserAktiv: true, wasserZaehler: WQ, wasserMaxFluss: 1e6, rundAktiv: true, rundQuelle: 'mqtt.1.evcc.site.battery.devices.1.soc' });
 
 srv.listen(18097, async () => {
     ok(JSON.stringify(smlLesen(eintrag('0100010800ff', 65234000) + eintrag('0100020800ff', 231442500))) === '{"consumption":6523.4,"delivery":23144.25}', 'SML-Werte mit Skalierung lesen');
@@ -84,6 +84,22 @@ srv.listen(18097, async () => {
     ok(states[PR + '.Wasser.Gestern'].val === 116 && states[PR + '.Wasser.Heute'].val === 0 && states[PR + '.Wasser.Letzter_Tageswechsel'].val === '2027-02-03' && logs.some(l => /nachgeholt/.test(l)), 'verpasster Tageswechsel um 0:26 nachgeholt');
     const nl = logs.length; tick(Z, new Date(2027, 1, 3, 0, 27)); await warte(20);
     ok(!logs.slice(nl).some(l => /nachgeholt/.test(l)), 'nur einmal nachgeholt');
+    // altes Script hat schon gewechselt und das Datum in seinem Format geschrieben → nichts nachholen
+    setS(PR + '.Wasser.Heute', 116); setS(PR + '.Wasser.Gestern', 250); setS(PR + '.Wasser.Letzter_Tageswechsel', new Date(2027, 1, 4, 0, 0, 2).toString());
+    const nl2 = logs.length; tick(Z, new Date(2027, 1, 4, 0, 31)); await warte(30);
+    ok(states[PR + '.Wasser.Gestern'].val === 250 && states[PR + '.Wasser.Heute'].val === 116 && !logs.slice(nl2).some(l => /nachgeholt/.test(l)), 'Datum im Format des alten Scripts erkannt – kein zweiter Wechsel');
+    // Fehlablesungen (AI-on-the-Edge)
+    Z.w.maxFluss = 30; setS(PR + '.Wasser.Zaehlerstand_Basis_Tag', 365.2); setS(PR + '.Wasser.Heute', 100); Z.wOk = { stand: 365.3, t: Date.now() };
+    setS(WQ, 365.2022); await warte(20);
+    ok(states[PR + '.Wasser.Heute'].val === 100 && logs.some(l => /Ablesefehler, wird ignoriert/.test(l)), 'Zählerstand rückwärts (Ziffer falsch erkannt) → ignoriert');
+    tick(Z, new Date(2027, 1, 5, 0, 0)); await warte(30);
+    ok(states[PR + '.Wasser.Zaehlerstand_Basis_Tag'].val === 365.3 && states[PR + '.Wasser.Gestern'].val === 100, 'Tageswechsel nimmt den letzten gültigen Stand, nicht die Fehlablesung');
+    setS(WQ, 365.305); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 5, 'danach normal weiter (5 l)');
+    setS(WQ, 366.305); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 5 && logs.some(l => /mögliche Fehlablesung/.test(l)), 'Sprung +1000 l in Sekunden → wartet auf Bestätigung');
+    setS(WQ, 365.306); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 6, 'nächster Wert normal → Sprung war ein Ablesefehler');
+    Z.wOk.t = Date.now() - 10 * 60000; setS(WQ, 365.506); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 206, '+200 l in 10 Min (Badewanne) → sofort übernommen');
+    Z.wOk.t = Date.now() - 5 * 60000; setS(WQ, 366.006); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 206, '+500 l in 5 Min → erst prüfen');
+    setS(WQ, 366.01); await warte(20); ok(states[PR + '.Wasser.Heute'].val === 710, 'nächster Wert bestätigt → übernommen');
     await Z.stop();
 
     // Echtbetrieb + Stichtag 01.03.

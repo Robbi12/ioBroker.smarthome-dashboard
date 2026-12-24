@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.23.1",
+    "version": "0.23.3",
     "news": {
+      "0.23.3": {
+        "en": "Water: misreadings of the camera meter reader are filtered",
+        "de": "Wasser: Fehlablesungen der Kamera (AI-on-the-Edge) werden abgefangen – rückwärts laufende Werte verworfen, unmögliche Sprünge erst nach Bestätigung übernommen, Tageswechsel immer mit dem letzten gültigen Stand"
+      },
+      "0.23.2": {
+        "en": "Water: date format of the old script is recognized",
+        "de": "Wasser: Datum im Format des alten Scripts „Wasserzähler“ wird erkannt – kein doppelter Tageswechsel"
+      },
       "0.23.1": {
         "en": "Water: missed midnight rollover is caught up",
         "de": "Wasser: Lief der Adapter um Mitternacht nicht (Update, Neustart), wird der Tageswechsel jetzt nachgeholt – „Heute“ zeigte sonst noch den Verbrauch von gestern"
@@ -667,7 +675,8 @@
     "wtLadeAb": 20,
     "wtLadeBis": 80,
     "wtAppsAn": true,
-    "wtApps": []
+    "wtApps": [],
+    "wasserMaxFluss": 30
   },
   "encryptedNative": [
     "fritzPass",

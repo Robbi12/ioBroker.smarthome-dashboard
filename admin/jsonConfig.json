@@ -4258,6 +4258,17 @@
           "newLine": true,
           "unit": "m³"
         },
+        "wasserMaxFluss": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "max. Durchfluss (gegen Fehlablesungen)",
+          "unit": "l/min",
+          "min": 5,
+          "max": 200
+        },
         "wasserMaxAbweichung": {
           "xs": 12,
           "sm": 12,
