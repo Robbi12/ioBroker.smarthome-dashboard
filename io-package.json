@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.7",
+    "version": "0.17.8",
     "news": {
+      "0.17.8": {
+        "en": "Default log level \"error\"; set once on existing instances",
+        "de": "Protokollstufe standardmäßig „error“; bestehende Instanz wird einmalig umgestellt"
+      },
       "0.17.7": {
         "en": "PV roof: flow lines show power strength",
         "de": "PV-Dach: Stromfluss zeigt die Stärke (Dicke, Leuchten, Tempo, Punkte)"
@@ -238,7 +242,8 @@
       }
     ],
     "tier": 3,
-    "stopTimeout": 5000
+    "stopTimeout": 5000,
+    "loglevel": "error"
   },
   "native": {
     "importFile": "0_userdata.0/smarthome.html",

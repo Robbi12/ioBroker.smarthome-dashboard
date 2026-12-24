@@ -51,6 +51,12 @@ class SmarthomeDashboard extends utils.Adapter {
     }
 
     async onReady() {
+        // Protokollstufe einmalig auf „error“ (danach frei änderbar). Das Ändern des Instanz-Objekts startet den Adapter einmal neu.
+        if (!this.config._logStufeGesetzt) {
+            this.log.info('Protokollstufe wird einmalig auf „error“ gestellt – der Adapter startet dafür einmal neu');
+            await this.extendForeignObjectAsync('system.adapter.' + this.namespace, { common: { loglevel: 'error' }, native: { _logStufeGesetzt: true } });
+            return;
+        }
         await this.setStateAsync('info.connection', true, true);
         this.subscribeStates('dashboard.importieren');
         // PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN) – zum Zurücksetzen den Wert leeren
