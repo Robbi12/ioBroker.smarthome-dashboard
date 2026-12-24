@@ -1211,6 +1211,9 @@ body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
 .ed-links button span{flex:1}.ed-links .mdi{color:#ffb300}
 .ed-pf{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08)}.ed-pf .ed-b{flex:1;justify-content:center}
 .ed-set{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ed-set small{color:#aaa}
+.tempo{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.tempo>b{display:flex;align-items:center;gap:6px;font-weight:500}.tempo>b .mdi{color:#ffb300;font-size:18px}
+.tempo-z{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:13.5px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid transparent}
+.tempo-z>span:first-child{color:#999}.tempo-z small{display:block;color:#ffab91!important;font-size:12px}.tempo-z.ok{border-left-color:#66bb6a}.tempo-z.mittel{border-left-color:#ffca28}.tempo-z.schlecht{border-left-color:#ef5350}
 .sich{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.sich>b{display:flex;align-items:center;gap:6px;font-weight:500}.sich>b .mdi{color:#ffb300;font-size:18px}
 .sich-k{display:flex;gap:8px;flex-wrap:wrap}.sich-l{display:flex;flex-direction:column;gap:6px;width:100%}
 .sich-z{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
@@ -1523,7 +1526,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '226';
+const VERSION = '227';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6467,6 +6470,7 @@ function openSettings(required){
       + (n ? '<button class="btn" id="edReset">' + iconHtml('restore') + 'Alle Anpassungen zurücksetzen</button>' : '') + '</div>');
     body.querySelector('#edGo').onclick = () => { closePop(); edStart(); };
     sichBereich(body.querySelector('.ed-set'));
+    tempoBereich(body.querySelector('.ed-set'));
     const rb = body.querySelector('#edReset');
     if (rb) rb.onclick = () => { if (rb.dataset.sicher) { closePop(); pinPruefen(() => { vorherMerken(); anpSpeichern({}); }); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
   }
@@ -7333,6 +7337,32 @@ function sichBereich(box){
   };
   if (DEMO || !socket){ const v = LS.get('sdVorher'); let j = null; try { j = JSON.parse(v); } catch(e){} zeig(j ? [Object.assign({ nr: 'vorher', datum: j.datum }, sichUmfang(j.anpassungen))] : []); return; }
   socket.emit('getState', SICH + 'sicherungen', (e, st) => { let l = []; try { l = JSON.parse(st && st.val || '[]') || []; } catch(_){} if (e || !st) liste.innerHTML = '<small>Stände im Adapter erst ab Version 0.14.0</small>'; else zeig(l); });
+}
+// ---- Tempo-Messung auf dem Gerät (Reaktion auf Tippen, Auslastung, Browser-Version) ----
+const TEMPO = { tipps: [], lang: [], seit: Date.now() };
+document.addEventListener('pointerdown', e => {
+  const t0 = e.timeStamp, h = performance.now();
+  requestAnimationFrame(() => setTimeout(() => {   // bis zum nächsten gezeichneten Bild nach dem Tippen
+    TEMPO.tipps.push({ warte: Math.max(0, h - t0), bild: performance.now() - t0, t: Date.now() });
+    if (TEMPO.tipps.length > 30) TEMPO.tipps.shift();
+  }, 0));
+}, { capture: true, passive: true });
+try { new PerformanceObserver(l => l.getEntries().forEach(x => { TEMPO.lang.push({ d: x.duration, t: Date.now() }); if (TEMPO.lang.length > 200) TEMPO.lang.shift(); })).observe({ entryTypes: ['longtask'] }); } catch (e) {}
+function tempoBereich(box){
+  if (!box) return;
+  const ua = navigator.userAgent, chrome = (/Chrome\/(\d+)/.exec(ua) || [])[1], android = (/Android ([\d.]+)/.exec(ua) || [])[1];
+  const T = TEMPO.tipps.slice(-15), mittel = k => T.length ? Math.round(T.reduce((s, x) => s + x[k], 0) / T.length) : null;
+  const minute = Date.now() - 60000, lang = TEMPO.lang.filter(x => x.t > minute), langMs = Math.round(lang.reduce((s, x) => s + x.d, 0));
+  const ampel = (v, g, r) => v == null ? '' : v <= g ? 'ok' : v <= r ? 'mittel' : 'schlecht';
+  const wv = chrome ? +chrome : null;
+  const zeilen = [
+    ['Browser (WebView)', wv ? `Chrome ${wv}${android ? ' · Android ' + android : ''}` : esc(ua.slice(0, 60)), ampel(wv == null ? null : 130 - Math.min(130, wv), 10, 40), wv && wv < 100 ? 'veraltet – das bremst. Ein aktuelles WebView bringt am meisten.' : ''],
+    ['Reaktion auf Tippen', T.length ? `${mittel('bild')} ms bis zum Bild (davon ${mittel('warte')} ms Warten)` : 'erst ein paar Mal irgendwo tippen', ampel(mittel('bild'), 120, 300), mittel('warte') > 150 ? 'das Tablet ist beim Tippen beschäftigt (andere Apps, Fully-Funktionen)' : ''],
+    ['Auslastung letzte Minute', 'PerformanceObserver' in window ? `${lang.length} Hänger, zusammen ${langMs} ms` : 'nicht messbar', ampel(langMs, 500, 3000), langMs > 3000 ? 'die Seite war oft blockiert' : ''],
+    ['Bildschirm', `${screen.width}×${screen.height} · Pixeldichte ${window.devicePixelRatio}`, '', ''],
+  ];
+  const d = el('div', 'tempo', `<b>${iconHtml('speedometer')}Tempo dieses Geräts</b>` + zeilen.map(([k, v, a, h]) => `<div class="tempo-z ${a}"><span>${k}</span><span>${v}${h ? `<small>${h}</small>` : ''}</span></div>`).join('') + `<small>Zum Messen: Zahnrad schließen, ein paar Mal Reiter wechseln und Lampen schalten, dann wieder öffnen.</small>`);
+  box.appendChild(d);
 }
 function reihenFeld(tid){
   return { t: 'links', links: [{ text: 'Reiter nach links', icon: 'arrow-left', go: () => seiteVerschieben(tid, -1) }, { text: 'Reiter nach rechts', icon: 'arrow-right', go: () => seiteVerschieben(tid, 1) }] };
