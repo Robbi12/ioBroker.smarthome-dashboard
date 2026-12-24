@@ -1071,10 +1071,10 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .sp-soh{display:flex;align-items:center;gap:14px}.sp-soh svg{width:84px;height:84px;transform:rotate(-90deg)}.sp-soh circle{fill:none;stroke-width:9}.sp-soh .bg{stroke:rgba(255,255,255,.07)}.sp-soh .fg{stroke:#b88a72;stroke-linecap:round}
 .sp-soh b{display:block;font:300 34px Roboto,sans-serif;color:#f2eeea}.sp-soh b small{font-size:16px;color:#a8a29c}.sp-soh span{font-size:12px;color:#8e9196}
 .sp-kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.sp-kv small{display:block;font-size:11px;color:#8e9196}.sp-kv b{font-weight:400;font-size:15px;color:#e8e4e0}.sp-kv .warn b{color:#ffab91}
-.sp-socbar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.07)}.sp-socbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6d5546,#b88a72)}.sp-socbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffab91}
+.sp-socbar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.07)}.sp-socbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6d5546,#b88a72)}.sp-socbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffab91}.sp-socbar em{position:absolute;left:0;top:0;bottom:0;border-radius:5px 0 0 5px;background:repeating-linear-gradient(135deg,rgba(255,171,145,.25) 0 4px,transparent 4px 8px);z-index:1}.sp-socbar i{position:relative}
 .sp-restl{display:flex;justify-content:space-between;margin-top:5px;font-size:13px;color:#a8a29c}.sp-restl b{font-weight:500;color:#f2eeea}.sp-rest p{margin:4px 0 0;font-size:13px;color:#a8a29c}.sp-rest p b{color:#d9b8a5;font-weight:500}
-.sp-mods small{font-size:11px;color:#8e9196}.sp-mods>div{display:flex;gap:6px;height:34px;align-items:flex-end;margin-top:4px}.sp-mod{flex:1;height:100%;border-radius:6px;background:rgba(255,255,255,.05);position:relative;display:flex;align-items:flex-end;overflow:hidden}
-.sp-mod i{display:block;width:100%;background:rgba(184,138,114,.55)}.sp-mod small{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#f2eeea;font-size:10px}
+.sp-mods small{font-size:11px;color:#8e9196}.sp-mods>div{display:flex;gap:6px;height:46px;align-items:flex-end;margin-top:4px}.sp-mod{flex:1;height:100%;border-radius:6px;background:rgba(255,255,255,.05);position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.sp-mod i{display:block;width:100%;background:rgba(184,138,114,.55)}.sp-mod small{position:absolute;left:0;right:0;bottom:3px;text-align:center;color:#f2eeea;font-size:10px;opacity:.85}.sp-mod b{position:absolute;left:0;right:0;top:4px;text-align:center;color:#fff;font-size:14px;font-weight:500}
 .sp-epst{display:flex;align-items:center;gap:12px}.sp-epst .mdi{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(129,199,132,.14);color:#a5d6a7}
 .sp-epst b{display:block;font-weight:500;color:#f2eeea}.sp-epst small{font-size:12px;color:#8e9196}.sp-kv.two{grid-template-columns:1fr 1fr}
 .sp-ep.alarm{border-color:rgba(255,138,101,.6);background:rgba(255,138,101,.08)}.sp-ep.alarm .sp-epst .mdi{background:rgba(255,138,101,.2);color:#ffab91}
@@ -1557,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '238';
+const VERSION = '240';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6053,7 +6053,7 @@ function openSpeicher(){
     else if (pBat != null && pBat > 50 && use != null && rest != null) { const h = (use - rest) * 1000 / pBat; reicht = `lädt mit ${kw(pBat)} · voll in ca. <b>${h >= 1 ? f1(h, 1) + ' Std' : Math.round(h * 60) + ' Min'}</b>`; }
     else if (rest != null && home) reicht = `${f1(rest, 1)} kWh reichen für ca. <b>${f1(rest * 1000 / home, 1)} Std</b> Hausverbrauch`;
     const mods = Array.from({length: cnt}, (_, i) => { const fc = N(B('DCB_' + i + '.DCB_FULL_CHARGE_CAPACITY')), dc = N(B('DCB_' + i + '.DCB_DESIGN_CAPACITY')), q = fc && dc ? fc / dc * 100 : null;
-      return `<div class="sp-mod"><i style="height:${q == null ? 0 : Math.max(8, Math.min(100, q))}%"></i><small>${i + 1}</small></div>`; }).join('');
+      return `<div class="sp-mod"><i style="height:${q == null ? 0 : Math.max(8, Math.min(100, q))}%"></i><b>${q == null ? '–' : f1(q, 0) + ' %'}</b><small>${i + 1}${kwh(fc) != null ? ' · ' + f1(kwh(fc), 1) + ' kWh' : ''}</small></div>`; }).join('');
     const tempTxt = tMin == null ? '–' : tMin === tMax ? f1(tMin, 0) + ' °C' : f1(tMin, 0) + '–' + f1(tMax, 0) + ' °C';
     const tempWarn = tMin != null && (tMin < 5 || tMax > 40);
     // ---------- Notstrom ----------
@@ -6074,9 +6074,21 @@ function openSpeicher(){
     else if (pBat > 50) urteil = ['battery-charging', `Lädt mit ${kw(pBat)} aus Sonnen-Überschuss`];
     else if (pBat < -50) urteil = ['battery-arrow-down-outline', `Liefert ${kw(-pBat)} ins Haus` + (pv < 50 ? ' – keine Sonne' : ' – Sonne reicht nicht')];
     else if (soc != null && soc >= 99) urteil = ['battery', 'Voll – Überschuss geht ins Netz'];
-    else if (soc != null && res != null && soc <= res + 1) urteil = ['shield-half-full', `Steht auf der Notstrom-Reserve (${f1(res, 0)} %) – wird nicht weiter entladen`];
-    else if (gedrosselt && pv > 50) urteil = ['weather-partly-cloudy', `Lädt gerade nicht – Ladegrenze ${kw(lim)} wegen Wetterprognose`];
+    else if (soc != null && res != null && soc <= res + 5) urteil = ['shield-half-full', `Hält die Notstrom-Reserve (${f1(res, 0)} %${resE ? ' · ' + f1(resE / 1000, 1) + ' kWh' : ''}) – entlädt nicht weiter` + (grid > 50 ? ', das Haus nimmt Netzstrom' : '')];
+    else if (pv > 50 && home != null && pv < home - 50) urteil = ['weather-cloudy', `Lädt nicht – die Sonne (${kw(pv)}) reicht nicht einmal fürs Haus (${kw(home)})`];
+    else if (gedrosselt && pv - (home || 0) > 100) urteil = ['weather-partly-cloudy', `Lädt gerade nicht – Ladegrenze ${kw(lim)} wegen Wetterprognose`];
     else urteil = ['pause-circle-outline', 'Ruht' + (pv < 50 ? ' – keine Sonne' : '')];
+    // Was ist wirklich noch nutzbar? Das E3DC entlädt nur bis etwa Reserve + 4 % (bei dir 17 % → 21 %); der Rest ist Notstrom.
+    const boden = res != null ? Math.min(100, res + (S.reservePuffer ?? 4)) : null;
+    const nutzbar = soc != null && use != null && boden != null ? Math.max(0, (soc - boden) / 100 * use) : rest;
+    const std = h => h >= 1 ? f1(h, 1).replace(',0', '') + ' Std' : Math.round(h * 60) + ' Min';
+    { const teile = [];
+      if (pBat != null && pBat < -50 && nutzbar != null) { const h = nutzbar * 1000 / -pBat, bis = new Date(Date.now() + h * 3600e3);
+        teile.push(nutzbar > 0.05 ? `reicht bei ${kw(-pBat)} Entladung noch ca. <b>${std(h)}</b> · bis ${bis.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}` : 'gleich an der Reserve – entlädt nicht mehr weiter'); }
+      else if (pBat != null && pBat > 50 && use != null && soc != null) { const h = (100 - soc) / 100 * use * 1000 / pBat; teile.push(`lädt mit ${kw(pBat)} · voll in ca. <b>${std(h)}</b>`); }
+      else if (nutzbar != null && home) teile.push(nutzbar > 0.05 ? `${f1(nutzbar, 1)} kWh reichen für ca. <b>${std(nutzbar * 1000 / home)}</b> Hausverbrauch` : 'nichts mehr nutzbar – <b>0 Std</b>, der Rest ist Notstrom-Reserve');
+      if (resE && home) teile.push(`Notstrom: ${f1(resE / 1000, 1)} kWh reichen bei Stromausfall für ca. <b>${std(resE / home)}</b>`);
+      reicht = teile.join('<br>'); }
     const regel = (ic, name, wert, an, info) => `<div class="sp-rule${an ? ' on' : ''}"><span class="mdi mdi-${ic}"></span><div><b>${name}</b><small>${info || ''}</small></div><em>${wert}</em></div>`;
     box.innerHTML = `
       <section class="sp-card sp-pv"><h4>${iconHtml('solar-panel-large')}PV-Dach<span>${kw(pvSum)}</span></h4>${roof}<div class="sp-strs">${strRows}</div></section>
@@ -6085,9 +6097,9 @@ function openSpeicher(){
           <div><b>${soh == null ? '–' : f1(soh, 1)}<small>%</small></b><span>Zustand</span></div></div>
         <div class="sp-kv"><div><small>Ladezyklen</small><b>${cyc == null ? '–' : Math.round(cyc)}</b></div><div><small>Kapazität</small><b>${f1(fcc, 1)} kWh</b></div>
           <div><small>nutzbar</small><b>${f1(use, 1)} kWh</b></div><div class="${tempWarn ? 'warn' : ''}"><small>Zellen</small><b>${tempTxt}</b></div></div>
-        <div class="sp-rest"><div class="sp-socbar"><i style="width:${soc == null ? 0 : soc}%"></i>${res != null ? `<u style="left:${res}%"></u>` : ''}</div>
-          <div class="sp-restl"><b>${soc == null ? '–' : Math.round(soc)} %</b><span>${f1(rest, 1)} kWh drin</span></div><p>${reicht}</p></div>
-        ${cnt ? `<div class="sp-mods"><small>${cnt} Module · Kapazität je Modul</small><div>${mods}</div></div>` : ''}</section>
+        <div class="sp-rest"><div class="sp-socbar"><em style="width:${boden || 0}%"></em><i style="width:${soc == null ? 0 : soc}%"></i>${boden != null ? `<u style="left:${boden}%" title="Untergrenze"></u>` : ''}</div>
+          <div class="sp-restl"><b>${soc == null ? '–' : Math.round(soc)} %</b><span>${nutzbar == null ? '–' : f1(nutzbar, 1)} kWh nutzbar${boden != null ? ' bis ' + Math.round(boden) + ' %' : ''}</span></div><p>${reicht}</p></div>
+        ${cnt ? `<div class="sp-mods"><small>${cnt} Module · Kapazität je Modul (vom Neuwert)</small><div>${mods}</div></div>` : ''}</section>
       <section class="sp-card sp-ep ${insel ? 'alarm' : ''}"><h4>${iconHtml('shield-home-outline')}Notstrom</h4>
         <div class="sp-epst"><span class="mdi mdi-${insel ? 'transmission-tower-off' : 'transmission-tower'}"></span><div><b>${epTxt}</b><small>${moeglich ? 'Notstrom bereit' : 'Notstrom nicht verfügbar'}</small></div></div>
         <div class="sp-kv two"><div><small>Reserve</small><b>${f1(res, 0)} %</b></div><div><small>zurückgehalten</small><b>${resE == null ? '–' : f1(resE / 1000, 1) + ' kWh'}</b></div></div></section>

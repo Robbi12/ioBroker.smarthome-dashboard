@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.8",
+    "version": "0.17.10",
     "news": {
+      "0.17.10": {
+        "en": "Battery: usable energy down to the real floor (reserve + 4 %), emergency power runtime",
+        "de": "Hausspeicher: nutzbare Energie bis zur echten Untergrenze (Reserve + 4 %), Notstrom-Reichweite"
+      },
+      "0.17.9": {
+        "en": "Battery: correct reason (reserve / not enough sun), module capacity values shown",
+        "de": "Hausspeicher: richtige Begründung (Reserve / Sonne reicht nicht), Modul-Kapazität mit Werten"
+      },
       "0.17.8": {
         "en": "Default log level \"error\"; set once on existing instances",
         "de": "Protokollstufe standardmäßig „error“; bestehende Instanz wird einmalig umgestellt"
