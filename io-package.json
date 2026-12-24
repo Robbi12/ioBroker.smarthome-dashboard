@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.6",
+    "version": "0.20.7",
     "news": {
+      "0.20.7": {
+        "en": "House card: presence radars (FP2/FP400) count as \"now\" even after 30 min of continuous presence",
+        "de": "Haus-Karte: Präsenz-Radar (FP2/FP400) zählt auch nach 30 Min Dauerpräsenz als „Bewegung jetzt“"
+      },
       "0.20.6": {
         "en": "TV tile: current programmes of all channels rotate every 6 s",
         "de": "Fernseher-Kachel: was gerade auf den Sendern läuft, wechselt alle 6 s (Hauptsender zuerst)"

@@ -1581,7 +1581,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '252';
+const VERSION = '253';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3318,7 +3318,9 @@ W.HomeStart = (w, body, card, wid) => {
     let best = null, active = [];
     (c.motion || []).forEach(m => { const s = values[m.id]; if (!s) return;
       // "jetzt" nur, wenn der Melder in der letzten halben Stunde ausgelöst hat – hängende Melder (dauerhaft 1) zählen nicht
-      const an = truthy(s.val) || String(s.val) === '1', frisch = !s.lc || Date.now() - s.lc < (c.motionMaxMin || 30) * 60000;
+      // Präsenz-Radar (FP2/FP400, „presence“/„Zone“) meldet dauerhaft, solange jemand da ist – dort gilt die 30-Min-Grenze nicht
+      const radar = m.radar != null ? !!m.radar : /\.presence$|zone|fp[0-9]/i.test(m.id) || !!m.source;
+      const an = truthy(s.val) || String(s.val) === '1', frisch = radar || !s.lc || Date.now() - s.lc < (c.motionMaxMin || 30) * 60000;
       // eigene Anpassung: Quelle der Erkennung anzeigen (z.B. FP400: Positionen / Sensor-Zone)
       const q = m.source && values[m.source] ? String(values[m.source].val || '') : '';
       if (an && frisch) active.push(m.label + (q ? ' (' + q + ')' : ''));

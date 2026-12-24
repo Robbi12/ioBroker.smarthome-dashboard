@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.7
+
+- Haus-Karte: Präsenz-Radar (FP2/FP400) zählt auch nach 30 Min Dauerpräsenz als „Bewegung jetzt“
+
 ## 0.20.6
 
 - Fernseher-Kachel: was gerade auf den Sendern läuft, wechselt alle 6 s (Hauptsender zuerst)
