@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.2",
+    "version": "0.17.3",
     "news": {
+      "0.17.3": {
+        "en": "Blind and awning cards: sun drawn with rays",
+        "de": "Rollo- und Markisen-Karten: Sonne mit Strahlen gezeichnet"
+      },
       "0.17.2": {
         "en": "Presence: stale radar no longer holds presence after leaving UniFi WLAN",
         "de": "Anwesenheit: Radar hält nach Verlassen des UniFi-WLANs nicht mehr fest – Gehen wird schneller erkannt"
