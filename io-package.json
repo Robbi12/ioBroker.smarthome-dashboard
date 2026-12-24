@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.7",
+    "version": "0.20.8",
     "news": {
+      "0.20.8": {
+        "en": "Device tiles all the same height (room for two lines), no jumping",
+        "de": "Geräte-Kacheln alle gleich hoch (Platz für zwei Zeilen), nichts springt mehr"
+      },
       "0.20.7": {
         "en": "House card: presence radars (FP2/FP400) count as \"now\" even after 30 min of continuous presence",
         "de": "Haus-Karte: Präsenz-Radar (FP2/FP400) zählt auch nach 30 Min Dauerpräsenz als „Bewegung jetzt“"

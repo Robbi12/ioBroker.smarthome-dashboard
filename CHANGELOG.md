@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.8
+
+- Geräte-Kacheln alle gleich hoch (Platz für zwei Zeilen), nichts springt mehr
+
 ## 0.20.7
 
 - Haus-Karte: Präsenz-Radar (FP2/FP400) zählt auch nach 30 Min Dauerpräsenz als „Bewegung jetzt“
