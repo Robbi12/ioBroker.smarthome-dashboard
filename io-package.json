@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.15.1",
+    "version": "0.15.2",
     "news": {
+      "0.15.2": {
+        "en": "Speed check of the device in the settings dialog",
+        "de": "Tempo-Messung des Geräts im Zahnrad (WebView-Version, Reaktionszeit, Auslastung)"
+      },
       "0.15.1": {
         "en": "Tedee event 50 (charging finished)",
         "de": "Tedee-Ereignis 50 „Laden beendet“ bekannt"
