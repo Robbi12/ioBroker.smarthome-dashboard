@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.20.6
+
+- Fernseher-Kachel: was gerade auf den Sendern läuft, wechselt alle 6 s (Hauptsender zuerst)
+
 ## 0.20.5
 
 - Sicherungsliste: eindeutigere Beschriftung („enthält 2 Anpassungen“, Uhrzeit = Zeitpunkt der Sicherung)

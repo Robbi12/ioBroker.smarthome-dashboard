@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.20.5",
+    "version": "0.20.6",
     "news": {
+      "0.20.6": {
+        "en": "TV tile: current programmes of all channels rotate every 6 s",
+        "de": "Fernseher-Kachel: was gerade auf den Sendern läuft, wechselt alle 6 s (Hauptsender zuerst)"
+      },
       "0.20.5": {
         "en": "Backup list: clearer wording (time of backup, number of customisations contained)",
         "de": "Sicherungsliste: eindeutigere Beschriftung („enthält 2 Anpassungen“, Uhrzeit = Zeitpunkt der Sicherung)"
