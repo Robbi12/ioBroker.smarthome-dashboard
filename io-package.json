@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.1",
+    "version": "0.17.2",
     "news": {
+      "0.17.2": {
+        "en": "Presence: stale radar no longer holds presence after leaving UniFi WLAN",
+        "de": "Anwesenheit: Radar hält nach Verlassen des UniFi-WLANs nicht mehr fest – Gehen wird schneller erkannt"
+      },
       "0.17.1": {
         "en": "Stove page: all values loaded, layout fix, last read time",
         "de": "Kaminofen-Seite: alle Werte werden geladen, Karte läuft nicht mehr über, „Messwert vor …“ zeigt letzte Abfrage"

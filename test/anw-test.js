@@ -65,6 +65,16 @@ srv.listen(49000, '127.0.0.1', async () => {
     setS('unifi-network.0.clients.aa_bb_cc_00_00_01.is_online', false);
     await warte(50); await A.lauf();
     ok(states[N + '.Anna'].val === true, 'Anna bleibt während der Karenzzeit anwesend');
+    // Anna verlässt das UniFi-WLAN; radar2 meldet noch „da“ (lasthere älter als UniFi-zuletzt-gesehen) → Radar zählt nicht, nach der Karenz weg
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_01.last_seen', Math.round((Date.now() - 3 * 60000) / 1000));
+    setS('radar2.0.Anna._here', true); setS('radar2.0.Anna.lasthere', new Date(Date.now() - 4 * 60000).toISOString());
+    A.c.personen[0].radar = 'radar2.0.Anna._here'; await A.abo('radar2.0.Anna.*'); A.zustand.Anna.gesehen = Date.now() - 6 * 60000; A.unifiIndexTs = 0;
+    await A.lauf();
+    ok(states[N + '.Anna'].val === false && logs.some(l => /Anna: Radar meldet noch/.test(l)), 'Radar hält Anna nach Verlassen des UniFi-WLANs nicht fest');
+    // sieht das Radar das Handy danach wieder (z. B. im Fritz-WLAN), zählt es
+    setS('radar2.0.Anna.lasthere', new Date().toISOString()); await A.lauf();
+    ok(states[N + '.Anna'].val === true && states[N + '.Details.Anna_Quelle'].val === 'Radar', 'Radar zählt, wenn es das Handy nach UniFi gesehen hat');
+    A.c.personen[0].radar = '';
     // Haustür per Fingerabdruck von Ben → anwesend; per App → zählt nicht
     aktiv.delete('10.0.0.2');
     setS('0_userdata.0.Doorbird.Geöffnet_von', 'Haustür per App geöffnet von Ben'); await warte(50);
@@ -73,6 +83,11 @@ srv.listen(49000, '127.0.0.1', async () => {
     ok(states[N + '.Ben'].val === true && states[N + '.Details.Ben_Quelle'].val === 'Haustür', 'Ben anwesend über Haustür');
     const v = JSON.parse(states[N + '.Details.Ben_Verlauf'].val);
     ok(v.length === 3 && v[1].q === 'tado' && v[2].q === 'Haustür', 'Verlauf: ' + v.map(x => (x.da ? '+' : '-') + x.q).join(' '));
+    // Ben stellt sein Handy auf feste MAC: UniFi sieht es über die IP mit neuer MAC → wird für die Fritzbox übernommen
+    setS(N + '.Geraete.Ben_Name', 'PC-AA-BB-CC-00-00-02'); A.zustand.Ben.name = 'PC-AA-BB-CC-00-00-02';
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_09.ip', '10.0.0.2');
+    setS('unifi-network.0.clients.aa_bb_cc_00_00_09.is_online', true); A.unifiIndexTs = 0; A.unifiInfo(A.c.personen[1]);
+    ok(states[N + '.Geraete.Ben_MAC'].val === 'AA:BB:CC:00:00:09' && A.zustand.Ben.name === '' && logs.some(l => /UniFi meldet die MAC AA:BB:CC:00:00:09/.test(l)), 'neue feste MAC aus UniFi übernommen, alter Gerätename vergessen');
     A.stop();
 
     // Echtbetrieb schreibt in die Script-Datenpunkte
