@@ -859,7 +859,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .ab-list h4{margin:12px 0 4px;font-size:13px;font-weight:500;color:#b88a72}
 .ab-row{display:grid;grid-template-columns:26px 120px 1fr auto;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.04);font-size:14px}
 .ab-row .ab-d{color:#b0bec5}.ab-row .ab-r{font-size:12.5px;color:#78909c}.ab-row.soon .ab-n,.ab-row.soon .ab-r{color:#ffd54f}
-.hs-d{position:relative;overflow:hidden}.hs-pb{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#b88a72,#f0d4c2);box-shadow:0 0 8px #b88a72;transition:width 1s}
+.hs-d{position:relative;overflow:hidden}.hs-d .hs-licht{position:absolute;top:5px;right:7px;font-size:14px;color:#ffd54f;text-shadow:0 0 8px rgba(255,213,79,.8);opacity:0;transition:opacity .3s;pointer-events:none}.hs-d .hs-licht.an{opacity:1}.spin .mdi.hs-licht{animation:none}.hs-pb{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#b88a72,#f0d4c2);box-shadow:0 0 8px #b88a72;transition:width 1s}
 .hs-opened{margin-top:-4px}.hs-opened .mdi{color:var(--g)}
 .td2-last{display:flex;align-items:center;gap:10px;background:#121518;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px 16px;font-size:14px;width:100%}.td2-last:empty{display:none}.td2-last .mdi{font-size:22px;color:#66bb6a}.td2-last b{margin-left:auto;font-weight:500;color:#cfd8dc}
 .rv{box-sizing:border-box;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;height:calc(100vh - 74px);padding:12px 4px 8px}
@@ -885,7 +885,27 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .rv-sig{display:flex;gap:3px;align-items:flex-end;height:22px}.rv-sig i{width:7px;border-radius:2px;background:#4dd0e1}.rv-sig i:nth-child(1){height:30%}.rv-sig i:nth-child(2){height:48%}.rv-sig i:nth-child(3){height:66%}.rv-sig i:nth-child(4){height:84%}.rv-sig i:nth-child(5){height:100%}.rv-sig i.off{background:#263238}
 .us{box-sizing:border-box;display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto minmax(0,1fr);gap:16px;height:calc(100vh - 74px);padding:12px 4px 8px}
 .us-card{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:14px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;min-height:0}
-.us-water{grid-row:1 / 3}
+.us-water{grid-row:1 / 3}.us-day{display:flex;flex-direction:column;gap:8px}.us-dc{flex:1;width:100%;min-height:140px}.us-dc .gr line{stroke:rgba(255,255,255,.07)}.us-dc .ax text{fill:#777;font-size:11px}
+.ko{box-sizing:border-box;display:grid;grid-template-columns:1.25fr .5fr .5fr;grid-template-rows:auto auto auto minmax(0,1fr);gap:12px;height:calc(100vh - 74px);padding:12px 4px 8px}
+.ko-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:14px 18px;min-width:0;position:relative}
+.ko-hero{grid-row:1 / 5;display:flex;flex-direction:column}.ko-zug,.ko-luft,.ko-modi{grid-column:2 / 4}.ko-ml{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:8px}.ko-ml div{display:flex;justify-content:space-between;font-size:13px;color:#8e9196;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}.ko-ml b{font-weight:500;color:#ccc}.ko-ml b.an{color:#ffb74d}
+.ch-ax{position:relative;height:16px;font-size:11px;color:#777}.ch-ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ko-lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#90a4ae;display:flex;align-items:center;gap:8px}.ko-lbl .mdi{font-size:17px;color:#ff8a65}
+.ko-orig{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:#f0d4c2;background:none;border:1px solid rgba(240,212,194,.3);border-radius:14px;padding:5px 11px;cursor:pointer}.ko-orig .mdi{font-size:13px;color:inherit}
+.ko-top{display:flex;align-items:center;gap:24px}.ko-g{width:min(300px,45%);flex:none}.ko-g svg{width:100%;display:block}
+.ko .g0{fill:none;stroke:rgba(255,255,255,.08);stroke-width:20;stroke-linecap:round}.ko .g1{fill:none;stroke:url(#koG);stroke-width:20;stroke-linecap:round;transition:stroke-dasharray 1s}
+.ko-zr svg .g0{stroke-width:14}.ko .g1z{fill:none;stroke:#81d4fa;stroke-width:14;stroke-linecap:round;transition:stroke-dasharray 1s}
+.ko .gv{font-size:58px;font-weight:300;fill:#e8e3dc}.ko .gu{font-size:18px;fill:#aaa}.ko .gs{font-size:12px;fill:#777}.ko .zv{font-size:30px;fill:#e8e3dc}
+.ko-ph{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:14px;background:rgba(255,255,255,.06);color:#aaa}.ko-ph .mdi{font-size:17px}
+.ko-ph.ok,.ko-ph.an{background:rgba(255,152,0,.15);color:#ffb74d}.ko-ph.heiss{background:rgba(229,57,53,.18);color:#ef9a9a}.ko-ph.glut{background:rgba(255,87,34,.14);color:#ff8a65}
+.ko-flag{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;margin-top:8px}.ko-flag i{width:9px;height:9px;border-radius:50%;background:#81c784}.ko-flag i.rot{background:#e53935}
+.ko-txt{font-size:13px;color:#8e9196;margin-top:12px;line-height:1.6}.ko-txt b{color:#e8e3dc;font-weight:500}.ko-ts{font-size:11px;color:#6f7378}
+.ko-curve{flex:1;width:100%;min-height:120px;margin-top:6px}.ko-curve .gr line{stroke:rgba(255,255,255,.06)}.ko-curve .ax text{fill:#777;font-size:11px}
+.ko-leg{font-size:11px;color:#8e9196;display:flex;gap:14px;margin-top:4px}.ko-leg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}.ko-ct{margin-left:auto}
+.ko-zr{display:flex;align-items:center;gap:18px}.ko-zr svg{width:150px;flex:none}.ko-zr .ko-txt{margin:0;color:#ccc;font-size:14px}.ko-zr small{color:#8e9196;font-size:12px}
+.ko-kpi b{display:block;font-size:30px;font-weight:400;margin-top:6px}.ko-kpi b small{font-size:15px;color:#999}.ko-kpi>small{display:block;font-size:12px;color:#8e9196;margin-top:6px}
+.ko-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}.ko-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#b88a72,#f0d4c2);transition:width 1s}
+.ko-ov{position:fixed;inset:0;z-index:9000;background:#111;display:flex;flex-direction:column}.ko-ovk{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;color:#ddd}.ko-ovk button{background:rgba(255,255,255,.08);border:0;color:#eee;border-radius:14px;padding:7px 14px;font-size:14px;display:flex;gap:6px;align-items:center}.ko-ov iframe{flex:1;border:0;width:100%;background:#fff}
 .us-lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#90a4ae;display:flex;align-items:center;gap:8px}.us-lbl .mdi{font-size:17px}.us-water .us-lbl .mdi{color:#4fc3f7}.us-power .us-lbl .mdi{color:#ffca28}.us-fire .us-lbl .mdi{color:#ff7043}
 .us-big{display:flex;align-items:flex-end;gap:10px}.us-big b{font-size:60px;font-weight:200;line-height:.9}.us-big span{font-size:17px;color:#90a4ae;margin-bottom:6px}
 .us-cmp{font-size:13px;color:#90a4ae}
@@ -908,7 +928,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .us-st{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:12px;text-transform:none;letter-spacing:0}.us-st:empty{display:none}.us-st i{width:8px;height:8px;border-radius:50%}
 .us-st.yellow{background:rgba(255,193,7,.12);color:#ffe082}.us-st.yellow i{background:#ffc107;box-shadow:0 0 8px #ffc107}.us-st.red{background:rgba(239,83,80,.14);color:#ef9a9a}.us-st.red i{background:#ef5350}.us-st.green{background:rgba(102,187,106,.14);color:#a5d6a7}.us-st.green i{background:#66bb6a}
 .us-lb{height:4px;border-radius:2px;background:#263238;margin-top:4px;overflow:hidden}.us-lb i{display:block;height:100%;background:#ff7043}
-@media (max-width:800px){ .rv,.us{grid-template-columns:1fr;grid-template-rows:none;height:auto!important} .rv-map{height:320px} .us-water{grid-row:auto} .us-kv4{grid-template-columns:1fr 1fr} .rv-grid{grid-template-columns:1fr 1fr} .rv-hero img{height:180px;flex:none} }
+@media (max-width:800px){ .ko{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto} .ko-hero,.ko-zug,.ko-luft,.ko-modi{grid-column:1 / 3;grid-row:auto} .ko-top{flex-direction:column;gap:6px} .ko-g{width:240px} .ko-curve{height:160px;flex:none} .rv,.us{grid-template-columns:1fr;grid-template-rows:none;height:auto!important} .rv-map{height:320px} .us-water{grid-row:auto} .us-kv4{grid-template-columns:1fr 1fr} .rv-grid{grid-template-columns:1fr 1fr} .rv-hero img{height:180px;flex:none} }
 .dp{box-sizing:border-box;display:grid;grid-template-columns:1.75fr 1fr;gap:16px;height:calc(100vh - 74px);padding:12px 4px 8px}
 .dp-main{position:relative;border-radius:22px;overflow:hidden;background:#0d1012;border:1px solid rgba(255,255,255,.08);min-height:0}
 .dp-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
@@ -1229,6 +1249,7 @@ body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
 .sich-z{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:14px}
 .sich-z span{display:flex;flex-direction:column}.sich-z span .mdi{display:none}.sich-z small{font-size:12px}
 @media (max-width:800px){ #edBar small,#edBar .ed-b span{display:none} #edBar{top:auto;bottom:0;border-top:1px solid rgba(255,179,0,.45);border-bottom:0} body.editing #main{padding-top:8px !important;padding-bottom:60px} }
+.km-z{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px}.km-z>span{font-weight:600;min-width:110px}.km-z i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888}.km-z i.an{color:#81c784}.km-chips{margin:0}
 </style>
 <link rel="stylesheet" href="../0_userdata.0/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
@@ -1536,7 +1557,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '230';
+const VERSION = '233';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2077,12 +2098,21 @@ const keeps = {};
    Auf Tablets bremst das spürbar (sie teilen sich den Rechenkern mit dem Dashboard). Einstellung je Gerät im Zahnrad:
    'offen' = immer offen halten (und beim Start vorladen), '60' = nach 1 Minute schließen, '0' = sofort schließen. */
 const keepModus = () => LS.get('keepModus') || '60';
+/* Je Seite (Reiter) eigene Einstellung – gemessen 24.12.: EVCC kostet fast nichts, Kaminofen blockiert ~25 s/Min., Wohnmobil ~2,5 s/Min. */
+const KEEP_VORGABE = { '4f8ec392-98ff-4dce-bb15-b60671237a20': 'offen', 'b7942ea7-1c31-43c8-8c4b-49721c23c777': '0', '743d757c-b1cf-40b7-af31-8fd58fc7de65': '60' };
+function keepSeiten(){ try { return JSON.parse(LS.get('keepSeiten') || '{}') || {}; } catch (e) { return {}; } }
+function tabVonWidget(wid){
+  wid = String(wid).split(':')[0];
+  const t = (CFG.tabs || []).find(t => [...(t.cells || []), ...(t.mobileCells || [])].some(c => (c.widgets || []).includes(wid)));
+  return t ? t.id : null;
+}
+function vorgabeFuerTab(tab){ for (const w in KEEP_VORGABE) if (tabVonWidget(w) === tab) return KEEP_VORGABE[w]; return null; }
+function keepModusTab(tab){ return (tab && (keepSeiten()[tab] || vorgabeFuerTab(tab))) || keepModus(); }
 function keepEntladen(k){ if (k.iv) clearInterval(k.iv); k.iv = null; k.wrap.innerHTML = ''; k.frame = null; k.html = null; k.weg = 0; }
 setInterval(() => {
-  const m = keepModus(); if (m === 'offen') return;
   for (const id in keeps){
-    const k = keeps[id];
-    if (k.wrap.classList.contains('shown')){ k.weg = 0; continue; }
+    const k = keeps[id], m = keepModusTab(tabVonWidget(id) || k.tab);
+    if (m === 'offen' || k.wrap.classList.contains('shown')){ k.weg = 0; continue; }
     if (!k.frame && !k.html) continue;
     if (!k.weg){ k.weg = Date.now(); if (m !== '0') continue; }
     if (Date.now() - k.weg >= +m * 1000) keepEntladen(k);
@@ -3286,7 +3316,10 @@ W.HomeStart = (w, body, card, wid) => {
       if (d.watt) { const w = parseFloat(val(d.watt.id));
         const stufe = (d.watt.stages || []).filter(x => w >= x[0]).pop();   // [ab Watt, Name, Drehzeit s, Lüfter ohne Licht W]
         const fan = stufe ? true : (!d.watt.stages && w >= d.watt.fan), light = !fan && w >= d.watt.light;
-        const mitLicht = fan && stufe && stufe[3] != null && w >= stufe[3] + (d.watt.lightMin || 4);   // Licht zieht 7–11 W zusätzlich
+        const basis = stufe ? (stufe[3] ?? {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[stufe[1]]) : null;   // Lüfter ohne Licht
+        const mitLicht = fan && basis != null && w >= basis + (d.watt.lightMin || 4);   // Licht zieht 7–11 W zusätzlich
+        let bz = e.querySelector('.hs-licht'); if (!bz) { bz = document.createElement('span'); bz.className = 'hs-licht mdi mdi-lightbulb-on'; e.appendChild(bz); }
+        bz.classList.toggle('an', truthy(v0) && !!mitLicht);
         if (truthy(v0) && (fan || light)) { txt = (fan ? (stufe ? stufe[1] : 'Lüfter läuft') + (mitLicht ? ' + Licht' : '') : 'Licht an') + ' · ' + Math.round(w) + ' W'; st = 'on'; }
         const ic0 = e.querySelector('.mdi'); if (ic0) ic0.style.animationDuration = stufe && stufe[2] ? stufe[2] + 's' : '';
         e.classList.toggle('spin', truthy(v0) && fan); e.querySelector('.hs-di, .mdi').className = (e.querySelector('.hs-di, .mdi').className.replace(/mdi-[\w-]+/, 'mdi-' + (fan ? 'fan' : light ? 'lightbulb-on-outline' : truthy(v0) ? 'fan' : 'fan-off'))); }
@@ -3403,11 +3436,9 @@ W.UsagePage = (w, body) => {
       <div class="us-kv us-kv4"><div><small>Heute verbraucht</small><b data-k="dh">–</b></div><div><small data-k="dsl">davon aus Sonne</small><b data-k="ds" style="color:#ffe082">–</b></div><div><small>Netzbezug heute</small><b data-k="di">–</b></div><div><small>Einspeisung heute</small><b data-k="do">–</b></div></div>
       <div class="us-cmp" data-k="ratio"></div>
     </section>
-    <section class="us-card us-fire"><div class="us-lbl">${iconHtml('fireplace')}Kaminofen<span class="us-st" data-k="led"></span></div>
-      <div class="us-fr"><div class="us-g"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" class="g0"/><circle cx="75" cy="75" r="62" class="g1" data-k="garc"/><defs><linearGradient id="usG"><stop offset="0" stop-color="#ffca28"/><stop offset="1" stop-color="#ff5722"/></linearGradient></defs></svg>
-        <div class="v"><b data-k="temp">–</b><small>Brennraum</small></div></div>
-        <div class="us-fc"><div class="us-fl" data-k="leist"></div><svg class="us-curve" viewBox="0 0 300 70" preserveAspectRatio="none" data-k="curve"></svg><small data-k="ctxt"></small></div></div>
-      <div class="us-kv us-kv3"><div><small>Kaminzug</small><b data-k="zug">–</b></div><div><small>Heute max.</small><b data-k="max">–</b></div><div><small>Luftschieber</small><b data-k="luft">–</b><div class="us-lb"><i data-k="luftb"></i></div></div></div>
+    <section class="us-card us-day"><div class="us-lbl">${iconHtml('chart-areaspline')}Strom heute<em class="us-ts" data-k="dts"></em></div>
+      <svg class="us-dc" data-k="dcurve" viewBox="0 0 600 188" preserveAspectRatio="none"></svg><div class="ch-ax" data-k="dax"></div>
+      <div class="us-leg"><span><i style="background:#ffd54f"></i>Sonne</span><span><i style="background:#90caf9"></i>Haus</span><span data-k="dsum" style="margin-left:auto"></span></div>
     </section>`;
   const K = k => box.querySelector(`[data-k="${k}"]`), T = (k, t) => { const e = K(k); if (e) e.textContent = t; };
   const upd = () => {
@@ -3435,24 +3466,101 @@ W.UsagePage = (w, body) => {
       const pc = x => Math.round(x / dh * 100);
       K('dsl').textContent = akk ? 'davon Sonne · Akku' : 'davon aus Sonne';
       T('ds', son == null ? '–' : akk ? pc(son) + ' % · ' + pc(akk) + ' %' : pc(son) + ' %'); }
-    // Kaminofen
-    const t = N('fTemp'); T('temp', t == null ? '–' : Math.round(t) + '°');
-    const U = 2 * Math.PI * 62, A = .75; K('garc').style.strokeDasharray = `${U * A * Math.max(0, Math.min(1, (t || 0) / (c.maxTemp || 600)))} ${U}`;
-    box.querySelector('.us-g .g0').setAttribute('stroke-dasharray', `${U * A} ${U}`);
-    const led = String(val(dp.fLed) || ''); K('led').innerHTML = led ? `<i></i>${esc(led)}` : ''; K('led').className = 'us-st ' + (/rot/i.test(led) ? 'red' : /grün/i.test(led) ? 'green' : 'yellow');
-    const lw = N('fLeist'), ls = N('fStufe'); T('leist', (lw != null ? 'Leistung ' + lw + ' kW' : '') + (ls != null ? ' · Stufe ' + ls : ''));
-    const z = N('fZug'); T('zug', z == null ? '–' : de(z) + ' Pa');
-    const l = N('fLuft'); T('luft', l == null ? '–' : Math.round(l) + ' %'); K('luftb').style.width = (l || 0) + '%';
-    const m = N('fMax'); T('max', m ? Math.round(m) + '°' : '–');
-    let pts = []; try { pts = JSON.parse(val(dp.fVerlauf) || '[]'); } catch (e) {}
-    const now = Date.now() / 1000, span = (c.curveHours || 6) * 3600; pts = pts.filter(p => p[0] >= now - span);
-    if (pts.length > 1) { const top = Math.max(100, ...pts.map(p => p[1])) * 1.1;
-      const xy = pts.map(p => [((p[0] - (now - span)) / span * 300).toFixed(1), (70 - p[1] / top * 66).toFixed(1)]);
-      const d = 'M' + xy.map(p => p.join(' ')).join(' L');
-      K('curve').innerHTML = `<path d="${d} L300 70 L${xy[0][0]} 70Z" fill="rgba(255,112,67,.13)"/><path d="${d}" fill="none" stroke="#ff7043" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
-      T('ctxt', `Brennraum letzte ${c.curveHours || 6} Std`); } else { K('curve').innerHTML = ''; T('ctxt', dp.fVerlauf ? 'Verlauf wird aufgezeichnet …' : ''); }
+    // Tagesverlauf Sonne/Haus (vom Adapter in 5-Minuten-Schritten aufgezeichnet: [Minute, PV W, Haus W])
+    { let v = []; try { v = JSON.parse(val(dp.dVerlauf || '0_userdata.0.Energie.Heute.Verlauf') || '[]'); } catch (e) {}
+      const svg = K('dcurve');
+      if (v.length > 1) { const now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), x0 = Math.min(6 * 60, v[0][0]), x1 = Math.max(21 * 60, nm);
+        const top = Math.max(1000, ...v.map(p => Math.max(p[1] || 0, p[2] || 0))) * 1.1, X = m => ((m - x0) / (x1 - x0) * 600).toFixed(1), Y = w => (185 - (w || 0) / top * 175).toFixed(1);
+        const pv = 'M' + v.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L'), ha = 'M' + v.map(p => X(p[0]) + ' ' + Y(p[2])).join(' L');
+        let ax = ''; for (let h = Math.ceil(x0 / 180) * 180; h <= x1; h += 180) ax += `<span style="left:${X(h) / 6}%">${h / 60}:00</span>`; K('dax').innerHTML = ax;
+        svg.innerHTML = `<g class="gr"><line x1="0" x2="600" y1="${Y(top / 1.1 / 2)}" y2="${Y(top / 1.1 / 2)}"/></g><path d="${pv} L${X(v[v.length - 1][0])} 185 L${X(v[0][0])} 185Z" fill="rgba(255,213,79,.18)"/><path d="${pv}" fill="none" stroke="#ffd54f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${ha}" fill="none" stroke="#90caf9" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${X(nm)}" x2="${X(nm)}" y1="0" y2="185" stroke="rgba(255,255,255,.3)"/>`;
+        T('dsum', `Spitze Sonne ${de(Math.max(...v.map(p => p[1] || 0)) / 1000)} kW`);
+      } else { svg.innerHTML = ''; K('dax').innerHTML = ''; T('dsum', 'Verlauf wird aufgezeichnet …'); } }
   };
   Object.values(dp).forEach(id => id && on(id, upd)); upd(); timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
+};
+/* ---------- Kaminofen (selbst gebaut aus den Parser-Werten statt der schweren fire+-Seite) ---------- */
+W.KaminofenPage = (w, body) => {
+  const c = w.config || {}, P = 'parser.0.', U = '0_userdata.0.Kaminofen.';
+  const dp = Object.assign({ temp: P + 'Brennraumtemperatur', zug: P + 'Kaminzug', led: P + 'LED Status', kw: P + 'Leistung 4/8 KW', stufe: P + 'Leistungswert',
+    luft: P + 'Luftschieber', ledHell: P + 'LED Helligkeit', laut: P + 'Lautstärke', betrieb: P + 'Kaminofenbetrieb', glut: P + 'Gluterhaltung/Glutabbrand', fern: P + 'Fernbedienung',
+    verlauf: U + 'Verlauf_Brennraum', max: U + 'Max_Heute', seit: U + 'Angeheizt_Um', flag: U + 'Kaminkehrer' }, c.dp || {});
+  const N = k => { const n = parseFloat(String(val(dp[k]) ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+  const de = (n, d = 1) => n == null ? '–' : n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const MAX = c.maxTemp || 600, STD = c.stunden || 12;
+  const hm = ts => new Date(ts).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  const box = el('div', 'ko'); body.appendChild(box);
+  box.innerHTML = `
+    <section class="ko-card ko-hero"><div class="ko-lbl">${iconHtml('fireplace')}Brennraum${c.url ? `<button class="ko-orig">fire+ Originalseite ${iconHtml('open-in-new')}</button>` : ''}</div>
+      <div class="ko-top"><div class="ko-g"><svg viewBox="0 0 300 230"><defs><linearGradient id="koG" x1="0" x2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset=".3" stop-color="#81c784"/><stop offset=".7" stop-color="#ffb74d"/><stop offset="1" stop-color="#e53935"/></linearGradient></defs>
+          <path class="g0" d="M40 200 A115 115 0 1 1 260 200"/><path class="g1" data-k="arc" d="M40 200 A115 115 0 1 1 260 200"/>
+          <text x="150" y="140" text-anchor="middle" class="gv" data-k="temp">–</text><text x="150" y="170" text-anchor="middle" class="gu">°C</text>
+          <text x="40" y="226" text-anchor="middle" class="gs">0</text><text x="260" y="226" text-anchor="middle" class="gs">${MAX}</text></svg></div>
+        <div class="ko-info"><span class="ko-ph" data-k="ph">–</span><div class="ko-flag" data-k="flag"></div><div class="ko-txt" data-k="txt"></div></div></div>
+      <div class="ko-lbl" style="margin-top:4px">Verlauf letzte ${STD} Std</div>
+      <svg class="ko-curve" data-k="curve" viewBox="0 0 640 178" preserveAspectRatio="none"></svg><div class="ch-ax" data-k="kax"></div>
+      <div class="ko-leg"><span><i style="background:#ffb74d"></i>Brennraum °C</span><span data-k="legz"><i style="background:#81d4fa"></i>Kaminzug Pa</span><span class="ko-ct" data-k="ctxt"></span></div>
+    </section>
+    <section class="ko-card ko-zug"><div class="ko-lbl">${iconHtml('weather-windy')}Kaminzug</div>
+      <div class="ko-zr"><svg viewBox="0 0 150 110"><path class="g0" d="M15 100 A60 60 0 0 1 135 100"/><path class="g1z" data-k="zarc" d="M15 100 A60 60 0 0 1 135 100"/>
+        <text x="75" y="86" text-anchor="middle" class="zv" data-k="zug">–</text><text x="75" y="105" text-anchor="middle" class="gu" style="font-size:12px">Pa</text></svg>
+        <div class="ko-txt" data-k="ztxt"></div></div></section>
+    <section class="ko-card ko-kpi"><div class="ko-lbl">${iconHtml('flash')}Leistung</div><b data-k="kw">–</b><small data-k="kws"></small></section>
+    <section class="ko-card ko-kpi"><div class="ko-lbl">${iconHtml('gauge')}Leistungswert</div><b data-k="st">–</b><div class="ko-bar"><i data-k="stb"></i></div></section>
+    <section class="ko-card ko-kpi ko-luft"><div class="ko-lbl">${iconHtml('valve')}Luftschieber</div><b data-k="luft">–</b><div class="ko-bar"><i data-k="luftb"></i></div><small data-k="mods"></small></section>
+    <section class="ko-card ko-modi"><div class="ko-lbl">${iconHtml('tune-variant')}Betrieb</div><div class="ko-ml" data-k="modi"></div></section>`;
+  const K = k => box.querySelector(`[data-k="${k}"]`), T = (k, t) => { const e = K(k); if (e) e.textContent = t; };
+  const upd = () => {
+    const t = N('temp'), betrieb = N('betrieb'), glut = N('glut'), led = String(val(dp.led) ?? '').trim();
+    const brennt = betrieb === 1 || (t != null && t >= 80);
+    T('temp', t == null ? '–' : Math.round(t));
+    const arc = K('arc'), len = arc.getTotalLength ? arc.getTotalLength() || 600 : 600;
+    arc.style.strokeDasharray = `${len * Math.max(0.001, Math.min(1, (t || 0) / MAX))} ${len * 2}`;
+    const ph = glut === 1 ? ['Glutabbrand', 'glut'] : !brennt ? ['aus', 'aus'] : t < 200 ? ['Anheizen', 'an'] : t > 450 ? ['sehr heiß', 'heiss'] : ['Abbrand', 'ok'];
+    const p = K('ph'); p.className = 'ko-ph ' + ph[1]; p.innerHTML = (brennt || glut === 1 ? iconHtml('fire') : iconHtml('fire-off')) + esc(ph[0]) + (led && !/^aus$/i.test(led) ? ' · LED ' + esc(led) : '');
+    const fl = val(dp.flag); K('flag').innerHTML = fl == null ? '' : `<i class="${truthy(fl) ? 'rot' : ''}"></i>Kaminkehrer: ${truthy(fl) ? 'nicht heizen' : 'frei'}`;
+    const m = N('max'), seit = N('seit'), mz = seit > 1e12 ? seit : 0;
+    let pts = []; try { pts = JSON.parse(val(dp.verlauf) || '[]'); } catch (e) {}
+    const mp = pts.length ? pts.reduce((a, b) => b[1] > a[1] ? b : a) : null;
+    const heute = mp && new Date(mp[0] * 1000).toDateString() === new Date().toDateString();
+    K('txt').innerHTML = [m ? `Höchstwert heute <b>${Math.round(m)} °C</b>${heute && Math.round(mp[1]) === Math.round(m) ? ' um ' + hm(mp[0] * 1000) : ''}` : '',
+      mz ? (brennt ? `angeheizt um ${hm(mz)} · brennt seit ${(() => { const mi = Math.round((Date.now() - mz) / 60000); return mi >= 60 ? Math.floor(mi / 60) + ':' + String(mi % 60).padStart(2, '0') + ' h' : mi + ' Min'; })()}` : 'zuletzt angeheizt ' + vorWann(mz)) : '',
+      stZeit(dp.temp) ? '<span class="ko-ts">Messwert ' + vorWann(stZeit(dp.temp)) + '</span>' : ''].filter(Boolean).join('<br>');
+    // Kaminzug (Unterdruck, kommt negativ)
+    const z = N('zug'), za = z == null ? null : Math.abs(z), ZM = c.zugMax || 30;
+    T('zug', z == null ? '–' : de(z));
+    const zl = K('zarc'), zlen = zl.getTotalLength ? zl.getTotalLength() || 190 : 190;
+    zl.style.strokeDasharray = `${zlen * Math.max(0.001, Math.min(1, (za || 0) / ZM))} ${zlen * 2}`;
+    K('ztxt').innerHTML = za == null ? '' : (za < 8 ? 'Zug schwach' : za > 25 ? 'Zug sehr stark' : 'Zug gut') + `<br><small>Unterdruck im Schornstein</small>`;
+    const kw = N('kw'), st = N('stufe'), lu = N('luft');
+    K('kw').innerHTML = kw == null ? '–' : `${kw} <small>kW</small>`; T('kws', kw == null ? '' : `Betriebsart ${kw} kW gewählt`);
+    K('st').innerHTML = st == null ? '–' : `${de(st, 0)}`; K('stb').style.width = Math.max(0, Math.min(100, (st || 0) / (c.stufeMax || 8) * 100)) + '%';
+    K('luft').innerHTML = lu == null ? '–' : `${Math.round(lu)} <small>% offen</small>`; K('luftb').style.width = Math.max(0, Math.min(100, lu || 0)) + '%';
+    { const ja = x => x === 1, li = [['Kaminofenbetrieb', ja(betrieb)], ['Gluterhaltung / Glutabbrand', ja(glut)], ['Fernbedienung', ja(N('fern'))]];
+      const ex = [['LED', led || '–'], ['LED-Helligkeit', val(dp.ledHell) ?? '–'], ['Lautstärke', val(dp.laut) ?? '–']];
+      K('modi').innerHTML = li.map(([n, a]) => `<div><span>${n}</span><b class="${a ? 'an' : ''}">${a ? 'an' : 'aus'}</b></div>`).join('') + ex.map(([n, v]) => `<div><span>${n}</span><b>${esc(String(v))}</b></div>`).join(''); }
+    const fern = N('fern'); T('mods', [betrieb === 1 ? 'Kaminofenbetrieb an' : '', glut === 1 ? 'Gluterhaltung aktiv' : '', fern === 1 ? 'Fernbedienung aktiv' : ''].filter(Boolean).join(' · ') || 'Automatik regelt die Verbrennungsluft');
+    // Verlauf
+    const now = Date.now() / 1000, span = STD * 3600; pts = pts.filter(p => p[0] >= now - span);
+    const svg = K('curve');
+    if (pts.length > 1) {
+      const top = Math.max(100, ...pts.map(p => p[1])) * 1.1, X = s => ((s - (now - span)) / span * 640).toFixed(1);
+      const xy = pts.map(p => [X(p[0]), (175 - p[1] / top * 165).toFixed(1)]), d = 'M' + xy.map(p => p.join(' ')).join(' L');
+      const mitZug = pts.some(p => p[2] != null);
+      const zd = mitZug ? 'M' + pts.filter(p => p[2] != null).map(p => X(p[0]) + ' ' + (175 - Math.min(1, Math.abs(p[2]) / ZM) * 165).toFixed(1)).join(' L') : '';
+      let grid = ''; for (let i = 1; i <= 3; i++) grid += `<line x1="0" x2="640" y1="${175 - i * 45}" y2="${175 - i * 45}"/>`;
+      let ax = ''; for (let h = Math.ceil((now - span) / 10800) * 10800; h < now; h += 10800) ax += `<span style="left:${X(h) / 6.4}%">${hm(h * 1000)}</span>`;
+      svg.innerHTML = `<g class="gr">${grid}</g><path d="${d} L${xy[xy.length - 1][0]} 175 L${xy[0][0]} 175Z" fill="rgba(255,152,0,.15)"/><path d="${d}" fill="none" stroke="#ffb74d" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`
+        + (zd ? `<path d="${zd}" fill="none" stroke="#81d4fa" stroke-width="1.6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>` : ''); K('kax').innerHTML = ax;
+      K('legz').style.display = mitZug ? '' : 'none'; T('ctxt', `höchstens ${Math.round(Math.max(...pts.map(p => p[1])))} °C`);
+    } else { svg.innerHTML = ''; K('kax').innerHTML = ''; K('legz').style.display = 'none'; T('ctxt', 'Verlauf wird aufgezeichnet …'); }
+  };
+  const ob = box.querySelector('.ko-orig'); if (ob) ob.onclick = () => {
+    const o = el('div', 'ko-ov', `<div class="ko-ovk"><b>fire+</b><button>${iconHtml('close')}Schließen</button></div><iframe src="${esc(c.url)}" style="${c.frameFilter ? 'filter:' + esc(c.frameFilter) : ''}"></iframe>`);
+    document.body.appendChild(o); o.querySelector('button').onclick = () => o.remove();   // beim Schließen wird die schwere Seite ganz entladen
+  };
+  Object.values(dp).forEach(id => id && on(id, upd)); requestAnimationFrame(upd); upd();
+  timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
 };
 /* ---------- Haustür: Bilder ---------- */
 W.DoorPage = (w, body) => {
@@ -6332,8 +6440,8 @@ function preloadOne(wid){
   });
 }
 function preloadKeeps(){
-  if (qs.get('vorladen') === '0' || keepModus() !== 'offen') return;
-  PRELOAD.forEach(p => setTimeout(() => { try { preloadOne(p.id); } catch (e) { console.error('Vorladen', e); } }, p.delay || 0));
+  if (qs.get('vorladen') === '0') return;
+  PRELOAD.filter(p => keepModusTab(tabVonWidget(p.id)) === 'offen').forEach(p => setTimeout(() => { try { preloadOne(p.id); } catch (e) { console.error('Vorladen', e); } }, p.delay || 0));
 }
 function isSmall(){ return window.innerWidth <= (CFG.theme.smallBreakpoint || 800); }
 function showTab(id){
@@ -6586,6 +6694,9 @@ function cfgNachziehen(cfg){
     if (st && st.length === 4 && st[0][0] === 40 && st[1][0] === 118 && st.every(x => x.length < 4))
       d.watt.stages = [[40, 'Stufe 1', 1.6, 97], [112, 'Stufe 2', 1.1, 120], [136, 'Stufe 3', 0.7, 142], [174, 'Booster', 0.4, 196]];
   }
+  // Kaminofen: schwere fire+-Seite (iFrame :10680) durch die selbst gebaute Seite ersetzen; Original bleibt per Knopf erreichbar
+  for (const w of Object.values(cfg.widgets || {})) if (w.type === 'iFrame' && /:10680\b/.test((w.config || {}).url || '')) {
+    w.type = 'KaminofenPage'; w.config = { url: w.config.url, frameFilter: w.config.frameFilter }; w.hideTitle = true; }
   return cfg;
 }
 function anpMerge(cfg, A){
@@ -7445,12 +7556,20 @@ function tempoBereich(box){
     ['Bildschirm', `${screen.width}×${screen.height} · Pixeldichte ${window.devicePixelRatio}`, '', ''],
   ];
   const offen = Object.values(keeps).filter(k => k.frame || k.html).length;
+  // Reiter mit eingebetteten Seiten: vorgeladene + bisher geöffnete
+  const seiten = [...new Set([...PRELOAD.filter(p => (CFG.widgets[p.id] || {}).type === 'iFrame').map(p => tabVonWidget(p.id)), ...Object.keys(keeps).map(id => tabVonWidget(id) || keeps[id].tab)].filter(Boolean))]
+    .map(id => (CFG.tabs || []).find(t => t.id === id)).filter(Boolean);
+  const laeuft = tab => Object.keys(keeps).some(id => (tabVonWidget(id) || keeps[id].tab) === tab && (keeps[id].frame || keeps[id].html));
+  const chips = (attr, wert, akt) => `<div class="ed-chips km-chips">${[['offen', 'offen halten'], ['60', 'nach 1 Min. zu'], ['0', 'sofort zu']].map(([v, t]) => `<button ${attr}="${wert}" data-v="${v}" class="${akt === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   const d = el('div', 'tempo', `<b>${iconHtml('speedometer')}Tempo dieses Geräts</b>` + zeilen.map(([k, v, a, h]) => `<div class="tempo-z ${a}"><span>${k}</span><span>${v}${h ? `<small>${h}</small>` : ''}</span></div>`).join('')
-    + `<div class="tempo-z"><span>Eingebettete Seiten</span><span>${offen} gerade geladen (EVCC, Kaminofen, Wohnmobil …)<small style="color:#aaa!important">Sie laufen unsichtbar weiter und kosten Rechenzeit. Im Hintergrund:</small>
-       <div class="ed-chips" style="margin-top:6px">${[['offen', 'immer offen halten'], ['60', 'nach 1 Min. schließen'], ['0', 'sofort schließen']].map(([v, t]) => `<button data-km="${v}" class="${keepModus() === v ? 'on' : ''}">${t}</button>`).join('')}</div></span></div>`
+    + `<div class="tempo-z"><span>Eingebettete Seiten</span><span>${offen} gerade geladen<small style="color:#aaa!important">Im Hintergrund laufen sie unsichtbar weiter und kosten Rechenzeit. Was soll passieren, wenn du die Seite verlässt?</small>
+       ${seiten.map(t => `<div class="km-z"><span>${esc(t.title)}<i class="${laeuft(t.id) ? 'an' : ''}">${laeuft(t.id) ? 'läuft' : 'geschlossen'}</i></span>${chips('data-ks', t.id, keepModusTab(t.id))}</div>`).join('')}
+       <div class="km-z"><span>alle anderen</span>${chips('data-km', '1', keepModus())}</div></span></div>`
     + `<small>Zum Messen: Zahnrad schließen, ein paar Mal Reiter wechseln und Lampen schalten, dann wieder öffnen.</small>`);
   box.appendChild(d);
-  d.querySelectorAll('[data-km]').forEach(b => b.onclick = () => { LS.set('keepModus', b.dataset.km); d.querySelectorAll('[data-km]').forEach(x => x.classList.toggle('on', x === b)); });
+  d.querySelectorAll('[data-km]').forEach(b => b.onclick = () => { LS.set('keepModus', b.dataset.v); d.querySelectorAll('[data-km]').forEach(x => x.classList.toggle('on', x === b)); });
+  d.querySelectorAll('[data-ks]').forEach(b => b.onclick = () => { const ks = keepSeiten(); ks[b.dataset.ks] = b.dataset.v; LS.set('keepSeiten', JSON.stringify(ks));
+    d.querySelectorAll(`[data-ks="${b.dataset.ks}"]`).forEach(x => x.classList.toggle('on', x === b)); if (b.dataset.v === 'offen') preloadKeeps(); });
 }
 function reihenFeld(tid){
   return { t: 'links', links: [{ text: 'Reiter nach links', icon: 'arrow-left', go: () => seiteVerschieben(tid, -1) }, { text: 'Reiter nach rechts', icon: 'arrow-right', go: () => seiteVerschieben(tid, 1) }] };

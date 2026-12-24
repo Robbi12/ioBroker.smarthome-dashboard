@@ -1,8 +1,20 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.16.1",
+    "version": "0.17.0",
     "news": {
+      "0.17.0": {
+        "en": "Own stove page instead of fire+ iframe; usage page shows today's power curve; stove history records chimney draft",
+        "de": "Eigene Kaminofen-Seite statt fire+-Einbettung; Verbrauchsseite zeigt Strom-Tagesverlauf statt Kaminofen; Verlauf zeichnet Kaminzug mit auf"
+      },
+      "0.16.3": {
+        "en": "Embedded pages: keep-open setting per page",
+        "de": "Eingebettete Seiten: Offenhalten je Seite einstellbar"
+      },
+      "0.16.2": {
+        "en": "Cooker hood: light badge while fan runs",
+        "de": "Dunstabzug: Lampen-Symbol, wenn bei laufendem Lüfter das Licht an ist"
+      },
       "0.16.1": {
         "en": "Cooker hood: detects light together with fan stage",
         "de": "Dunstabzug: erkennt Licht zusätzlich zur Lüfterstufe"
