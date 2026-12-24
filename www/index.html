@@ -898,7 +898,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .ko .gv{font-size:58px;font-weight:300;fill:#e8e3dc}.ko .gu{font-size:18px;fill:#aaa}.ko .gs{font-size:12px;fill:#777}.ko .zv{font-size:30px;fill:#e8e3dc}
 .ko-ph{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:14px;background:rgba(255,255,255,.06);color:#aaa}.ko-ph .mdi{font-size:17px}
 .ko-ph.ok,.ko-ph.an{background:rgba(255,152,0,.15);color:#ffb74d}.ko-ph.heiss{background:rgba(229,57,53,.18);color:#ef9a9a}.ko-ph.glut{background:rgba(255,87,34,.14);color:#ff8a65}
-.ko-flag{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;margin-top:8px}.ko-flag i{width:9px;height:9px;border-radius:50%;background:#81c784}.ko-flag i.rot{background:#e53935}
+.ko-flag{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;margin-top:8px}.ko-flag i{width:9px;height:9px;border-radius:50%;background:#81c784}.ko-flag i.rot{background:#e53935}.ko-flag i.gelb{background:#ffb300}
 .ko-txt{font-size:13px;color:#8e9196;margin-top:12px;line-height:1.6}.ko-txt b{color:#e8e3dc;font-weight:500}.ko-ts{font-size:11px;color:#6f7378}
 .ko-curve{flex:1;width:100%;min-height:120px;margin-top:6px}.ko-curve .gr line{stroke:rgba(255,255,255,.06)}.ko-curve .ax text{fill:#777;font-size:11px}
 .ko-leg{font-size:11px;color:#8e9196;display:flex;gap:14px;margin-top:4px}.ko-leg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}.ko-ct{margin-left:auto}
@@ -1250,6 +1250,15 @@ body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
 .sich-z span{display:flex;flex-direction:column}.sich-z span .mdi{display:none}.sich-z small{font-size:12px}
 @media (max-width:800px){ #edBar small,#edBar .ed-b span{display:none} #edBar{top:auto;bottom:0;border-top:1px solid rgba(255,179,0,.45);border-bottom:0} body.editing #main{padding-top:8px !important;padding-bottom:60px} }
 .km-z{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px}.km-z>span{font-weight:600;min-width:110px}.km-z i{display:block;font-style:normal;font-weight:400;font-size:11px;color:#888}.km-z i.an{color:#81c784}.km-chips{margin:0}
+.alarm-voll{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#b71c1c;animation:alarmPuls 1s ease-in-out infinite alternate;color:#fff}
+@keyframes alarmPuls{from{background:#7f0000}to{background:#e53935}}
+.alarm-in{text-align:center;max-width:92vw}.alarm-in>.mdi{font-size:min(22vw,160px);line-height:1;display:block}
+.alarm-in h1{margin:0;font-size:min(20vw,150px);font-weight:800;letter-spacing:.08em;line-height:1}
+.alarm-m{display:flex;align-items:center;gap:18px;justify-content:center;margin:18px 0;text-align:left}.alarm-m .mdi{font-size:min(12vw,72px)}
+.alarm-m b{display:block;font-size:min(8vw,56px);font-weight:700;line-height:1.1}.alarm-m small{display:block;font-size:min(4vw,22px);opacity:.85;margin-top:4px}
+.alarm-ok{margin-top:22px;font-size:min(5vw,28px);padding:14px 38px;border-radius:40px;border:3px solid #fff;background:rgba(0,0,0,.2);color:#fff;display:inline-flex;align-items:center;gap:10px}
+.info-leiste{position:fixed;left:0;right:0;top:0;z-index:99997;background:#f9a825;color:#1a1a1a;font-size:16px;padding:8px 14px;display:flex;align-items:center;gap:10px}.info-leiste.unter{top:38px}.info-leiste .mdi{font-size:20px}.info-leiste span{flex:1}.info-leiste button{background:none;border:0;color:#1a1a1a;font-size:18px;padding:0 4px}
+.alarm-leiste{position:fixed;left:0;right:0;top:0;z-index:99998;background:#c62828;color:#fff;font-weight:700;font-size:16px;padding:8px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}.alarm-leiste small{font-weight:400;opacity:.85;margin-left:auto}
 </style>
 <link rel="stylesheet" href="../0_userdata.0/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
@@ -1557,7 +1566,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '241';
+const VERSION = '244';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3342,10 +3351,11 @@ W.HomeStart = (w, body, card, wid) => {
         const ic0 = e.querySelector('.mdi'); if (ic0) ic0.style.animationDuration = stufe && stufe[2] ? stufe[2] + 's' : '';
         e.classList.toggle('spin', truthy(v0) && fan); e.querySelector('.hs-di, .mdi').className = (e.querySelector('.hs-di, .mdi').className.replace(/mdi-[\w-]+/, 'mdi-' + (fan ? 'fan' : light ? 'lightbulb-on-outline' : truthy(v0) ? 'fan' : 'fan-off'))); }
       if (d.tv && d.tv.now && st === 'on') { const n = val(d.tv.now); if (n) txt = String(n) + (d.tv.mainName ? ' · ' + tvKurz(d.tv.mainName) : ''); }
-      if (d.flag) { const fv = truthy(val(d.flag.id)); const ft = fv ? d.flag.on : (String(v) === 'false' && d.flag.offBlocked) ? d.flag.offBlocked : d.flag.off; if (ft) txt += (txt ? ' · ' : '') + ft; }
+      if (d.flag) { const fv = truthy(val(d.flag.id)), auto = d.flag.auto && val(d.flag.auto) === 'offline';
+        const ft = fv ? d.flag.on : auto ? (d.flag.onAuto || 'Notbetrieb · Ofen meldet sich nicht') : (String(v) === 'false' && d.flag.offBlocked) ? d.flag.offBlocked : d.flag.off; if (ft) txt += (txt ? ' · ' : '') + ft; }
       e.classList.toggle('on', st === 'on'); e.classList.toggle('done', st === 'done'); e.querySelector('small').textContent = txt || '–';
       let bar = e.querySelector('.hs-pb'); if (pct != null) { if (!bar) { bar = el('i', 'hs-pb'); e.appendChild(bar); } bar.style.width = pct + '%'; } else if (bar) bar.remove(); };
-    sub(d.id, up); sub(d.textFrom, up); sub(d.progress, up); sub(d.remaining, up); if (d.flag) sub(d.flag.id, up); if (d.watt) sub(d.watt.id, up); if (d.tv && d.tv.now) sub(d.tv.now, up);
+    sub(d.id, up); sub(d.textFrom, up); sub(d.progress, up); sub(d.remaining, up); if (d.flag) { sub(d.flag.id, up); sub(d.flag.auto, up); } if (d.watt) sub(d.watt.id, up); if (d.tv && d.tv.now) sub(d.tv.now, up);
     // eigener Schalter zum Antippen (z. B. Dunstabzugschaltung Kaminofen an/aus)
     if (d.flag && d.flag.toggle) { e.classList.add('hs-click'); e.onclick = () => { setState(d.flag.id, !truthy(val(d.flag.id))); e.classList.add('tap'); setTimeout(() => e.classList.remove('tap'), 250); }; }
     if (d.power) { sub(d.power.id, up); e.classList.add('hs-click'); e.onclick = () => setState(d.power.id, String(val(d.power.id)) === d.power.on ? d.power.off : d.power.on); }
@@ -3500,7 +3510,7 @@ W.UsagePage = (w, body) => {
 /* ---------- Kaminofen (selbst gebaut aus den Parser-Werten statt der schweren fire+-Seite) ---------- */
 const KOFEN_DP = (P => ({ temp: P + 'Brennraumtemperatur', zug: P + 'Kaminzug', led: P + 'LED Status', kw: P + 'Leistung 4/8 KW', stufe: P + 'Leistungswert',
   luft: P + 'Luftschieber', ledHell: P + 'LED Helligkeit', laut: P + 'Lautstärke', betrieb: P + 'Kaminofenbetrieb', glut: P + 'Gluterhaltung/Glutabbrand', fern: P + 'Fernbedienung',
-  verlauf: '0_userdata.0.Kaminofen.Verlauf_Brennraum', max: '0_userdata.0.Kaminofen.Max_Heute', seit: '0_userdata.0.Kaminofen.Angeheizt_Um', flag: '0_userdata.0.Kaminofen.Kaminkehrer' }))('parser.0.');
+  verlauf: '0_userdata.0.Kaminofen.Verlauf_Brennraum', max: '0_userdata.0.Kaminofen.Max_Heute', seit: '0_userdata.0.Kaminofen.Angeheizt_Um', flag: '0_userdata.0.Kaminofen.Kaminkehrer', not: '0_userdata.0.Kaminofen.Notbetrieb' }))('parser.0.');
 W.KaminofenPage = (w, body) => {
   const c = w.config || {};
   const dp = Object.assign({}, KOFEN_DP, c.dp || {});
@@ -3537,7 +3547,9 @@ W.KaminofenPage = (w, body) => {
     arc.style.strokeDasharray = `${len * Math.max(0.001, Math.min(1, (t || 0) / MAX))} ${len * 2}`;
     const ph = glut === 1 ? ['Glutabbrand', 'glut'] : !brennt ? ['aus', 'aus'] : t < 200 ? ['Anheizen', 'an'] : t > 450 ? ['sehr heiß', 'heiss'] : ['Abbrand', 'ok'];
     const p = K('ph'); p.className = 'ko-ph ' + ph[1]; p.innerHTML = (brennt || glut === 1 ? iconHtml('fire') : iconHtml('fire-off')) + esc(ph[0]) + (led && !/^aus$/i.test(led) ? ' · LED ' + esc(led) : '');
-    const fl = val(dp.flag); K('flag').innerHTML = fl == null ? '' : `<i class="${truthy(fl) ? 'rot' : ''}"></i>Kaminkehrer: ${truthy(fl) ? 'nicht heizen' : 'frei'}`;
+    { const hand = truthy(val(dp.flag)), nb = String(val(dp.not) ?? ''), off = nb === 'offline';
+      K('flag').innerHTML = val(dp.flag) == null && !nb ? '' : hand || nb === 'hand' ? `<i class="gelb"></i>Notbetrieb von Hand – Dunstabzug nur bei offenem Fenster`
+        : off ? `<i class="rot"></i>Notbetrieb: Ofen meldet sich nicht – Dunstabzug nur bei offenem Fenster` : `<i></i>Dunstabzug-Automatik aktiv`; }
     const m = N('max'), seit = N('seit'), mz = seit > 1e12 ? seit : 0;
     let pts = []; try { pts = JSON.parse(val(dp.verlauf) || '[]'); } catch (e) {}
     const mp = pts.length ? pts.reduce((a, b) => b[1] > a[1] ? b : a) : null;
@@ -6702,7 +6714,7 @@ function openSettings(required){
       + (n ? '<button class="btn" id="edReset">' + iconHtml('restore') + 'Alle Anpassungen zurücksetzen</button>' : '') + '</div>');
     body.querySelector('#edGo').onclick = () => { closePop(); edStart(); };
     sichBereich(body.querySelector('.ed-set'));
-    tempoBereich(body.querySelector('.ed-set'));
+    alarmBereich(body.querySelector('.ed-set')); tempoBereich(body.querySelector('.ed-set'));
     const rb = body.querySelector('#edReset');
     if (rb) rb.onclick = () => { if (rb.dataset.sicher) { closePop(); pinPruefen(() => { vorherMerken(); anpSpeichern({}); }); } else { rb.dataset.sicher = 1; rb.lastChild.textContent = 'Sicher? Nochmal tippen'; } };
   }
@@ -6749,6 +6761,10 @@ function cfgNachziehen(cfg){
   // Kaminofen: schwere fire+-Seite (iFrame :10680) durch die selbst gebaute Seite ersetzen; Original bleibt per Knopf erreichbar
   for (const w of Object.values(cfg.widgets || {})) if (w.type === 'iFrame' && /:10680\b/.test((w.config || {}).url || '')) {
     w.type = 'KaminofenPage'; w.config = { url: w.config.url, frameFilter: w.config.frameFilter }; w.hideTitle = true; }
+  // Kaminkehrer-Schalter = Notbetrieb (Ofen gilt als an, Dunstabzug nur bei offenem Fenster) – nicht „Dauersperre“
+  for (const w of Object.values(cfg.widgets || {})) for (const d of ((w.config || {}).devices || [])) {
+    if (d.flag && /Kaminkehrer$/.test(d.flag.id || '')) { if (!d.flag.on || d.flag.on === 'Dauersperre') d.flag.on = 'Notbetrieb · nur bei offenem Fenster'; d.flag.auto = d.flag.auto || d.flag.id.replace(/Kaminkehrer$/, 'Notbetrieb'); }
+  }
   // alle Datenpunkte der Kaminofen-Seite in die Konfiguration, damit sie beim Start geladen und abonniert werden
   for (const w of Object.values(cfg.widgets || {})) if (w.type === 'KaminofenPage') { w.config = w.config || {}; w.config.dp = Object.assign({}, KOFEN_DP, w.config.dp || {}); }
   return cfg;
@@ -7615,6 +7631,16 @@ document.addEventListener('pointerdown', e => {
   }, 0));
 }, { capture: true, passive: true });
 try { new PerformanceObserver(l => l.getEntries().forEach(x => { TEMPO.lang.push({ d: x.duration, t: Date.now() }); if (TEMPO.lang.length > 200) TEMPO.lang.shift(); })).observe({ entryTypes: ['longtask'] }); } catch (e) {}
+function alarmBereich(box){
+  if (!box) return;
+  const d = document.createElement('div'); d.className = 'sich';
+  const m = alarmMelder(), fully = !!window.fully;
+  d.innerHTML = `<b>${iconHtml('alarm-light')}Alarm</b><p style="margin:4px 0 8px;color:#aaa;font-size:13px">Vollbild-Alarm (rot, mit Ton): ${m.filter(a => alarmStufe(a) === 'alarm').map(a => esc(a.label)).join(', ') || '–'} · Hinweis als gelbe Leiste: ${m.filter(a => alarmStufe(a) === 'info').map(a => esc(a.label)).join(', ') || '–'}. Bei Alarm holt das Dashboard das Tablet nach vorn.<br>
+    Fully Kiosk: ${fully ? '<b style="color:#81c784">JavaScript-Schnittstelle aktiv</b> – kann den Bildschirm einschalten' : '<b style="color:#ffb74d">JavaScript-Schnittstelle nicht aktiv</b> – in Fully unter „Advanced Web Settings“ „Enable JavaScript Interface“ einschalten, sonst bleibt ein ausgeschalteter Bildschirm dunkel'}</p>
+    <div class="sich-k"><button class="btn" data-at="0">${iconHtml('bell-ring-outline')}Alarm jetzt testen</button><button class="btn" data-at="30">${iconHtml('timer-outline')}Test in 30 s</button></div>`;
+  d.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { alarmTest(+b.dataset.at); b.textContent = +b.dataset.at ? 'kommt in 30 s …' : b.textContent; });
+  box.appendChild(d);
+}
 function tempoBereich(box){
   if (!box) return;
   const ua = navigator.userAgent, chrome = (/Chrome\/(\d+)/.exec(ua) || [])[1], android = (/Android ([\d.]+)/.exec(ua) || [])[1];
@@ -7663,6 +7689,76 @@ function edEigeneSeite(tid){
   });
 }
 
+/* ---------- Alarm: Melder (Wasser, CO, Stromausfall …) holen das Tablet nach vorn und zeigen formatfüllend ALARM ---------- */
+const ALARM = { aktiv: new Map(), gesehen: new Set(), ton: null, test: false, info: new Map(), infoZu: new Set() };
+// Stufe je Melder: „alarm“ = Vollbild rot mit Ton; „info“ = gelbe Leiste oben (z. B. Stromausfall – der Notstrom läuft ja)
+const alarmStufe = a => a.stufe || (/IS_ISLAND_GRID$/.test(a.id || '') ? 'info' : 'alarm');
+function infoZeigen(){
+  const l = [...ALARM.info.values()].filter(a => !ALARM.infoZu.has(a.key));
+  let b = document.getElementById('infoLeiste');
+  if (!l.length){ if (b) b.remove(); return; }
+  if (!b){ b = document.body.appendChild(el2('div', 'info-leiste', '')); b.id = 'infoLeiste'; }
+  b.innerHTML = `${iconHtml(l[0].icon || 'information-outline')}<span>${l.map(a => `<b>${esc(a.text)}</b> seit ${new Date(a.seit).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}`).join(' · ')}</span><button title="ausblenden">${iconHtml('close')}</button>`;
+  b.querySelector('button').onclick = () => { l.forEach(a => ALARM.infoZu.add(a.key)); infoZeigen(); };
+  b.classList.toggle('unter', !!document.getElementById('alarmLeiste'));
+}
+function alarmMelder(){
+  const l = []; for (const w of Object.values(CFG.widgets || {})) for (const a of ((w.config || {}).alarms || [])) if (a.id && a.vollbild !== false) l.push(a);
+  return l;
+}
+function alarmWecken(){
+  // Fully Kiosk: Bildschirm an, Bildschirmschoner weg, Fully nach vorn (dafür in Fully „JavaScript Interface“ einschalten)
+  try { if (window.fully){ fully.turnScreenOn(); try { fully.stopScreensaver(); } catch(e){} try { fully.bringToForeground(); } catch(e){} } } catch(e){}
+}
+function alarmTon(an){
+  try {
+    if (!an){ if (ALARM.ton){ clearInterval(ALARM.ton.iv); ALARM.ton.ctx.close(); ALARM.ton = null; } return; }
+    if (ALARM.ton) return;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const piep = () => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 2400; g.gain.value = 0.15;
+      o.connect(g); g.connect(ctx.destination); const t = ctx.currentTime; o.start(t); o.stop(t + 0.18); const o2 = ctx.createOscillator(); o2.type = 'square'; o2.frequency.value = 2400; o2.connect(g); o2.start(t + 0.3); o2.stop(t + 0.48); };
+    piep(); ALARM.ton = { ctx, iv: setInterval(piep, 1500) };
+  } catch(e){}
+}
+function alarmZeigen(){
+  const offen = [...ALARM.aktiv.values()].filter(a => !ALARM.gesehen.has(a.key));
+  let el = document.getElementById('alarmVoll');
+  const leiste = document.getElementById('alarmLeiste');
+  // nach „Gesehen“: schmale rote Leiste, solange der Alarm noch ansteht
+  const gesehenAktiv = [...ALARM.aktiv.values()].filter(a => ALARM.gesehen.has(a.key));
+  if (gesehenAktiv.length && !offen.length){
+    const b = leiste || document.body.appendChild(el2('div', 'alarm-leiste', ''));
+    b.id = 'alarmLeiste'; b.innerHTML = `${iconHtml('alarm-light')}ALARM: ${gesehenAktiv.map(a => esc(a.text)).join(' · ')}<small>steht noch an – tippen für Vollbild</small>`;
+    b.onclick = () => { ALARM.gesehen.clear(); alarmZeigen(); };
+  } else if (leiste) leiste.remove();
+  if (typeof infoZeigen === 'function' && ALARM.info.size) infoZeigen();
+  if (!offen.length){ if (el) el.remove(); alarmTon(false); return; }
+  if (!el){ el = document.body.appendChild(el2('div', 'alarm-voll', '')); el.id = 'alarmVoll'; }
+  el.innerHTML = `<div class="alarm-in">${iconHtml('alarm-light')}<h1>${ALARM.test ? 'TEST-ALARM' : 'ALARM'}</h1>
+    ${offen.map(a => `<div class="alarm-m">${iconHtml(a.icon || 'alert')}<div><b>${esc(a.text)}</b><small>${esc(a.label)} · seit ${new Date(a.seit).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'})}</small></div></div>`).join('')}
+    <button class="alarm-ok">${iconHtml('check')}Gesehen</button></div>`;
+  el.querySelector('.alarm-ok').onclick = () => { offen.forEach(a => ALARM.gesehen.add(a.key)); if (ALARM.test){ ALARM.aktiv.delete('test'); ALARM.test = false; } alarmZeigen(); };
+  alarmWecken(); alarmTon(true);
+}
+function el2(tag, cls, html){ const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; }
+function alarmStart(){
+  for (const a of alarmMelder()){
+    if (alarmStufe(a) === 'info'){ onKeep(a.id, s => { const al = truthy(s && s.val), key = a.id;
+        if (al && !ALARM.info.has(key)){ ALARM.info.set(key, { key, text: a.alarmText || a.label, icon: a.icon, seit: (s && s.lc) || Date.now() }); ALARM.infoZu.delete(key); }
+        else if (!al) { ALARM.info.delete(key); ALARM.infoZu.delete(key); }
+        infoZeigen(); }); continue; }
+    onKeep(a.id, s => {   // bleibt beim Seitenwechsel bestehen
+      const al = truthy(s && s.val), key = a.id;
+      if (al && !ALARM.aktiv.has(key)){ ALARM.aktiv.set(key, { key, text: a.alarmText || a.label + ' ALARM', label: a.label || '', icon: a.icon, seit: (s && s.lc) || Date.now() }); ALARM.gesehen.delete(key); alarmZeigen(); }
+      else if (!al && ALARM.aktiv.has(key)){ ALARM.aktiv.delete(key); ALARM.gesehen.delete(key); alarmZeigen(); }
+    });
+  }
+  // solange ein Alarm offen ist, alle 30 s erneut wecken (falls der Bildschirm wieder ausgeht)
+  setInterval(() => { if (document.getElementById('alarmVoll')) alarmWecken(); }, 30000);
+}
+function alarmTest(sek){
+  setTimeout(() => { ALARM.test = true; ALARM.aktiv.set('test', { key: 'test', text: 'Probealarm – alles in Ordnung', label: 'Test aus dem Zahnrad', icon: 'bell-ring-outline', seit: Date.now() }); ALARM.gesehen.delete('test'); alarmZeigen(); }, sek * 1000);
+}
 /* ---------- Start ---------- */
 function init(){
   anpLaden(); anpAnwenden();   // eigene Anpassungen über die Konfiguration legen
@@ -7678,6 +7774,7 @@ function init(){
   document.title = CFG.title;
   buildNav();
   connect();
+  alarmStart();   // Melder überwachen – unabhängig von der gerade offenen Seite
   preloadKeeps();   // eingebettete Seiten im Hintergrund vorladen
   showTab(hashId() || LS.get('lastTab'));
   // Nach Untätigkeit automatisch zurück zum ersten Tab (Standard 5 Minuten, per ?idle=Minuten änderbar, 0 = aus)

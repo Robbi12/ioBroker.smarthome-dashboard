@@ -1,8 +1,20 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.17.11",
+    "version": "0.18.2",
     "news": {
+      "0.18.2": {
+        "en": "Power outage shown as yellow info bar instead of full-screen alarm",
+        "de": "Stromausfall als gelber Hinweis statt Vollbild-Alarm"
+      },
+      "0.18.1": {
+        "en": "Full-screen alarm: detectors wake the tablet (Fully) and show ALARM in red",
+        "de": "Vollbild-Alarm: Melder wecken das Tablet (Fully) und zeigen formatfüllend ALARM in Rot"
+      },
+      "0.18.0": {
+        "en": "Stove protection (replaces script Kaminofenschaltung): cooker hood only with open window while stove burns, automatic emergency mode when stove is offline",
+        "de": "Kaminofen-Schutz (ersetzt Script Kaminofenschaltung): Dunstabzug bei brennendem Ofen nur mit offenem Fenster, automatischer Notbetrieb wenn der Ofen sich 2 Min nicht meldet"
+      },
       "0.17.11": {
         "en": "Cooker hood: light detected by power step, no flicker; blinds: correct sun phase without system coordinates",
         "de": "Dunstabzug: Licht wird am Leistungssprung erkannt, kein Hin-und-her mehr; Rollo: richtige Tageszeit auch ohne Systemkoordinaten"
@@ -507,7 +519,19 @@
     "hhAmpelKw": 1.5,
     "hhAmpelSoc": 80,
     "hhWasserHeute": "0_userdata.0.Wasser.Heute",
-    "hhPflegeNach": 5
+    "hhPflegeNach": 5,
+    "kschutzAktiv": false,
+    "kschutzProbe": true,
+    "ksOfflineMin": 2,
+    "ksAnTemp": 60,
+    "ksAusTemp": 40,
+    "ksLed": "parser.0.LED Status",
+    "ksTemp": "parser.0.Brennraumtemperatur",
+    "ksKehrer": "0_userdata.0.Kaminofen.Kaminkehrer",
+    "ksBetrieb": "0_userdata.0.Kaminofen.Kaminofenbetrieb",
+    "ksRelais": "sonoff.0.SteckdoseDunstabzug.POWER",
+    "ksOeffner": "",
+    "ksShelly": ""
   },
   "encryptedNative": [
     "fritzPass",

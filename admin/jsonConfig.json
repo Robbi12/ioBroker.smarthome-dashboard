@@ -1171,6 +1171,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.zaehlerAktiv && !data.zaehlerProbe)"
+        },
+        "_n17": {
+          "type": "staticText",
+          "text": "Kaminofen-Schutz",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "kschutzAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "kschutzProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.kschutzAktiv"
+        },
+        "_s17": {
+          "type": "staticText",
+          "text": "Kaminofenschaltung",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w17": {
+          "type": "staticText",
+          "text": "Script stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.kschutzAktiv && !data.kschutzProbe)"
+        },
+        "_o17": {
+          "type": "staticText",
+          "text": "Script zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.kschutzAktiv && !data.kschutzProbe)"
         }
       }
     },
@@ -3987,6 +4049,159 @@
           "lg": 4,
           "type": "text",
           "label": "Ziel"
+        }
+      }
+    },
+    "_kamin": {
+      "type": "panel",
+      "label": "Kaminofen",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Kaminofen-Schutz",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „Kaminofenschaltung“. Brennt der Ofen, bekommt die Dunstabzug-Steckdose nur Strom, wenn ein Fenster oder eine Tür offen ist. „Ofen an“ wird an der LED und an der Brennraumtemperatur erkannt. Meldet sich der Ofen nicht mehr (keine neue Messung), schaltet der Adapter selbst in den Notbetrieb – dafür im Parser „Zeitstempel nicht geänderter Werte aktualisieren“ einschalten. Der Schalter „Kaminkehrer“ ist der Notbetrieb von Hand."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "kschutzAusScript",
+          "label": "Einstellungen aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "kschutzAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Kaminofen-Schutz im Adapter",
+          "newLine": true
+        },
+        "kschutzProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Automatik",
+          "size": 3,
+          "newLine": true
+        },
+        "ksOfflineMin": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Notbetrieb nach … Min ohne Messung",
+          "min": 1,
+          "max": 30,
+          "newLine": true
+        },
+        "ksAnTemp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Ofen gilt als an ab (°C)",
+          "min": 30,
+          "max": 300
+        },
+        "ksAusTemp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "… und wieder als aus unter (°C)",
+          "min": 20,
+          "max": 200
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Datenpunkte",
+          "size": 3,
+          "newLine": true
+        },
+        "ksLed": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "LED-Status des Ofens",
+          "newLine": true
+        },
+        "ksTemp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Brennraumtemperatur"
+        },
+        "ksKehrer": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Schalter Notbetrieb (Kaminkehrer)"
+        },
+        "ksBetrieb": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Kaminofenbetrieb (wird geschrieben)",
+          "newLine": true
+        },
+        "ksRelais": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "objectId",
+          "label": "Steckdose Dunstabzug"
+        },
+        "ksOeffner": {
+          "type": "text",
+          "label": "Fenster/Türen, die den Dunstabzug freigeben (mit Komma getrennt)",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "newLine": true
+        },
+        "ksShelly": {
+          "type": "text",
+          "label": "Shelly-Übersetzung 1/0 → true/false (quelle=ziel, mit Komma getrennt)",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "newLine": true
         }
       }
     }

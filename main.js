@@ -40,6 +40,7 @@ const { TavascanStatistik, statistikAusScript } = require('./lib/tavascan_statis
 const { Haushalt, haushaltAusScripten } = require('./lib/haushalt');
 const { Zaehler, zaehlerAusScripten } = require('./lib/zaehler');
 const { Sicherung } = require('./lib/sicherung');
+const { Kaminschutz, kschutzAusScript } = require('./lib/kaminschutz');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -93,6 +94,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('statAktiv', 'Tavascan-Statistik', () => new TavascanStatistik(this, this.config));
         await this.modulStarten('haushaltAktiv', 'Haushaltsgeräte', () => new Haushalt(this, this.config));
         await this.modulStarten('zaehlerAktiv', 'Zähler', () => new Zaehler(this, this.config));
+        await this.modulStarten('kschutzAktiv', 'Kaminofen-Schutz', () => new Kaminschutz(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -289,6 +291,13 @@ class SmarthomeDashboard extends utils.Adapter {
                 if (!namen.length) throw new Error('Keines der Scripts gefunden.');
                 const native = hh ? haushaltAusScripten(q) : zaehlerAusScripten(q);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + (native.tibberPass ? ' (mit Bridge-Passwort, verschlüsselt)' : '') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'kschutzAusScript') {
+            try {
+                const o = await this.scriptSuchen(/idDunstabzugRelais|Kaminkehrer[\s\S]*Dunstabzug/);
+                if (!o) throw new Error('Kein Script „Kaminofenschaltung“ gefunden.');
+                const native = kschutzAusScript(o.common.source);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + o.common.name + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'fritzAusScript') {
             try {
