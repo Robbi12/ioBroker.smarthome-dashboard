@@ -28,7 +28,7 @@
 const utils = require('@iobroker/adapter-core');
 const { Anwesenheit, ausScriptLesen } = require('./lib/anwesenheit');
 const { Haustuer, ausScriptenLesen } = require('./lib/haustuer');
-const { TvProgramm, tvAusScript } = require('./lib/tv');
+const { TvProgramm, tvAusScript, STANDARD_SENDER } = require('./lib/tv');
 const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
@@ -361,6 +361,8 @@ class SmarthomeDashboard extends utils.Adapter {
                 const native = waechterAusScript(o.common.source);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + o.common.name + '. Weitere Adapter kannst du in der Liste ergänzen. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'tvSenderMagenta') {
+            if (obj.callback) this.sendTo(obj.from, obj.command, { native: { tvSender: STANDARD_SENDER.map(x => Object.assign({}, x)) }, result: STANDARD_SENDER.length + ' Sender in der Reihenfolge von MagentaTV eingetragen. Jetzt „Speichern und schließen“.' }, obj.callback);
         } else if (obj.command === 'ganglichtAusScript') {
             try {
                 const o = await this.scriptSuchen(/SHELLY_PREFIX[\s\S]*idPresence|GANG 1\. OG/);

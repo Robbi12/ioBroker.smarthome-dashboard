@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.28.5",
+    "version": "0.29.0",
     "news": {
+      "0.29.0": {
+        "en": "TV program: 16 channels in MagentaTV order (button in the TV tab)",
+        "de": "TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben"
+      },
       "0.28.5": {
         "en": "Presence: clearer Fritzbox card when the phone is on the UniFi WLAN",
         "de": "Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)"
@@ -490,6 +494,38 @@
       {
         "name": "kabel eins",
         "alias": "kabel eins, Kabel Eins, kabel1, Kabel 1, kabeleins"
+      },
+      {
+        "name": "RTLZWEI",
+        "alias": "RTLZWEI, RTL ZWEI, RTL2, RTL 2, RTLII"
+      },
+      {
+        "name": "Super RTL",
+        "alias": "Super RTL, SUPER RTL, SuperRTL, RTL Super, Toggo"
+      },
+      {
+        "name": "KiKA",
+        "alias": "KiKA, KIKA, Kinderkanal, KiKA von ARD und ZDF"
+      },
+      {
+        "name": "Nick / Comedy Central",
+        "alias": "Nickelodeon, Nick, Comedy Central, Nick Comedy Central, Comedy Central Nick"
+      },
+      {
+        "name": "3sat",
+        "alias": "3sat, 3 Sat, 3SAT, Dreisat"
+      },
+      {
+        "name": "WELT",
+        "alias": "WELT, Welt, WeltN24, N24, Welt TV"
+      },
+      {
+        "name": "ntv",
+        "alias": "ntv, n-tv, n tv, NTV"
+      },
+      {
+        "name": "phoenix",
+        "alias": "phoenix, Phoenix, PHOENIX"
       }
     ],
     "tvHauptsender": "Das Erste",
@@ -649,7 +685,7 @@
     "wasserAktiv": false,
     "wasserZaehler": "",
     "wasserOrdner": "0_userdata.0.Wasser",
-    "wasserMaxSprung": 1.0,
+    "wasserMaxSprung": 1,
     "wasserMaxAbweichung": 0.3,
     "rundAktiv": false,
     "rundQuelle": "",

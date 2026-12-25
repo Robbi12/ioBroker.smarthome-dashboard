@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.29.0
+
+- TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben
+
 ## 0.28.5
 
 - Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)

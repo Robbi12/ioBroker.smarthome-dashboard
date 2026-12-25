@@ -1606,7 +1606,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '260';
+const VERSION = '261';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -5967,8 +5967,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') ovlClose(); 
 
 
 /* ---------- TV-Programm (aus Script TV_Programm, RSS TV Spielfilm/rtv) ---------- */
-const TV_FARBEN = {'Das Erste':'#2b6cb0','ZDF':'#f08c00','BR':'#1c7ed6','RTL':'#e03131','SAT.1':'#37b24d','ProSieben':'#c2255c','VOX':'#d6336c','kabel eins':'#1971c2'};
-function tvKurz(n){ return ({'Das Erste':'ARD','ProSieben':'Pro7','kabel eins':'k1'})[n] || n; }
+const TV_FARBEN = {'Das Erste':'#2b6cb0','ZDF':'#f08c00','BR':'#1c7ed6','RTL':'#e03131','SAT.1':'#37b24d','ProSieben':'#c2255c','VOX':'#d6336c','kabel eins':'#1971c2',
+  'RTLZWEI':'#7048e8','Super RTL':'#f59f00','KiKA':'#40c057','Nick / Comedy Central':'#fd7e14','3sat':'#868e96','WELT':'#1864ab','ntv':'#c92a2a','phoenix':'#495057'};
+function tvKurz(n){ return ({'Das Erste':'ARD','ProSieben':'Pro7','kabel eins':'k1','RTLZWEI':'RTL2','Super RTL':'SRTL','Nick / Comedy Central':'Nick','phoenix':'phoen.'})[n] || n; }
 function tvListe(d){   // neues Format {sendungen:[{s,e,t,i}]} oder altes {jetzt,h2015,h2200}
   if (!d || !d.sender) return null;
   const um = z => { if (!z) return null; const [h, m] = String(z).split(':').map(Number), x = new Date(); x.setHours(h, m || 0, 0, 0); return x.getTime(); };
