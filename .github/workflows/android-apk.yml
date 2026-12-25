@@ -1,11 +1,17 @@
 # Baut die Android-App (APK) auf den Servern von GitHub und hängt sie an das Release.
-# Läuft automatisch bei jedem veröffentlichten Release – oder von Hand unter „Actions“ → „Android-App bauen“ → „Run workflow“.
+# Läuft automatisch bei jedem veröffentlichten Release – oder von Hand:
+# „Actions“ → „Android-App bauen“ → „Run workflow“ → Release-Tag eintragen (z. B. 0.28.0).
 name: Android-App bauen
 
 on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release-Tag, an das die APK gehängt wird (leer = nur als Download unter Actions)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -13,6 +19,8 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,12 +35,12 @@ jobs:
 
       - name: APK bauen
         env:
-          APP_VERSION: ${{ github.event.release.tag_name || '0.0.0' }}
+          APP_VERSION: ${{ env.TAG || '0.0.0' }}
         run: gradle -p android assembleRelease --no-daemon
 
       - name: APK umbenennen
         run: |
-          V="${{ github.event.release.tag_name || 'test' }}"
+          V="${TAG:-test}"
           cp android/app/build/outputs/apk/release/app-release.apk "Smarthome-$V.apk"
           ls -la Smarthome-*.apk
 
@@ -43,7 +51,8 @@ jobs:
           path: Smarthome-*.apk
 
       - name: An das Release hängen
-        if: github.event_name == 'release'
+        if: env.TAG != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           files: Smarthome-*.apk
