@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.26.3
+
+- Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt
+
 ## 0.26.2
 
 - Wandtablet: Tiefschlaf nach 2 Min Bildschirmschoner funktioniert wieder (Fully meldet den Wert bei jeder Abfrage neu, dadurch startete die Uhr immer wieder von vorn)

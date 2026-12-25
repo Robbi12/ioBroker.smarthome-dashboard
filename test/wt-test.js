@@ -66,6 +66,15 @@ const meld = o => setS(MQ, JSON.stringify(o));
     await warte(620); ok(cmd('toForeground', true).length === 1, 'nach 118 s zurück zum Dashboard');
     await W.stop();
 
+    // frei einstellbarer Kasten: vorn 30–120 cm, links 20, rechts 100
+    M = [];
+    const K = new Wandtablet(adapter, { wtProbe: false, _wtTakt: 0.01, wtMqtt: MQ, wtYMin: 30, wtYMax: 120, wtXLinks: 20, wtXRechts: 100, wtWachAn: false, wtLadeAn: false });
+    M.push(K); await K.start();
+    meld({ occupancy_3: false, targets: [{ x: 80, y: 100 }] }); await warte(10); ok(states[Z + 'Tablet_Zone'].val === true, 'Kasten: 100 cm vorn, 80 cm rechts → im Bereich');
+    meld({ targets: [{ x: -50, y: 100 }] }); await warte(40); ok(states[Z + 'Tablet_Zone'].val === false, 'Kasten: 50 cm links (erlaubt 20) → außerhalb');
+    meld({ targets: [{ x: 0, y: 20 }] }); await warte(40); ok(states[Z + 'Tablet_Zone'].val === false, 'Kasten: 20 cm vorn (ab 30) → außerhalb');
+    await K.stop();
+
     // Probebetrieb
     befehle.length = 0; M = [];
     const P = new Wandtablet(adapter, { _wtTakt: 0.01, wtMqtt: MQ, wtLader: LAD });

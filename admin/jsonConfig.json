@@ -5415,7 +5415,7 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "text": "Jemand vor dem Tablet = Sensor-Zone ODER Position im Bereich. Verlassen: bei höchstens „vollständig bis“ Personen entscheiden die Positionen (ca. 2 s), sonst zusätzlich die Sensor-Zone."
+          "text": "Jemand vor dem Tablet = Sensor-Zone ODER Position im Bereich. Verlassen: bei höchstens „vollständig bis“ Personen entscheiden die Positionen (ca. 2 s), sonst zusätzlich die Sensor-Zone. Der Kasten für die Positionen ist frei einstellbar: nach vorn von–bis, zur Seite links und rechts getrennt (Blick vom Tablet in den Raum)."
         },
         "wtZoneAn": {
           "xs": 12,
@@ -5454,27 +5454,49 @@
           "label": "ersatzweise zigbee2mqtt-Gerät",
           "disabled": "!data.wtZoneAn"
         },
-        "wtYMax": {
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 4,
+        "wtYMin": {
           "type": "number",
-          "label": "Bereich nach vorn (cm)",
+          "label": "Bereich nach vorn: ab (cm)",
           "newLine": true,
-          "min": 10,
-          "max": 600,
+          "min": 0,
+          "max": 1000,
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
           "disabled": "!data.wtZoneAn"
         },
-        "wtXMax": {
-          "xs": 12,
-          "sm": 12,
-          "md": 6,
-          "lg": 4,
+        "wtYMax": {
           "type": "number",
-          "label": "Bereich zur Seite ± (cm)",
+          "label": "Bereich nach vorn: bis (cm)",
           "min": 10,
-          "max": 600,
+          "max": 1000,
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtXLinks": {
+          "type": "number",
+          "label": "zur Seite links (cm)",
+          "min": 0,
+          "max": 1000,
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtXRechts": {
+          "type": "number",
+          "label": "zur Seite rechts (cm)",
+          "min": 0,
+          "max": 1000,
+          "xs": 12,
+          "sm": 6,
+          "md": 3,
+          "lg": 3,
           "disabled": "!data.wtZoneAn"
         },
         "wtVollBis": {
@@ -5486,7 +5508,8 @@
           "label": "Positionen vollständig bis … Personen",
           "min": 1,
           "max": 5,
-          "disabled": "!data.wtZoneAn"
+          "disabled": "!data.wtZoneAn",
+          "newLine": true
         },
         "_h2": {
           "type": "header",

@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.26.2",
+    "version": "0.26.3",
     "news": {
+      "0.26.3": {
+        "en": "Wall tablet: detection box freely adjustable",
+        "de": "Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt"
+      },
       "0.26.2": {
         "en": "Wall tablet: deep sleep after screensaver works again",
         "de": "Wandtablet: Tiefschlaf nach 2 Min Bildschirmschoner funktioniert wieder (Fully meldet den Wert bei jeder Abfrage neu, dadurch startete die Uhr immer wieder von vorn)"
@@ -692,7 +696,6 @@
     "wtZ2m": "",
     "wtFp400Prefix": "0_userdata.0.FP400",
     "wtYMax": 70,
-    "wtXMax": 70,
     "wtVollBis": 2,
     "wtWachAn": true,
     "wtHelligkeit": "5:10; 30:30; 80:70; 120",
@@ -738,7 +741,10 @@
     "awPushover": "pushover.0",
     "awTelegram": "",
     "awMaxProStunde": 3,
-    "awInstanzen": []
+    "awInstanzen": [],
+    "wtYMin": 0,
+    "wtXLinks": 70,
+    "wtXRechts": 70
   },
   "encryptedNative": [
     "fritzPass",
