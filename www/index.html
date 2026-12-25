@@ -1067,6 +1067,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .tv-c.now b{font-size:15px;color:#f0d4c2}.tv-c i{font-style:normal;font-size:11.5px;color:#8e9196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tv-c.empty{color:#55595e;justify-content:center}
 .ck-sp{position:absolute;top:14px;right:150px;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;border:1px solid rgba(184,138,114,.5);background:rgba(184,138,114,.12);color:#f2eeea;font-size:13px;cursor:pointer}.ck-sp .mdi{color:#d9b8a5;font-size:16px}
+@media (max-width:800px){.ck-sp{position:relative;top:auto;right:auto;margin:0 0 12px auto;width:max-content}}
 .sp{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto auto;gap:12px;max-width:1240px;margin:0 auto;width:100%;min-height:0}
 .sp-heute{grid-column:1/-1;padding-bottom:12px}.sp-card.sp-heute h4 .sp-leg{margin-left:auto;font-size:11px;letter-spacing:0;text-transform:none;color:#9aa0a6;display:flex;align-items:center;gap:5px;font-weight:400}
 .sp-card.sp-heute h4 .sp-leg .sp-li{display:inline-block;width:14px!important;height:3px!important;border-radius:2px;margin:0 0 0 10px;padding:0;position:static}.sp-li.pv{background:#ffb74d}.sp-li.pr{background:repeating-linear-gradient(90deg,#ffe0b2 0 4px,transparent 4px 7px)}.sp-li.hs{background:#81d4fa}
@@ -1662,7 +1663,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '265';
+const VERSION = '267';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1736,7 +1737,10 @@ function allIds(){
   for (const w of Object.values(CFG.widgets)) { const c = w.config || {};
     if (typeof c.allBlinds === 'string') ids.add(c.allBlinds);
     for (const im of c.images || []) if (im && im.state) ids.add(im.state);
-    for (const pp of c.people || []) if (pp && pp.id) ids.add(pp.id); }
+    for (const pp of c.people || []) { if (!pp) continue; [pp.id, pp.quelle, pp.seit, pp.naehe, pp.radar].forEach(x => typeof x === 'string' && x && ids.add(x));
+      // Anwesenheit im Detail: alle Quellen der Person (UniFi, Fritzbox, tado, Handy-App …)
+      const D = pp.det || (typeof pp.quelle === 'string' ? pp.quelle.replace(/_Quelle$/, '_') : '');
+      if (D) { ['WLAN', 'ZuletztGesehen', 'tado', 'Verlauf', 'UniFi', 'UniFi_Info', 'App', 'App_Zuletzt'].forEach(k => ids.add(D + k)); if (pp.det) ids.add(pp.det.replace('Details.', 'Geraete.') + 'Name'); } } }
   return [...ids].filter(id => !id.startsWith('virt.'));
 }
 function setState(id, v){
@@ -2904,7 +2908,7 @@ function openCockpit(){
 W.Cockpit = (w, body) => {
   const c = w.config || {}, dp = c.dp || {}, day = c.day || {};
   const box = el('div', 'ck'); body.appendChild(box);
-  if (CFG.speicher) { const sb = el('button', 'ck-sp', iconHtml('home-battery-outline') + 'Hausspeicher & PV-Dach'); sb.onclick = openSpeicher; body.appendChild(sb); }
+  if (CFG.speicher) { const sb = el('button', 'ck-sp', iconHtml('home-battery-outline') + 'Hausspeicher & PV-Dach'); sb.onclick = openSpeicher; body.insertBefore(sb, box); }
   const tick = (fn, ms) => { const id = setInterval(() => { if (!box.isConnected) return clearInterval(id); fn(); }, ms); };
   const n = id => { if (!id) return null; const x = parseFloat(val(id)); return isNaN(x) ? null : x; };
   const b1 = id => { const v = val(id); return v === true || v === 'true' || v === 1 || v === '1'; };

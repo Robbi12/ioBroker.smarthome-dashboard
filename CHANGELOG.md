@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.31.1
+
+- Anwesenheit: Die Kachel „Handy-App“ erscheint jetzt – das Dashboard hat die Werte der App bisher nicht abonniert.
+
 ## 0.31.0
 
 - Anwesenheit über die Handy-App: Die App meldet selbst, ob das Handy im Heim-WLAN ist (praktisch kein Akku, kein VPN nötig) – zählt wie UniFi. Neue Kachel „Handy-App“ in der Anwesenheit, Fritzbox-Kachel zeigt „nicht nötig“, solange UniFi das Handy sieht. radar2-Zeitpunkt _lastHere wird jetzt gelesen. Handy-Startseite übernimmt den Namen aus der App. Handy-Startseite: das Abschließen der Haustür wird nicht mehr als offen gewertet, nur eine offen stehende Haustür zählt; Wohnmobil zeigt Bordspannung in Volt und „vor X Min“.
