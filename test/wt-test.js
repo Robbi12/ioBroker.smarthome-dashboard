@@ -50,6 +50,7 @@ const meld = o => setS(MQ, JSON.stringify(o));
     setS(F + 'Info.isInScreensaver', true); await warte(300); setS(F + 'Info.isInScreensaver', true); await warte(300); setS(F + 'Info.isInScreensaver', true);
     ok(!cmd('forceSleep').length, 'Schoner 1 Min (Fully meldet „true“ alle 30 s neu) → noch kein Tiefschlaf');
     await warte(300); setS(F + 'Info.isInScreensaver', true); await warte(400); ok(cmd('forceSleep', true).length === 1, 'Schoner 2 Min → Tiefschlaf, auch wenn Fully den Wert zwischendurch neu meldet');
+    ok(befehle[befehle.length - 1][0] === F + 'Commands.forceSleep', 'nach dem Tiefschlaf kein weiterer Befehl (kein Aufblitzen)');
     setS(F + 'Info.isInScreensaver', false);
     setS(F + 'Info.isInScreensaver', true); await warte(200); setS(F + 'Info.isInScreensaver', false); await warte(1200); ok(cmd('forceSleep').length === 1, 'Schoner vorher beendet → kein Tiefschlaf');
 

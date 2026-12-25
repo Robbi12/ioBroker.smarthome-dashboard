@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.26.3",
+    "version": "0.26.4",
     "news": {
+      "0.26.4": {
+        "en": "Wall tablet: no flash when going to deep sleep",
+        "de": "Wandtablet: kein kurzes Aufblitzen mehr beim Übergang vom Bildschirmschoner in den Tiefschlaf"
+      },
       "0.26.3": {
         "en": "Wall tablet: detection box freely adjustable",
         "de": "Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt"
