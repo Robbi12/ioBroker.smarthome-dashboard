@@ -58,3 +58,8 @@ Eingebettete Bilder (Wohnmobil, Tankstelle, Mülltonnen …) legt der Adapter be
 ## Lizenz
 
 MIT
+
+
+## Android-App
+
+Im Ordner `android/` liegt eine kleine App, die das Dashboard im Vollbild anzeigt (Bildschirm wach halten, Vollbild, automatisch neu verbinden). Sie wird bei jedem veröffentlichten Release von GitHub Actions gebaut und als `Smarthome-<Version>.apk` an das Release gehängt. Beim ersten Start fragt die App nach der Adresse des Dashboards (z. B. `http://<ioBroker-IP>:8082/smarthome-dashboard/index.html`); die Zurück-Taste öffnet Neu laden / Einstellungen / Beenden.

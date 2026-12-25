@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.28.0
+
+- Android-App: Bei jedem Release baut GitHub automatisch eine APK (Vollbild, Bildschirm wach halten, automatisch neu verbinden) und hängt sie an das Release
+
+## 0.27.0
+
+- Dashboard als App fürs Handy: auf Android installierbar – eigenes Symbol, startet ohne Adressleiste im Vollbild
+
 ## 0.26.4
 
 - Wandtablet: kein kurzes Aufblitzen mehr beim Übergang vom Bildschirmschoner in den Tiefschlaf

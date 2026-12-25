@@ -1,0 +1,258 @@
+package de.smarthome.dashboard;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.InputType;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/**
+ * Smarthome-Dashboard als App: zeigt das ioBroker-Dashboard im Vollbild.
+ * - Adresse wird beim ersten Start abgefragt (Zurück-Taste → Einstellungen)
+ * - Bildschirm wach halten und echtes Vollbild wählbar
+ * - Verbindung weg → Hinweis und automatisch neu versuchen; nach WLAN-Wechsel oder langer Pause neu laden
+ */
+public class MainActivity extends Activity {
+    private static final String P_URL = "url", P_WACH = "wach", P_VOLL = "vollbild";
+    private static final long RETRY_MS = 10_000, PAUSE_NEU_MS = 10 * 60_000;
+
+    private WebView web;
+    private SharedPreferences prefs;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean fehler = false;
+    private long pausiertSeit = 0;
+    private ConnectivityManager.NetworkCallback netz;
+    private final Runnable retry = () -> { if (fehler) laden(); };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        prefs = getSharedPreferences("einstellungen", MODE_PRIVATE);
+
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#10141C"));
+        setContentView(web);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setDatabaseEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
+        s.setTextZoom(100);
+        s.setUserAgentString(s.getUserAgentString() + " SmarthomeApp/" + version());
+
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                Uri u = req.getUrl();
+                String sch = u.getScheme() == null ? "" : u.getScheme();
+                if (sch.equals("http") || sch.equals("https")) return false;   // im Dashboard bleiben
+                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame()) fehlerZeigen(String.valueOf(err.getDescription()));
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (!fehler) handler.removeCallbacks(retry);
+            }
+        });
+
+        anwenden();
+        netzBeobachten();
+        if (url().isEmpty()) einstellungen(true);
+        else if (savedInstanceState != null) web.restoreState(savedInstanceState);
+        else laden();
+    }
+
+    private String url() { return prefs.getString(P_URL, ""); }
+
+    private String version() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1"; }
+    }
+
+    private void laden() {
+        fehler = false;
+        handler.removeCallbacks(retry);
+        String u = url();
+        if (!u.isEmpty()) web.loadUrl(u);
+    }
+
+    private void fehlerZeigen(String grund) {
+        fehler = true;
+        String html = "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'></head>"
+                + "<body style='background:#10141c;color:#cfd8e3;font-family:sans-serif;display:flex;flex-direction:column;"
+                + "align-items:center;justify-content:center;height:90vh;text-align:center'>"
+                + "<div style='font-size:48px'>&#127968;</div><h2 style='font-weight:500'>ioBroker nicht erreichbar</h2>"
+                + "<p style='opacity:.7'>" + esc(url()) + "<br>" + esc(grund) + "</p>"
+                + "<p style='opacity:.7'>Neuer Versuch alle 10 Sekunden …</p></body></html>";
+        web.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
+        handler.removeCallbacks(retry);
+        handler.postDelayed(retry, RETRY_MS);   // klappt es wieder nicht, kommt dieser Hinweis erneut → nächster Versuch
+    }
+
+    private static String esc(String t) { return t == null ? "" : t.replace("&", "&amp;").replace("<", "&lt;"); }
+
+    /** Bildschirm wach halten / Vollbild aus den Einstellungen übernehmen */
+    private void anwenden() {
+        if (prefs.getBoolean(P_WACH, true)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        boolean voll = prefs.getBoolean(P_VOLL, false);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                if (voll) {
+                    c.hide(WindowInsets.Type.systemBars());
+                    c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                } else c.show(WindowInsets.Type.systemBars());
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(voll
+                    ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    : 0);
+        }
+    }
+
+    private void netzBeobachten() {
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) return;
+        netz = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network n) {
+                // WLAN wieder da (z. B. nach Heimkommen) → war die Seite nicht erreichbar, gleich neu laden
+                handler.postDelayed(() -> { if (fehler) laden(); }, 1500);
+            }
+        };
+        try { cm.registerDefaultNetworkCallback(netz); } catch (Exception ignored) { }
+    }
+
+    private void einstellungen(boolean pflicht) {
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, pad / 2, pad, 0);
+
+        TextView hinweis = new TextView(this);
+        hinweis.setText("Adresse des Dashboards, z. B.\nhttp://192.168.178.10:8082/smarthome-dashboard/index.html");
+        box.addView(hinweis);
+
+        EditText feld = new EditText(this);
+        feld.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        feld.setSingleLine(true);
+        feld.setText(url().isEmpty() ? "http://" : url());
+        box.addView(feld);
+
+        CheckBox wach = new CheckBox(this);
+        wach.setText("Bildschirm wach halten");
+        wach.setChecked(prefs.getBoolean(P_WACH, true));
+        box.addView(wach);
+
+        CheckBox voll = new CheckBox(this);
+        voll.setText("Vollbild (Statusleiste ausblenden)");
+        voll.setChecked(prefs.getBoolean(P_VOLL, false));
+        box.addView(voll);
+
+        TextView ver = new TextView(this);
+        ver.setText("Version " + version());
+        ver.setAlpha(0.6f);
+        box.addView(ver);
+
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("Einstellungen")
+                .setView(box)
+                .setCancelable(!pflicht)
+                .setPositiveButton("Speichern", (d, w) -> {
+                    String u = feld.getText().toString().trim();
+                    if (!u.matches("(?i)^https?://.*")) u = "http://" + u;
+                    prefs.edit().putString(P_URL, u).putBoolean(P_WACH, wach.isChecked()).putBoolean(P_VOLL, voll.isChecked()).apply();
+                    anwenden();
+                    laden();
+                });
+        if (!pflicht) b.setNegativeButton("Abbrechen", null);
+        b.show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!fehler && web.canGoBack()) { web.goBack(); return; }
+        new AlertDialog.Builder(this)
+                .setTitle("Smarthome")
+                .setItems(new CharSequence[]{"Neu laden", "Einstellungen", "Beenden"}, (d, i) -> {
+                    if (i == 0) laden();
+                    else if (i == 1) einstellungen(false);
+                    else finish();
+                })
+                .show();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) anwenden();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        pausiertSeit = System.currentTimeMillis();
+        web.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+        // nach längerer Pause frisch laden – die Verbindung zum ioBroker ist dann oft schon getrennt
+        if (pausiertSeit > 0 && System.currentTimeMillis() - pausiertSeit > PAUSE_NEU_MS && !url().isEmpty()) laden();
+        pausiertSeit = 0;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
+
+    @Override
+    protected void onDestroy() {
+        handler.removeCallbacksAndMessages(null);
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm != null && netz != null) cm.unregisterNetworkCallback(netz);
+        } catch (Exception ignored) { }
+        web.destroy();
+        super.onDestroy();
+    }
+}

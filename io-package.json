@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.26.4",
+    "version": "0.28.0",
     "news": {
+      "0.28.0": {
+        "en": "Android app (APK) built automatically by GitHub Actions for every release",
+        "de": "Android-App: Bei jedem Release baut GitHub automatisch eine APK (Vollbild, Bildschirm wach halten, automatisch neu verbinden) und hängt sie an das Release"
+      },
+      "0.27.0": {
+        "en": "Dashboard can be installed as an app on Android (manifest, icons, service worker)",
+        "de": "Dashboard als App fürs Handy: auf Android installierbar – eigenes Symbol, startet ohne Adressleiste im Vollbild"
+      },
       "0.26.4": {
         "en": "Wall tablet: no flash when going to deep sleep",
         "de": "Wandtablet: kein kurzes Aufblitzen mehr beim Übergang vom Bildschirmschoner in den Tiefschlaf"

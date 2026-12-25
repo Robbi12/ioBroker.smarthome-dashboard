@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+// Versionsnummer kommt beim Bau auf GitHub aus dem Release-Tag (z. B. 0.28.0) und der Laufnummer
+def tag = (System.getenv('APP_VERSION') ?: '1.0').replaceFirst('^v', '')
+def lauf = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'de.smarthome.dashboard'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.smarthome.dashboard'
+        minSdk 24
+        targetSdk 35
+        versionCode lauf
+        versionName tag
+    }
+    // Fester Schlüssel im Repository, damit sich neue Versionen über die alte installieren lassen.
+    // Für eine private Heim-App ausreichend; das Passwort ist absichtlich kein Geheimnis.
+    signingConfigs {
+        heim {
+            storeFile file('smarthome.keystore')
+            storePassword 'smarthome'
+            keyAlias 'smarthome'
+            keyPassword 'smarthome'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.heim
+        }
+        debug { signingConfig signingConfigs.heim }
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
