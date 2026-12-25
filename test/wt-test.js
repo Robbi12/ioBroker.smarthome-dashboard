@@ -47,8 +47,9 @@ const meld = o => setS(MQ, JSON.stringify(o));
     setS(MQ, JSON.stringify({ targets: [{ x: 0, y: 30 }] }), 'x', Date.now() - 10000); await warte(30); ok(states[Z + 'Tablet_Zone'].val === false, 'alte Positionsmeldung (10 s) zählt nicht');
 
     // Bildschirmschoner → Tiefschlaf
-    setS(F + 'Info.isInScreensaver', true); await warte(600); ok(!cmd('forceSleep').length, 'Schoner 1 Min → noch kein Tiefschlaf');
-    await warte(700); ok(cmd('forceSleep', true).length === 1, 'Schoner 2 Min → Tiefschlaf');
+    setS(F + 'Info.isInScreensaver', true); await warte(300); setS(F + 'Info.isInScreensaver', true); await warte(300); setS(F + 'Info.isInScreensaver', true);
+    ok(!cmd('forceSleep').length, 'Schoner 1 Min (Fully meldet „true“ alle 30 s neu) → noch kein Tiefschlaf');
+    await warte(300); setS(F + 'Info.isInScreensaver', true); await warte(400); ok(cmd('forceSleep', true).length === 1, 'Schoner 2 Min → Tiefschlaf, auch wenn Fully den Wert zwischendurch neu meldet');
     setS(F + 'Info.isInScreensaver', false);
     setS(F + 'Info.isInScreensaver', true); await warte(200); setS(F + 'Info.isInScreensaver', false); await warte(1200); ok(cmd('forceSleep').length === 1, 'Schoner vorher beendet → kein Tiefschlaf');
 
