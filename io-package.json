@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.28.0",
+    "version": "0.28.1",
     "news": {
+      "0.28.1": {
+        "en": "Phone: page menu with overview of all pages instead of the narrow swipe bar",
+        "de": "Handy: statt der schmalen Wischleiste oben ein Knopf mit der aktuellen Seite – antippen öffnet eine Übersicht aller Seiten als große Kacheln"
+      },
       "0.28.0": {
         "en": "Android app (APK) built automatically by GitHub Actions for every release",
         "de": "Android-App: Bei jedem Release baut GitHub automatisch eine APK (Vollbild, Bildschirm wach halten, automatisch neu verbinden) und hängt sie an das Release"

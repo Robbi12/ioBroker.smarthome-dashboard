@@ -1312,6 +1312,22 @@ a{color:var(--primary)}
 @media (max-width:1050px) and (min-width:801px){ #tabs .scroll{padding-left:max(60px, env(safe-area-inset-left));justify-content:center} #tabs .scroll button{padding-left:3px;padding-right:3px} #tabs .scroll button span.lbl{max-width:70px;font-size:9.5px} }
 
 #tabs .tools{display:flex;align-items:center;gap:2px;padding:0 6px;flex:none}
+#tabs #tabMenu{display:none;flex:1 1 auto;max-width:none;min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:0 10px 0 max(12px, env(safe-area-inset-left));border:0;background:transparent;color:#fff;cursor:pointer;font:500 17px Roboto,Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:left}
+#tabs #tabMenu:after{display:none}
+#tabs #tabMenu .mdi{font-size:26px}
+#tabMenu .tm-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs #tabMenu .tm-pf{font-size:22px;color:var(--muted);margin-left:-4px}
+#tabGrid{position:fixed;inset:0;z-index:12000;background:rgba(8,10,14,.92);backdrop-filter:blur(6px);display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+#tabGrid.open{display:flex;animation:tgIn .18s ease}
+@keyframes tgIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#tabGrid .tg-kopf{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font:500 13px Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 4px 12px}
+#tabGrid .tg-kopf button{border:0;background:transparent;color:#fff;font-size:28px;padding:4px 6px;cursor:pointer}
+#tabGrid .tg-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#tabGrid .tg-raster button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:10px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);color:#dfe6ee;font:500 12.5px Roboto,Arial,sans-serif;text-align:center;line-height:1.15;cursor:pointer}
+#tabGrid .tg-raster button .mdi{font-size:32px;color:#cfd8e3}
+#tabGrid .tg-raster button.active{background:rgba(79,195,247,.16);border-color:rgba(79,195,247,.55);color:#fff}
+#tabGrid .tg-raster button.active .mdi{color:#4fc3f7}
+#tabGrid .tg-raster button:active{transform:scale(.97)}
 #tabs .tools button{min-width:0;padding:0 8px}
 #tabs .tools button .mdi{font-size:20px}
 #conn{width:9px;height:9px;border-radius:50%;background:#f44336;flex:none;margin:0 6px}
@@ -1545,6 +1561,9 @@ main .grid{animation:fadeIn .28s ease-out}
   #tabs .scroll button .mdi{font-size:26px}
   #tabs .scroll button span.lbl{font-size:10px;white-space:nowrap;overflow:visible;max-width:none}
   #tabs .tools button .mdi{font-size:24px}
+  /* Handy: statt der schmalen Wischleiste ein Knopf mit der aktuellen Seite → Übersicht aller Seiten */
+  #tabs .scroll{display:none}
+  #tabs #tabMenu{display:flex}
   main{padding:0}
   /* eingebettete Seiten (EVCC, Kaminofen, Wohnmobil) füllen am Handy den Bildschirm */
   .widget:has(.keepslot){flex:none;height:calc(100vh - var(--tabs) - 12px);height:calc(100dvh - var(--tabs) - 12px)}
@@ -1583,7 +1602,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '257';
+const VERSION = '258';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6588,6 +6607,7 @@ function showTab(id){
   const tab = CFG.tabs.find(t => t.id === id) || CFG.tabs[0];
   current = tab.id;
   document.querySelectorAll('#tabs button[data-tab]').forEach(b => { b.classList.toggle('active', b.dataset.tab === tab.id); });
+  tabMenuAktualisieren();
   if (isSmall()){ const ab = document.querySelector('#tabs button.active'); if (ab) ab.scrollIntoView({block:'nearest', inline:'center'}); }
   if (hashId() !== tab.id) history.replaceState(null, '', '#' + encodeURIComponent(tab.id));
   document.title = tab.title + ' – ' + CFG.title;
@@ -6660,7 +6680,37 @@ function navTabs(){
     sc.appendChild(b);
   }
   if (current) document.querySelectorAll('#tabs button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === current));
+  // Handy: Knopf mit der aktuellen Seite, öffnet die Übersicht aller Seiten
+  let tm = document.getElementById('tabMenu');
+  if (!tm) { tm = el('button'); tm.id = 'tabMenu'; tm.title = 'Seiten'; tm.onclick = tabGridOeffnen; sc.parentNode.insertBefore(tm, sc); }
+  tabMenuAktualisieren();
 }
+function tabMenuAktualisieren(){
+  const tm = document.getElementById('tabMenu'); if (!tm) return;
+  const t = CFG.tabs.find(x => x.id === current) || CFG.tabs[0] || {};
+  tm.innerHTML = iconHtml(t.icon || 'tab') + '<span class="tm-t">' + esc(t.title || '') + '</span>' + iconHtml('chevron-down').replace('class="mdi', 'class="tm-pf mdi');
+  const g = document.getElementById('tabGrid'); if (g && g.classList.contains('open')) tabGridFuellen();
+}
+function tabGridFuellen(){
+  const g = document.getElementById('tabGrid'), r = g.querySelector('.tg-raster'); r.innerHTML = '';
+  for (const t of CFG.tabs){
+    if (t._hide && !EDIT) continue;
+    const b = el('button', t.id === current ? 'active' : '', iconHtml(t.icon || 'tab') + '<span>' + esc(t.title) + '</span>');
+    b.onclick = () => { tabGridSchliessen(); showTab(t.id); };
+    r.appendChild(b);
+  }
+}
+function tabGridOeffnen(){
+  let g = document.getElementById('tabGrid');
+  if (!g) {
+    g = el('div', '', '<div class="tg-kopf"><span>Seiten</span><button title="Schließen">' + iconHtml('close') + '</button></div><div class="tg-raster"></div>'); g.id = 'tabGrid';
+    g.querySelector('.tg-kopf button').onclick = tabGridSchliessen;
+    g.onclick = e => { if (e.target === g) tabGridSchliessen(); };
+    document.body.appendChild(g);
+  }
+  tabGridFuellen(); g.classList.add('open');
+}
+function tabGridSchliessen(){ const g = document.getElementById('tabGrid'); if (g) g.classList.remove('open'); }
 function buildNav(){
   navTabs();
   const tools = document.getElementById('tools'); tools.innerHTML = '';
