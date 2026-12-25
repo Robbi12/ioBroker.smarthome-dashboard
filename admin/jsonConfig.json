@@ -1543,6 +1543,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.roAktiv && !data.roProbe)"
+        },
+        "_n23": {
+          "type": "staticText",
+          "text": "Licht & Taster",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "liAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "liProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.liAktiv"
+        },
+        "_s23": {
+          "type": "staticText",
+          "text": "Bad_Lichtschaltung, Licht_Toilette, Alles_Aus_Schalter, Bad-Taster (3), Dimmschalter_Holzwand, Schalter Küche, Schlafzimmer, Wohnzimmer (2)",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w23": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.liAktiv && !data.liProbe)"
+        },
+        "_o23": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.liAktiv && !data.liProbe)"
         }
       }
     },
@@ -5816,6 +5878,300 @@
           "min": 10,
           "max": 300,
           "disabled": "!data.roMarkiseAn"
+        }
+      }
+    },
+    "_taster": {
+      "type": "panel",
+      "label": "Licht & Taster",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Licht & Taster",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt die Licht- und Schalter-Scripts (Bad_Lichtschaltung, Licht_Toilette, Alles_Aus_Schalter, Bad_Schalter_rechts, Badschalter_links_besser, Ikea_Bad_innen, Dimmschalter_Holzwand, Schalter_Ikea_Küche, Schalter_Schlafzimmer, Schalter_Wohnzimmer_Holzwand_rechts, Schalter_Wohnzimmer_Gang). Im Probebetrieb wird nichts geschaltet – „Probe: würde …“ steht im Log."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "lichtAusScripten",
+          "label": "Aus den Scripts übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "liAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Licht & Taster im Adapter",
+          "newLine": true
+        },
+        "liProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Scripts bleiben zuständig)"
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Bewegungslicht",
+          "size": 3,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Melder → Licht an, aus nach dem Nachlauf ohne Bewegung. „nachts“ = nur bei Nachtcheck; mit Lux-Sensor zusätzlich, wenn es dunkler als die Grenze ist. „Hand sperrt“: von Hand eingeschaltet → Melder aus, bis das Licht wieder aus ist. Wandschalter (optional): an → Licht mit eigener Helligkeit, Melder gesperrt; aus → Licht aus."
+        },
+        "liNacht": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Nachtcheck-Datenpunkt",
+          "newLine": true
+        },
+        "liBewegung": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Bewegungslichter",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "7%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "melder",
+              "title": "Melder",
+              "width": "13%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "licht",
+              "title": "Licht (an/aus)",
+              "width": "13%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "hellDp",
+              "title": "Helligkeit-DP",
+              "width": "11%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "hell",
+              "title": "%",
+              "width": "5%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "nachlaufSek",
+              "title": "Nachlauf s",
+              "width": "6%",
+              "default": 90
+            },
+            {
+              "type": "checkbox",
+              "attr": "nacht",
+              "title": "nachts",
+              "width": "5%",
+              "default": true
+            },
+            {
+              "type": "text",
+              "attr": "luxDp",
+              "title": "Lux-Sensor",
+              "width": "11%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "luxGrenze",
+              "title": "unter lx",
+              "width": "6%",
+              "default": 150
+            },
+            {
+              "type": "text",
+              "attr": "schalter",
+              "title": "Wandschalter",
+              "width": "11%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "schalterHell",
+              "title": "%",
+              "width": "5%",
+              "default": ""
+            },
+            {
+              "type": "checkbox",
+              "attr": "sperre",
+              "title": "Hand sperrt",
+              "width": "7%",
+              "default": true
+            }
+          ]
+        },
+        "_h2": {
+          "type": "header",
+          "text": "Taster",
+          "size": 3,
+          "newLine": true
+        },
+        "_t2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Taste → Aktion. Art „Druck“ = sofort; „kurz“/„lang“ = Taste mit Druck- und Loslassen-Datenpunkt (lang ab 0,8 s). Wert: leer = true; false; * = jede Änderung; >=90 / <=30; Texte mit | (z. B. true|single). „nur Befehl“: reagiert nur auf Befehle (ack=false), z. B. von einem Dashboard-Knopf."
+        },
+        "_t3": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Aktion, Befehle mit ; getrennt:  ID = true · ID = 25 · ID = toggle · ID := wert (nur Status) · nur wenn ID = wert · nach 120 s ID = false · rollo GERÄT 90 (fährt es, dann Stopp)"
+        },
+        "liTaster": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Taster-Regeln",
+          "items": [
+            {
+              "type": "text",
+              "attr": "name",
+              "title": "Name",
+              "width": "17%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "taste",
+              "title": "Taste (Datenpunkt)",
+              "width": "20%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "wert",
+              "title": "Wert",
+              "width": "6%",
+              "default": ""
+            },
+            {
+              "type": "select",
+              "attr": "art",
+              "title": "Art",
+              "width": "7%",
+              "default": "druck",
+              "options": [
+                {
+                  "label": "Druck",
+                  "value": "druck"
+                },
+                {
+                  "label": "kurz",
+                  "value": "kurz"
+                },
+                {
+                  "label": "lang",
+                  "value": "lang"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "attr": "los",
+              "title": "Loslassen (bei kurz/lang)",
+              "width": "14%",
+              "default": ""
+            },
+            {
+              "type": "text",
+              "attr": "aktion",
+              "title": "Aktion",
+              "width": "31%",
+              "default": ""
+            },
+            {
+              "type": "checkbox",
+              "attr": "befehl",
+              "title": "nur Befehl",
+              "width": "5%",
+              "default": false
+            }
+          ]
+        },
+        "_h3": {
+          "type": "header",
+          "text": "Feineinstellungen",
+          "size": 3,
+          "newLine": true
+        },
+        "liLangMs": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "„lang“ ab … ms",
+          "newLine": true,
+          "min": 300,
+          "max": 3000
+        },
+        "liRolloLaufSek": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "Fahrzeit Zigbee-Rollo für Stopp (s)",
+          "min": 3,
+          "max": 120
         }
       }
     }

@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.24.0",
+    "version": "0.25.0",
     "news": {
+      "0.25.0": {
+        "en": "Lights & switches module replaces the 11 light and switch scripts",
+        "de": "Licht & Taster im Adapter: ersetzt die 11 Licht- und Schalter-Scripts (Bewegungslicht Bad/WC, alle Taster als Regeln in einer Tabelle)"
+      },
+      "0.24.1": {
+        "en": "Shutters: names are taken from the dashboard",
+        "de": "Rollos: Beim Übernehmen aus den Scripts kommen die Namen der Rollos aus dem Dashboard (z. B. „Rollo Küche“ statt „Rollo 1“)"
+      },
       "0.24.0": {
         "en": "Shutters & awning module replaces Rolloschaltung, Bad Rolloschaltung and Markise scripts",
         "de": "Rollos & Markise im Adapter: ersetzt die Scripts „Rolloschaltung“, „Bad Rolloschaltung“ und „Markise“ (Alle schließen mit Aussperrschutz, Taster, Markise mit Volant-Sperre)"
@@ -701,7 +709,14 @@
     "roMarkiseTaster": "",
     "roMarkiseFenster": "",
     "roMarkiseVolant": "0_userdata.0.Markise.Volant",
-    "roMarkiseMaxSek": 60
+    "roMarkiseMaxSek": 60,
+    "liAktiv": false,
+    "liProbe": true,
+    "liNacht": "0_userdata.0.Nachtcheck",
+    "liLangMs": 800,
+    "liRolloLaufSek": 15,
+    "liBewegung": [],
+    "liTaster": []
   },
   "encryptedNative": [
     "fritzPass",

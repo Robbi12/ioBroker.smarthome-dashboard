@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.25.0
+
+- Licht & Taster im Adapter: ersetzt die 11 Licht- und Schalter-Scripts (Bewegungslicht Bad/WC, alle Taster als Regeln in einer Tabelle)
+
+## 0.24.1
+
+- Rollos: Beim Übernehmen aus den Scripts kommen die Namen der Rollos aus dem Dashboard (z. B. „Rollo Küche“ statt „Rollo 1“)
+
 ## 0.24.0
 
 - Rollos & Markise im Adapter: ersetzt die Scripts „Rolloschaltung“, „Bad Rolloschaltung“ und „Markise“ (Alle schließen mit Aussperrschutz, Taster, Markise mit Volant-Sperre)

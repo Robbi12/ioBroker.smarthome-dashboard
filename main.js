@@ -46,6 +46,7 @@ const { Fensterheizung, fensterheizungAusScripten } = require('./lib/fensterheiz
 const { Eingang, eingangAusScripten } = require('./lib/eingang');
 const { Wandtablet, wandtabletAusScripten } = require('./lib/wandtablet');
 const { Rollos, rollosAusScripten } = require('./lib/rollos');
+const { Licht, lichtAusScripten } = require('./lib/licht');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -105,6 +106,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('egAktiv', 'Eingang & Nacht', () => new Eingang(this, this.config));
         await this.modulStarten('wtAktiv', 'Wandtablet', () => new Wandtablet(this, this.config));
         await this.modulStarten('roAktiv', 'Rollos & Markise', () => new Rollos(this, this.config));
+        await this.modulStarten('liAktiv', 'Licht & Taster', () => new Licht(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -334,8 +336,21 @@ class SmarthomeDashboard extends utils.Adapter {
                 const q = {}, namen = [];
                 for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
                 if (!namen.length) throw new Error('Keines der Scripts gefunden (Rolloschaltung, Bad Rolloschaltung, Markise).');
-                const native = rollosAusScripten(q);
-                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Namen der Rollos bitte in der Tabelle anpassen, dann „Speichern und schließen“.' }, obj.callback);
+                const dash = await this.getStateAsync('dashboard.config').catch(() => null);
+                const native = rollosAusScripten(q, dash && dash.val);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + namen.join(', ') + '. Namen der Rollos aus dem Dashboard. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'lichtAusScripten') {
+            try {
+                const muster = [['bad', /manuell_ein[\s\S]*shellyLichtId|shellyLichtId[\s\S]*manuell_ein/], ['wc', /zigbeeLichtId[\s\S]*pufferZeit/], ['allesAus', /scene\.0\.Alles[\s\S]*getState\('0_userdata\.0\.Markise\.Volant'\)/],
+                    ['badRechts', /click_rechts_oben/], ['badLinks', /idTaster1[\s\S]*idRolloPos/], ['badInnen', /on\(\{\s*id:\s*'0_userdata\.0\.Bad\.Rollo'/], ['holzDimmer', /dpFernbedienung[\s\S]*brightness_move/],
+                    ['kueche', /lichterMoveUp|shellysMoveDown/], ['schlaf', /taster1_toggle/], ['wzHolz', /const licht1\s*=[\s\S]*click3Hold/], ['wzGang', /t_press13/]];
+                const q = {}, namen = [];
+                for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
+                if (!namen.length) throw new Error('Keines der Licht- und Schalter-Scripts gefunden.');
+                const dash = await this.getStateAsync('dashboard.config').catch(() => null);
+                const native = lichtAusScripten(q, dash && dash.val);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: `${native.liBewegung.length} Bewegungslichter und ${native.liTaster.length} Taster-Regeln übernommen aus: ${namen.join(', ')}. Jetzt „Speichern und schließen“.` }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'ganglichtAusScript') {
             try {

@@ -80,6 +80,8 @@ const hat = (id, v) => befehle.some(b => b[0] === id && (v === undefined || b[1]
 
     try { const fs = require('fs'), d = process.argv[2] || '/tmp/g4/';
         const n = rollosAusScripten({ alle: fs.readFileSync(d + 'Rolloschaltung.js', 'utf8'), bad: fs.readFileSync(d + 'Bad_Rolloschaltung.js', 'utf8'), markise: fs.readFileSync(d + 'Markise.js', 'utf8') });
+        const dash = JSON.stringify({ devices: { a: { name: 'Rollo Küche', states: { level: { state: n.roRollos[0].id } } } } });
+        ok(rollosAusScripten({ alle: fs.readFileSync(d + 'Rolloschaltung.js', 'utf8') }, dash).roRollos[0].name === 'Rollo Küche', 'Namen der Rollos aus der Dashboard-Konfiguration');
         ok(n.roRollos.length === 5 && n.roRollos.filter(r => r.terrasse).length === 1 && n.roZbAuf === 90 && n.roZbZu === 30 && n.roMarkiseCover && n.roMarkiseTaster && !/\.$/.test(n.roMarkiseTaster), 'Einstellungen aus den Scripts gelesen');
     } catch (e) { console.log('(Scripts nicht vorhanden – Import-Test übersprungen)'); }
     console.log('alle Tests ok'); process.exit(0);
