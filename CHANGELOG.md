@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.28.4
+
+- Android-App: In der Seitenübersicht unten die Knöpfe „Neu laden“, „App“ (Einstellungen) und „Beenden“
+
 ## 0.28.3
 
 - Android-App: nimmt eigene Zertifikate von Geräten im Heimnetz an (z. B. Node-RED über https) – „Ladestand Wohnmobil“ wird angezeigt

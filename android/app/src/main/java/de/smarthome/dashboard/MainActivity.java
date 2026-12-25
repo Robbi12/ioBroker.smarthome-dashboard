@@ -20,6 +20,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -91,6 +92,8 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
+        // Brücke fürs Dashboard: Knöpfe „Beenden“, „Einstellungen“, „Neu laden“ in der Seitenübersicht
+        web.addJavascriptInterface(new Bruecke(), "SmarthomeApp");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -127,6 +130,13 @@ public class MainActivity extends Activity {
         if (url().isEmpty()) einstellungen(true);
         else if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else laden();
+    }
+
+    /** Vom Dashboard aufrufbar (window.SmarthomeApp.…) – nur diese drei harmlosen Aktionen */
+    private class Bruecke {
+        @JavascriptInterface public void beenden() { runOnUiThread(MainActivity.this::finishAndRemoveTask); }
+        @JavascriptInterface public void einstellungen() { runOnUiThread(() -> MainActivity.this.einstellungen(false)); }
+        @JavascriptInterface public void neuLaden() { runOnUiThread(MainActivity.this::laden); }
     }
 
     /** private Adressen: 192.168.x.x, 10.x.x.x, 172.16–31.x.x, 127.x, *.local, *.fritz.box, Rechnernamen ohne Punkt */
