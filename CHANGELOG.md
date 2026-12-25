@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.25.1
+
+- Licht & Taster: Bewegungslichter und Taster-Regeln als aufklappbare Karten mit vollen Feldbreiten statt enger Tabelle
+
 ## 0.25.0
 
 - Licht & Taster im Adapter: ersetzt die 11 Licht- und Schalter-Scripts (Bewegungslicht Bad/WC, alle Taster als Regeln in einer Tabelle)

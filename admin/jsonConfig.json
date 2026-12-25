@@ -5942,7 +5942,7 @@
           "sm": 12,
           "md": 12,
           "lg": 12,
-          "text": "Melder → Licht an, aus nach dem Nachlauf ohne Bewegung. „nachts“ = nur bei Nachtcheck; mit Lux-Sensor zusätzlich, wenn es dunkler als die Grenze ist. „Hand sperrt“: von Hand eingeschaltet → Melder aus, bis das Licht wieder aus ist. Wandschalter (optional): an → Licht mit eigener Helligkeit, Melder gesperrt; aus → Licht aus."
+          "text": "Melder → Licht an, aus nach dem Nachlauf ohne Bewegung. „nachts“ = nur bei Nachtcheck; mit Lux-Sensor zusätzlich, wenn es dunkler als die Grenze ist. „Hand sperrt“: von Hand eingeschaltet → Melder aus, bis das Licht wieder aus ist. Wandschalter (optional): an → Licht mit eigener Helligkeit, Melder gesperrt; aus → Licht aus. Die Flurlichter Vorhaus und Gang unten/oben (mit Haustür-Öffnen) stehen im Reiter „Haustür“, das Gang-Licht 1. OG im Reiter „Gang-Licht“."
         },
         "liNacht": {
           "xs": 12,
@@ -5954,97 +5954,141 @@
           "newLine": true
         },
         "liBewegung": {
-          "type": "table",
+          "type": "accordion",
           "newLine": true,
           "xs": 12,
           "sm": 12,
           "md": 12,
           "lg": 12,
           "label": "Bewegungslichter",
+          "titleAttr": "name",
+          "clone": true,
           "items": [
             {
               "type": "text",
               "attr": "name",
-              "title": "Name",
-              "width": "7%",
-              "default": ""
+              "label": "Name",
+              "xs": 12,
+              "sm": 12,
+              "md": 6,
+              "lg": 4,
+              "default": "Neues Licht"
             },
             {
               "type": "text",
               "attr": "melder",
-              "title": "Melder",
-              "width": "13%",
+              "label": "Melder (Bewegung/Präsenz)",
+              "xs": 12,
+              "sm": 12,
+              "md": 12,
+              "lg": 8,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "text",
               "attr": "licht",
-              "title": "Licht (an/aus)",
-              "width": "13%",
+              "label": "Licht an/aus (Datenpunkt)",
+              "xs": 12,
+              "sm": 12,
+              "md": 12,
+              "lg": 8,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "text",
               "attr": "hellDp",
-              "title": "Helligkeit-DP",
-              "width": "11%",
+              "label": "Helligkeit-Datenpunkt (optional)",
+              "xs": 12,
+              "sm": 12,
+              "md": 8,
+              "lg": 6,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "number",
               "attr": "hell",
-              "title": "%",
-              "width": "5%",
+              "label": "Helligkeit %",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
               "default": ""
             },
             {
               "type": "number",
               "attr": "nachlaufSek",
-              "title": "Nachlauf s",
-              "width": "6%",
+              "label": "Nachlauf (s)",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
+              "newLine": true,
               "default": 90
             },
             {
               "type": "checkbox",
               "attr": "nacht",
-              "title": "nachts",
-              "width": "5%",
+              "label": "nur nachts (Nachtcheck)",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 3,
+              "default": true
+            },
+            {
+              "type": "checkbox",
+              "attr": "sperre",
+              "label": "von Hand eingeschaltet sperrt den Melder",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 4,
               "default": true
             },
             {
               "type": "text",
               "attr": "luxDp",
-              "title": "Lux-Sensor",
-              "width": "11%",
+              "label": "Lux-Sensor (optional: zusätzlich, wenn dunkel)",
+              "xs": 12,
+              "sm": 12,
+              "md": 8,
+              "lg": 6,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "number",
               "attr": "luxGrenze",
-              "title": "unter lx",
-              "width": "6%",
+              "label": "dunkel unter (lx)",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
               "default": 150
             },
             {
               "type": "text",
               "attr": "schalter",
-              "title": "Wandschalter",
-              "width": "11%",
+              "label": "Wandschalter (optional)",
+              "xs": 12,
+              "sm": 12,
+              "md": 8,
+              "lg": 6,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "number",
               "attr": "schalterHell",
-              "title": "%",
-              "width": "5%",
+              "label": "Helligkeit Wandschalter %",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
               "default": ""
-            },
-            {
-              "type": "checkbox",
-              "attr": "sperre",
-              "title": "Hand sperrt",
-              "width": "7%",
-              "default": true
             }
           ]
         },
@@ -6073,40 +6117,55 @@
           "text": "Aktion, Befehle mit ; getrennt:  ID = true · ID = 25 · ID = toggle · ID := wert (nur Status) · nur wenn ID = wert · nach 120 s ID = false · rollo GERÄT 90 (fährt es, dann Stopp)"
         },
         "liTaster": {
-          "type": "table",
+          "type": "accordion",
           "newLine": true,
           "xs": 12,
           "sm": 12,
           "md": 12,
           "lg": 12,
           "label": "Taster-Regeln",
+          "titleAttr": "name",
+          "clone": true,
           "items": [
             {
               "type": "text",
               "attr": "name",
-              "title": "Name",
-              "width": "17%",
-              "default": ""
+              "label": "Name",
+              "xs": 12,
+              "sm": 12,
+              "md": 12,
+              "lg": 8,
+              "default": "Neue Regel"
             },
             {
               "type": "text",
               "attr": "taste",
-              "title": "Taste (Datenpunkt)",
-              "width": "20%",
+              "label": "Taste (Datenpunkt)",
+              "xs": 12,
+              "sm": 12,
+              "md": 8,
+              "lg": 6,
+              "newLine": true,
               "default": ""
             },
             {
               "type": "text",
               "attr": "wert",
-              "title": "Wert",
-              "width": "6%",
+              "label": "Wert (leer = true)",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
               "default": ""
             },
             {
               "type": "select",
               "attr": "art",
-              "title": "Art",
-              "width": "7%",
+              "label": "Art",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 2,
               "default": "druck",
               "options": [
                 {
@@ -6126,23 +6185,37 @@
             {
               "type": "text",
               "attr": "los",
-              "title": "Loslassen (bei kurz/lang)",
-              "width": "14%",
-              "default": ""
-            },
-            {
-              "type": "text",
-              "attr": "aktion",
-              "title": "Aktion",
-              "width": "31%",
-              "default": ""
+              "label": "Loslassen-Datenpunkt (bei kurz/lang)",
+              "xs": 12,
+              "sm": 12,
+              "md": 8,
+              "lg": 6,
+              "newLine": true,
+              "default": "",
+              "hidden": "data.art !== 'kurz' && data.art !== 'lang'"
             },
             {
               "type": "checkbox",
               "attr": "befehl",
-              "title": "nur Befehl",
-              "width": "5%",
+              "label": "nur auf Befehle reagieren (ack=false)",
+              "xs": 12,
+              "sm": 12,
+              "md": 4,
+              "lg": 4,
               "default": false
+            },
+            {
+              "type": "text",
+              "attr": "aktion",
+              "label": "Aktion (Befehle mit ; getrennt)",
+              "xs": 12,
+              "sm": 12,
+              "md": 12,
+              "lg": 12,
+              "newLine": true,
+              "minRows": 2,
+              "maxRows": 8,
+              "default": ""
             }
           ]
         },

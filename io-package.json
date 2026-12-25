@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.25.0",
+    "version": "0.25.1",
     "news": {
+      "0.25.1": {
+        "en": "Lights & switches: entries shown as expandable cards",
+        "de": "Licht & Taster: Bewegungslichter und Taster-Regeln als aufklappbare Karten mit vollen Feldbreiten statt enger Tabelle"
+      },
       "0.25.0": {
         "en": "Lights & switches module replaces the 11 light and switch scripts",
         "de": "Licht & Taster im Adapter: ersetzt die 11 Licht- und Schalter-Scripts (Bewegungslicht Bad/WC, alle Taster als Regeln in einer Tabelle)"
