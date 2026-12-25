@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.28.3
+
+- Android-App: nimmt eigene Zertifikate von Geräten im Heimnetz an (z. B. Node-RED über https) – „Ladestand Wohnmobil“ wird angezeigt
+
+## 0.28.2
+
+- Android-App: Kopfzeile liegt nicht mehr unter der Statusleiste (Android 15); eingebettete Seiten wie Node-RED dürfen Cookies setzen
+
 ## 0.28.1
 
 - Handy: statt der schmalen Wischleiste oben ein Knopf mit der aktuellen Seite – antippen öffnet eine Übersicht aller Seiten als große Kacheln

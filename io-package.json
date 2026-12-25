@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.28.1",
+    "version": "0.28.3",
     "news": {
+      "0.28.3": {
+        "en": "Android app: accepts self-signed certificates of devices in the home network (e.g. Node-RED via https)",
+        "de": "Android-App: nimmt eigene Zertifikate von Geräten im Heimnetz an (z. B. Node-RED über https) – „Ladestand Wohnmobil“ wird angezeigt"
+      },
+      "0.28.2": {
+        "en": "Android app: no overlap with the status bar on Android 15, cookies for embedded pages",
+        "de": "Android-App: Kopfzeile liegt nicht mehr unter der Statusleiste (Android 15); eingebettete Seiten wie Node-RED dürfen Cookies setzen"
+      },
       "0.28.1": {
         "en": "Phone: page menu with overview of all pages instead of the narrow swipe bar",
         "de": "Handy: statt der schmalen Wischleiste oben ein Knopf mit der aktuellen Seite – antippen öffnet eine Übersicht aller Seiten als große Kacheln"

@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,6 +19,8 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.CookieManager;
+import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -26,6 +29,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -40,6 +44,7 @@ public class MainActivity extends Activity {
     private static final long RETRY_MS = 10_000, PAUSE_NEU_MS = 10 * 60_000;
 
     private WebView web;
+    private FrameLayout rahmen;
     private SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean fehler = false;
@@ -54,7 +59,23 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#10141C"));
-        setContentView(web);
+        // Ab Android 15 zeichnen Apps unter Status- und Navigationsleiste – Abstand selbst einhalten (außer im Vollbild)
+        rahmen = new FrameLayout(this);
+        rahmen.setBackgroundColor(Color.parseColor("#10141C"));
+        rahmen.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        rahmen.setOnApplyWindowInsetsListener((v, in) -> {
+            if (prefs.getBoolean(P_VOLL, false)) { v.setPadding(0, 0, 0, 0); return in; }
+            int l, t, r, b;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                l = i.left; t = i.top; r = i.right; b = i.bottom;
+            } else {
+                l = in.getSystemWindowInsetLeft(); t = in.getSystemWindowInsetTop(); r = in.getSystemWindowInsetRight(); b = in.getSystemWindowInsetBottom();
+            }
+            v.setPadding(l, t, r, b);
+            return in;
+        });
+        setContentView(rahmen);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -66,6 +87,9 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " SmarthomeApp/" + version());
+        // eingebettete Seiten (z. B. Node-RED auf anderem Port) dürfen Cookies setzen – wie im normalen Chrome
+        CookieManager.getInstance().setAcceptCookie(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
 
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -84,6 +108,15 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onReceivedSslError(WebView view, SslErrorHandler h, SslError e) {
+                // Eigene Zertifikate im Heimnetz (z. B. Node-RED über https) annehmen – wie das einmalige „Trotzdem fortfahren“ in Chrome.
+                // Nur für Adressen im eigenen Netz; alles aus dem Internet wird weiterhin abgelehnt.
+                String host = "";
+                try { host = Uri.parse(e.getUrl()).getHost(); } catch (Exception ignored) { }
+                if (heimnetz(host)) h.proceed(); else h.cancel();
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 if (!fehler) handler.removeCallbacks(retry);
             }
@@ -94,6 +127,18 @@ public class MainActivity extends Activity {
         if (url().isEmpty()) einstellungen(true);
         else if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else laden();
+    }
+
+    /** private Adressen: 192.168.x.x, 10.x.x.x, 172.16–31.x.x, 127.x, *.local, *.fritz.box, Rechnernamen ohne Punkt */
+    static boolean heimnetz(String h) {
+        if (h == null || h.isEmpty()) return false;
+        h = h.toLowerCase();
+        if (h.endsWith(".local") || h.endsWith(".fritz.box") || h.endsWith(".lan") || h.endsWith(".home") || !h.contains(".")) return true;
+        if (h.startsWith("192.168.") || h.startsWith("10.") || h.startsWith("127.")) return true;
+        if (h.startsWith("172.")) {
+            try { int b = Integer.parseInt(h.split("\\.")[1]); return b >= 16 && b <= 31; } catch (Exception ignored) { return false; }
+        }
+        return false;
     }
 
     private String url() { return prefs.getString(P_URL, ""); }
@@ -143,6 +188,7 @@ public class MainActivity extends Activity {
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     : 0);
         }
+        if (rahmen != null) rahmen.requestApplyInsets();
     }
 
     private void netzBeobachten() {
