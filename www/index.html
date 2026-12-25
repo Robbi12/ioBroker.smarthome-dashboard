@@ -1106,7 +1106,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .pd-head h2{margin:0;font:400 28px Roboto,sans-serif;color:#f2eeea}.pd-head p{margin:4px 0 0;color:#a8a29c;font-size:15px}.pd-head .pd-q{color:#d9b8a5;font-size:13px}
 .pd-near{margin-left:auto;width:260px;display:flex;flex-direction:column;gap:6px}.pd-near small{font-size:12px;color:#8e9196;text-transform:uppercase;letter-spacing:.12em}.pd-near b{font-weight:400;color:#d6d6d8}
 .pd-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.pd-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6d5546,#b88a72)}
-.pd-sigs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pd-sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
 .pd-sig{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
 .pd-sig>.mdi{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:#202326;color:#6d7176}
 .pd-sig.on>.mdi{background:rgba(129,199,132,.14);color:#a5d6a7}.pd-sig.off>.mdi{background:rgba(255,255,255,.05);color:#8e9196}
@@ -1662,7 +1662,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '262';
+const VERSION = '265';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6097,13 +6097,14 @@ function openPerson(p){
   const tag = t => { const d = new Date(t), n = new Date(); if (d.toDateString() === n.toDateString()) return hm(t); const y = new Date(n); y.setDate(n.getDate() - 1);
     return (d.toDateString() === y.toDateString() ? 'gestern ' : d.toLocaleDateString('de-DE', {weekday: 'short'}) + ' ') + hm(t); };
   const vor = t => t ? (Date.now() - t < 60000 ? 'gerade eben' : 'vor ' + dur(Date.now() - t)) : '–';
-  const qIcon = {WLAN: 'wifi', UniFi: 'access-point', tado: 'map-marker-radius-outline', 'Haustür': 'door-open', Radar: 'lan-connect'};
+  const qIcon = {WLAN: 'wifi', UniFi: 'access-point', tado: 'map-marker-radius-outline', 'Haustür': 'door-open', Radar: 'lan-connect', App: 'cellphone-check'};
   const ov = ovlOpen('person', esc(p.label) + ' <em>Anwesenheit</em>', 'account-circle-outline', '<div class="pd"></div>', '#b88a72');
   const box = ov.querySelector('.pd');
   const upd = () => {
     if (!box.isConnected) { clearInterval(tk); return; }
     const da = truthy(val(p.id)), seit = parseFloat(val(p.seit)) || 0, q = String(val(p.quelle) || ''), now = Date.now();
     const nh = parseFloat(val(p.naehe)), wl = val(id('WLAN')), gesehen = parseFloat(val(id('ZuletztGesehen'))) || 0, tdTxt = String(val(id('tado')) || '');
+    const apV = val(id('App')), apTs = parseFloat(val(id('App_Zuletzt'))) || 0;
     const uf = val(id('UniFi')); let ui = {}; try { ui = JSON.parse(val(id('UniFi_Info')) || '{}') || {}; } catch(e) {}
     const rd = p.radar ? val(p.radar) : null, gId = (p.det || '').replace('Details.', 'Geraete.') + 'Name', geraet = String(val(gId) || '');
     const ob = String(val(CFG.tedee && CFG.tedee.openedBy) || ''), oa = openedTs(CFG.tedee && values[CFG.tedee.openedBy]), meineTuer = ob && ob.toLowerCase().includes(p.label.toLowerCase());
@@ -6127,10 +6128,11 @@ function openPerson(p){
         <div class="pd-near"><small>Entfernung (tado)</small><div class="pd-bar"><i style="width:${da ? 100 : isNaN(nh) || nh < 0 ? 0 : nh}%"></i></div><b>${da ? 'im Haus' : naeheText(nh)}</b></div></div>
       <div class="pd-sigs">
         ${sig('access-point', 'UniFi WLAN', uf == null || (!truthy(uf) && wl != null && truthy(wl)) ? null : truthy(uf), uf == null ? 'nicht eingerichtet' : truthy(uf) ? 'verbunden' : wl != null && truthy(wl) ? 'nicht am UniFi' : 'nicht verbunden', uf == null ? 'unifi-network-Adapter' : !truthy(uf) && wl != null && truthy(wl) ? 'Handy hängt gerade an der Fritzbox / am Fritz-Repeater' + (ui.seen ? ' · zuletzt am UniFi ' + tag(ui.seen) : '') : [ui.ap && esc(ui.ap), ui.ssid && esc(ui.ssid), truthy(uf) ? (ui.seit ? 'verbunden seit ' + tag(Math.round(ui.seit / 60000) * 60000) : '') : ui.seen ? 'zuletzt gesehen ' + tag(ui.seen) : ''].filter(Boolean).join(' · ') || 'Handy im UniFi-Netz', da && q === 'UniFi')}
-        ${(() => { const amUnifi = truthy(uf) && !truthy(wl);   // im UniFi-WLAN sieht die Fritzbox das Handy nur, wenn es gerade Daten schickt
+        ${apTs ? sig('cellphone-check', 'Handy-App', truthy(apV), truthy(apV) ? 'im Heim-WLAN' : 'nicht im WLAN', 'gemeldet ' + vor(apTs), da && q === 'App') : ''}
+        ${(() => { const amUnifi = truthy(uf);   // im UniFi-WLAN sieht die Fritzbox das Handy nur, wenn es gerade Daten schickt
           const name = geraet ? (/^PC-\d+-\d+-\d+-\d+$/i.test(geraet) ? 'Handy ohne Namen · IP ' + esc(geraet.slice(3).replace(/-/g, '.')) : esc(geraet)) : 'Handy';
-          return sig('wifi', 'Fritzbox-Netz', wl == null ? null : amUnifi ? null : truthy(wl), wl == null ? '–' : truthy(wl) ? 'im Netz' : amUnifi ? 'über UniFi' : 'nicht gemeldet',
-            name + (truthy(wl) ? '' : amUnifi ? ' · im UniFi-WLAN – Fritzbox sieht es nur bei Datenverkehr' : ' · Fritzbox meldet es nicht aktiv'), da && q === 'WLAN'); })()}
+          return sig('wifi', 'Fritzbox-Netz', wl == null ? null : amUnifi ? null : truthy(wl), wl == null ? '–' : amUnifi ? 'nicht nötig' : truthy(wl) ? 'im Netz' : 'nicht gemeldet',
+            amUnifi ? 'UniFi sieht das Handy' : name + (truthy(wl) ? '' : ' · Fritzbox meldet es nicht aktiv'), da && q === 'WLAN'); })()}
         ${sig('lan-connect', 'Radar', rd == null ? null : truthy(rd), rd == null ? 'kein Radar' : truthy(rd) ? 'erkannt' : 'nicht erkannt', 'Netzwerk-Suche', da && q === 'Radar')}
         ${sig('map-marker-radius-outline', 'tado Geofencing', tdOn, tdTxt ? esc(tdTxt.replace(/\s*\(.*\)/, '')) : '–', (!isNaN(nh) && nh >= 0 ? naeheText(nh) : 'keine Daten'), da && q === 'tado')}
         ${sig('door-open', 'Haustür', meineTuer ? true : null, meineTuer ? 'zuletzt geöffnet' : 'zuletzt jemand anderes', ob ? esc(ob.replace(/^zuletzt geöffnet\s*/i, '')) + (oa ? ' · ' + vor(oa) : '') : '–', da && q === 'Haustür')}
@@ -6143,7 +6145,7 @@ function openPerson(p){
         <div><small>zuletzt angekommen</small><b>${lastIn ? tag(lastIn.t) : '–'}</b></div><div><small>zuletzt gegangen</small><b>${lastOut ? tag(lastOut.t) : '–'}</b></div></div>`;
   };
   const tk = setInterval(upd, 30000);
-  [p.id, p.seit, p.quelle, p.naehe, id('WLAN'), id('ZuletztGesehen'), id('tado'), id('Verlauf'), id('UniFi'), id('UniFi_Info'), (p.det || '').replace('Details.', 'Geraete.') + 'Name', p.radar, CFG.tedee && CFG.tedee.openedBy, CFG.tedee && CFG.tedee.openedAt].forEach(x => x && ovlSub(x, upd));
+  [p.id, p.seit, p.quelle, p.naehe, id('WLAN'), id('ZuletztGesehen'), id('tado'), id('Verlauf'), id('UniFi'), id('UniFi_Info'), id('App'), id('App_Zuletzt'), (p.det || '').replace('Details.', 'Geraete.') + 'Name', p.radar, CFG.tedee && CFG.tedee.openedBy, CFG.tedee && CFG.tedee.openedAt].forEach(x => x && ovlSub(x, upd));
   upd();
 }
 
@@ -6676,7 +6678,7 @@ function isSmall(){ return window.innerWidth <= (CFG.theme.smallBreakpoint || 80
 const HST = {};
 function widgetMitTyp(typ){ for (const [k, w] of Object.entries(CFG.widgets)) if (w && w.type === typ) return Object.assign({_id: k}, w); return null; }
 function tabMitTyp(typ){ return CFG.tabs.find(t => !t._hide && (t.cells || []).some(c => (c.widgets || []).some(w => CFG.widgets[w] && CFG.widgets[w].type === typ))); }
-function handyIch(){ try { return localStorage.getItem('hs_ich') || ''; } catch (e) { return ''; } }
+function handyIch(){ try { const a = window.SmarthomeApp && SmarthomeApp.ich ? String(SmarthomeApp.ich() || '') : ''; return a || localStorage.getItem('hs_ich') || ''; } catch (e) { return ''; } }
 function handyMoeglich(tab){ return isSmall() && !EDIT && CFG.handyStart !== false && !!widgetMitTyp('HomeStart') && tab === tabMitTyp('HomeStart'); }
 function handyZuHause(){
   const H = widgetMitTyp('HomeStart'), P = ((H && H.config) || {}).people || [], ich = handyIch();
@@ -6734,24 +6736,25 @@ function handyStart(main){
     const fOffen = fenster.filter(isOpen), tOffen = tueren.filter(isOpen);
     const seit = o => { const st = values[o.id]; return st ? (st.lc || st.ts) : null; };
     const alarme = (c.alarms || []).filter(a => truthy(val(a.id)));
-    const probleme = (lk != null && (!lkOk || htOffen) ? 1 : 0) + tOffen.length + fOffen.length;
+    const lkProb = lk != null && htOffen;   // Abschließen ist im Haus nicht üblich – nur eine offen stehende Haustür zählt
+    const probleme = (lkProb ? 1 : 0) + tOffen.length + fOffen.length;
     const zeile = (ic, name, txt, cls, prob) => `<div class="hst-z${prob ? ' prob' : ''}">${iconHtml(ic).replace('class="mdi', `class="${cls} mdi`)}<span>${esc(name)}</span><em class="${cls}">${txt}</em></div>`;
     const schloss = `<div class="hst-k hst-schloss${alarme.length ? ' alarm' : probleme ? ' warn' : ''}">
       <div class="hst-sk"><div class="hst-ring ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}</div>
         <div><b>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? probleme + (probleme === 1 ? ' Punkt offen' : ' Punkte offen') : 'Haus ist zu'}</b><span>${P.some(p => truthy(val(p.id))) ? 'jemand zu Hause' : 'niemand zu Hause'}</span></div></div>
       <div class="hst-zeilen">
-        ${lk != null ? zeile(htOffen ? 'door-open' : lkOk ? 'lock' : 'lock-open-variant', 'Haustür', htOffen ? 'offen' + (seit(htK) ? ' · ' + dauer(jetzt - seit(htK)) : '') : lkOk ? 'abgeschlossen' : 'zu, nicht abgeschlossen', lkOk && !htOffen ? 'g' : 'r', !lkOk || htOffen) : ''}
+        ${lk != null ? zeile(htOffen ? 'door-open' : lkOk ? 'lock' : 'door-closed', 'Haustür', htOffen ? 'offen' + (seit(htK) ? ' · ' + dauer(jetzt - seit(htK)) : '') : lkOk ? 'zu · abgeschlossen' : 'zu', htOffen ? 'r' : 'g', lkProb) : ''}
         ${tueren.map(o => val(o.id) == null ? zeile(/tor/i.test(o.label) ? 'garage' : 'door', o.label, '–', '', false) : zeile(/tor/i.test(o.label) ? 'garage' : 'door', o.label.replace(/^Fenster\s+/i, ''), isOpen(o) ? 'offen' + (seit(o) ? ' · ' + dauer(jetzt - seit(o)) : '') : 'zu', isOpen(o) ? 'r' : 'g', isOpen(o))).join('')}
         ${fenster.length ? zeile(fOffen.length ? 'window-open-variant' : 'window-closed-variant', 'Fenster', fOffen.length ? esc(fOffen.map(o => o.label.replace(/^Fenster\s+/i, '')).join(', ')) + ' offen' + (fOffen.length === 1 && seit(fOffen[0]) ? ' · ' + dauer(jetzt - seit(fOffen[0])) : '') : 'alle ' + fenster.length + ' zu', fOffen.length ? 'y' : 'g', fOffen.length > 0) : ''}
       </div>
-      ${lk != null && !lkOk && !htOffen && CFG.tedee ? `<button class="hst-akt" data-a="schloss">${iconHtml('lock')}Haustür abschließen</button>` : ''}
+      
       <div class="hst-pers">${P.map(p => { const da = truthy(val(p.id)); return `<span class="${da ? 'da' : ''}"><i>${esc(p.label.charAt(0))}</i>${da ? 'zu Hause' : 'unterwegs'}</span>`; }).join('')}</div></div>`;
     // kompakte Zeile für zu Hause
-    const schlossKurz = `<div class="hst-kurz ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}" data-a="haus">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}<span>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? [lk != null && (!lkOk || htOffen) ? (htOffen ? 'Haustür offen' : 'Haustür nicht abgeschlossen') : '', ...tOffen.map(o => o.label), ...fOffen.map(o => o.label)].filter(Boolean).slice(0, 3).join(', ') + ' offen' : 'Haus ist zu' + (lkOk ? ' · abgeschlossen' : '')}</span>${iconHtml('chevron-right')}</div>`;
+    const schlossKurz = `<div class="hst-kurz ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}" data-a="haus">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}<span>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? [lkProb ? 'Haustür' : '', ...tOffen.map(o => o.label), ...fOffen.map(o => o.label)].filter(Boolean).slice(0, 3).join(', ') + ' offen' : 'Haus ist zu'}</span>${iconHtml('chevron-right')}</div>`;
     // Knöpfe
     const rolloZu = hcc.allBlinds ? truthy(val(hcc.allBlinds)) : null;
     const kn = [];
-    if (!zh && CFG.tedee && (lkOk || lk == null)) kn.push(['door-open', 'Haustür', 'schloss', 'blau']);
+    if (!zh && CFG.tedee) kn.push(['door-open', 'Haustür', 'schloss', '']);
     if (!zh && hcc.garage) { const st = val(devR(hcc.garage.device, 'Öffnungsstatus')); const zu = String(st) === '1' || st === true; kn.push(['garage' + (zu ? '' : '-open'), garArm > jetzt ? 'Sicher? Tippen' : 'Garage ' + (st == null ? '' : zu ? 'zu' : 'offen'), 'garage', garArm > jetzt ? 'gelb' : '']); }
     if (hcc.allBlinds) kn.push(['window-shutter' + (rolloZu ? '-open' : ''), rolloZu ? 'Rollos auf' : 'Rollos zu', 'rollo', zh ? 'blau' : '']);
     if (zh && tvCfg) kn.push(['television', 'TV', 'tv', '']);
@@ -6765,8 +6768,9 @@ function handyStart(main){
     const soc = N(cd.soc), ang = truthy(val(cd.connected)), lad = truthy(val(cd.charging)), mode = String(val(cd.mode) || ''), rng = N(cd.range);
     const modusTxt = ({now: 'Sofort', pv: 'PV', minpv: 'Min+PV', off: 'Aus'})[mode] || mode;
     const auto = car ? `<div class="hst-k" data-a="auto"><div class="hst-t">${esc((car.config && car.config.title) || 'Auto').replace(/^Cupra\s+/i, '')}</div><div class="hst-g">${soc == null ? '–' : Math.round(soc) + ' %'}</div><div class="hst-kl">${lad ? 'lädt · ' + kw(N(cd.chargePower)) : ang ? 'angesteckt · ' + esc(modusTxt) : rng != null ? '≈ ' + Math.round(rng) + ' km' : 'nicht angesteckt'}</div><div class="hst-bal"><i style="width:${soc || 0}%;background:${lad ? '#4fc3f7' : '#40c057'}"></i></div></div>` : '';
+    const rvBord = N(rd.power), rvLuRoh = val(rd.lastUpdate), rvLu = rvLuRoh == null || rvLuRoh === '' ? 0 : (isNaN(Number(rvLuRoh)) ? Date.parse(rvLuRoh) : Number(rvLuRoh)) || 0;
     const rvBat = N(rd.battery), rvFahrt = truthy(val(rd.motion)) || truthy(val(rd.ignition)), rvSpd = N(rd.speed);
-    const womo = rv ? `<div class="hst-k" data-a="womo"><div class="hst-t">Wohnmobil</div><div class="hst-g">${rvFahrt ? (rvSpd != null ? Math.round(rvSpd) + ' km/h' : 'fährt') : 'steht'}</div><div class="hst-kl">${rvBat != null ? 'Tracker ' + Math.round(rvBat) + ' %' : ''}${val(rd.lastUpdate) ? (rvBat != null ? ' · ' : '') + 'zuletzt ' + esc(String(val(rd.lastUpdate)).slice(11, 16) || '') : ''}</div></div>` : '';
+    const womo = rv ? `<div class="hst-k" data-a="womo"><div class="hst-t">Wohnmobil</div><div class="hst-g">${rvFahrt ? (rvSpd != null ? Math.round(rvSpd) + ' km/h' : 'fährt') : 'steht'}</div><div class="hst-kl">${[rvBord != null ? 'Bord ' + de(rvBord, 1) + ' V' : rvBat != null ? 'Tracker ' + de(rvBat, 1) + ' V' : '', rvLu ? (jetzt - rvLu < 120000 ? 'gerade gemeldet' : 'vor ' + dauer(jetzt - rvLu)) : ''].filter(Boolean).join(' · ')}</div></div>` : '';
     // Energie
     const pv = N(dp.pv), bat = N(dp.soc), grid = N(dp.grid);
     const energie = (pv != null || bat != null || grid != null) ? `<div class="hst-k" data-a="energie"><div class="hst-t">Energie jetzt</div><div class="hst-en">
@@ -6801,7 +6805,7 @@ function handyStart(main){
   };
   let geplant = null; const bald = () => { if (geplant) return; geplant = setTimeout(() => { geplant = null; if (box.isConnected) { render(); handyNav(); } }, 250); };
   const ids = new Set([c.lockState, tAussen, ...(c.openings || []).map(o => o.id), ...(c.alarms || []).map(a => a.id), ...(c.people || []).map(p => p.id),
-    dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
+    dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.power, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
     bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st))].filter(Boolean));
   ids.forEach(id => on(id, bald));
   timers.push(setInterval(() => box.isConnected && render(), 60000));

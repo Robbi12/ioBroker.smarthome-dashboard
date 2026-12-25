@@ -63,3 +63,13 @@ MIT
 ## Android-App
 
 Im Ordner `android/` liegt eine kleine App, die das Dashboard im Vollbild anzeigt (Bildschirm wach halten, Vollbild, automatisch neu verbinden). Sie wird bei jedem veröffentlichten Release von GitHub Actions gebaut und als `Smarthome-<Version>.apk` an das Release gehängt. Beim ersten Start fragt die App nach der Adresse des Dashboards (z. B. `http://<ioBroker-IP>:8082/smarthome-dashboard/index.html`); die Zurück-Taste öffnet Neu laden / Einstellungen / Beenden.
+
+### Anwesenheit über die App
+
+Die App kann selbst melden, ob das Handy im Heim-WLAN ist. Diese Meldung zählt im Adapter wie UniFi.
+
+1. Admin → Anwesenheit → „Meldungen der Handy-App annehmen“ (Port Standard 8096).
+2. In der App: Zurück-Taste → Einstellungen → „Anwesenheit melden als“ den Namen wie im Adapter eintragen, speichern.
+3. Benachrichtigungen erlauben und die Akku-Optimierung für die App abschalten (die App fragt danach). Bei Xiaomi zusätzlich in den App-Infos „Autostart“ einschalten und Akku-Sparmodus „Keine Einschränkungen“ wählen.
+
+Die App fragt nichts ständig ab: Android meldet von selbst, wenn sich das WLAN verbindet oder trennt. Dazu kommt alle 10 Minuten ein kurzes „bin noch da“. Ob das WLAN das Heim-WLAN ist, erkennt die App daran, dass der Adapter darüber erreichbar ist – sie braucht dafür kein Standort-Recht. WireGuard muss nicht eingeschaltet sein: bleibt das „bin noch da“ aus, erkennt der Adapter das Gehen trotzdem (nach 25 Minuten, einstellbar).

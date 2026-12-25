@@ -14,6 +14,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.text.InputType;
 import android.view.View;
 import android.view.WindowInsets;
@@ -127,6 +129,7 @@ public class MainActivity extends Activity {
 
         anwenden();
         netzBeobachten();
+        AnwesenheitDienst.anpassen(this);
         if (url().isEmpty()) einstellungen(true);
         else if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else laden();
@@ -137,6 +140,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void beenden() { runOnUiThread(MainActivity.this::finishAndRemoveTask); }
         @JavascriptInterface public void einstellungen() { runOnUiThread(() -> MainActivity.this.einstellungen(false)); }
         @JavascriptInterface public void neuLaden() { runOnUiThread(MainActivity.this::laden); }
+        /** Name, unter dem dieses Handy die Anwesenheit meldet – das Dashboard richtet die Handy-Startseite danach aus */
+        @JavascriptInterface public String ich() { return prefs.getString(AnwesenheitDienst.P_NAME, "").trim(); }
     }
 
     /** private Adressen: 192.168.x.x, 10.x.x.x, 172.16–31.x.x, 127.x, *.local, *.fritz.box, Rechnernamen ohne Punkt */
@@ -240,6 +245,29 @@ public class MainActivity extends Activity {
         voll.setChecked(prefs.getBoolean(P_VOLL, false));
         box.addView(voll);
 
+        TextView anwT = new TextView(this);
+        anwT.setText("\nAnwesenheit melden als (Name wie im Adapter, leer = aus)");
+        box.addView(anwT);
+        EditText anwName = new EditText(this);
+        anwName.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        anwName.setSingleLine(true);
+        anwName.setHint("z. B. Anna");
+        anwName.setText(prefs.getString(AnwesenheitDienst.P_NAME, ""));
+        box.addView(anwName);
+        EditText anwPort = new EditText(this);
+        anwPort.setInputType(InputType.TYPE_CLASS_NUMBER);
+        anwPort.setSingleLine(true);
+        anwPort.setHint("Port (Standard " + AnwesenheitDienst.STANDARD_PORT + ")");
+        int pp = prefs.getInt(AnwesenheitDienst.P_PORT, AnwesenheitDienst.STANDARD_PORT);
+        if (pp != AnwesenheitDienst.STANDARD_PORT) anwPort.setText(String.valueOf(pp));
+        box.addView(anwPort);
+        String st = prefs.getString(AnwesenheitDienst.P_STATUS, "");
+        if (!st.isEmpty() && !prefs.getString(AnwesenheitDienst.P_NAME, "").isEmpty()) {
+            TextView anwS = new TextView(this);
+            anwS.setText("Status: " + st);
+            anwS.setAlpha(0.7f);
+            box.addView(anwS);
+        }
         TextView ver = new TextView(this);
         ver.setText("Version " + version());
         ver.setAlpha(0.6f);
@@ -252,12 +280,34 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Speichern", (d, w) -> {
                     String u = feld.getText().toString().trim();
                     if (!u.matches("(?i)^https?://.*")) u = "http://" + u;
-                    prefs.edit().putString(P_URL, u).putBoolean(P_WACH, wach.isChecked()).putBoolean(P_VOLL, voll.isChecked()).apply();
+                    int port = AnwesenheitDienst.STANDARD_PORT;
+                    try { String t = anwPort.getText().toString().trim(); if (!t.isEmpty()) port = Integer.parseInt(t); } catch (Exception ignored) { }
+                    String an = anwName.getText().toString().trim();
+                    boolean neuAn = !an.isEmpty() && !an.equals(prefs.getString(AnwesenheitDienst.P_NAME, ""));
+                    prefs.edit().putString(P_URL, u).putBoolean(P_WACH, wach.isChecked()).putBoolean(P_VOLL, voll.isChecked())
+                            .putString(AnwesenheitDienst.P_NAME, an).putInt(AnwesenheitDienst.P_PORT, port).apply();
                     anwenden();
                     laden();
+                    if (neuAn) rechteAnfragen();
+                    AnwesenheitDienst.anpassen(this);
                 });
         if (!pflicht) b.setNegativeButton("Abbrechen", null);
         b.show();
+    }
+
+    /** Für die Anwesenheit: Benachrichtigung erlauben (Android 13+) und Akku-Optimierung für die App abschalten */
+    private void rechteAnfragen() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7); } catch (Exception ignored) { }
+        }
+        if (Build.VERSION.SDK_INT >= 23) {
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
+                try {
+                    startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+                } catch (Exception ignored) { }
+            }
+        }
     }
 
     @Override

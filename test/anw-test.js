@@ -96,6 +96,29 @@ srv.listen(49000, '127.0.0.1', async () => {
     await B.start(); B.stop();
     ok(states[T + '.Anna'].val === true && states[T + '.Anna'].from.includes('smarthome'), 'Echtbetrieb schreibt nach ' + T);
 
+    // Handy-App meldet sich selbst (HTTP auf appPort)
+    const holen = pfad => new Promise((ok2, f2) => http.get({ host: '127.0.0.1', port: 18096, path: pfad }, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => ok2({ code: r.statusCode, j: JSON.parse(d) })); }).on('error', f2));
+    const Cx = new Anwesenheit(adapter, { anwProbe: true, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600, nachtVon: 0, nachtBis: 0, karenzMin: 0,
+        appPort: 18096, nutzeUnifi: false, personen: [{ name: 'Cara', ip: '10.0.0.7' }] });
+    ok(await Cx.start(), 'Start mit Handy-App-Dienst'); await warte(100);
+    ok(states[N + '.Cara'].val === false, 'Cara anfangs abwesend');
+    let ra = await holen('/personen'); ok(ra.j.personen.includes('Cara'), 'Personenliste für die App');
+    ra = await holen('/anwesenheit?name=xyz&wlan=1'); ok(ra.code === 404, 'unbekannte Person abgelehnt');
+    ra = await holen('/anwesenheit?name=cara&wlan=1&grund=start'); await warte(100);
+    ok(ra.j.ok && states[N + '.Cara'].val === true && states[N + '.Details.Cara_Quelle'].val === 'App' && states[N + '.Details.Cara_App'].val === true, 'App meldet Heim-WLAN → Cara anwesend über App');
+    Cx.zustand.Cara.ankunftTs = Date.now() - 1000; Cx.zustand.Cara.gesehen = Date.now() - 60000;
+    await holen('/anwesenheit?name=Cara&wlan=0&grund=weg'); await warte(100);
+    ok(states[N + '.Cara'].val === false && JSON.parse(states[N + '.Details.Cara_Verlauf'].val).pop().q === 'App', 'App meldet Verlassen → Cara abwesend (Quelle App)');
+    // Herzschlag bleibt aus → nach appMax gilt die App nicht mehr als „da“
+    await holen('/anwesenheit?name=Cara&wlan=1&grund=da'); await warte(100);
+    ok(states[N + '.Cara'].val === true, 'wieder da');
+    Cx.zustand.Cara.app.ts = Date.now() - 30 * 60000; Cx.zustand.Cara.ankunftTs = Date.now() - 40 * 60000; Cx.zustand.Cara.gesehen = Date.now() - 30 * 60000; await Cx.lauf();
+    ok(states[N + '.Cara'].val === false && states[N + '.Details.Cara_App'].val === false, 'ohne Herzschlag seit 25 Min → abwesend');
+    // radar2-Zeitformat _lastHere
+    Cx.cache.set('radar2.0.Ben._lastHere', { val: '2026-12-24@23:51:55' });
+    ok(Cx.radarZuletzt('radar2.0.Ben._here') === Date.parse('2026-12-24T23:51:55'), 'radar2 _lastHere wird gelesen');
+    Cx.stop();
+
     // ohne Passwort kein Start
     ok(!(await new Anwesenheit(adapter, { personen: [{ name: 'X' }] }).start()), 'ohne Fritzbox-Zugang kein Start');
 

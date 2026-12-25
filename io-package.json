@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.30.0",
+    "version": "0.31.0",
     "news": {
+      "0.31.0": {
+        "de": "Anwesenheit über die Handy-App: Die App meldet selbst, ob das Handy im Heim-WLAN ist (praktisch kein Akku, kein VPN nötig) – zählt wie UniFi. Neue Kachel „Handy-App“ in der Anwesenheit, Fritzbox-Kachel zeigt „nicht nötig“, solange UniFi das Handy sieht. radar2-Zeitpunkt _lastHere wird jetzt gelesen. Handy-Startseite übernimmt den Namen aus der App. Handy-Startseite: das Abschließen der Haustür wird nicht mehr als offen gewertet, nur eine offen stehende Haustür zählt; Wohnmobil zeigt Bordspannung in Volt und „vor X Min“.",
+        "en": "Presence via the phone app: the app reports itself whether the phone is on the home Wi-Fi (almost no battery, no VPN needed) – counts like UniFi. New \"phone app\" tile in presence, Fritzbox tile shows \"not needed\" while UniFi sees the phone. radar2 _lastHere is now read. Phone start page takes the name from the app. Phone start page: an unlocked front door no longer counts as open, only an open door does; camper shows board voltage and \"x min ago\"."
+      },
       "0.30.0": {
         "de": "Handy: eigene Startseite, die sich nach Anwesenheit umstellt (zu Hause: Licht, Knöpfe, Auto, Wohnmobil, Energie – unterwegs: Schließzustand mit Haustür abschließen, Garage, Klingelbild). Neue Leiste unten mit Start, Licht/Kamera, Wohnmobil, Auto und Mehr.",
         "en": "Phone: own start page that switches with presence (home: lights, buttons, car, camper, energy – away: lock state with lock front door, garage, doorbell image). New bottom bar with Start, Lights/Camera, Camper, Car and More."
@@ -78,10 +82,6 @@
       "0.24.0": {
         "en": "Shutters & awning module replaces Rolloschaltung, Bad Rolloschaltung and Markise scripts",
         "de": "Rollos & Markise im Adapter: ersetzt die Scripts „Rolloschaltung“, „Bad Rolloschaltung“ und „Markise“ (Alle schließen mit Aussperrschutz, Taster, Markise mit Volant-Sperre)"
-      },
-      "0.23.3": {
-        "en": "Water: misreadings of the camera meter reader are filtered",
-        "de": "Wasser: Fehlablesungen der Kamera (AI-on-the-Edge) werden abgefangen – rückwärts laufende Werte verworfen, unmögliche Sprünge erst nach Bestätigung übernommen, Tageswechsel immer mit dem letzten gültigen Stand"
       }
     },
     "titleLang": {
@@ -536,7 +536,10 @@
     "awInstanzen": [],
     "wtYMin": 0,
     "wtXLinks": 70,
-    "wtXRechts": 70
+    "wtXRechts": 70,
+    "appAn": true,
+    "appPort": 8096,
+    "appMaxMin": 25
   },
   "encryptedNative": [
     "fritzPass",
