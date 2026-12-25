@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.28.5
+
+- Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)
+
 ## 0.28.4
 
 - Android-App: In der Seitenübersicht unten die Knöpfe „Neu laden“, „App“ (Einstellungen) und „Beenden“

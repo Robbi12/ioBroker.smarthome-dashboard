@@ -1606,7 +1606,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '259';
+const VERSION = '260';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6065,7 +6065,10 @@ function openPerson(p){
         <div class="pd-near"><small>Entfernung (tado)</small><div class="pd-bar"><i style="width:${da ? 100 : isNaN(nh) || nh < 0 ? 0 : nh}%"></i></div><b>${da ? 'im Haus' : naeheText(nh)}</b></div></div>
       <div class="pd-sigs">
         ${sig('access-point', 'UniFi WLAN', uf == null || (!truthy(uf) && wl != null && truthy(wl)) ? null : truthy(uf), uf == null ? 'nicht eingerichtet' : truthy(uf) ? 'verbunden' : wl != null && truthy(wl) ? 'nicht am UniFi' : 'nicht verbunden', uf == null ? 'unifi-network-Adapter' : !truthy(uf) && wl != null && truthy(wl) ? 'Handy hängt gerade an der Fritzbox / am Fritz-Repeater' + (ui.seen ? ' · zuletzt am UniFi ' + tag(ui.seen) : '') : [ui.ap && esc(ui.ap), ui.ssid && esc(ui.ssid), truthy(uf) ? (ui.seit ? 'verbunden seit ' + tag(Math.round(ui.seit / 60000) * 60000) : '') : ui.seen ? 'zuletzt gesehen ' + tag(ui.seen) : ''].filter(Boolean).join(' · ') || 'Handy im UniFi-Netz', da && q === 'UniFi')}
-        ${sig('wifi', 'Fritzbox-Netz', wl == null ? null : truthy(wl), wl == null ? '–' : truthy(wl) ? 'im Netz' : 'nicht gemeldet', (geraet ? (/^PC-\d+-\d+-\d+-\d+$/i.test(geraet) ? 'Handy ohne Namen · IP ' + esc(geraet.slice(3).replace(/-/g, '.')) : esc(geraet)) : 'Handy') + (truthy(wl) ? '' : ' · Fritzbox meldet es nicht aktiv'), da && q === 'WLAN')}
+        ${(() => { const amUnifi = truthy(uf) && !truthy(wl);   // im UniFi-WLAN sieht die Fritzbox das Handy nur, wenn es gerade Daten schickt
+          const name = geraet ? (/^PC-\d+-\d+-\d+-\d+$/i.test(geraet) ? 'Handy ohne Namen · IP ' + esc(geraet.slice(3).replace(/-/g, '.')) : esc(geraet)) : 'Handy';
+          return sig('wifi', 'Fritzbox-Netz', wl == null ? null : amUnifi ? null : truthy(wl), wl == null ? '–' : truthy(wl) ? 'im Netz' : amUnifi ? 'über UniFi' : 'nicht gemeldet',
+            name + (truthy(wl) ? '' : amUnifi ? ' · im UniFi-WLAN – Fritzbox sieht es nur bei Datenverkehr' : ' · Fritzbox meldet es nicht aktiv'), da && q === 'WLAN'); })()}
         ${sig('lan-connect', 'Radar', rd == null ? null : truthy(rd), rd == null ? 'kein Radar' : truthy(rd) ? 'erkannt' : 'nicht erkannt', 'Netzwerk-Suche', da && q === 'Radar')}
         ${sig('map-marker-radius-outline', 'tado Geofencing', tdOn, tdTxt ? esc(tdTxt.replace(/\s*\(.*\)/, '')) : '–', (!isNaN(nh) && nh >= 0 ? naeheText(nh) : 'keine Daten'), da && q === 'tado')}
         ${sig('door-open', 'Haustür', meineTuer ? true : null, meineTuer ? 'zuletzt geöffnet' : 'zuletzt jemand anderes', ob ? esc(ob.replace(/^zuletzt geöffnet\s*/i, '')) + (oa ? ' · ' + vor(oa) : '') : '–', da && q === 'Haustür')}

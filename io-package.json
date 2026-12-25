@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.28.4",
+    "version": "0.28.5",
     "news": {
+      "0.28.5": {
+        "en": "Presence: clearer Fritzbox card when the phone is on the UniFi WLAN",
+        "de": "Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)"
+      },
       "0.28.4": {
         "en": "Android app: Reload, settings and exit buttons in the page overview",
         "de": "Android-App: In der Seitenübersicht unten die Knöpfe „Neu laden“, „App“ (Einstellungen) und „Beenden“"
