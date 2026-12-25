@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.30.0
+
+- Handy: eigene Startseite, die sich nach Anwesenheit umstellt (zu Hause: Licht, Knöpfe, Auto, Wohnmobil, Energie – unterwegs: Schließzustand mit Haustür abschließen, Garage, Klingelbild). Neue Leiste unten mit Start, Licht/Kamera, Wohnmobil, Auto und Mehr.
+
 ## 0.29.2
 
 - Tavascan: Beim Abstecken sofort „Aus / 100 %“ wie im alten Script (Relais fallen ab, kein PV / 20 % von evcc), nach der Verzögerung „Sofort / 100 %“ fürs nächste Anstecken; bei evcc-Aussetzern kommt die vorherige Einstellung zurück

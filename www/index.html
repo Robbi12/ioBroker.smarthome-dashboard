@@ -1317,6 +1317,62 @@ a{color:var(--primary)}
 #tabs #tabMenu .mdi{font-size:26px}
 #tabMenu .tm-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tabs #tabMenu .tm-pf{font-size:22px;color:var(--muted);margin-left:-4px}
+/* Handy-Startseite */
+.hst{display:flex;flex-direction:column;gap:10px;padding:0 10px 14px}
+.hst-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:4px 4px 2px}
+.hst-kopf h1{font:500 22px Roboto,Arial,sans-serif;color:#fff}
+.hst-kopf small{display:block;font:400 12.5px Roboto,Arial,sans-serif;color:#8b96a5;margin-top:4px}
+.hst-mod{display:inline-flex;align-items:center;gap:4px;font:500 11.5px Roboto,Arial,sans-serif;padding:3px 9px;border-radius:12px;margin-right:4px}
+.hst-mod .mdi{font-size:14px}.hst-mod.haus{background:rgba(184,138,114,.18);color:#e0b8a3}.hst-mod.weg{background:rgba(79,195,247,.15);color:#8fd8f8}
+.hst-ich{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cfd8e3;border-radius:16px;padding:5px 10px;font:500 12px Roboto,Arial,sans-serif;margin-top:4px}
+.hst-ich .mdi{font-size:16px}
+.hst-k{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 14px;min-width:0}
+.hst-k[data-a]{cursor:pointer}
+.hst-t{font:500 10.5px Roboto,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8b96a5;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.hst-g{font:500 24px Roboto,Arial,sans-serif;color:#fff}
+.hst-kl{font:400 12px Roboto,Arial,sans-serif;color:#9aa5b4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hst-bal{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.hst-bal i{display:block;height:100%;border-radius:3px}
+.hst-reihe{display:flex;gap:10px}.hst-reihe>.hst-k{flex:1}
+.hst-en{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font:400 11px Roboto,Arial,sans-serif;color:#9aa5b4}
+.hst-en b{display:block;font:500 16px Roboto,Arial,sans-serif;color:#fff;margin:2px 0}.hst-en .mdi{font-size:20px}
+.hst-kn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hst-kn button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 11px Roboto,Arial,sans-serif;color:#cfd8e3;padding:4px;text-align:center;line-height:1.15}
+.hst-kn button .mdi{font-size:25px}
+.hst-kn button.blau{background:rgba(79,195,247,.12);border-color:rgba(79,195,247,.38);color:#9fdcf8}
+.hst-kn button.gelb{background:rgba(250,176,5,.14);border-color:rgba(250,176,5,.45);color:#ffe08a}
+.hst-licht{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hst-licht button{position:relative;flex-direction:column;align-items:center!important;justify-content:center;text-align:center!important;padding:9px 4px!important;gap:3px!important}
+.hst-licht button b{position:absolute;top:5px;right:8px}
+.hst-licht button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:0;border-radius:12px;padding:9px 8px;font:500 12px Roboto,Arial,sans-serif;color:#cfd8e3;text-align:left;min-width:0}
+.hst-licht button span{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hst-licht button .mdi{font-size:22px;color:#6c7685}.hst-licht button.an{background:rgba(255,212,59,.09)}.hst-licht button.an .mdi{color:#ffd43b}
+.hst-licht b{font:600 11px Roboto,Arial,sans-serif;color:#ffd43b}
+.hst-kurz{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;font:500 13.5px Roboto,Arial,sans-serif;cursor:pointer}
+.hst-kurz{text-align:left}.hst-kurz>span{flex:1 1 auto!important;text-align:left!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hst-kurz .mdi{font-size:22px}
+.hst-kurz.gruen{background:rgba(64,192,87,.1);color:#8ce99a}.hst-kurz.gelb{background:rgba(250,176,5,.12);color:#ffe08a}.hst-kurz.rot{background:rgba(250,82,82,.16);color:#ffa8a8}
+.hst-schloss.warn{border-color:rgba(250,82,82,.42);background:linear-gradient(180deg,rgba(250,82,82,.08),rgba(255,255,255,.03))}
+.hst-schloss.alarm{border-color:rgba(250,82,82,.8);background:linear-gradient(180deg,rgba(250,82,82,.18),rgba(255,255,255,.03))}
+.hst-sk{display:flex;align-items:center;gap:12px}
+.hst-sk b{display:block;font:500 17px Roboto,Arial,sans-serif;color:#fff}.hst-sk span{font:400 12.5px Roboto,Arial,sans-serif;color:#9aa5b4}
+.hst-ring{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.hst-ring .mdi{font-size:27px}
+.hst-ring.gruen{background:rgba(64,192,87,.16);color:#51cf66}.hst-ring.gelb{background:rgba(250,82,82,.16);color:#ff6b6b}.hst-ring.rot{background:rgba(250,82,82,.3);color:#ff8787}
+.hst-zeilen{margin-top:8px}
+.hst-z{display:flex;align-items:center;gap:10px;padding:7px 4px;border-top:1px solid rgba(255,255,255,.05);font:400 13.5px Roboto,Arial,sans-serif;color:#dfe6ee}
+.hst-z .mdi{font-size:20px;width:22px;text-align:center}.hst-z span{flex:none}
+.hst-z em{margin-left:auto;font-style:normal;font:500 12.5px Roboto,Arial,sans-serif;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hst-z.prob{background:rgba(250,82,82,.07);border-radius:10px;border-top-color:transparent}
+.hst .g{color:#51cf66}.hst .y{color:#fcc419}.hst .r{color:#ff6b6b}
+.hst-akt{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:rgba(79,195,247,.15);border:1px solid rgba(79,195,247,.45);color:#a5e1fb;font:500 14px Roboto,Arial,sans-serif}
+.hst-akt .mdi{font-size:22px}
+.hst-pers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hst-pers span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:20px;padding:3px 10px 3px 3px;font:500 12px Roboto,Arial,sans-serif;color:#8b96a5}
+.hst-pers span.da{color:#e6ebf1}.hst-pers i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px Roboto,Arial,sans-serif;font-style:normal;color:#fff;background:#495057}.hst-pers span.da i{background:#b88a72}
+.hst-bild{height:150px;border-radius:12px;overflow:hidden;background:#1d232c;display:flex;align-items:center;justify-content:center;color:#6c7685;font:400 12px Roboto,Arial,sans-serif}
+.hst-bild img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+#hnav{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;background:rgba(14,17,23,.97);border-top:1px solid rgba(255,255,255,.08);padding:6px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+#hnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;color:#7d8796;font:500 10.5px Roboto,Arial,sans-serif;padding:4px 0}
+#hnav button .mdi{font-size:24px}#hnav button.akt{color:#4fc3f7}
+body.mit-hnav main{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 #tabGrid{position:fixed;inset:0;z-index:12000;background:rgba(8,10,14,.92);backdrop-filter:blur(6px);display:none;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
 #tabGrid.open{display:flex;animation:tgIn .18s ease}
 @keyframes tgIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
@@ -1606,7 +1662,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '261';
+const VERSION = '262';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1676,6 +1732,11 @@ function allIds(){
     for (const o of c.openings || []) if (o.id) ids.add(o.id);
     for (const a of c.alarms || []) { if (a.id) ids.add(a.id); if (a.avail) ids.add(a.avail); }
     for (const d of c.devices || []) { [d.id, d.textFrom, d.progress, d.remaining, d.flag && d.flag.id, d.flag && d.flag.auto, d.watt && d.watt.id, d.tv && d.tv.json, d.tv && d.tv.now].forEach(x => typeof x === 'string' && x && ids.add(x)); } }
+  // Handy-Startseite: Rollo-Zentrale, Klingelbilder, Personen
+  for (const w of Object.values(CFG.widgets)) { const c = w.config || {};
+    if (typeof c.allBlinds === 'string') ids.add(c.allBlinds);
+    for (const im of c.images || []) if (im && im.state) ids.add(im.state);
+    for (const pp of c.people || []) if (pp && pp.id) ids.add(pp.id); }
   return [...ids].filter(id => !id.startsWith('virt.'));
 }
 function setState(id, v){
@@ -6611,6 +6672,141 @@ function preloadKeeps(){
   PRELOAD.filter(p => keepModusTab(tabVonWidget(p.id)) === 'offen').forEach(p => setTimeout(() => { try { preloadOne(p.id); } catch (e) { console.error('Vorladen', e); } }, p.delay || 0));
 }
 function isSmall(){ return window.innerWidth <= (CFG.theme.smallBreakpoint || 800); }
+/* ---------- Handy: eigene Startseite (zu Hause / unterwegs) und Leiste unten ---------- */
+const HST = {};
+function widgetMitTyp(typ){ for (const [k, w] of Object.entries(CFG.widgets)) if (w && w.type === typ) return Object.assign({_id: k}, w); return null; }
+function tabMitTyp(typ){ return CFG.tabs.find(t => !t._hide && (t.cells || []).some(c => (c.widgets || []).some(w => CFG.widgets[w] && CFG.widgets[w].type === typ))); }
+function handyIch(){ try { return localStorage.getItem('hs_ich') || ''; } catch (e) { return ''; } }
+function handyMoeglich(tab){ return isSmall() && !EDIT && CFG.handyStart !== false && !!widgetMitTyp('HomeStart') && tab === tabMitTyp('HomeStart'); }
+function handyZuHause(){
+  const H = widgetMitTyp('HomeStart'), P = ((H && H.config) || {}).people || [], ich = handyIch();
+  const p = P.find(x => x.label === ich);
+  return p ? truthy(val(p.id)) : P.some(x => truthy(val(x.id)));
+}
+function handyNav(){
+  let nav = document.getElementById('hnav');
+  if (!isSmall() || EDIT || CFG.handyStart === false) { if (nav) nav.remove(); document.body.classList.remove('mit-hnav'); return; }
+  if (!nav) { nav = el('nav'); nav.id = 'hnav'; document.body.appendChild(nav); }
+  document.body.classList.add('mit-hnav');
+  const zh = handyZuHause();
+  const pkt = [['home', 'Start', tabMitTyp('HomeStart')], zh ? ['lightbulb-group', 'Licht', tabMitTyp('LightRooms')] : ['cctv', 'Kamera', tabMitTyp('DoorPage')],
+    ['rv-truck', 'Wohnmobil', tabMitTyp('RVPage')], ['car-electric', 'Auto', tabMitTyp('CarPanel')]].filter(x => x[2]);
+  nav.innerHTML = pkt.map(([ic, t, tab]) => `<button data-hn="${esc(tab.id)}" class="${tab.id === current ? 'akt' : ''}">${iconHtml(ic)}<span>${t}</span></button>`).join('')
+    + `<button data-hn-mehr>${iconHtml('dots-grid')}<span>Mehr</span></button>`;
+  nav.querySelectorAll('[data-hn]').forEach(b => b.onclick = () => showTab(b.dataset.hn));
+  nav.querySelector('[data-hn-mehr]').onclick = tabGridOeffnen;
+}
+function handyStart(main){
+  const H = widgetMitTyp('HomeStart'), c = (H && H.config) || {}, dp = c.dp || {};
+  const car = widgetMitTyp('CarPanel'), cd = (car && car.config && car.config.dp) || {};
+  const rv = widgetMitTyp('RVPage'), rd = (rv && rv.config && rv.config.dp) || {};
+  const door = widgetMitTyp('DoorPage'), hc = widgetMitTyp('HomeControl'), hcc = (hc && hc.config) || {};
+  const lr = widgetMitTyp('LightRooms');
+  const N = id => { if (!id) return null; const n = parseFloat(String(val(id) ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+  const de = (n, d = 1) => n == null ? '–' : n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const kw = w => w == null ? '–' : Math.abs(w) >= 1000 ? de(w / 1000, 1) + ' kW' : Math.round(w) + ' W';
+  const zeit = t => t ? new Date(t).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}) : '';
+  const dauer = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? Math.floor(m / 60) + ' Std' + (m % 60 ? ' ' + m % 60 + ' Min' : '') : m + ' Min'; };
+  const isOpen = o => { const v = val(o.id); return v != null && (o.openVals || ['true', '1']).includes(String(v)); };
+  const istTuer = o => /t(ü|ue)r|tor\b|tor$/i.test(o.label || '');
+  // Lampen aus der Licht-Seite (Raum → Datenpunkte)
+  const raeume = ((lr && lr.config && lr.config.rooms) || []).filter(r => !r._hide).map(r => {
+    const ids = [];
+    for (const it of (r.widgets || []).flatMap(w => (CFG.widgets[w] || {}).items || [])) { const d = CFG.devices[it.device]; const ps = d && (d.states || {})[it.primary]; if (ps && ps.state && !/^scene\./.test(ps.state)) ids.push({st: ps.state, sw: ps.action || ps.state}); }
+    return {name: r.titel || r.name, icon: r.icon || 'home-outline', ids};
+  }).filter(r => r.ids.length);
+  const dev = id => CFG.devices[id] || {}; const devS = (id, k) => { const x = (dev(id).states || {})[k]; return x ? (x.action || x.state) : null; }; const devR = (id, k) => { const x = (dev(id).states || {})[k]; return x ? x.state : null; };
+  const tvCfg = ((c.devices || []).find(d => d.tv) || {}).tv;
+  const bild = door && door.config && (door.config.images || [])[0];
+  const tAussen = c.outsideTemp || (c.weather && c.weather.outsideTemp) || dp.tOut;
+  let garArm = 0, hausAuf = false;
+
+  const box = el('div', 'hst'); main.appendChild(box);
+  const render = () => {
+    const zh = handyZuHause(), ich = handyIch(), P = c.people || [], jetzt = Date.now();
+    const h = new Date().getHours(), gruss = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+    const tA = N(tAussen);
+    // Schließzustand
+    const lk = c.lockState ? N(c.lockState) : null, lkOk = lk === 6;
+    const htK = c.lockState ? (c.openings || []).find(o => /^haust(ü|ue)r/i.test(o.label || '')) : null;   // Kontakt der Haustür in die Schloss-Zeile
+    const op = (c.openings || []).filter(o => o !== htK), tueren = op.filter(istTuer), fenster = op.filter(o => !istTuer(o));
+    const htOffen = htK ? isOpen(htK) : false;
+    const fOffen = fenster.filter(isOpen), tOffen = tueren.filter(isOpen);
+    const seit = o => { const st = values[o.id]; return st ? (st.lc || st.ts) : null; };
+    const alarme = (c.alarms || []).filter(a => truthy(val(a.id)));
+    const probleme = (lk != null && (!lkOk || htOffen) ? 1 : 0) + tOffen.length + fOffen.length;
+    const zeile = (ic, name, txt, cls, prob) => `<div class="hst-z${prob ? ' prob' : ''}">${iconHtml(ic).replace('class="mdi', `class="${cls} mdi`)}<span>${esc(name)}</span><em class="${cls}">${txt}</em></div>`;
+    const schloss = `<div class="hst-k hst-schloss${alarme.length ? ' alarm' : probleme ? ' warn' : ''}">
+      <div class="hst-sk"><div class="hst-ring ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}</div>
+        <div><b>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? probleme + (probleme === 1 ? ' Punkt offen' : ' Punkte offen') : 'Haus ist zu'}</b><span>${P.some(p => truthy(val(p.id))) ? 'jemand zu Hause' : 'niemand zu Hause'}</span></div></div>
+      <div class="hst-zeilen">
+        ${lk != null ? zeile(htOffen ? 'door-open' : lkOk ? 'lock' : 'lock-open-variant', 'Haustür', htOffen ? 'offen' + (seit(htK) ? ' · ' + dauer(jetzt - seit(htK)) : '') : lkOk ? 'abgeschlossen' : 'zu, nicht abgeschlossen', lkOk && !htOffen ? 'g' : 'r', !lkOk || htOffen) : ''}
+        ${tueren.map(o => val(o.id) == null ? zeile(/tor/i.test(o.label) ? 'garage' : 'door', o.label, '–', '', false) : zeile(/tor/i.test(o.label) ? 'garage' : 'door', o.label.replace(/^Fenster\s+/i, ''), isOpen(o) ? 'offen' + (seit(o) ? ' · ' + dauer(jetzt - seit(o)) : '') : 'zu', isOpen(o) ? 'r' : 'g', isOpen(o))).join('')}
+        ${fenster.length ? zeile(fOffen.length ? 'window-open-variant' : 'window-closed-variant', 'Fenster', fOffen.length ? esc(fOffen.map(o => o.label.replace(/^Fenster\s+/i, '')).join(', ')) + ' offen' + (fOffen.length === 1 && seit(fOffen[0]) ? ' · ' + dauer(jetzt - seit(fOffen[0])) : '') : 'alle ' + fenster.length + ' zu', fOffen.length ? 'y' : 'g', fOffen.length > 0) : ''}
+      </div>
+      ${lk != null && !lkOk && !htOffen && CFG.tedee ? `<button class="hst-akt" data-a="schloss">${iconHtml('lock')}Haustür abschließen</button>` : ''}
+      <div class="hst-pers">${P.map(p => { const da = truthy(val(p.id)); return `<span class="${da ? 'da' : ''}"><i>${esc(p.label.charAt(0))}</i>${da ? 'zu Hause' : 'unterwegs'}</span>`; }).join('')}</div></div>`;
+    // kompakte Zeile für zu Hause
+    const schlossKurz = `<div class="hst-kurz ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}" data-a="haus">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}<span>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? [lk != null && (!lkOk || htOffen) ? (htOffen ? 'Haustür offen' : 'Haustür nicht abgeschlossen') : '', ...tOffen.map(o => o.label), ...fOffen.map(o => o.label)].filter(Boolean).slice(0, 3).join(', ') + ' offen' : 'Haus ist zu' + (lkOk ? ' · abgeschlossen' : '')}</span>${iconHtml('chevron-right')}</div>`;
+    // Knöpfe
+    const rolloZu = hcc.allBlinds ? truthy(val(hcc.allBlinds)) : null;
+    const kn = [];
+    if (!zh && CFG.tedee && (lkOk || lk == null)) kn.push(['door-open', 'Haustür', 'schloss', 'blau']);
+    if (!zh && hcc.garage) { const st = val(devR(hcc.garage.device, 'Öffnungsstatus')); const zu = String(st) === '1' || st === true; kn.push(['garage' + (zu ? '' : '-open'), garArm > jetzt ? 'Sicher? Tippen' : 'Garage ' + (st == null ? '' : zu ? 'zu' : 'offen'), 'garage', garArm > jetzt ? 'gelb' : '']); }
+    if (hcc.allBlinds) kn.push(['window-shutter' + (rolloZu ? '-open' : ''), rolloZu ? 'Rollos auf' : 'Rollos zu', 'rollo', zh ? 'blau' : '']);
+    if (zh && tvCfg) kn.push(['television', 'TV', 'tv', '']);
+    if (zh && CFG.sonos) kn.push(['speaker', 'Sonos', 'sonos', '']);
+    const anLampen = raeume.reduce((n, r) => n + r.ids.filter(x => truthy(val(x.st))).length, 0);
+    if (raeume.length) kn.push(['lightbulb-off-outline', anLampen ? 'Licht aus (' + anLampen + ')' : 'Licht aus', 'lichtaus', '']);
+    const knoepfe = `<div class="hst-kn">${kn.slice(0, 4).map(([ic, t, a, cl]) => `<button class="${cl}" data-a="${a}">${iconHtml(ic)}<span>${t}</span></button>`).join('')}</div>`;
+    // Licht
+    const licht = raeume.length ? `<div class="hst-k"><div class="hst-t">Licht<span>${anLampen} an</span></div><div class="hst-licht">${raeume.map(r => { const n = r.ids.filter(x => truthy(val(x.st))).length; return `<button class="${n ? 'an' : ''}" data-a="licht">${iconHtml(n ? 'lightbulb' : 'lightbulb-outline')}<span>${esc(r.name)}</span>${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</div></div>` : '';
+    // Auto und Wohnmobil
+    const soc = N(cd.soc), ang = truthy(val(cd.connected)), lad = truthy(val(cd.charging)), mode = String(val(cd.mode) || ''), rng = N(cd.range);
+    const modusTxt = ({now: 'Sofort', pv: 'PV', minpv: 'Min+PV', off: 'Aus'})[mode] || mode;
+    const auto = car ? `<div class="hst-k" data-a="auto"><div class="hst-t">${esc((car.config && car.config.title) || 'Auto').replace(/^Cupra\s+/i, '')}</div><div class="hst-g">${soc == null ? '–' : Math.round(soc) + ' %'}</div><div class="hst-kl">${lad ? 'lädt · ' + kw(N(cd.chargePower)) : ang ? 'angesteckt · ' + esc(modusTxt) : rng != null ? '≈ ' + Math.round(rng) + ' km' : 'nicht angesteckt'}</div><div class="hst-bal"><i style="width:${soc || 0}%;background:${lad ? '#4fc3f7' : '#40c057'}"></i></div></div>` : '';
+    const rvBat = N(rd.battery), rvFahrt = truthy(val(rd.motion)) || truthy(val(rd.ignition)), rvSpd = N(rd.speed);
+    const womo = rv ? `<div class="hst-k" data-a="womo"><div class="hst-t">Wohnmobil</div><div class="hst-g">${rvFahrt ? (rvSpd != null ? Math.round(rvSpd) + ' km/h' : 'fährt') : 'steht'}</div><div class="hst-kl">${rvBat != null ? 'Tracker ' + Math.round(rvBat) + ' %' : ''}${val(rd.lastUpdate) ? (rvBat != null ? ' · ' : '') + 'zuletzt ' + esc(String(val(rd.lastUpdate)).slice(11, 16) || '') : ''}</div></div>` : '';
+    // Energie
+    const pv = N(dp.pv), bat = N(dp.soc), grid = N(dp.grid);
+    const energie = (pv != null || bat != null || grid != null) ? `<div class="hst-k" data-a="energie"><div class="hst-t">Energie jetzt</div><div class="hst-en">
+      <div>${iconHtml('solar-power').replace('class="mdi', 'style="color:#fcc419" class="mdi')}<b>${kw(pv)}</b>PV</div>
+      <div>${iconHtml('home-battery').replace('class="mdi', 'style="color:#51cf66" class="mdi')}<b>${bat == null ? '–' : Math.round(bat) + ' %'}</b>Speicher</div>
+      <div>${iconHtml('transmission-tower').replace('class="mdi', 'style="color:#74c0fc" class="mdi')}<b>${grid == null ? '–' : (grid < 0 ? '↑ ' : '') + kw(Math.abs(grid))}</b>${grid != null && grid < 0 ? 'Einspeisung' : 'Netz'}</div></div></div>` : '';
+    // Klingelbild
+    const bildHtml = bild ? String(val(bild.state) || '') : '';
+    const kamera = bild ? `<div class="hst-k" data-a="kamera"><div class="hst-t">Haustür<span>${values[bild.state] ? zeit(values[bild.state].lc || values[bild.state].ts) : ''}</span></div><div class="hst-bild">${/<img/i.test(bildHtml) ? bildHtml : '<span>kein Bild</span>'}</div></div>` : '';
+    const ichChip = P.length ? `<button class="hst-ich" data-a="ich">${iconHtml('account')}${esc(ich || 'Wer bist du?')}</button>` : '';
+    box.innerHTML = `<div class="hst-kopf"><div><h1>${zh ? gruss : 'Zuhause'}</h1><small><span class="hst-mod ${zh ? 'haus' : 'weg'}">${iconHtml(zh ? 'home' : 'map-marker-distance')}${zh ? 'zu Hause' : 'unterwegs'}</span>${tA != null ? ' ' + de(tA, 0) + ' °C draußen' : ''}</small></div>${ichChip}</div>
+      ${zh ? (hausAuf ? schloss.replace('<div class="hst-k hst-schloss', '<div data-a="haus" class="hst-k hst-schloss') : schlossKurz) + licht + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + energie
+           : schloss + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + kamera + energie}`;
+    box.querySelectorAll('[data-a]').forEach(e => e.onclick = ev => { ev.stopPropagation(); aktion(e.dataset.a); });
+  };
+  const zu = t => t && showTab(t.id);
+  const aktion = a => {
+    if (a === 'schloss' && CFG.tedee) return openTedee(CFG.tedee);
+    if (a === 'garage' && hcc.garage) { if (garArm < Date.now()) { garArm = Date.now() + 3000; render(); setTimeout(render, 3100); return; }
+      garArm = 0; const id = devS(hcc.garage.device, 'Schalter auf und zu'); if (id) { setState(id, true); setTimeout(() => setState(id, false), hcc.garage.impulse || 200); } return render(); }
+    if (a === 'rollo' && hcc.allBlinds) return setState(hcc.allBlinds, !truthy(val(hcc.allBlinds)));
+    if (a === 'tv' && tvCfg) return openTV(tvCfg);
+    if (a === 'sonos' && CFG.sonos) return openSonos(CFG.sonos);
+    if (a === 'lichtaus') { raeume.forEach(r => r.ids.forEach(x => { const v = val(x.st); if (truthy(v)) setState(x.sw, typeof v === 'string' ? (/^(ON|OFF)$/.test(v) ? 'OFF' : 'false') : typeof v === 'number' ? 0 : false); })); return; }
+    if (a === 'ich') { const L = ['', ...(c.people || []).map(p => p.label)], i = L.indexOf(handyIch()); try { localStorage.setItem('hs_ich', L[(i + 1) % L.length]); } catch (e) {} render(); handyNav(); return; }
+    if (a === 'licht') return zu(tabMitTyp('LightRooms'));
+    if (a === 'auto') return zu(tabMitTyp('CarPanel'));
+    if (a === 'womo') return zu(tabMitTyp('RVPage'));
+    if (a === 'kamera') return zu(tabMitTyp('DoorPage'));
+    if (a === 'energie') return zu(tabMitTyp('EnergyFlow'));
+    if (a === 'haus') { hausAuf = !hausAuf; return render(); }
+  };
+  let geplant = null; const bald = () => { if (geplant) return; geplant = setTimeout(() => { geplant = null; if (box.isConnected) { render(); handyNav(); } }, 250); };
+  const ids = new Set([c.lockState, tAussen, ...(c.openings || []).map(o => o.id), ...(c.alarms || []).map(a => a.id), ...(c.people || []).map(p => p.id),
+    dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
+    bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st))].filter(Boolean));
+  ids.forEach(id => on(id, bald));
+  timers.push(setInterval(() => box.isConnected && render(), 60000));
+  render();
+}
 function showTab(id){
   const tab = CFG.tabs.find(t => t.id === id) || CFG.tabs[0];
   current = tab.id;
@@ -6625,6 +6821,8 @@ function showTab(id){
   for (const k in listeners) listeners[k].clear();
   timers.forEach(clearInterval); timers = [];
   const main = document.getElementById('main'); main.innerHTML = '';
+  handyNav();
+  if (handyMoeglich(tab)) { main.style.paddingTop = '4px'; handyStart(main); return; }
   const small = isSmall();
   const grid = el('div', 'grid');
   const gap = tab._eigen ? 10 : 2;   // Abstand zwischen den Kacheln in Pixel
