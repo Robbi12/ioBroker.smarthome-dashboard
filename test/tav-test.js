@@ -78,14 +78,18 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(mode() === 'off', 'Vampir-Schutz: Speicher 14 % (bestätigt) → off');
     setS('mqtt.1.evcc.site.battery.devices.1.soc', 26); await warte(20);
     ok(mode() === 'pv', 'Vampir-Schutz: Speicher 26 % → pv');
-    // kurzer evcc-Aussetzer: connected false → true innerhalb 1 Min → nichts passiert
-    setS(LP + '.connected', false); await warte(20); setS(LP + '.connected', true); await warte(100);
-    ok(mode() === 'pv' && logs.some(l => /nur kurzer Aussetzer/.test(l)), 'kurzer evcc-Aussetzer → kein off');
-    // Abstecken → nach 1 Min off, Zusammenfassung, Standby
-    tg.length = 0; setS(LP + '.connected', false); await warte(20);
-    ok(mode() === 'pv', 'Abstecken: erst 1 Min Bestätigung');
+    // kurzer evcc-Aussetzer: connected false → true innerhalb 1 Min → sofort Standby, danach vorherige Einstellung zurück
+    const limVor = limit();
+    setS(LP + '.connected', false); await warte(20);
+    ok(mode() === 'off' && limit() === 100, 'Kabel getrennt → sofort off / 100 % (Relais fallen ab)');
+    setS(LP + '.connected', true); await warte(100);
+    ok(mode() === 'pv' && limit() === limVor && logs.some(l => /nur kurzer Aussetzer/.test(l)), 'kurzer evcc-Aussetzer → vorherige Einstellung (pv / ' + limVor + ' %) wieder hergestellt');
+    // Abstecken: evcc setzt seine Standardwerte (pv / 20 %) → sofort wieder off / 100 %
+    tg.length = 0; setS(LP + '.connected', false); await warte(10);
+    setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 20); await warte(60);
+    ok(mode() === 'off' && limit() === 100, 'evcc stellt beim Abstecken PV / 20 % ein → nach 3 s wieder off / 100 %');
     await warte(80);
-    ok(mode() === 'now' && limit() === 100, 'Abstecken bestätigt → direkt Standby now / 100 % (kein „off“ mehr)');
+    ok(mode() === 'off' && limit() === 100, 'Abstecken bestätigt → off bleibt bis zur Verzögerung');
     await warte(400);
     ok(tg.some(t => /ausgesteckt[\s\S]*12\.35 kWh[\s\S]*95 Minuten[\s\S]*3\.20 €/.test(t)), 'Telegram: Zusammenfassung mit kWh, Dauer, Kosten');
     ok(mode() === 'now' && limit() === 100, 'Standby now / 100 % für das nächste Anstecken');

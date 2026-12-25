@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.29.2
+
+- Tavascan: Beim Abstecken sofort „Aus / 100 %“ wie im alten Script (Relais fallen ab, kein PV / 20 % von evcc), nach der Verzögerung „Sofort / 100 %“ fürs nächste Anstecken; bei evcc-Aussetzern kommt die vorherige Einstellung zurück
+
 ## 0.29.0
 
 - TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben

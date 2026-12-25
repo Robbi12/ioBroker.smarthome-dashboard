@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.29.0",
+    "version": "0.29.2",
     "news": {
+      "0.29.2": {
+        "en": "Tavascan: on unplug immediately off / 100 % (relays release), after the delay now / 100 % for the next plug-in",
+        "de": "Tavascan: Beim Abstecken sofort „Aus / 100 %“ wie im alten Script (Relais fallen ab, kein PV / 20 % von evcc), nach der Verzögerung „Sofort / 100 %“ fürs nächste Anstecken; bei evcc-Aussetzern kommt die vorherige Einstellung zurück"
+      },
       "0.29.0": {
         "en": "TV program: 16 channels in MagentaTV order (button in the TV tab)",
         "de": "TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben"
