@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.26.0
+
+- Adapter-Wächter im Adapter (ersetzt „homekitcontroler_restart“, für beliebig viele Adapter, mit Schutz gegen Neustart-Schleifen); Fernseher-Kachel wechselt die Sender nur, wenn der Fernseher an ist; „Drucker“-Script wird als Taster-Regel übernommen
+
 ## 0.25.1
 
 - Licht & Taster: Bewegungslichter und Taster-Regeln als aufklappbare Karten mit vollen Feldbreiten statt enger Tabelle

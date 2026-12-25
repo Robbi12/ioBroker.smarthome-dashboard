@@ -1582,7 +1582,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '255';
+const VERSION = '256';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3414,11 +3414,12 @@ W.HomeStart = (w, body, card, wid) => {
         const ic0 = e.querySelector('.mdi'); if (ic0) ic0.style.animationDuration = stufe && stufe[2] ? stufe[2] + 's' : '';
         e.classList.toggle('spin', truthy(v0) && fan); e.querySelector('.hs-di, .mdi').className = (e.querySelector('.hs-di, .mdi').className.replace(/mdi-[\w-]+/, 'mdi-' + (fan ? 'fan' : light ? 'lightbulb-on-outline' : truthy(v0) ? 'fan' : 'fan-off'))); }
       if (d.tv && d.tv.now && st === 'on') { const n = val(d.tv.now); if (n) txt = String(n) + (d.tv.mainName ? ' · ' + tvKurz(d.tv.mainName) : ''); }
-      // TV: was läuft jetzt auf den einzelnen Sendern – rollierend alle 6 s (Hauptsender zuerst)
-      if (d.tv && d.tv.json) { let L = null; try { L = tvListe(JSON.parse(val(d.tv.json) || 'null')); } catch (e) {}
+      // TV: was läuft jetzt auf den einzelnen Sendern – rollierend alle 6 s (Hauptsender zuerst), nur wenn der Fernseher an ist
+      if (d.tv && d.tv.json && st !== 'on') { d._roll = d._roll || { i: 0 }; d._roll.n = 0; }
+      if (d.tv && d.tv.json && st === 'on') { let L = null; try { L = tvListe(JSON.parse(val(d.tv.json) || 'null')); } catch (e) {}
         const jetzt = Date.now(), R = (d._roll = d._roll || { i: 0 });
         const l = (L || []).map(sd => { const c = sd.l.find(x => x.s <= jetzt && x.e > jetzt); return c ? { ch: tvKurz(sd.name), t: c.t, main: d.tv.mainName && sd.name === d.tv.mainName } : null; }).filter(Boolean).sort((a, b) => b.main - a.main);
-        if (l.length) { const x = l[R.i % l.length]; txt = (st === 'on' ? '' : 'aus · ') + x.ch + ': ' + x.t; R.n = l.length; } }
+        if (l.length) { const x = l[R.i % l.length]; txt = x.ch + ': ' + x.t; R.n = l.length; } else R.n = 0; }
       if (d.flag) { const fv = truthy(val(d.flag.id)), auto = d.flag.auto && val(d.flag.auto) === 'offline';
         const ft = fv ? d.flag.on : auto ? (d.flag.onAuto || 'Notbetrieb · Ofen meldet sich nicht') : (String(v) === 'false' && d.flag.offBlocked) ? d.flag.offBlocked : d.flag.off; if (ft) txt += (txt ? ' · ' : '') + ft; }
       e.classList.toggle('on', st === 'on'); e.classList.toggle('done', st === 'done'); e.querySelector('small').textContent = txt || '–';

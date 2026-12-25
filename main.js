@@ -47,6 +47,7 @@ const { Eingang, eingangAusScripten } = require('./lib/eingang');
 const { Wandtablet, wandtabletAusScripten } = require('./lib/wandtablet');
 const { Rollos, rollosAusScripten } = require('./lib/rollos');
 const { Licht, lichtAusScripten } = require('./lib/licht');
+const { Waechter, waechterAusScript } = require('./lib/waechter');
 
 class SmarthomeDashboard extends utils.Adapter {
     constructor(options = {}) {
@@ -107,6 +108,7 @@ class SmarthomeDashboard extends utils.Adapter {
         await this.modulStarten('wtAktiv', 'Wandtablet', () => new Wandtablet(this, this.config));
         await this.modulStarten('roAktiv', 'Rollos & Markise', () => new Rollos(this, this.config));
         await this.modulStarten('liAktiv', 'Licht & Taster', () => new Licht(this, this.config));
+        await this.modulStarten('awAktiv', 'Adapter-Wächter', () => new Waechter(this, this.config));
     }
 
     /** kleine Funktion starten, wenn im Admin eingeschaltet */
@@ -344,13 +346,20 @@ class SmarthomeDashboard extends utils.Adapter {
             try {
                 const muster = [['bad', /manuell_ein[\s\S]*shellyLichtId|shellyLichtId[\s\S]*manuell_ein/], ['wc', /zigbeeLichtId[\s\S]*pufferZeit/], ['allesAus', /scene\.0\.Alles[\s\S]*getState\('0_userdata\.0\.Markise\.Volant'\)/],
                     ['badRechts', /click_rechts_oben/], ['badLinks', /idTaster1[\s\S]*idRolloPos/], ['badInnen', /on\(\{\s*id:\s*'0_userdata\.0\.Bad\.Rollo'/], ['holzDimmer', /dpFernbedienung[\s\S]*brightness_move/],
-                    ['kueche', /lichterMoveUp|shellysMoveDown/], ['schlaf', /taster1_toggle/], ['wzHolz', /const licht1\s*=[\s\S]*click3Hold/], ['wzGang', /t_press13/]];
+                    ['kueche', /lichterMoveUp|shellysMoveDown/], ['schlaf', /taster1_toggle/], ['wzHolz', /const licht1\s*=[\s\S]*click3Hold/], ['wzGang', /t_press13/], ['mitschalten', /^\s*on\(\{\s*id:\s*'[^']+',\s*change:\s*'ne'\s*\},\s*function\s*\(obj\)\s*\{\s*if \(obj\.state\.val === true\)\s*\{\s*setState\('[^']+',\s*true\);\s*\}\s*\}\);\s*$/]];
                 const q = {}, namen = [];
                 for (const [k, re] of muster) { const o = await this.scriptSuchen(re); if (o) { q[k] = o.common.source; namen.push(o.common.name); } }
                 if (!namen.length) throw new Error('Keines der Licht- und Schalter-Scripts gefunden.');
                 const dash = await this.getStateAsync('dashboard.config').catch(() => null);
                 const native = lichtAusScripten(q, dash && dash.val);
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: `${native.liBewegung.length} Bewegungslichter und ${native.liTaster.length} Taster-Regeln übernommen aus: ${namen.join(', ')}. Jetzt „Speichern und schließen“.` }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'waechterAusScript') {
+            try {
+                const o = await this.scriptSuchen(/info\.connection[\s\S]*extendObject\('system\.adapter\./);
+                if (!o) throw new Error('Kein Script „homekitcontroler_restart“ gefunden.');
+                const native = waechterAusScript(o.common.source);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + o.common.name + '. Weitere Adapter kannst du in der Liste ergänzen. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'ganglichtAusScript') {
             try {

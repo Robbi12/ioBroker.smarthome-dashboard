@@ -1605,6 +1605,68 @@
             "color": "#2e7d32"
           },
           "hidden": "!!(data.liAktiv && !data.liProbe)"
+        },
+        "_n24": {
+          "type": "staticText",
+          "text": "Adapter-Wächter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3
+        },
+        "awAktiv": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2
+        },
+        "awProbe": {
+          "type": "checkbox",
+          "label": "",
+          "xs": 6,
+          "sm": 2,
+          "md": 2,
+          "lg": 2,
+          "disabled": "!data.awAktiv"
+        },
+        "_s24": {
+          "type": "staticText",
+          "text": "homekitcontroler_restart",
+          "xs": 12,
+          "sm": 4,
+          "md": 3,
+          "lg": 3,
+          "style": {
+            "color": "#888"
+          }
+        },
+        "_w24": {
+          "type": "staticText",
+          "text": "Scripts stoppen!",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#e65100",
+            "fontWeight": "bold"
+          },
+          "hidden": "!(data.awAktiv && !data.awProbe)"
+        },
+        "_o24": {
+          "type": "staticText",
+          "text": "Scripts zuständig",
+          "xs": 12,
+          "sm": 12,
+          "md": 2,
+          "lg": 2,
+          "style": {
+            "color": "#2e7d32"
+          },
+          "hidden": "!!(data.awAktiv && !data.awProbe)"
         }
       }
     },
@@ -6245,6 +6307,122 @@
           "label": "Fahrzeit Zigbee-Rollo für Stopp (s)",
           "min": 3,
           "max": 120
+        }
+      }
+    },
+    "_waechter": {
+      "type": "panel",
+      "label": "Adapter-Wächter",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Adapter-Wächter",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Ersetzt das Script „homekitcontroler_restart“ – für beliebig viele Adapter. Ist eine Instanz länger als die Wartezeit gelb (keine Verbindung) oder rot (läuft nicht, obwohl eingeschaltet), wird sie neu gestartet und du bekommst eine Nachricht; wird sie wieder grün, kommt eine leise Entwarnung. Höchstens so viele Neustarts pro Stunde wie unten eingestellt – danach nur noch eine Meldung. Übersicht: smarthome-dashboard.0.waechter.Probleme."
+        },
+        "_imp": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "sendTo",
+          "command": "waechterAusScript",
+          "label": "Aus dem Script übernehmen",
+          "variant": "outlined",
+          "useNative": true,
+          "showProcess": true,
+          "newLine": true
+        },
+        "awAktiv": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Adapter-Wächter im Adapter",
+          "newLine": true
+        },
+        "awProbe": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "checkbox",
+          "label": "Probebetrieb (Script bleibt zuständig)"
+        },
+        "awInstanzen": {
+          "type": "table",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "label": "Überwachte Instanzen",
+          "items": [
+            {
+              "type": "text",
+              "attr": "instanz",
+              "title": "Instanz (z. B. homekit-controller.0)",
+              "width": "40%",
+              "default": ""
+            },
+            {
+              "type": "number",
+              "attr": "wartenSek",
+              "title": "Warten (s)",
+              "width": "15%",
+              "default": 60
+            },
+            {
+              "type": "checkbox",
+              "attr": "gelb",
+              "title": "auch gelb",
+              "width": "15%",
+              "default": true
+            },
+            {
+              "type": "checkbox",
+              "attr": "neustart",
+              "title": "neu starten",
+              "width": "15%",
+              "default": true
+            }
+          ]
+        },
+        "awPushover": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Pushover-Instanz (leer = aus)",
+          "newLine": true
+        },
+        "awTelegram": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "text",
+          "label": "Telegram-Instanz (leer = aus)"
+        },
+        "awMaxProStunde": {
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "type": "number",
+          "label": "höchstens … Neustarts pro Stunde",
+          "min": 1,
+          "max": 20
         }
       }
     }

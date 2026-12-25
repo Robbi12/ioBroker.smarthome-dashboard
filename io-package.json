@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.25.1",
+    "version": "0.26.0",
     "news": {
+      "0.26.0": {
+        "en": "Adapter watchdog; TV tile rotates only when the TV is on; printer follow-switch rule",
+        "de": "Adapter-Wächter im Adapter (ersetzt „homekitcontroler_restart“, für beliebig viele Adapter, mit Schutz gegen Neustart-Schleifen); Fernseher-Kachel wechselt die Sender nur, wenn der Fernseher an ist; „Drucker“-Script wird als Taster-Regel übernommen"
+      },
       "0.25.1": {
         "en": "Lights & switches: entries shown as expandable cards",
         "de": "Licht & Taster: Bewegungslichter und Taster-Regeln als aufklappbare Karten mit vollen Feldbreiten statt enger Tabelle"
@@ -720,7 +724,13 @@
     "liLangMs": 800,
     "liRolloLaufSek": 15,
     "liBewegung": [],
-    "liTaster": []
+    "liTaster": [],
+    "awAktiv": false,
+    "awProbe": true,
+    "awPushover": "pushover.0",
+    "awTelegram": "",
+    "awMaxProStunde": 3,
+    "awInstanzen": []
   },
   "encryptedNative": [
     "fritzPass",
