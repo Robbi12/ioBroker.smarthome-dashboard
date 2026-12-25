@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.26.0",
+    "version": "0.26.1",
     "news": {
+      "0.26.1": {
+        "en": "Presence: tado distance shown in words",
+        "de": "Anwesenheit: Die tado-Entfernung wird in Worten angezeigt (am Haus, gleich da, in der Nähe, in der Umgebung, weiter weg) statt als irreführende Prozentzahl"
+      },
       "0.26.0": {
         "en": "Adapter watchdog; TV tile rotates only when the TV is on; printer follow-switch rule",
         "de": "Adapter-Wächter im Adapter (ersetzt „homekitcontroler_restart“, für beliebig viele Adapter, mit Schutz gegen Neustart-Schleifen); Fernseher-Kachel wechselt die Sender nur, wenn der Fernseher an ist; „Drucker“-Script wird als Taster-Regel übernommen"
