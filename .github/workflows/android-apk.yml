@@ -1,0 +1,49 @@
+# Baut die Android-App (APK) auf den Servern von GitHub und hängt sie an das Release.
+# Läuft automatisch bei jedem veröffentlichten Release – oder von Hand unter „Actions“ → „Android-App bauen“ → „Run workflow“.
+name: Android-App bauen
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: APK bauen
+        env:
+          APP_VERSION: ${{ github.event.release.tag_name || '0.0.0' }}
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: APK umbenennen
+        run: |
+          V="${{ github.event.release.tag_name || 'test' }}"
+          cp android/app/build/outputs/apk/release/app-release.apk "Smarthome-$V.apk"
+          ls -la Smarthome-*.apk
+
+      - name: Als Download speichern (Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Smarthome-App
+          path: Smarthome-*.apk
+
+      - name: An das Release hängen
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Smarthome-*.apk
