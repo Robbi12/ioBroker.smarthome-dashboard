@@ -268,6 +268,16 @@ public class MainActivity extends Activity {
             anwS.setAlpha(0.7f);
             box.addView(anwS);
         }
+        CheckBox wg = new CheckBox(this);
+        wg.setText("WireGuard unterwegs automatisch einschalten");
+        wg.setChecked(prefs.getBoolean(WireGuardSteuerung.P_AN, false));
+        box.addView(wg);
+        EditText wgName = new EditText(this);
+        wgName.setInputType(InputType.TYPE_CLASS_TEXT);
+        wgName.setSingleLine(true);
+        wgName.setHint("Name des Tunnels in der WireGuard-App");
+        wgName.setText(prefs.getString(WireGuardSteuerung.P_TUNNEL, ""));
+        box.addView(wgName);
         TextView ver = new TextView(this);
         ver.setText("Version " + version());
         ver.setAlpha(0.6f);
@@ -285,7 +295,11 @@ public class MainActivity extends Activity {
                     String an = anwName.getText().toString().trim();
                     boolean neuAn = !an.isEmpty() && !an.equals(prefs.getString(AnwesenheitDienst.P_NAME, ""));
                     prefs.edit().putString(P_URL, u).putBoolean(P_WACH, wach.isChecked()).putBoolean(P_VOLL, voll.isChecked())
-                            .putString(AnwesenheitDienst.P_NAME, an).putInt(AnwesenheitDienst.P_PORT, port).apply();
+                            .putString(AnwesenheitDienst.P_NAME, an).putInt(AnwesenheitDienst.P_PORT, port)
+                            .putBoolean(WireGuardSteuerung.P_AN, wg.isChecked()).putString(WireGuardSteuerung.P_TUNNEL, wgName.getText().toString().trim()).apply();
+                    if (wg.isChecked() && Build.VERSION.SDK_INT >= 23) {
+                        try { requestPermissions(new String[]{WireGuardSteuerung.RECHT}, 8); } catch (Exception ignored) { }
+                    }
                     anwenden();
                     laden();
                     if (neuAn) rechteAnfragen();
@@ -343,6 +357,8 @@ public class MainActivity extends Activity {
         // nach längerer Pause frisch laden – die Verbindung zum ioBroker ist dann oft schon getrennt
         if (pausiertSeit > 0 && System.currentTimeMillis() - pausiertSeit > PAUSE_NEU_MS && !url().isEmpty()) laden();
         pausiertSeit = 0;
+        // unterwegs WireGuard einschalten (zu Hause wieder aus, falls wir ihn eingeschaltet hatten) und danach neu laden
+        WireGuardSteuerung.pruefen(this, url(), this::laden);
     }
 
     @Override

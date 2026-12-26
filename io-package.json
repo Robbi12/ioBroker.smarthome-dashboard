@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.33.0",
+    "version": "0.34.0",
     "news": {
+      "0.34.0": {
+        "de": "Seiten unter den Unterreitern passen wieder ohne Verschieben aufs Tablet (Verbrauch, Wohnmobil, Kaminofen, Haustür; evcc wird auf 85 % verkleinert). PV-Prognose-Balken nutzen die ganze Höhe. Zählerstand Wasser mit Uhrzeit der Ablesung. App: WireGuard unterwegs beim Öffnen automatisch einschalten.",
+        "en": "Pages below sub-tabs fit the tablet again without scrolling (evcc scaled to 85 %). PV forecast bars use the full height. Water meter shows the reading time. App: switch WireGuard on automatically when opened away from home."
+      },
       "0.33.0": {
         "de": "Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).",
         "en": "Doorbird without the app: on ring the dashboard shows the live video full screen – with audio, light and door open. The adapter relays video and audio, credentials stay encrypted in the adapter. \"Live\" button on the door page. Audio starts automatically on ring when the browser allows it."
@@ -78,10 +82,6 @@
       "0.26.1": {
         "en": "Presence: tado distance shown in words",
         "de": "Anwesenheit: Die tado-Entfernung wird in Worten angezeigt (am Haus, gleich da, in der Nähe, in der Umgebung, weiter weg) statt als irreführende Prozentzahl"
-      },
-      "0.26.0": {
-        "en": "Adapter watchdog; TV tile rotates only when the TV is on; printer follow-switch rule",
-        "de": "Adapter-Wächter im Adapter (ersetzt „homekitcontroler_restart“, für beliebig viele Adapter, mit Schutz gegen Neustart-Schleifen); Fernseher-Kachel wechselt die Sender nur, wenn der Fernseher an ist; „Drucker“-Script wird als Taster-Regel übernommen"
       }
     },
     "titleLang": {

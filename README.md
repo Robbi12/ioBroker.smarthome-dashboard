@@ -77,3 +77,7 @@ Die App fragt nichts ständig ab: Android meldet von selbst, wenn sich das WLAN 
 ### Doorbird-Livebild ohne App
 
 Admin → Eingang & Nacht → „Doorbird-Livebild im Dashboard“: einen Doorbird-Benutzer mit den Rechten „Live-Bild jederzeit“, „Tür öffnen“ und „API-Operator“ eintragen (Passwort wird verschlüsselt gespeichert). Die IP wird aus dem Doorbird-Adapter übernommen. Das Dashboard holt Bild und Ton über den Adapter (Port 8097, nur aus dem eigenen Netz) und zeigt beim Klingeln das Livebild im Vollbild mit Ton, Licht und Tür öffnen. Sprechen geht am Tablet über einen Knopf, der die Doorbird-App öffnet (nur in Fully).
+
+### WireGuard unterwegs automatisch
+
+In der App unter Einstellungen „WireGuard unterwegs automatisch einschalten“ anhaken und den Namen des Tunnels genau wie in der WireGuard-App eintragen. In der WireGuard-App unter Einstellungen „Fernsteuerung durch Apps erlauben“ (Allow remote control apps) einschalten und der Smarthome-App die Berechtigung „WireGuard-Tunnel steuern“ geben. Beim Öffnen der App prüft sie, ob das Dashboard direkt über ein WLAN erreichbar ist; wenn nicht, schaltet sie den Tunnel ein und lädt neu. Zu Hause schaltet sie ihn wieder aus, falls sie ihn selbst eingeschaltet hatte.

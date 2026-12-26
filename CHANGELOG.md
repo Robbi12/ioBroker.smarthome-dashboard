@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.34.0
+
+- Seiten unter den Unterreitern passen wieder ohne Verschieben aufs Tablet (Verbrauch, Wohnmobil, Kaminofen, Haustür; evcc wird auf 85 % verkleinert). PV-Prognose-Balken nutzen die ganze Höhe. Zählerstand Wasser mit Uhrzeit der Ablesung. App: WireGuard unterwegs beim Öffnen automatisch einschalten.
+
 ## 0.33.0
 
 - Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).

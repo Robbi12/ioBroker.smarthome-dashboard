@@ -11,6 +11,11 @@
     <!-- Wecker alle 10 Min, der den Dienst nach dem Beenden durchs System wieder startet -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- WireGuard unterwegs automatisch einschalten (Fernsteuerung der WireGuard-App) -->
+    <uses-permission android:name="com.wireguard.android.permission.CONTROL_TUNNELS" />
+    <queries>
+        <package android:name="com.wireguard.android" />
+    </queries>
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
