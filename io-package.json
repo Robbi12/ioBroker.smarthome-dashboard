@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.34.1",
+    "version": "0.34.2",
     "news": {
+      "0.34.2": {
+        "de": "Kaminofen: Phase direkt vom fire+ – aus der LED-Farbe (Grün blinkt = Anheizen mit Fortschritt in %, Grün = Regelbetrieb, Gelb = Holz nachlegen, Violett = Gluterhaltung, Orange = Glutabbrand). Fehlercodes des fire+ werden im Klartext angezeigt (bisher fälschlich als „Gluterhaltung“). Anheiz-Fortschritt aus parser.0.Anheizen (Item 11).; Kaminofen: Stufe (Eco/Mitte/Power), Abbrand-Modus, fire+ PUK, Bedienart und empfohlene Holzauflage laut fire+-Bedienseite; Kaminofen: Hinweis „Ofentür offen“, Übertemperatur nach der fire+-Grenze (Tmax), Betriebsstunden",
+        "en": "Stove: phase from fire+ LED colour (green blinking = heat-up with %, green = regular, yellow = add wood, violet = ember hold, orange = burn-out); fire+ error codes shown in plain text.; Stove: level (Eco/mid/power), burn-down mode, fire+ PUK, control mode and recommended wood load from the fire+ control page; Stove: 'stove door open' hint, over-temperature from the fire+ limit (Tmax), operating hours"
+      },
       "0.34.1": {
         "de": "Eingebettete Seiten (z. B. evcc) werden unter den Unterreitern im selben Verhältnis verkleinert, damit sie ganz in die Kachel passen – auch wenn ein eigener Zoom eingestellt ist.",
         "en": "Embedded pages (e.g. evcc) are scaled down below sub-tabs so they fit the tile – also with a custom zoom."
@@ -78,10 +82,6 @@
       "0.26.3": {
         "en": "Wall tablet: detection box freely adjustable",
         "de": "Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt"
-      },
-      "0.26.2": {
-        "en": "Wall tablet: deep sleep after screensaver works again",
-        "de": "Wandtablet: Tiefschlaf nach 2 Min Bildschirmschoner funktioniert wieder (Fully meldet den Wert bei jeder Abfrage neu, dadurch startete die Uhr immer wieder von vorn)"
       }
     },
     "titleLang": {

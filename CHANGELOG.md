@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.34.2
+
+- Kaminofen: Phase direkt vom fire+ – aus der LED-Farbe (Grün blinkt = Anheizen mit Fortschritt in %, Grün = Regelbetrieb, Gelb = Holz nachlegen, Violett = Gluterhaltung, Orange = Glutabbrand). Fehlercodes des fire+ werden im Klartext angezeigt (bisher fälschlich als „Gluterhaltung“). Anheiz-Fortschritt aus parser.0.Anheizen (Item 11).
+- Kaminofen: Stufe (Eco/Mitte/Power), Abbrand-Modus, fire+ PUK, Bedienart und empfohlene Holzauflage laut fire+-Bedienseite.
+- Kaminofen: Hinweis „Ofentür offen“, Übertemperatur nach der fire+-Grenze (Tmax), Betriebsstunden.
+
 ## 0.34.1
 
 - Eingebettete Seiten (z. B. evcc) werden unter den Unterreitern im selben Verhältnis verkleinert, damit sie ganz in die Kachel passen – auch wenn ein eigener Zoom eingestellt ist.
