@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.35.3",
+    "version": "0.35.4",
     "news": {
+      "0.35.4": {
+        "de": "Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen",
+        "en": "Phone start page: presence chips are now also shown in the home view and can be tapped"
+      },
       "0.35.3": {
         "de": "Handy-Startseite: Antippen von R/M/T öffnet die Anwesenheits-Details mit allen Quellen (wie am Wandtablet)",
         "en": "Phone start page: tapping a person chip opens the presence details with all sources (as on the wall tablet)"

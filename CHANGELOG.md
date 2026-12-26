@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.35.4
+- Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen.
+
 ## 0.35.3
 - Handy-Startseite: Antippen von R/M/T öffnet die Anwesenheits-Details mit allen Quellen (wie am Wandtablet).
 
