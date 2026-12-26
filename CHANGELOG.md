@@ -8,6 +8,18 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.33.0
+
+- Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).
+
+## 0.32.0
+
+- Tablet/PC: 6 Hauptreiter (Start, Licht & Rollos, Klima, Energie, Unterwegs, Haustür) mit Unterreitern – die bisherigen Seiten werden automatisch nach Inhalt einsortiert. Ruhige Farbwelt auf allen Seiten: kräftige Farben gedämpft, Rot bleibt für echte Probleme und den Netzbezug. Abschaltbar mit "reiterGruppen": false in der Dashboard-Konfiguration.
+
+## 0.31.2
+
+- Startseite: Das Haus-Symbol steht fest im oberen Drittel der Karte und wandert nicht mehr, wenn ein Fenster aufgeht (nur bei sehr vielen offenen Fenstern rückt es nach oben). „Haustür aufgesperrt“ wird auf dem Tablet nicht mehr angezeigt. Energieseite neu: dezente Farben (nur das Netz kräftig), im Haus steht die Herkunft des Stroms, Kacheln mit „jetzt“, Tagesbilanz als zwei Balken („Woher kam der Strom?“ / „Wohin ging er?“), PV-Prognose für 5 Tage als Balken und Stromkosten heute.
+
 ## 0.31.1
 
 - Anwesenheit: Die Kachel „Handy-App“ erscheint jetzt – das Dashboard hat die Werte der App bisher nicht abonniert.

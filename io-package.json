@@ -1,8 +1,20 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.31.1",
+    "version": "0.33.0",
     "news": {
+      "0.33.0": {
+        "de": "Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).",
+        "en": "Doorbird without the app: on ring the dashboard shows the live video full screen – with audio, light and door open. The adapter relays video and audio, credentials stay encrypted in the adapter. \"Live\" button on the door page. Audio starts automatically on ring when the browser allows it."
+      },
+      "0.32.0": {
+        "de": "Tablet/PC: 6 Hauptreiter (Start, Licht & Rollos, Klima, Energie, Unterwegs, Haustür) mit Unterreitern – die bisherigen Seiten werden automatisch nach Inhalt einsortiert. Ruhige Farbwelt auf allen Seiten: kräftige Farben gedämpft, Rot bleibt für echte Probleme und den Netzbezug. Abschaltbar mit \"reiterGruppen\": false in der Dashboard-Konfiguration.",
+        "en": "Tablet/PC: 6 main tabs with sub-tabs – existing pages are sorted in automatically by content. Calm colour scheme on all pages: strong colours muted, red stays for real problems and grid import. Can be turned off with \"reiterGruppen\": false in the dashboard config."
+      },
+      "0.31.2": {
+        "de": "Startseite: Das Haus-Symbol steht fest im oberen Drittel der Karte und wandert nicht mehr, wenn ein Fenster aufgeht (nur bei sehr vielen offenen Fenstern rückt es nach oben). „Haustür aufgesperrt“ wird auf dem Tablet nicht mehr angezeigt. Energieseite neu: dezente Farben (nur das Netz kräftig), im Haus steht die Herkunft des Stroms, Kacheln mit „jetzt“, Tagesbilanz als zwei Balken („Woher kam der Strom?“ / „Wohin ging er?“), PV-Prognose für 5 Tage als Balken und Stromkosten heute.",
+        "en": "Start page: the house shield sits fixed in the upper third of the card and no longer moves when a window opens (only with many open windows it moves up). \"Front door unlocked\" is no longer shown on the tablet. New energy page: muted colours (only the grid stands out), power origin shown in the house, tiles marked \"now\", daily balance as two bars, 5-day PV forecast as bars and today's electricity cost."
+      },
       "0.31.1": {
         "de": "Anwesenheit: Die Kachel „Handy-App“ erscheint jetzt – das Dashboard hat die Werte der App bisher nicht abonniert.",
         "en": "Presence: the \"phone app\" tile now appears – the dashboard did not subscribe to the app values before."
@@ -70,18 +82,6 @@
       "0.26.0": {
         "en": "Adapter watchdog; TV tile rotates only when the TV is on; printer follow-switch rule",
         "de": "Adapter-Wächter im Adapter (ersetzt „homekitcontroler_restart“, für beliebig viele Adapter, mit Schutz gegen Neustart-Schleifen); Fernseher-Kachel wechselt die Sender nur, wenn der Fernseher an ist; „Drucker“-Script wird als Taster-Regel übernommen"
-      },
-      "0.25.1": {
-        "en": "Lights & switches: entries shown as expandable cards",
-        "de": "Licht & Taster: Bewegungslichter und Taster-Regeln als aufklappbare Karten mit vollen Feldbreiten statt enger Tabelle"
-      },
-      "0.25.0": {
-        "en": "Lights & switches module replaces the 11 light and switch scripts",
-        "de": "Licht & Taster im Adapter: ersetzt die 11 Licht- und Schalter-Scripts (Bewegungslicht Bad/WC, alle Taster als Regeln in einer Tabelle)"
-      },
-      "0.24.1": {
-        "en": "Shutters: names are taken from the dashboard",
-        "de": "Rollos: Beim Übernehmen aus den Scripts kommen die Namen der Rollos aus dem Dashboard (z. B. „Rollo Küche“ statt „Rollo 1“)"
       }
     },
     "titleLang": {
@@ -539,21 +539,29 @@
     "wtXRechts": 70,
     "appAn": true,
     "appPort": 8096,
-    "appMaxMin": 25
+    "appMaxMin": 25,
+    "egLiveAn": true,
+    "egLiveVollbild": true,
+    "egDbIp": "",
+    "egDbUser": "",
+    "egDbPass": "",
+    "egLivePort": 8097
   },
   "encryptedNative": [
     "fritzPass",
     "tedeeToken",
     "tedeeKey",
     "fritzZusatzPass",
-    "tibberPass"
+    "tibberPass",
+    "egDbPass"
   ],
   "protectedNative": [
     "fritzPass",
     "tedeeToken",
     "tedeeKey",
     "fritzZusatzPass",
-    "tibberPass"
+    "tibberPass",
+    "egDbPass"
   ],
   "objects": [],
   "instanceObjects": [

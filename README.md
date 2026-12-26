@@ -73,3 +73,7 @@ Die App kann selbst melden, ob das Handy im Heim-WLAN ist. Diese Meldung zählt 
 3. Benachrichtigungen erlauben und die Akku-Optimierung für die App abschalten (die App fragt danach). Bei Xiaomi zusätzlich in den App-Infos „Autostart“ einschalten und Akku-Sparmodus „Keine Einschränkungen“ wählen.
 
 Die App fragt nichts ständig ab: Android meldet von selbst, wenn sich das WLAN verbindet oder trennt. Dazu kommt alle 10 Minuten ein kurzes „bin noch da“. Ob das WLAN das Heim-WLAN ist, erkennt die App daran, dass der Adapter darüber erreichbar ist – sie braucht dafür kein Standort-Recht. WireGuard muss nicht eingeschaltet sein: bleibt das „bin noch da“ aus, erkennt der Adapter das Gehen trotzdem (nach 25 Minuten, einstellbar).
+
+### Doorbird-Livebild ohne App
+
+Admin → Eingang & Nacht → „Doorbird-Livebild im Dashboard“: einen Doorbird-Benutzer mit den Rechten „Live-Bild jederzeit“, „Tür öffnen“ und „API-Operator“ eintragen (Passwort wird verschlüsselt gespeichert). Die IP wird aus dem Doorbird-Adapter übernommen. Das Dashboard holt Bild und Ton über den Adapter (Port 8097, nur aus dem eigenen Netz) und zeigt beim Klingeln das Livebild im Vollbild mit Ton, Licht und Tür öffnen. Sprechen geht am Tablet über einen Knopf, der die Doorbird-App öffnet (nur in Fully).

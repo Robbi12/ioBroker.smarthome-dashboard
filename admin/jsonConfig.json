@@ -5381,6 +5381,77 @@
           "label": "Ansage am Tablet (leer = keine)",
           "disabled": "!data.egKlingelAn"
         },
+        "_hLive": {
+          "type": "header",
+          "text": "Doorbird-Livebild im Dashboard",
+          "size": 4,
+          "newLine": true
+        },
+        "_tLive": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "text": "Mit einem eigenen Doorbird-Benutzer (Rechte: Live-Bild jederzeit, Tür öffnen, API-Operator) zeigt das Dashboard beim Klingeln das Livebild im Vollbild – mit Ton, Licht und Tür öffnen – statt die Doorbird-App zu starten. Die Zugangsdaten bleiben im Adapter."
+        },
+        "egLiveAn": {
+          "type": "checkbox",
+          "label": "Livebild über den Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "egLiveVollbild": {
+          "type": "checkbox",
+          "label": "beim Klingeln Livebild statt App",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.egLiveAn"
+        },
+        "egDbIp": {
+          "type": "text",
+          "label": "IP der Doorbird (leer = aus dem Doorbird-Adapter)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.egLiveAn"
+        },
+        "egDbUser": {
+          "type": "text",
+          "label": "Doorbird-Benutzer",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.egLiveAn"
+        },
+        "egDbPass": {
+          "type": "password",
+          "label": "Doorbird-Passwort",
+          "repeat": false,
+          "visible": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.egLiveAn"
+        },
+        "egLivePort": {
+          "type": "number",
+          "label": "Port fürs Dashboard",
+          "min": 1024,
+          "max": 65535,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.egLiveAn"
+        },
         "egZone": {
           "xs": 12,
           "sm": 12,
