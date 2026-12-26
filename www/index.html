@@ -940,7 +940,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .ko-txt{font-size:13px;color:#8e9196;margin-top:12px;line-height:1.6}.ko-txt b{color:#e8e3dc;font-weight:500}.ko-ts{font-size:11px;color:#6f7378}
 .ko-curve{flex:1;width:100%;min-height:120px;margin-top:6px}.ko-curve .gr line{stroke:rgba(255,255,255,.06)}.ko-curve .ax text{fill:#777;font-size:11px}
 .ko-leg{font-size:11px;color:#8e9196;display:flex;gap:14px;margin-top:4px}.ko-leg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}.ko-ct{margin-left:auto}
-.ko-ph{position:relative;overflow:hidden}.ko-anb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}.ko-anb b{display:block;height:100%;background:#c9a66b;transition:width 1s}
+.ko-anb{display:block;width:min(100%,300px);margin:10px 0 4px}.ko-anb i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.ko-anb b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#a88a52,#e0bd7c);transition:width 1s}.ko-anb small{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--muted,#9aa3ad)}
 .ko-zr{display:flex;align-items:center;gap:18px}.ko-zr svg{width:150px;flex:none}.ko-zr .ko-txt{margin:0;color:#ccc;font-size:14px}.ko-zr small{color:#8e9196;font-size:12px}
 .ko-kpi b{display:block;font-size:30px;font-weight:400;margin-top:6px}.ko-kpi b small{font-size:15px;color:#999}.ko-kpi>small{display:block;font-size:12px;color:#8e9196;margin-top:6px}
 .ko-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}.ko-bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#b88a72,#e4d6cd);transition:width 1s}
@@ -3812,7 +3812,10 @@ W.KaminofenPage = (w, body) => {
     const fehler = glut > 0 ? 'Err ' + glut + ': ' + (FEHLER[glut] || 'Unbekannter Fehler') : '';
     const TM = N('tmax') || c.tmax || 525, zuHeiss = t != null && t > TM, leicht = t != null && t > TM - 50;
     const ph = fehler ? [fehler, 'heiss'] : zuHeiss ? ['Zu heiß – über ' + TM + ' °C', 'heiss'] : anh === 1 ? ['Anheizen' + (anhP != null ? ' ' + anhP + ' %' : ''), 'an'] : ledPh === 'regel' ? ['Regelbetrieb', leicht ? 'heiss' : 'ok'] : ledPh === 'nachlegen' ? ['Holz nachlegen', 'an'] : ledPh === 'nachlegen2' ? ['Letzte Möglichkeit zum Nachlegen', 'heiss'] : ledPh === 'gluterhalt' ? ['Gluterhaltung', 'glut'] : ledPh === 'glutabbrand' ? ['Glutabbrand', 'glut'] : ledPh === 'aus' ? ['aus', 'aus'] : !brennt ? ['aus', 'aus'] : t < 200 ? ['Anheizen', 'an'] : leicht ? ['leichte Übertemperatur', 'heiss'] : ['Abbrand', 'ok'];
-    const p = K('ph'); p.className = 'ko-ph ' + ph[1]; p.innerHTML = (fehler ? iconHtml('alert-circle-outline') : brennt || /glut/.test(ledPh) ? iconHtml('fire') : iconHtml('fire-off')) + esc(ph[0]) + (anh === 1 && anhP != null ? `<i class="ko-anb"><b style="width:${anhP}%"></b></i>` : '');
+    const p = K('ph'); p.className = 'ko-ph ' + ph[1]; p.innerHTML = (fehler ? iconHtml('alert-circle-outline') : brennt || /glut/.test(ledPh) ? iconHtml('fire') : iconHtml('fire-off')) + esc(ph[0]);
+    { let a = K('anb'); if (!a) { a = el('div', 'ko-anb'); a.dataset.k = 'anb'; p.after(a); }
+      a.style.display = anh === 1 && anhP != null ? '' : 'none';
+      if (anh === 1 && anhP != null) a.innerHTML = `<i><b style="width:${anhP}%"></b></i><small><span>Anheizphase</span><span>${anhP} %</span></small>`; }
     { const hand = truthy(val(dp.flag)), nb = String(val(dp.not) ?? ''), off = nb === 'offline';
       K('flag').innerHTML = val(dp.flag) == null && !nb ? '' : hand || nb === 'hand' ? `<i class="gelb"></i>Notbetrieb von Hand – Dunstabzug nur bei offenem Fenster`
         : off ? `<i class="rot"></i>Notbetrieb: Ofen meldet sich nicht – Dunstabzug nur bei offenem Fenster` : `<i></i>Dunstabzug-Automatik aktiv`; }
@@ -3841,12 +3844,12 @@ W.KaminofenPage = (w, body) => {
     // Eintrag 14 = PUK (Funk-Fernbedienung) verbunden, Eintrag 15 = PUK-Modus (0 Hand, 1 Automatik, 3 Raumregler)
     const puk = N('puk'), pm = N('pukModus'), fern = N('fern');
     const pukTxt = puk == null ? null : puk !== 1 ? 'nicht verbunden' : pm === 0 ? 'verbunden · von Hand' : pm === 1 ? 'verbunden · Automatik' : pm === 3 ? 'verbunden · Raumregler' : 'verbunden';
-    { const ja = x => x == null ? null : x === 1, li = [['Anheizen', ja(anh)]];
-      const ex = [['Nach dem Abbrand', betrieb == null ? '–' : betrieb === 1 ? 'Glutabbrand' : 'Gluterhaltung'],
+    { const li = [];   // Anheizen steht schon oben in der Phase (mit Prozent)
+      const ex = [['Glut am Ende', betrieb == null ? '–' : betrieb === 1 ? 'ausbrennen lassen' : 'erhalten'],
         ...(pukTxt != null ? [['fire+ PUK', pukTxt]] : []),
         ['Bedienung', puk === 1 && pm != null && pm < 2 ? 'über PUK' : fern == null ? '–' : fern === 1 ? 'App / Webseite' : 'Panel am Ofen'],
         ...(tr ? [['Ofentür', tuerAuf ? 'offen' : 'zu']] : []),
-        ['Fehler', glut == null ? '–' : glut > 0 ? 'Err ' + glut : 'keiner'], ['LED', led || '–'], ['LED-Helligkeit', val(dp.ledHell) ?? '–'], ['Lautstärke', val(dp.laut) ?? '–'], ...(N('bzeit') > 0 ? [['Betriebsstunden', Math.floor(N('bzeit') / 3600).toLocaleString('de-DE') + ' h']] : [])];
+        ['Fehler', glut == null ? '–' : glut > 0 ? 'Err ' + glut : 'keiner'], ['LED am Ofen', led ? led.replace(/Gruen/i, 'Grün') : '–'], ['LED-Helligkeit', val(dp.ledHell) ?? '–'], ['Lautstärke', val(dp.laut) ?? '–'], ...(N('bzeit') > 0 ? [['Betriebsstunden', Math.floor(N('bzeit') / 3600).toLocaleString('de-DE') + ' h']] : [])];
       K('modi').innerHTML = li.map(([n, a]) => `<div><span>${n}</span><b class="${a ? 'an' : ''}">${a == null ? '–' : a ? 'an' : 'aus'}</b></div>`).join('') + ex.map(([n, v]) => `<div><span>${n}</span><b>${esc(String(v))}</b></div>`).join(''); }
     T('mods', [anh === 1 ? 'Anheizen läuft' : '', ledPh === 'gluterhalt' ? 'Gluterhaltung aktiv' : '', puk === 1 && pm === 3 ? 'Raumregler (PUK) steuert' : ''].filter(Boolean).join(' · ') || 'Automatik regelt die Verbrennungsluft');
     // Verlauf
