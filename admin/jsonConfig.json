@@ -3606,6 +3606,24 @@
           "md": 4,
           "lg": 3
         },
+        "kaminLed": {
+          "type": "text",
+          "label": "LED-Status (fire+)",
+          "placeholder": "parser.0.LED Status",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "kaminTuer": {
+          "type": "text",
+          "label": "Ofentür (fire+)",
+          "placeholder": "parser.0.Ofentür",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
         "kaminTaktMin": {
           "type": "number",
           "label": "messen alle",

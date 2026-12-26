@@ -832,6 +832,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .hs-hhead{flex:1;min-width:0}.hs-hhead b{display:block;font-size:22px;font-weight:400;line-height:1.2;color:#efeff0}.hs-hhead small{display:block;font-size:13px;color:#9aa0a6;margin-top:5px;line-height:1.35}
 .hs-hhead.alarm b{color:#ef9a9a}
 .hs-luft{width:100%;display:flex;flex-direction:column;gap:8px}.hs-luft:empty{display:none}
+.hs-ofen{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 12px}.hs-ofen>.mdi{font-size:26px}.hs-ofen>div{flex:1;min-width:0}.hs-ofen b{display:block;font-size:14.5px;font-weight:500}.hs-ofen small{display:block;font-size:12px;color:#9aa0a6;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-ofen em{font-style:normal;font-size:22px;font-weight:300}.hs-ofen.heiss{border-color:rgba(229,57,53,.45)}.hs-ofen.heiss b{color:#ef8a7a}.hs-ofen.asche{border-color:rgba(230,195,122,.35)}.hs-ofb{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}.hs-ofb u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#a88a52,#e0bd7c)}
 .hs-lf{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 12px}.hs-lf>div{display:flex;justify-content:space-between;align-items:baseline}.hs-lf>div b{font-size:14.5px;font-weight:500}.hs-lf>div em{font-style:normal;color:#dfc6a0;font-size:13.5px}
 .hs-lfb{display:block;position:relative;height:7px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.hs-lfb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#92b594 0,#d3be7b 16%,#d2ae7a 40%,#e57373 70%);background-repeat:no-repeat}
 .hs-lfb u{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.75)}.hs-lf small{display:block;font-size:12px;color:#9aa0a6;margin-top:5px}.hs-lf small b{color:#e57373;font-weight:500}.hs-lf.ueber{border-color:rgba(229,115,115,.35)}
@@ -938,7 +939,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .ko-ph.ok,.ko-ph.an{background:rgba(191,140,64,.15);color:#d2ae7a}.ko-ph.heiss{background:rgba(229,57,53,.18);color:#ef9a9a}.ko-ph.glut{background:rgba(200,116,89,.14);color:#d89e8b}
 .ko-flag{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;margin-top:8px}.ko-flag i{width:9px;height:9px;border-radius:50%;background:#92b594}.ko-flag i.rot{background:#e53935}.ko-flag i.gelb{background:#bf9940}
 .ko-txt{font-size:13px;color:#8e9196;margin-top:12px;line-height:1.6}.ko-txt b{color:#e8e3dc;font-weight:500}.ko-ts{font-size:11px;color:#6f7378}
-.ko-curve{flex:1;width:100%;min-height:120px;margin-top:6px}.ko-curve .gr line{stroke:rgba(255,255,255,.06)}.ko-curve .ax text{fill:#777;font-size:11px}
+.ko-cw{flex:1;position:relative;min-height:120px;margin-top:6px;display:flex}.ko-cw .ko-curve{margin-top:0}.ko-evs{position:absolute;inset:0;pointer-events:none}.ko-ev{position:absolute;top:calc(2px + var(--r) * 22px);transform:translateX(-1px);display:flex;align-items:center;gap:3px;font-style:normal;font-size:11px;color:#c9b48a;white-space:nowrap;border-left:1px solid rgba(201,180,138,.5);padding:1px 5px 1px 4px;background:rgba(20,20,20,.65);border-radius:0 6px 6px 0}.ko-ev.li{transform:translateX(-100%);border-left:0;border-right:1px solid rgba(201,180,138,.5);border-radius:6px 0 0 6px;padding:1px 4px 1px 5px}.ko-ev .mdi{font-size:13px}.ko-ev b{font-weight:500}.ko-ev.nl{color:#f2b531;border-color:rgba(242,181,49,.6)}.ko-ev.rot{color:#ef6a5a;border-color:rgba(239,106,90,.7)}.ko-ev.tuer{color:#9fc9dc;border-color:rgba(159,201,220,.6)}.ko-tml{z-index:1}.ko-tml{position:absolute;right:4px;transform:translateY(-120%);font-size:10px;color:rgba(239,106,90,.85)}.ko-tipp{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:12px;line-height:1.3;color:#d9c08f}.ko-tipp .mdi{font-size:16px}.ko-tipp.gut{color:#8fc79a}.ko-tipp.wind,.ko-tipp.schwach{color:#e6c37a}.ko-tipp.inv,.ko-tipp.nebel{color:#e6a07a}.ko-raum{display:inline-flex;align-items:center;gap:6px;color:#aac7df}.ko-raum .mdi{font-size:17px}.ko-stat{cursor:pointer}.ko-stat .ko-lbl::after{content:'›';margin-left:auto;font-size:16px;color:#777}.ko-stov .ks{flex:1;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px}.ks-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ks-kpi div,.ks-k{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 14px}.ks-kpi b{display:block;font-size:26px;font-weight:400;color:#eee}.ks-kpi small,.ks-asche small{color:#8e9196;font-size:12px}.ks-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8e9196;margin-bottom:8px}.ks-bars{display:flex;gap:8px;align-items:flex-end;height:170px}.ks-w{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.ks-w i{width:100%;max-width:46px;min-height:2px;background:linear-gradient(#e0bd7c,#a88a52);border-radius:6px 6px 2px 2px;position:relative}.ks-w em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:#ccc}.ks-w small{margin-top:5px;font-size:10px;color:#777}.ks-unten{display:grid;grid-template-columns:1fr 260px;gap:18px}.ks-unten table{width:100%;border-collapse:collapse;font-size:13px}.ks-unten th{text-align:left;font-weight:500;color:#8e9196;font-size:12px;padding:4px 6px}.ks-unten td{padding:6px;border-top:1px solid rgba(255,255,255,.05);color:#ccc}.ks-leer{color:#8e9196;font-size:13px}.ks-asche b{display:block;font-size:34px;font-weight:400}.ks-asche p{font-size:13px;color:#aaa;margin:8px 0}.ks-asche.faellig b,.ks-asche.faellig p{color:#e6c37a}.ks-asche button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#ddd;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}@media (max-width:800px){.ks-kpi{grid-template-columns:1fr 1fr}.ks-unten{grid-template-columns:1fr}.ks-bars{height:130px}}.ko-curve{flex:1;width:100%;min-height:120px;margin-top:6px}.ko-curve .gr line{stroke:rgba(255,255,255,.06)}.ko-curve .ax text{fill:#777;font-size:11px}
 .ko-leg{font-size:11px;color:#8e9196;display:flex;gap:14px;margin-top:4px}.ko-leg i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}.ko-ct{margin-left:auto}
 .ko-anb{display:block;width:min(100%,300px);margin:10px 0 4px}.ko-anb i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.ko-anb b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#a88a52,#e0bd7c);transition:width 1s}.ko-anb small{display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--muted,#9aa3ad)}
 .ko-zr{display:flex;align-items:center;gap:18px}.ko-zr svg{width:150px;flex:none}.ko-zr .ko-txt{margin:0;color:#ccc;font-size:14px}.ko-zr small{color:#8e9196;font-size:12px}
@@ -1714,7 +1715,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '281';
+const VERSION = '283';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3389,6 +3390,7 @@ W.HomeStart = (w, body, card, wid) => {
         <div class="hs-hhead"><b data-k="hhead"></b><small data-k="hsub"></small></div></div>
       <div class="hs-hunten">
       <div class="hs-luft" data-k="open"></div>
+      <div class="hs-ofen hs-click" data-k="ofen"></div>
       <div class="hs-chips" data-k="safe"></div>
       <div class="hs-motion" data-k="motion"></div>
       <div class="hs-motion hs-opened hs-click" data-k="opened"></div></div>
@@ -3617,6 +3619,15 @@ W.HomeStart = (w, body, card, wid) => {
       timers.push(setInterval(() => { if (!e.isConnected || !d._roll || !(d._roll.n > 1)) return; const sm = e.querySelector('small');
         if (sm) { sm.classList.add('roll'); setTimeout(() => { d._roll.i++; up(); sm.classList.remove('roll'); }, 250); } }, 6000)); } });
 
+  // Kaminofen: nur sichtbar, wenn er brennt (oder die Asche geleert werden sollte)
+  { const upOfen = () => { const e = K('ofen'); if (!e) return; const o = kofenKurz();
+      if (!o) { e.innerHTML = ''; e.style.display = 'none'; return; }
+      e.style.display = ''; e.className = 'hs-ofen hs-click ' + o.cls;
+      e.innerHTML = `<span class="mdi mdi-${o.I.aktiv ? 'fire' : 'delete-sweep-outline'}" style="color:${o.I.aktiv ? o.farbe : '#e6c37a'}"></span><div><b>Kaminofen · ${esc(o.titel)}</b>${o.unter ? `<small>${esc(o.unter)}</small>` : ''}${o.bar != null ? `<i class="hs-ofb"><u style="width:${o.bar}%"></u></i>` : ''}</div>${o.I.aktiv && o.I.t != null ? `<em style="color:${o.farbe}">${Math.round(o.I.t)}°</em>` : ''}`; };
+    const o0 = kofenKurz(), K0 = kofenCfg();
+    if (K0) { const r = kofenRaum(K0.c); [K0.dp.temp, K0.dp.led, K0.dp.anheiz, K0.dp.glut, K0.dp.tmax, K0.dp.tuer, K0.dp.braende, K0.dp.brand, K0.dp.asche, r && r.temp, r && r.power, r && r.ventil].forEach(id => sub(id, upOfen)); }
+    K('ofen').onclick = kofenZurSeite; upOfen(); void o0; }
+
   // Waschküche (bestehende HTML-Anzeige unverändert)
   if (c.waschkueche && W.StateHTML) W.StateHTML({items: [c.waschkueche]}, K('wkb'), el('div'), wid + ':wk'); else K('wk').style.display = 'none';
 };
@@ -3769,7 +3780,123 @@ W.UsagePage = (w, body) => {
 /* ---------- Kaminofen (selbst gebaut aus den Parser-Werten statt der schweren fire+-Seite) ---------- */
 const KOFEN_DP = (P => ({ temp: P + 'Brennraumtemperatur', zug: P + 'Kaminzug', led: P + 'LED Status', kw: P + 'Leistung 4/8 KW', stufe: P + 'Leistungswert',
   luft: P + 'Luftschieber', ledHell: P + 'LED Helligkeit', laut: P + 'Lautstärke', betrieb: P + 'Kaminofenbetrieb', glut: P + 'Gluterhaltung/Glutabbrand', fern: P + 'Fernbedienung', anheiz: P + 'Anheizen', puk: P + 'PUK', pukModus: P + 'PUK Modus', holz: P + 'Holzauflage', tuer: P + 'Ofentür', tmax: P + 'Ofen Tmax', bzeit: P + 'Betriebszeit',
-  verlauf: '0_userdata.0.Kaminofen.Verlauf_Brennraum', max: '0_userdata.0.Kaminofen.Max_Heute', seit: '0_userdata.0.Kaminofen.Angeheizt_Um', flag: '0_userdata.0.Kaminofen.Kaminkehrer', not: '0_userdata.0.Kaminofen.Notbetrieb' }))('parser.0.');
+  verlauf: '0_userdata.0.Kaminofen.Verlauf_Brennraum', max: '0_userdata.0.Kaminofen.Max_Heute', seit: '0_userdata.0.Kaminofen.Angeheizt_Um', flag: '0_userdata.0.Kaminofen.Kaminkehrer', not: '0_userdata.0.Kaminofen.Notbetrieb',
+  ereig: '0_userdata.0.Kaminofen.Ereignisse', braende: '0_userdata.0.Kaminofen.Braende', brand: '0_userdata.0.Kaminofen.Brand_Aktuell', asche: '0_userdata.0.Kaminofen.Asche_Geleert' }))('parser.0.');
+
+/* gemeinsame Auswertung der fire+-Werte – für die Ofenseite, die Startseite und das Handy */
+const KOFEN_FEHLER = {1: 'Temperaturfühler defekt?', 2: 'Feinzugmessung defekt?', 3: 'Luftschieber defekt?', 4: 'Wahlschalter?', 5: 'Kaminzug?', 6: 'Luftschieber klemmt?', 7: 'Temperaturfühler defekt?', 8: 'Temperaturfühler defekt?', 9: 'Kein Zug im Kamin!', 10: 'Motor dreht in die falsche Richtung!'};
+function kofenCfg() { const w = widgetMitTyp('KaminofenPage'); if (!w) return null; const c = w.config || {}; return {c, dp: Object.assign({}, KOFEN_DP, c.dp || {})}; }
+function kofenInfo(dp, c) {
+  c = c || {};
+  const N = k => { const n = parseFloat(String(val(dp[k]) ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+  const t = N('temp'), glut = N('glut'), led = String(val(dp.led) ?? '').trim(), brennt = t != null && t >= 80;
+  // Eintrag 8 = LED-Farbe = Phase, Eintrag 9 = Fehlercode, Eintrag 11 = Anheiz-Fortschritt (Maximum laut fire+-Konfiguration, Standard 900)
+  const ledPh = /gr(ü|ue|u)n/i.test(led) ? (/blink/i.test(led) ? 'anheizen' : 'regel') : /gelb/i.test(led) ? (/blink/i.test(led) ? 'nachlegen2' : 'nachlegen') : /violett/i.test(led) ? 'gluterhalt' : /orange/i.test(led) ? 'glutabbrand' : /^aus$/i.test(led) ? 'aus' : '';
+  const anhS = N('anheiz'), anh = ledPh === 'anheizen' || (!ledPh && anhS > 0) ? 1 : 0, anhP = anhS > 0 ? Math.min(100, Math.round(anhS / (c.anheizMax || 900) * 100)) : null;
+  const fehler = glut > 0 ? 'Err ' + glut + ': ' + (KOFEN_FEHLER[glut] || 'Unbekannter Fehler') : '';
+  const TM = N('tmax') || c.tmax || 525, zuHeiss = t != null && t > TM, leicht = t != null && t > TM - 50;
+  const ph = fehler ? [fehler, 'heiss'] : zuHeiss ? ['Zu heiß – über ' + TM + ' °C', 'heiss'] : anh === 1 ? ['Anheizen' + (anhP != null ? ' ' + anhP + ' %' : ''), 'an'] : ledPh === 'regel' ? ['Regelbetrieb', leicht ? 'heiss' : 'ok'] : ledPh === 'nachlegen' ? ['Holz nachlegen', 'an'] : ledPh === 'nachlegen2' ? ['Letzte Möglichkeit zum Nachlegen', 'heiss'] : ledPh === 'gluterhalt' ? ['Gluterhaltung', 'glut'] : ledPh === 'glutabbrand' ? ['Glutabbrand', 'glut'] : ledPh === 'aus' ? ['aus', 'aus'] : !brennt ? ['aus', 'aus'] : t < 200 ? ['Anheizen', 'an'] : leicht ? ['leichte Übertemperatur', 'heiss'] : ['Abbrand', 'ok'];
+  const tr = String(val(dp.tuer) ?? '').trim(), tuerAuf = tr !== '' && !/^zu$/i.test(tr);
+  const aktiv = !!fehler || brennt || ['anheizen', 'regel', 'nachlegen', 'nachlegen2', 'gluterhalt', 'glutabbrand'].includes(ledPh);
+  return {t, glut, led, ledPh, anh, anhP, fehler, TM, zuHeiss, leicht, brennt, ph, tr, tuerAuf, aktiv};
+}
+/* Farbe einer Temperatur in den Zonen des Ofens (blau kalt – grün normal – gelb/orange leicht zu heiß – rot über Tmax) */
+function kofenFarbe(v, TM, MAX = 600) {
+  const st = [[0, [61, 159, 224]], [120, [61, 159, 224]], [230, [76, 187, 108]], [TM - 90, [76, 187, 108]], [TM - 50, [242, 181, 49]], [TM - 10, [240, 122, 34]], [TM + 10, [229, 57, 53]], [Math.max(MAX, TM + 20), [229, 57, 53]]];
+  for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const [x0, c0] = st[i - 1], [x1, c1] = st[i], f = x1 > x0 ? (v - x0) / (x1 - x0) : 1; return `rgb(${c0.map((q, j) => Math.round(q + (c1[j] - q) * f)).join(',')})`; }
+  return 'rgb(229,57,53)';
+}
+/* Raum mit dem Ofen: tado-Gerät aus der Konfiguration (Name enthält „Wohnzimmer“ bzw. config.raum) */
+function kofenRaum(c) {
+  const name = (c && c.raum) || 'Wohnzimmer', re = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  const devs = Object.values(CFG.devices || {}), d = devs.find(d => d.function === 'heating' && re.test(d.name || '')) || devs.find(d => re.test(d.name || '') && (d.states || {}).temperature);
+  if (!d) return null; const s = d.states || {}, g = k => s[k] && s[k].state;
+  return {name, temp: g('temperature'), soll: g('settemperature'), power: g('frost'), ventil: g('valvePosition'), feuchte: g('humidity')};
+}
+function kofenRaumText(r) {
+  if (!r) return null;
+  const n = id => { const x = parseFloat(String(val(id) ?? '').replace(',', '.')); return isNaN(x) ? null : x; };
+  const t = n(r.temp), pw = String(val(r.power) ?? '').toUpperCase(), v = n(r.ventil);
+  const hz = pw === 'OFF' || pw === 'FALSE' ? 'Heizung aus' : v > 0 ? `Heizung heizt (${Math.round(v)} %)` : val(r.power) == null ? '' : 'Heizung ruht';
+  return {t, hz, txt: [t != null ? `${r.name} ${t.toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1})} °C` : r.name, hz].filter(Boolean).join(' · ')};
+}
+/* Brände (vom Adapter aufgezeichnet) auswerten */
+function kofenStats(dp, c) {
+  c = c || {};
+  let l = []; try { l = JSON.parse(val(dp.braende) || '[]'); } catch (e) {}
+  let akt = null; try { akt = JSON.parse(val(dp.brand) || 'null'); } catch (e) {}
+  const jetzt = Date.now() / 1000; if (akt && akt.s) l = l.concat([{s: akt.s, e: jetzt, max: akt.max, nach: akt.nach || 0, laeuft: true}]);
+  const kgH = c.holzKgH || 1.2, h = b => (b.e - b.s) / 3600;
+  const sum = arr => ({n: arr.length, h: arr.reduce((a, b) => a + h(b), 0), kg: arr.reduce((a, b) => a + h(b), 0) * kgH, nach: arr.reduce((a, b) => a + (b.nach || 0), 0), max: arr.reduce((a, b) => Math.max(a, b.max || 0), 0)});
+  const d = new Date(), m0 = new Date(d.getFullYear(), d.getMonth(), 1).getTime() / 1000;
+  const sj = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1, s0 = new Date(sj, 7, 1).getTime() / 1000;   // Heizsaison ab 1. August
+  const asche = parseFloat(val(dp.asche)) || 0, seitAsche = l.filter(b => b.s * 1000 > asche).length, ascheNach = c.ascheNach || 8;
+  return {liste: l, monat: sum(l.filter(b => b.s >= m0)), saison: sum(l.filter(b => b.s >= s0)), saisonJahr: sj, seitAsche, ascheNach, ascheFaellig: asche > 0 || l.length ? seitAsche >= ascheNach : false, asche, kgH, da: val(dp.braende) != null};
+}
+/* Wetter für den Zug: Wind, Böen, Nebel, Inversion (Luft in 1,5 km Höhe wärmer als am Boden) – alle 30 Min von Open-Meteo */
+let kofenWx = null, kofenWxT = 0;
+function kofenWetter(cb) {
+  const lat = sysConfig && sysConfig.latitude, lon = sysConfig && sysConfig.longitude; if (lat == null || lon == null) return;
+  if (kofenWx && Date.now() - kofenWxT < 30 * 60000) return cb(kofenWx);
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+lat).toFixed(3)}&longitude=${(+lon).toFixed(3)}&current=temperature_2m,wind_speed_10m,wind_gusts_10m,weather_code&hourly=temperature_850hPa,temperature_2m&forecast_hours=3&timezone=auto`)
+    .then(r => r.ok ? r.json() : null).then(d => { if (!d || !d.current) return; kofenWx = d; kofenWxT = Date.now(); cb(d); }).catch(() => {});
+}
+function kofenZugTipp(wx, zug, brennt) {
+  const out = [];
+  const za = zug == null ? null : Math.abs(zug);
+  if (!brennt && za != null && za < 4) out.push(['schwach', 'Kaum Zug im Schornstein gemessen – vor dem Anheizen kurz ein Fenster kippen']);
+  if (wx && wx.current) {
+    const cu = wx.current, g = cu.wind_gusts_10m, h = wx.hourly || {}, t850 = (h.temperature_850hPa || [])[0], t2 = (h.temperature_2m || [])[0] ?? cu.temperature_2m;
+    if (g != null && g >= 60) out.push(['wind', `Sturmböen bis ${Math.round(g)} km/h – der Zug schwankt stark`]);
+    else if (g != null && g >= 40) out.push(['wind', `Böiger Wind bis ${Math.round(g)} km/h – Zug kann schwanken`]);
+    if (t850 != null && t2 != null && t850 > t2 + 1 && (cu.wind_speed_10m ?? 99) < 12) out.push(['inv', `Inversionswetter (oben ${Math.round(t850)} °C, unten ${Math.round(t2)} °C) – Rauch zieht schlecht ab`]);
+    if ([45, 48].includes(cu.weather_code) && (cu.wind_speed_10m ?? 99) < 8) out.push(['nebel', 'Nebel und windstill – schlechter Zug möglich']);
+  }
+  if (!out.length && !brennt && za != null) out.push(['gut', 'Gute Bedingungen zum Anheizen']);
+  return out;
+}
+
+/* Kurzstatus für Startseite und Handy – null, wenn der Ofen aus ist und nichts ansteht */
+function kofenKurz() {
+  const K0 = kofenCfg(); if (!K0) return null;
+  const {c, dp} = K0, I = kofenInfo(dp, c), S = kofenStats(dp, c), RT = kofenRaumText(kofenRaum(c));
+  if (!I.aktiv && !S.ascheFaellig) return null;
+  const farbe = I.t != null ? kofenFarbe(I.t, I.TM) : '#888';
+  const titel = I.aktiv ? I.ph[0] : 'Asche leeren';
+  const unter = I.aktiv ? [I.tuerAuf ? 'Ofentür offen' : '', RT && RT.txt].filter(Boolean).join(' · ') : `${S.seitAsche} Brände seit dem letzten Leeren`;
+  return {I, S, farbe, titel, unter, cls: I.aktiv ? I.ph[1] : 'asche', bar: I.anh === 1 && I.anhP != null ? I.anhP : null,
+    ids: [dp.temp, dp.led, dp.anheiz, dp.glut, dp.tmax, dp.tuer, dp.braende, dp.brand, dp.asche, ...(kofenRaum(c) ? [kofenRaum(c).temp, kofenRaum(c).power, kofenRaum(c).ventil] : [])].filter(Boolean)};
+}
+function kofenZurSeite() { const t = tabMitTyp('KaminofenPage'); if (t) showTab(t.id); }
+/* Abbrand-Statistik: Wochen-Balken, Monate der Heizsaison, Asche */
+function kofenStatistik(dp, c) {
+  const de = (n, d = 1) => n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const o = el('div', 'ko-ov ko-stov'); document.body.appendChild(o);
+  const zeichne = () => {
+    const S = kofenStats(dp, c), L = S.liste, jetzt = new Date();
+    // letzte 12 Wochen (Montag als Wochenanfang)
+    const mo = new Date(jetzt); mo.setHours(0, 0, 0, 0); mo.setDate(mo.getDate() - ((mo.getDay() + 6) % 7));
+    const wochen = []; for (let i = 11; i >= 0; i--) { const a = mo.getTime() / 1000 - i * 7 * 86400, b = a + 7 * 86400, arr = L.filter(x => x.s >= a && x.s < b); wochen.push({a, n: arr.length, h: arr.reduce((q, x) => q + (x.e - x.s) / 3600, 0)}); }
+    const hMax = Math.max(4, ...wochen.map(w => w.h));
+    const bars = wochen.map(w => `<div class="ks-w"><i style="height:${(w.h / hMax * 100).toFixed(1)}%"><em>${w.h ? de(w.h, 0) : ''}</em></i><small>${new Date(w.a * 1000).toLocaleDateString('de-DE', {day: 'numeric', month: 'numeric'})}</small></div>`).join('');
+    // Monate der Saison
+    const monate = []; for (let m = 7; m <= 18; m++) { const a = new Date(S.saisonJahr, m, 1), b = new Date(S.saisonJahr, m + 1, 1); if (a > jetzt) break;
+      const arr = L.filter(x => x.s * 1000 >= a && x.s * 1000 < b); if (!arr.length) continue;
+      const h = arr.reduce((q, x) => q + (x.e - x.s) / 3600, 0); monate.push(`<tr><td>${a.toLocaleDateString('de-DE', {month: 'long', year: 'numeric'})}</td><td>${arr.length}</td><td>${de(h, 1)} h</td><td>≈ ${de(h * S.kgH, 0)} kg</td><td>${Math.max(...arr.map(x => x.max || 0))} °C</td></tr>`); }
+    const z = S.saison;
+    o.innerHTML = `<div class="ko-ovk"><b>${iconHtml('chart-bar')}Kaminofen – Statistik</b><button data-x>${iconHtml('close')}Schließen</button></div>
+      <div class="ks">
+        <div class="ks-kpi"><div><b>${z.n}</b><small>Brände seit August</small></div><div><b>${de(z.h, 0)} h</b><small>Brenndauer</small></div><div><b>≈ ${de(z.kg, 0)} kg</b><small>Holz (${de(S.kgH, 1)} kg/h geschätzt)</small></div><div><b>${z.nach}</b><small>mal nachgelegt</small></div></div>
+        <div class="ks-k"><div class="ks-t">Brenndauer je Woche (Stunden)</div><div class="ks-bars">${bars}</div></div>
+        <div class="ks-k ks-unten"><div><div class="ks-t">Monate</div>${monate.length ? `<table><tr><th>Monat</th><th>Brände</th><th>Dauer</th><th>Holz</th><th>max.</th></tr>${monate.reverse().join('')}</table>` : '<p class="ks-leer">Noch keine Brände aufgezeichnet – der Adapter zählt ab jetzt mit.</p>'}</div>
+          <div class="ks-asche${S.ascheFaellig ? ' faellig' : ''}"><div class="ks-t">Asche</div><b>${S.seitAsche}</b><small>${S.seitAsche === 1 ? 'Brand' : 'Brände'} seit dem letzten Leeren${S.asche ? ' (' + new Date(S.asche).toLocaleDateString('de-DE', {day: 'numeric', month: 'numeric'}) + ')' : ''}</small>
+            <p>${S.ascheFaellig ? 'Zeit, die Asche zu leeren.' : `Erinnerung nach ${S.ascheNach} Bränden.`}</p><button data-asche>${iconHtml('delete-sweep-outline')}Asche geleert</button></div></div>
+      </div>`;
+    o.querySelector('[data-x]').onclick = () => o.remove();
+    o.querySelector('[data-asche]').onclick = e => { const b = e.currentTarget; if (b.dataset.ok) { setState(dp.asche, Date.now()); setTimeout(zeichne, 600); } else { b.dataset.ok = 1; b.innerHTML = iconHtml('check') + 'Sicher? Nochmal tippen'; setTimeout(() => { if (b.isConnected) { delete b.dataset.ok; b.innerHTML = iconHtml('delete-sweep-outline') + 'Asche geleert'; } }, 3000); } };
+  };
+  zeichne();
+}
 W.KaminofenPage = (w, body) => {
   const c = w.config || {};
   const dp = Object.assign({}, KOFEN_DP, c.dp || {});
@@ -3780,38 +3907,39 @@ W.KaminofenPage = (w, body) => {
   const box = el('div', 'ko'); body.appendChild(box);
   box.innerHTML = `
     <section class="ko-card ko-hero"><div class="ko-lbl">${iconHtml('fireplace')}Brennraum${c.url ? `<button class="ko-orig">fire+ Originalseite ${iconHtml('open-in-new')}</button>` : ''}</div>
-      <div class="ko-top"><div class="ko-g"><svg viewBox="0 0 300 230"><defs><linearGradient id="koG" x1="0" x2="1"><stop offset="0" stop-color="#79b3cd"/><stop offset=".3" stop-color="#92b594"/><stop offset=".7" stop-color="#d2ae7a"/><stop offset="1" stop-color="#e53935"/></linearGradient></defs>
-          <path class="g0" d="M40 200 A115 115 0 1 1 260 200"/><path class="g1" data-k="arc" d="M40 200 A115 115 0 1 1 260 200"/>
+      <div class="ko-top"><div class="ko-g"><svg viewBox="0 0 300 230"><defs><linearGradient id="koG" x1="0" x2="1"><stop offset="0" stop-color="#3d9fe0"/><stop offset=".3" stop-color="#4cbb6c"/><stop offset=".62" stop-color="#f2b531"/><stop offset=".8" stop-color="#f07a22"/><stop offset="1" stop-color="#e53935"/></linearGradient></defs>
+          <path class="g0" d="M40 200 A115 115 0 1 1 260 200"/><path class="g1" data-k="arc" d="M40 200 A115 115 0 1 1 260 200" style="stroke:none"/><g data-k="segs"></g>
           <text x="150" y="140" text-anchor="middle" class="gv" data-k="temp">–</text><text x="150" y="170" text-anchor="middle" class="gu">°C</text>
           <text x="40" y="226" text-anchor="middle" class="gs">0</text><text x="260" y="226" text-anchor="middle" class="gs">${MAX}</text></svg></div>
         <div class="ko-info"><span class="ko-ph" data-k="ph">–</span><div class="ko-flag" data-k="flag"></div><div class="ko-txt" data-k="txt"></div></div></div>
       <div class="ko-lbl" style="margin-top:4px">Verlauf letzte ${STD} Std</div>
-      <svg class="ko-curve" data-k="curve" viewBox="0 0 640 178" preserveAspectRatio="none"></svg><div class="ch-ax" data-k="kax"></div>
+      <div class="ko-cw"><svg class="ko-curve" data-k="curve" viewBox="0 0 640 178" preserveAspectRatio="none"></svg><div class="ko-evs" data-k="kev"></div></div><div class="ch-ax" data-k="kax"></div>
       <div class="ko-leg"><span><i style="background:#d2ae7a"></i>Brennraum °C</span><span data-k="legz"><i style="background:#9fc9dc"></i>Kaminzug Pa</span><span class="ko-ct" data-k="ctxt"></span></div>
     </section>
     <section class="ko-card ko-zug"><div class="ko-lbl">${iconHtml('weather-windy')}Kaminzug</div>
       <div class="ko-zr"><svg viewBox="0 0 150 110"><path class="g0" d="M15 100 A60 60 0 0 1 135 100"/><path class="g1z" data-k="zarc" d="M15 100 A60 60 0 0 1 135 100"/>
         <text x="75" y="86" text-anchor="middle" class="zv" data-k="zug">–</text><text x="75" y="105" text-anchor="middle" class="gu" style="font-size:12px">Pa</text></svg>
         <div class="ko-txt" data-k="ztxt"></div></div></section>
-    <section class="ko-card ko-kpi"><div class="ko-lbl">${iconHtml('flash')}Leistung</div><b data-k="kw">–</b><small data-k="kws"></small></section>
-    <section class="ko-card ko-kpi"><div class="ko-lbl">${iconHtml('gauge')}Stufe</div><b data-k="st">–</b><div class="ko-bar"><i data-k="stb"></i></div></section>
+    <section class="ko-card ko-kpi ko-stat" data-k="stat"><div class="ko-lbl">${iconHtml('chart-bar')}<span data-k="statl">Diesen Monat</span></div><b data-k="kw">–</b><small data-k="kws"></small></section>
+    <section class="ko-card ko-kpi"><div class="ko-lbl">${iconHtml('gauge')}Stufe</div><b data-k="st">–</b><div class="ko-bar"><i data-k="stb"></i></div><small data-k="sts"></small></section>
     <section class="ko-card ko-kpi ko-luft"><div class="ko-lbl">${iconHtml('valve')}Luftschieber</div><b data-k="luft">–</b><div class="ko-bar"><i data-k="luftb"></i></div><small data-k="mods"></small></section>
     <section class="ko-card ko-modi"><div class="ko-lbl">${iconHtml('tune-variant')}Betrieb</div><div class="ko-ml" data-k="modi"></div></section>`;
   const K = k => box.querySelector(`[data-k="${k}"]`), T = (k, t) => { const e = K(k); if (e) e.textContent = t; };
+  const raum = kofenRaum(c);
   const upd = () => {
-    const t = N('temp'), betrieb = N('betrieb'), glut = N('glut'), led = String(val(dp.led) ?? '').trim();
-    const brennt = t != null && t >= 80;
+    const I = kofenInfo(dp, c), {t, glut, led, ledPh, anh, anhP, fehler, TM, zuHeiss, leicht, brennt, ph, tr, tuerAuf} = I, betrieb = N('betrieb');
     T('temp', t == null ? '–' : Math.round(t));
     const arc = K('arc'), len = arc.getTotalLength ? arc.getTotalLength() || 600 : 600;
     arc.style.strokeDasharray = `${len * Math.max(0.001, Math.min(1, (t || 0) / MAX))} ${len * 2}`;
-    // fire+ (easpanel.php): Eintrag 8 = LED-Farbe = Phase, Eintrag 9 = Fehlercode, Eintrag 11 = Anheiz-Fortschritt (Maximum laut fire+-Konfiguration, Standard 900)
-    const ANMAX = c.anheizMax || 900, anhS = N('anheiz'), anhDa = val(dp.anheiz) != null;
-    const ledPh = /gr(ü|ue|u)n/i.test(led) ? (/blink/i.test(led) ? 'anheizen' : 'regel') : /gelb/i.test(led) ? (/blink/i.test(led) ? 'nachlegen2' : 'nachlegen') : /violett/i.test(led) ? 'gluterhalt' : /orange/i.test(led) ? 'glutabbrand' : /^aus$/i.test(led) ? 'aus' : '';
-    const anh = ledPh === 'anheizen' || (!ledPh && anhS > 0) ? 1 : 0, anhP = anhS > 0 ? Math.min(100, Math.round(anhS / ANMAX * 100)) : null;
-    const FEHLER = {1: 'Temperaturfühler defekt?', 2: 'Feinzugmessung defekt?', 3: 'Luftschieber defekt?', 4: 'Wahlschalter?', 5: 'Kaminzug?', 6: 'Luftschieber klemmt?', 7: 'Temperaturfühler defekt?', 8: 'Temperaturfühler defekt?', 9: 'Kein Zug im Kamin!', 10: 'Motor dreht in die falsche Richtung!'};
-    const fehler = glut > 0 ? 'Err ' + glut + ': ' + (FEHLER[glut] || 'Unbekannter Fehler') : '';
-    const TM = N('tmax') || c.tmax || 525, zuHeiss = t != null && t > TM, leicht = t != null && t > TM - 50;
-    const ph = fehler ? [fehler, 'heiss'] : zuHeiss ? ['Zu heiß – über ' + TM + ' °C', 'heiss'] : anh === 1 ? ['Anheizen' + (anhP != null ? ' ' + anhP + ' %' : ''), 'an'] : ledPh === 'regel' ? ['Regelbetrieb', leicht ? 'heiss' : 'ok'] : ledPh === 'nachlegen' ? ['Holz nachlegen', 'an'] : ledPh === 'nachlegen2' ? ['Letzte Möglichkeit zum Nachlegen', 'heiss'] : ledPh === 'gluterhalt' ? ['Gluterhaltung', 'glut'] : ledPh === 'glutabbrand' ? ['Glutabbrand', 'glut'] : ledPh === 'aus' ? ['aus', 'aus'] : !brennt ? ['aus', 'aus'] : t < 200 ? ['Anheizen', 'an'] : leicht ? ['leichte Übertemperatur', 'heiss'] : ['Abbrand', 'ok'];
+    { // Bogen in Stücken, jede Stelle in der Farbe ihrer Temperatur (Zonen nach der fire+-Grenze Tmax)
+      const TMx = I.TM, cx = 150, cy = 166.5, r = 115, a0 = 163, sw = 214, n = 90, col = v => kofenFarbe(v, TMx, MAX);
+      const pt = d => [cx + r * Math.cos(d * Math.PI / 180), cy + r * Math.sin(d * Math.PI / 180)].map(x => x.toFixed(2));
+      const k = Math.round(n * Math.max(0, Math.min(1, (t || 0) / MAX)));
+      let h = '';
+      for (let i = 0; i < k; i++) { const d1 = a0 + sw * i / n, d2 = a0 + sw * Math.min(i + 1.3, k) / n, [x1, y1] = pt(d1), [x2, y2] = pt(d2);
+        h += `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}" fill="none" stroke-width="20" stroke="${col(MAX * (i + .5) / n)}"/>`; }
+      if (k > 0) { const [sx, sy] = pt(a0), [ex, ey] = pt(a0 + sw * k / n); h = `<circle cx="${sx}" cy="${sy}" r="10" fill="${col(0)}"/>` + h + `<circle cx="${ex}" cy="${ey}" r="10" fill="${col(MAX * (k - .5) / n)}"/>`; }
+      K('segs').innerHTML = h; }
     const p = K('ph'); p.className = 'ko-ph ' + ph[1]; p.innerHTML = (fehler ? iconHtml('alert-circle-outline') : brennt || /glut/.test(ledPh) ? iconHtml('fire') : iconHtml('fire-off')) + esc(ph[0]);
     { let a = K('anb'); if (!a) { a = el('div', 'ko-anb'); a.dataset.k = 'anb'; p.after(a); }
       a.style.display = anh === 1 && anhP != null ? '' : 'none';
@@ -3819,26 +3947,31 @@ W.KaminofenPage = (w, body) => {
     { const hand = truthy(val(dp.flag)), nb = String(val(dp.not) ?? ''), off = nb === 'offline';
       K('flag').innerHTML = val(dp.flag) == null && !nb ? '' : hand || nb === 'hand' ? `<i class="gelb"></i>Notbetrieb von Hand – Dunstabzug nur bei offenem Fenster`
         : off ? `<i class="rot"></i>Notbetrieb: Ofen meldet sich nicht – Dunstabzug nur bei offenem Fenster` : `<i></i>Dunstabzug-Automatik aktiv`; }
-    const tr = String(val(dp.tuer) ?? '').trim(), tuerAuf = tr !== '' && !/^zu$/i.test(tr);
     const m = N('max'), seit = N('seit'), mz = seit > 1e12 ? seit : 0;
     let pts = []; try { pts = JSON.parse(val(dp.verlauf) || '[]'); } catch (e) {}
     const mp = pts.length ? pts.reduce((a, b) => b[1] > a[1] ? b : a) : null;
     const heute = mp && new Date(mp[0] * 1000).toDateString() === new Date().toDateString();
+    const RT = kofenRaumText(raum);
     K('txt').innerHTML = [tuerAuf ? `<span class="ko-tuer">${iconHtml('door-open')}Ofentür offen</span>` : '', leicht && !zuHeiss && ph[0] !== 'leichte Übertemperatur' ? `<span class="ko-tuer">${iconHtml('thermometer-alert')}leichte Übertemperatur (über ${TM - 50} °C)</span>` : '', m ? `Höchstwert heute <b>${Math.round(m)} °C</b>${heute && Math.round(mp[1]) === Math.round(m) ? ' um ' + hm(mp[0] * 1000) : ''}` : '',
       mz ? (brennt ? `angeheizt um ${hm(mz)} · brennt seit ${(() => { const mi = Math.round((Date.now() - mz) / 60000); return mi >= 60 ? Math.floor(mi / 60) + ':' + String(mi % 60).padStart(2, '0') + ' h' : mi + ' Min'; })()}` : 'zuletzt angeheizt ' + vorWann(mz)) : '',
+      RT ? `<span class="ko-raum">${iconHtml('sofa-outline')}${esc(RT.txt)}</span>` : '',
       stZeit(dp.temp, 'ts') ? '<span class="ko-ts">Messwert ' + vorWann(stZeit(dp.temp, 'ts')) + '</span>' : ''].filter(Boolean).join('<br>');
     // Kaminzug (Unterdruck, kommt negativ)
     const z = N('zug'), za = z == null ? null : Math.abs(z), ZM = c.zugMax || 30;
     T('zug', z == null ? '–' : de(z));
     const zl = K('zarc'), zlen = zl.getTotalLength ? zl.getTotalLength() || 190 : 190;
     zl.style.strokeDasharray = `${zlen * Math.max(0.001, Math.min(1, (za || 0) / ZM))} ${zlen * 2}`;
-    K('ztxt').innerHTML = za == null ? '' : (za < 8 ? 'Zug schwach' : za > 25 ? 'Zug sehr stark' : 'Zug gut') + `<br><small>Unterdruck im Schornstein</small>`;
+    { const tips = kofenZugTipp(kofenWx, z, brennt), IC = {schwach: 'weather-windy-variant', wind: 'weather-windy', inv: 'weather-fog', nebel: 'weather-fog', gut: 'check-circle-outline'};
+      K('ztxt').innerHTML = (za == null ? '' : (za < 8 ? 'Zug schwach' : za > 25 ? 'Zug sehr stark' : 'Zug gut') + `<br><small>Unterdruck im Schornstein</small>`)
+        + tips.slice(0, 2).map(([k, x]) => `<div class="ko-tipp ${k}">${iconHtml(IC[k] || 'information-outline')}<span>${esc(x)}</span></div>`).join(''); }
     const kw = N('kw'), st = N('stufe'), lu = N('luft');
-    K('kw').innerHTML = kw == null ? '–' : `${kw} <small>kW</small>`; 
+    { const S = kofenStats(dp, c), m = S.monat;
+      K('kw').innerHTML = !S.da ? '–' : `${m.n} <small>${m.n === 1 ? 'Brand' : 'Brände'}</small>`;
+      K('kws').innerHTML = !S.da ? 'wird aufgezeichnet …' : (m.n ? `${de(m.h, 1)} Std · ≈ ${de(m.kg, 0)} kg Holz` : 'noch kein Brand') + (S.ascheFaellig ? `<br><span class="ko-tuer">${iconHtml('delete-sweep-outline')}Asche leeren (${S.seitAsche} Brände)</span>` : ''); }
     // fire+ Bedienseite: Eintrag 2 = Stufe 2/3/4 (Eco … Power), Eintrag 18 = empfohlene Holzauflage in kg × 100
     { const SN = {1: 'Eco', 2: 'Eco', 3: 'Mitte', 4: 'Power'}; K('st').innerHTML = st == null ? '–' : esc(SN[st] || de(st, 0));
       K('stb').style.width = st == null ? '0%' : Math.max(8, Math.min(100, (st - 1) / 3 * 100)) + '%'; }
-    { const hz = N('holz'); T('kws', kw == null ? '' : hz > 0 ? `empfohlen ${de(hz / 100, 1)} kg Holz` : `Ofen mit ${kw} kW`); }
+    { const hz = N('holz'); T('sts', hz > 0 ? `empfohlen ${de(hz / 100, 1)} kg Holz` : kw != null ? `Ofen mit ${kw} kW` : ''); }
     K('luft').innerHTML = lu == null ? '–' : `${Math.round(lu)} <small>% offen</small>`; K('luftb').style.width = Math.max(0, Math.min(100, lu || 0)) + '%';
     // Laut fire+-Bedienseite: Eintrag 1 = Bedienung (0 Panel am Ofen, 1 Webvisu), Eintrag 10 = nach dem Abbrand (0 Gluterhaltung, 1 Glutabbrand),
     // Eintrag 14 = PUK (Funk-Fernbedienung) verbunden, Eintrag 15 = PUK-Modus (0 Hand, 1 Automatik, 3 Raumregler)
@@ -3862,15 +3995,26 @@ W.KaminofenPage = (w, body) => {
       const zd = mitZug ? 'M' + pts.filter(p => p[2] != null).map(p => X(p[0]) + ' ' + (175 - Math.min(1, Math.abs(p[2]) / ZM) * 165).toFixed(1)).join(' L') : '';
       let grid = ''; for (let i = 1; i <= 3; i++) grid += `<line x1="0" x2="640" y1="${175 - i * 45}" y2="${175 - i * 45}"/>`;
       let ax = ''; for (let h = Math.ceil((now - span) / 10800) * 10800; h < now; h += 10800) ax += `<span style="left:${X(h) / 6.4}%">${hm(h * 1000)}</span>`;
-      svg.innerHTML = `<g class="gr">${grid}</g><path d="${d} L${xy[xy.length - 1][0]} 175 L${xy[0][0]} 175Z" fill="rgba(191,140,64,.15)"/><path d="${d}" fill="none" stroke="#d2ae7a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`
+      const yTM = 175 - I.TM / top * 165, tmLinie = yTM > 4 ? `<line x1="0" x2="640" y1="${yTM.toFixed(1)}" y2="${yTM.toFixed(1)}" stroke="rgba(229,57,53,.55)" stroke-width="1" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>` : '';
+      svg.innerHTML = `<g class="gr">${grid}</g>${tmLinie}<path d="${d} L${xy[xy.length - 1][0]} 175 L${xy[0][0]} 175Z" fill="rgba(191,140,64,.15)"/><path d="${d}" fill="none" stroke="#d2ae7a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`
         + (zd ? `<path d="${zd}" fill="none" stroke="#9fc9dc" stroke-width="1.6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>` : ''); K('kax').innerHTML = ax;
+      { // Ereignisse aus dem Adapter: Phasen (LED) und Tür – als Marken über der Kurve
+        let ev = []; try { ev = JSON.parse(val(dp.ereig) || '[]'); } catch (e) {}
+        const KURZ = {'Anheizen': ['fire', 'Anheizen', 'an'], 'Nachlegen': ['pine-tree', 'Nachlegen', 'nl'], 'Letzte Möglichkeit': ['pine-tree', 'Letzte', 'rot'], 'Gluterhaltung': ['fire-circle', 'Glut', ''], 'Glutabbrand': ['fire-circle', 'Glutabbrand', ''], 'Tür auf': ['door-open', 'Tür', 'tuer']};
+        const sicht = ev.filter(e => e[0] >= now - span && KURZ[e[1]]), reihen = [-99, -99, -99, -99];
+        K('kev').innerHTML = (yTM > 4 ? `<span class="ko-tml" style="top:${(yTM / 178 * 100).toFixed(1)}%">${I.TM} °C</span>` : '') + sicht.map(e => { const x = X(e[0]) / 6.4, k = KURZ[e[1]];
+          let reihe = reihen.findIndex(r => x - r >= 14); if (reihe < 0) reihe = reihen.indexOf(Math.min(...reihen)); reihen[reihe] = x;
+          return `<i class="ko-ev ${k[2]}${x > 82 ? ' li' : ''}" style="left:${x.toFixed(2)}%;--r:${reihe}" title="${esc(e[1] + ' ' + hm(e[0] * 1000))}">${iconHtml(k[0])}<b>${esc(k[1])}</b></i>`; }).join(''); }
       K('legz').style.display = mitZug ? '' : 'none'; T('ctxt', `höchstens ${Math.round(Math.max(...pts.map(p => p[1])))} °C`);
-    } else { svg.innerHTML = ''; K('kax').innerHTML = ''; K('legz').style.display = 'none'; T('ctxt', 'Verlauf wird aufgezeichnet …'); }
+    } else { svg.innerHTML = ''; K('kax').innerHTML = ''; K('kev').innerHTML = ''; K('legz').style.display = 'none'; T('ctxt', 'Verlauf wird aufgezeichnet …'); }
   };
   const ob = box.querySelector('.ko-orig'); if (ob) ob.onclick = () => {
     const o = el('div', 'ko-ov', `<div class="ko-ovk"><b>fire+</b><button>${iconHtml('close')}Schließen</button></div><iframe src="${esc(c.url)}" style="${c.frameFilter ? 'filter:' + esc(c.frameFilter) : ''}"></iframe>`);
     document.body.appendChild(o); o.querySelector('button').onclick = () => o.remove();   // beim Schließen wird die schwere Seite ganz entladen
   };
+  K('stat').onclick = () => kofenStatistik(dp, c);
+  if (raum) [raum.temp, raum.power, raum.ventil].forEach(id => id && on(id, upd));
+  kofenWetter(() => box.isConnected && upd()); timers.push(setInterval(() => box.isConnected && kofenWetter(upd), 30 * 60000));
   Object.values(dp).forEach(id => id && on(id, upd)); requestAnimationFrame(upd); upd();
   timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
 };
@@ -6995,10 +7139,14 @@ function handyStart(main){
     // Klingelbild
     const bildHtml = bild ? String(val(bild.state) || '') : '';
     const kamera = bild ? `<div class="hst-k" data-a="kamera"><div class="hst-t">Haustür<span>${values[bild.state] ? zeit(values[bild.state].lc || values[bild.state].ts) : ''}</span></div><div class="hst-bild">${/<img/i.test(bildHtml) ? bildHtml : '<span>kein Bild</span>'}</div></div>` : '';
+    const ko = kofenKurz();
+    const ofen = ko && (ko.I.aktiv || zh) ? `<div class="hst-k hst-ofen ${ko.cls}" data-a="ofen"><div class="hst-t">Kaminofen<span style="color:${ko.cls === 'heiss' ? '#ef8a7a' : ko.cls === 'asche' ? '#e6c37a' : ''}">${esc(ko.titel)}</span></div>`
+      + (ko.I.aktiv && ko.I.t != null ? `<div class="hst-g" style="color:${ko.farbe}">${Math.round(ko.I.t)} °C</div>` : '') + (ko.unter ? `<div class="hst-kl">${esc(ko.unter)}</div>` : '')
+      + (ko.bar != null ? `<i class="hs-ofb"><u style="width:${ko.bar}%"></u></i>` : '') + `</div>` : '';
     const ichChip = P.length ? `<button class="hst-ich" data-a="ich">${iconHtml('account')}${esc(ich || 'Wer bist du?')}</button>` : '';
     box.innerHTML = `<div class="hst-kopf"><div><h1>${zh ? gruss : 'Zuhause'}</h1><small><span class="hst-mod ${zh ? 'haus' : 'weg'}">${iconHtml(zh ? 'home' : 'map-marker-distance')}${zh ? 'zu Hause' : 'unterwegs'}</span>${tA != null ? ' ' + de(tA, 0) + ' °C draußen' : ''}</small></div>${ichChip}</div>
-      ${zh ? (hausAuf ? schloss.replace('<div class="hst-k hst-schloss', '<div data-a="haus" class="hst-k hst-schloss') : schlossKurz) + licht + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + energie
-           : schloss + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + kamera + energie}`;
+      ${zh ? (hausAuf ? schloss.replace('<div class="hst-k hst-schloss', '<div data-a="haus" class="hst-k hst-schloss') : schlossKurz) + ofen + licht + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + energie
+           : schloss + ofen + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + kamera + energie}`;
     box.querySelectorAll('[data-a]').forEach(e => e.onclick = ev => { ev.stopPropagation(); aktion(e.dataset.a); });
   };
   const zu = t => t && showTab(t.id);
@@ -7016,12 +7164,13 @@ function handyStart(main){
     if (a === 'womo') return zu(tabMitTyp('RVPage'));
     if (a === 'kamera') return zu(tabMitTyp('DoorPage'));
     if (a === 'energie') return zu(tabMitTyp('EnergyFlow'));
+    if (a === 'ofen') return zu(tabMitTyp('KaminofenPage'));
     if (a === 'haus') { hausAuf = !hausAuf; return render(); }
   };
   let geplant = null; const bald = () => { if (geplant) return; geplant = setTimeout(() => { geplant = null; if (box.isConnected) { render(); handyNav(); } }, 250); };
   const ids = new Set([c.lockState, tAussen, ...(c.openings || []).map(o => o.id), ...(c.alarms || []).map(a => a.id), ...(c.people || []).map(p => p.id),
     dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.power, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
-    bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st))].filter(Boolean));
+    bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st)), ...((kofenKurz() || {}).ids || (() => { const K0 = kofenCfg(); return K0 ? [K0.dp.temp, K0.dp.led, K0.dp.glut, K0.dp.braende, K0.dp.asche] : []; })())].filter(Boolean));
   ids.forEach(id => on(id, bald));
   timers.push(setInterval(() => box.isConnected && render(), 60000));
   render();

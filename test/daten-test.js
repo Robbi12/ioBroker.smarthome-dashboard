@@ -78,6 +78,18 @@ srv.listen(18095, async () => {
     ok(JSON.parse(states[PR + '.Kaminofen.Verlauf_Brennraum'].val)[0][1] === 76 && states[PR + '.Kaminofen.Max_Heute'].val === 76, 'Kaminofen: Messwert „75,5“ gespeichert');
     setS('parser.0.Brennraumtemperatur', 210); tick(K, 14, 2); await warte(20);
     ok(states[PR + '.Kaminofen.Angeheizt_Um'].val > 0 && states[PR + '.Kaminofen.Max_Heute'].val === 210, 'Kaminofen: Anheizen erkannt, Tageshöchstwert');
+    { const KP = PR + '.Kaminofen', ev = () => JSON.parse(states[KP + '.Ereignisse'].val).map(e => e[1]);
+      ok(JSON.parse(states[KP + '.Brand_Aktuell'].val).max === 210, 'Kaminofen: laufender Brand angelegt');
+      setS('parser.0.LED Status', 'Gruen blinkt'); await warte(10); setS('parser.0.LED Status', 'Gruen'); await warte(10);
+      setS('parser.0.LED Status', 'Gelb'); await warte(10); setS('parser.0.LED Status', 'Gelb blinkt'); await warte(10);
+      setS('parser.0.Ofentür', 'zu'); await warte(10); setS('parser.0.Ofentür', 'auf'); await warte(10); setS('parser.0.Ofentür', 'zu'); await warte(10);
+      ok(ev().join(',') === 'Regelbetrieb,Nachlegen,Letzte Möglichkeit,Tür auf,Tür zu', 'Kaminofen: Ereignisse ' + ev().join(','));
+      ok(JSON.parse(states[KP + '.Brand_Aktuell'].val).nach === 1, 'Kaminofen: Nachlegen gezählt');
+      const b = JSON.parse(states[KP + '.Brand_Aktuell'].val); b.s -= 3600; setS(KP + '.Brand_Aktuell', JSON.stringify(b));
+      setS('parser.0.Brennraumtemperatur', 50); tick(K, 15, 2); await warte(20);
+      const br = JSON.parse(states[KP + '.Braende'].val);
+      ok(br.length === 1 && br[0].max === 210 && br[0].nach === 1 && br[0].e - br[0].s >= 3600 && states[KP + '.Brand_Aktuell'].val === '', 'Kaminofen: Brand abgeschlossen und gespeichert');
+      ok(states[KP + '.Asche_Geleert'] && states[KP + '.Asche_Geleert'].val === 0, 'Kaminofen: Asche_Geleert angelegt'); }
     for (const m of M) await m.stop();
 
     const dir = process.argv[2];

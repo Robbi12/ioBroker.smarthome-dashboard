@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.34.2",
+    "version": "0.35.0",
     "news": {
+      "0.35.0": {
+        "de": "Kaminofen: Karte auf der Startseite und am Handy, solange er brennt; Wohnzimmer-Temperatur und tado-Heizung auf der Ofenseite; Abbrand-Statistik mit Asche-Erinnerung; Anheizen/Nachlegen/Tür als Marken im Verlauf und Linie bei Tmax; Zug-Tipp aus Wetter und gemessenem Kaminzug",
+        "en": "Stove: card on the start page and phone while burning; living-room temperature and tado heating on the stove page; burn statistics with ash reminder; lighting/refuel/door markers in the chart and Tmax line; draught tip from weather and measured draught"
+      },
       "0.34.2": {
         "de": "Kaminofen: Phase direkt vom fire+ – aus der LED-Farbe (Grün blinkt = Anheizen mit Fortschritt in %, Grün = Regelbetrieb, Gelb = Holz nachlegen, Violett = Gluterhaltung, Orange = Glutabbrand). Fehlercodes des fire+ werden im Klartext angezeigt (bisher fälschlich als „Gluterhaltung“). Anheiz-Fortschritt aus parser.0.Anheizen (Item 11).; Kaminofen: Stufe (Eco/Mitte/Power), Abbrand-Modus, fire+ PUK, Bedienart und empfohlene Holzauflage laut fire+-Bedienseite; Kaminofen: Hinweis „Ofentür offen“, Übertemperatur nach der fire+-Grenze (Tmax), Betriebsstunden",
         "en": "Stove: phase from fire+ LED colour (green blinking = heat-up with %, green = regular, yellow = add wood, violet = ember hold, orange = burn-out); fire+ error codes shown in plain text.; Stove: level (Eco/mid/power), burn-down mode, fire+ PUK, control mode and recommended wood load from the fire+ control page; Stove: 'stove door open' hint, over-temperature from the fire+ limit (Tmax), operating hours"
@@ -545,7 +549,9 @@
     "egDbIp": "",
     "egDbUser": "",
     "egDbPass": "",
-    "egLivePort": 8097
+    "egLivePort": 8097,
+    "kaminLed": "parser.0.LED Status",
+    "kaminTuer": "parser.0.Ofentür"
   },
   "encryptedNative": [
     "fritzPass",
