@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.34.0",
+    "version": "0.34.1",
     "news": {
+      "0.34.1": {
+        "de": "Eingebettete Seiten (z. B. evcc) werden unter den Unterreitern im selben Verhältnis verkleinert, damit sie ganz in die Kachel passen – auch wenn ein eigener Zoom eingestellt ist.",
+        "en": "Embedded pages (e.g. evcc) are scaled down below sub-tabs so they fit the tile – also with a custom zoom."
+      },
       "0.34.0": {
         "de": "Seiten unter den Unterreitern passen wieder ohne Verschieben aufs Tablet (Verbrauch, Wohnmobil, Kaminofen, Haustür; evcc wird auf 85 % verkleinert). PV-Prognose-Balken nutzen die ganze Höhe. Zählerstand Wasser mit Uhrzeit der Ablesung. App: WireGuard unterwegs beim Öffnen automatisch einschalten.",
         "en": "Pages below sub-tabs fit the tablet again without scrolling (evcc scaled to 85 %). PV forecast bars use the full height. Water meter shows the reading time. App: switch WireGuard on automatically when opened away from home."
@@ -78,10 +82,6 @@
       "0.26.2": {
         "en": "Wall tablet: deep sleep after screensaver works again",
         "de": "Wandtablet: Tiefschlaf nach 2 Min Bildschirmschoner funktioniert wieder (Fully meldet den Wert bei jeder Abfrage neu, dadurch startete die Uhr immer wieder von vorn)"
-      },
-      "0.26.1": {
-        "en": "Presence: tado distance shown in words",
-        "de": "Anwesenheit: Die tado-Entfernung wird in Worten angezeigt (am Haus, gleich da, in der Nähe, in der Umgebung, weiter weg) statt als irreführende Prozentzahl"
       }
     },
     "titleLang": {

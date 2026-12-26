@@ -1712,7 +1712,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '276';
+const VERSION = '277';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2387,7 +2387,10 @@ W.iFrame = (w, body, card, wid) => {
     if (c.frameFilter) f.style.filter = c.frameFilter;
     // Verkleinern/Vergrößern der eingebetteten Seite (z.B. zoom: 75 = 75 %)
     // evcc (Port 7070) ist für die Kachel etwas zu hoch → ohne eigene Angabe auf 85 % verkleinern
-    const fz = (parseFloat(c.zoom) || (/:7070\b/.test(c.url || '') ? 85 : 100)) / 100;
+    let fz = (parseFloat(c.zoom) || (/:7070\b/.test(c.url || '') ? 85 : 100)) / 100;
+    // unter Unterreitern ist die Kachel um deren Höhe niedriger → eingebettete Seite im selben Verhältnis kleiner
+    { const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--unter')) || 0, h = window.innerHeight - 54;
+      if (u > 0 && h > 200) fz = Math.round(fz * (h - u) / h * 100) / 100; }
     if (fz !== 1) Object.assign(f.style, {position:'absolute', top:'0', left:'0', width:'calc(100% / ' + fz + ')', height:'calc(100% / ' + fz + ')', transform:'scale(' + fz + ')', transformOrigin:'0 0'});
     k.wrap.appendChild(f);
     if (c.url) f.src = c.url;
