@@ -8,6 +8,11 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.35.1
+- Handy-App: WireGuard wird zu Hause wieder ausgeschaltet. Solange der Tunnel läuft, lässt Android keine direkte Prüfung übers WLAN zu – die App schaltet ihn deshalb bei passendem WLAN probeweise aus und prüft dann direkt (bei fremdem WLAN sofort wieder an).
+- Der Anwesenheitsdienst macht diesen Abgleich auch automatisch beim Heimkommen ins WLAN, ohne dass die App geöffnet wird.
+- Neue Zeile „WireGuard: …“ in den App-Einstellungen zeigt, was zuletzt passiert ist.
+
 ## 0.35.0
 - Kaminofen: Karte auf der Startseite und am Handy, solange er brennt.
 - Wohnzimmer-Temperatur und tado-Heizung auf der Ofenseite.

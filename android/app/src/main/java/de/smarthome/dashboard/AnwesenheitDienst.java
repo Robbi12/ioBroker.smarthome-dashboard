@@ -103,7 +103,10 @@ public class AnwesenheitDienst extends Service {
         wlanCb = new ConnectivityManager.NetworkCallback() {
             @Override public void onAvailable(Network n) {
                 wlan = n;
-                arbeit.execute(() -> { schlafen(2500); pruefen("kommen"); });   // kurz warten, bis die Adresse vergeben ist
+                arbeit.execute(() -> { schlafen(2500);   // kurz warten, bis die Adresse vergeben ist
+                    // läuft noch der Tunnel von unterwegs, verdeckt er das Heim-WLAN – erst abgleichen (schaltet ihn zu Hause aus)
+                    try { WireGuardSteuerung.abgleichen(AnwesenheitDienst.this, prefs.getString("url", "")); } catch (Exception ignored) { }
+                    pruefen("kommen"); });
             }
             @Override public void onLost(Network n) {
                 if (n.equals(wlan)) wlan = null;

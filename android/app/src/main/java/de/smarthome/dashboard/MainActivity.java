@@ -278,6 +278,13 @@ public class MainActivity extends Activity {
         wgName.setHint("Name des Tunnels in der WireGuard-App");
         wgName.setText(prefs.getString(WireGuardSteuerung.P_TUNNEL, ""));
         box.addView(wgName);
+        String wst = prefs.getString(WireGuardSteuerung.P_STATUS, "");
+        if (!wst.isEmpty() && prefs.getBoolean(WireGuardSteuerung.P_AN, false)) {
+            TextView wgS = new TextView(this);
+            wgS.setText("WireGuard: " + wst);
+            wgS.setAlpha(0.7f);
+            box.addView(wgS);
+        }
         TextView ver = new TextView(this);
         ver.setText("Version " + version());
         ver.setAlpha(0.6f);

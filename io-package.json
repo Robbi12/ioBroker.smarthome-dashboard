@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.35.0",
+    "version": "0.35.1",
     "news": {
+      "0.35.1": {
+        "de": "Handy-App: WireGuard wird zu Hause zuverlässig wieder ausgeschaltet – auch automatisch beim Heimkommen ins WLAN (Anwesenheitsdienst); Status der WireGuard-Steuerung in den App-Einstellungen",
+        "en": "Phone app: WireGuard is reliably switched off again at home – also automatically when joining the home Wi-Fi (presence service); WireGuard status in the app settings"
+      },
       "0.35.0": {
         "de": "Kaminofen: Karte auf der Startseite und am Handy, solange er brennt; Wohnzimmer-Temperatur und tado-Heizung auf der Ofenseite; Abbrand-Statistik mit Asche-Erinnerung; Anheizen/Nachlegen/Tür als Marken im Verlauf und Linie bei Tmax; Zug-Tipp aus Wetter und gemessenem Kaminzug",
         "en": "Stove: card on the start page and phone while burning; living-room temperature and tado heating on the stove page; burn statistics with ash reminder; lighting/refuel/door markers in the chart and Tmax line; draught tip from weather and measured draught"
