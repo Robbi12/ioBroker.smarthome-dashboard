@@ -1415,7 +1415,7 @@ body.gruppen #tabs button:after{display:none}
 .hst-akt{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:rgba(121,179,205,.15);border:1px solid rgba(121,179,205,.45);color:#bbd8e5;font:500 14px Roboto,Arial,sans-serif}
 .hst-akt .mdi{font-size:22px}
 .hst-pers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hst-pers span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:20px;padding:3px 10px 3px 3px;font:500 12px Roboto,Arial,sans-serif;color:#8b96a5}
+.hst-pers span{cursor:pointer;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border-radius:20px;padding:3px 10px 3px 3px;font:500 12px Roboto,Arial,sans-serif;color:#8b96a5}
 .hst-pers span.da{color:#e6ebf1}.hst-pers i{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px Roboto,Arial,sans-serif;font-style:normal;color:#fff;background:#495057}.hst-pers span.da i{background:#b88a72}
 .hst-bild{height:150px;border-radius:12px;overflow:hidden;background:#1d232c;display:flex;align-items:center;justify-content:center;color:#6c7685;font:400 12px Roboto,Arial,sans-serif}
 .hst-bild img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
@@ -1715,7 +1715,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '285';
+const VERSION = '286';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7113,7 +7113,7 @@ function handyStart(main){
         ${fenster.length ? zeile(fOffen.length ? 'window-open-variant' : 'window-closed-variant', 'Fenster', fOffen.length ? esc(fOffen.map(o => o.label.replace(/^Fenster\s+/i, '')).join(', ')) + ' offen' + (fOffen.length === 1 && seit(fOffen[0]) ? ' · ' + dauer(jetzt - seit(fOffen[0])) : '') : 'alle ' + fenster.length + ' zu', fOffen.length ? 'y' : 'g', fOffen.length > 0) : ''}
       </div>
       
-      <div class="hst-pers">${P.map(p => { const da = truthy(val(p.id)); return `<span class="${da ? 'da' : ''}"><i>${esc(p.label.charAt(0))}</i>${da ? 'zu Hause' : 'unterwegs'}</span>`; }).join('')}</div></div>`;
+      <div class="hst-pers">${P.map((p, i) => { const da = truthy(val(p.id)); return `<span class="${da ? 'da' : ''}" data-a="pers${i}"><i>${esc(p.label.charAt(0))}</i>${da ? 'zu Hause' : 'unterwegs'}</span>`; }).join('')}</div></div>`;
     // kompakte Zeile für zu Hause
     const schlossKurz = `<div class="hst-kurz ${alarme.length ? 'rot' : probleme ? 'gelb' : 'gruen'}" data-a="haus">${iconHtml(alarme.length ? 'alarm-light' : probleme ? 'shield-alert-outline' : 'shield-check')}<span>${alarme.length ? 'ALARM: ' + esc(alarme.map(a => a.label).join(', ')) : probleme ? [lkProb ? 'Haustür' : '', ...tOffen.map(o => o.label), ...fOffen.map(o => o.label)].filter(Boolean).slice(0, 3).join(', ') + ' offen' : 'Haus ist zu'}</span>${iconHtml('chevron-right')}</div>`;
     // Knöpfe
@@ -7172,6 +7172,7 @@ function handyStart(main){
     if (a === 'energie') return zu(tabMitTyp('EnergyFlow'));
     if (a === 'ofen') return zu(tabMitTyp('KaminofenPage'));
     if (a === 'haus') { hausAuf = !hausAuf; return render(); }
+    if (/^pers\d+$/.test(a)) { const p = (c.people || [])[+a.slice(4)]; if (p) openPerson(p); return; }
   };
   let geplant = null; const bald = () => { if (geplant) return; geplant = setTimeout(() => { geplant = null; if (box.isConnected) { render(); handyNav(); } }, 250); };
   const ids = new Set([c.lockState, tAussen, ...(c.openings || []).map(o => o.id), ...(c.alarms || []).map(a => a.id), ...(c.people || []).map(p => p.id),

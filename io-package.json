@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.35.2",
+    "version": "0.35.3",
     "news": {
+      "0.35.3": {
+        "de": "Handy-Startseite: Antippen von R/M/T öffnet die Anwesenheits-Details mit allen Quellen (wie am Wandtablet)",
+        "en": "Phone start page: tapping a person chip opens the presence details with all sources (as on the wall tablet)"
+      },
       "0.35.2": {
         "de": "Handy-App: Ein von der App eingeschalteter WireGuard-Tunnel geht wieder aus, wenn die App geschlossen wird (wegwischen/zurück) oder länger als 1 Minute im Hintergrund ist; Handy-Startseite wechselt sofort zwischen „zu Hause“ und „unterwegs“, sobald das WLAN kommt oder geht",
         "en": "Phone app: a WireGuard tunnel switched on by the app is switched off again when the app is closed or has been in the background for more than 1 minute; phone start page switches immediately between home and away when Wi-Fi comes or goes"
