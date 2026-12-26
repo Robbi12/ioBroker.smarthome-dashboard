@@ -1715,7 +1715,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '284';
+const VERSION = '285';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7042,10 +7042,14 @@ function tabMitTyp(typ){ return CFG.tabs.find(t => !t._hide && (t.cells || []).s
 function handyIch(){ try { const a = window.SmarthomeApp && SmarthomeApp.ich ? String(SmarthomeApp.ich() || '') : ''; return a || localStorage.getItem('hs_ich') || ''; } catch (e) { return ''; } }
 function handyMoeglich(tab){ return isSmall() && !EDIT && CFG.handyStart !== false && !!widgetMitTyp('HomeStart') && tab === tabMitTyp('HomeStart'); }
 function handyZuHause(){
+  // in der Handy-App: das Handy weiß sofort, ob es im Heim-WLAN ist (die Anwesenheit im Adapter meldet „weg“ absichtlich verzögert)
+  try { if (window.SmarthomeApp && typeof SmarthomeApp.zuHause === 'function') { const v = String(SmarthomeApp.zuHause()); if (v === '1') return true; if (v === '0') return false; } } catch (e) {}
   const H = widgetMitTyp('HomeStart'), P = ((H && H.config) || {}).people || [], ich = handyIch();
   const p = P.find(x => x.label === ich);
   return p ? truthy(val(p.id)) : P.some(x => truthy(val(x.id)));
 }
+/* von der Handy-App gerufen, wenn WLAN kommt oder geht → Startseite und Leiste sofort umstellen */
+window.appNetzGeaendert = () => { try { const t = CFG.tabs.find(x => x.id === current); if (t && handyMoeglich(t)) showTab(t.id); else handyNav(); } catch (e) {} };
 function handyNav(){
   let nav = document.getElementById('hnav');
   if (!isSmall() || EDIT || CFG.handyStart === false) { if (nav) nav.remove(); document.body.classList.remove('mit-hnav'); return; }

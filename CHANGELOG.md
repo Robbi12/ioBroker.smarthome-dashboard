@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.35.2
+- Handy-App: Ein von der App eingeschalteter WireGuard-Tunnel geht wieder aus, wenn die App geschlossen wird (wegwischen/zurück) oder länger als 1 Minute im Hintergrund ist.
+- Handy-Startseite: wechselt sofort zwischen „zu Hause“ und „unterwegs“, sobald das WLAN kommt oder geht – die App meldet das direkt ans Dashboard, statt auf die (absichtlich verzögerte) Anwesenheit zu warten.
+
 ## 0.35.1
 - Handy-App: WireGuard wird zu Hause wieder ausgeschaltet. Solange der Tunnel läuft, lässt Android keine direkte Prüfung übers WLAN zu – die App schaltet ihn deshalb bei passendem WLAN probeweise aus und prüft dann direkt (bei fremdem WLAN sofort wieder an).
 - Der Anwesenheitsdienst macht diesen Abgleich auch automatisch beim Heimkommen ins WLAN, ohne dass die App geöffnet wird.

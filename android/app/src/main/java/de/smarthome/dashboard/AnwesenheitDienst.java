@@ -85,7 +85,7 @@ public class AnwesenheitDienst extends Service {
 
     /** App beendet / aus der Übersicht gewischt: der Dienst läuft weiter – Wecker sicherheitshalber neu stellen */
     @Override
-    public void onTaskRemoved(Intent rootIntent) { planen(); super.onTaskRemoved(rootIntent); }
+    public void onTaskRemoved(Intent rootIntent) { WireGuardSteuerung.aus(this, "App geschlossen"); planen(); super.onTaskRemoved(rootIntent); }
 
     @Override
     public void onDestroy() {

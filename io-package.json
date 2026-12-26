@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.35.1",
+    "version": "0.35.2",
     "news": {
+      "0.35.2": {
+        "de": "Handy-App: Ein von der App eingeschalteter WireGuard-Tunnel geht wieder aus, wenn die App geschlossen wird (wegwischen/zurück) oder länger als 1 Minute im Hintergrund ist; Handy-Startseite wechselt sofort zwischen „zu Hause“ und „unterwegs“, sobald das WLAN kommt oder geht",
+        "en": "Phone app: a WireGuard tunnel switched on by the app is switched off again when the app is closed or has been in the background for more than 1 minute; phone start page switches immediately between home and away when Wi-Fi comes or goes"
+      },
       "0.35.1": {
         "de": "Handy-App: WireGuard wird zu Hause zuverlässig wieder ausgeschaltet – auch automatisch beim Heimkommen ins WLAN (Anwesenheitsdienst); Status der WireGuard-Steuerung in den App-Einstellungen",
         "en": "Phone app: WireGuard is reliably switched off again at home – also automatically when joining the home Wi-Fi (presence service); WireGuard status in the app settings"

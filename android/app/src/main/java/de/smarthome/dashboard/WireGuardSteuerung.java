@@ -88,6 +88,15 @@ final class WireGuardSteuerung {
         }
     }
 
+    /** App geschlossen bzw. länger im Hintergrund: einen von uns eingeschalteten Tunnel wieder ausschalten */
+    static void aus(Context c, String grund) {
+        SharedPreferences p = prefs(c);
+        String tunnel = p.getString(P_TUNNEL, "").trim();
+        if (!p.getBoolean(P_AN, false) || tunnel.isEmpty() || !p.getBoolean(P_VON_UNS, false)) return;
+        senden(c.getApplicationContext(), "SET_TUNNEL_DOWN", tunnel);
+        p.edit().putBoolean(P_VON_UNS, false).putString(P_STATUS, grund + " – Tunnel aus · " + uhr()).apply();
+    }
+
     private static void senden(Context c, String aktion, String tunnel) {
         try {
             Intent i = new Intent("com.wireguard.android.action." + aktion);
@@ -107,6 +116,13 @@ final class WireGuardSteuerung {
             }
         } catch (Exception ignored) { }
         return false;
+    }
+
+    /** Für die Handy-Startseite: im Heim-WLAN? (WLAN im Heim-Adressbereich und nicht über unseren Tunnel unterwegs) */
+    static boolean imHeimWlan(Context c, String url) {
+        if (url == null || url.isEmpty() || !wlanPasstZumHeimnetz(c, url)) return false;
+        SharedPreferences p = prefs(c);
+        return !(p.getBoolean(P_VON_UNS, false) && vpnAktiv(c));
     }
 
     /** Gibt es ein WLAN, dessen Adressbereich den Dashboard-Rechner enthält? (bei Rechnernamen statt IP: jedes WLAN) */

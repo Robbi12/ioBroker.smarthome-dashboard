@@ -50,6 +50,8 @@ public class MainActivity extends Activity {
     private FrameLayout rahmen;
     private SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    /** App länger als 1 Min im Hintergrund → von uns eingeschalteten WireGuard-Tunnel wieder aus */
+    private final Runnable wgAus = () -> WireGuardSteuerung.aus(this, "App im Hintergrund");
     private boolean fehler = false;
     private long pausiertSeit = 0;
     private ConnectivityManager.NetworkCallback netz;
@@ -142,6 +144,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void neuLaden() { runOnUiThread(MainActivity.this::laden); }
         /** Name, unter dem dieses Handy die Anwesenheit meldet – das Dashboard richtet die Handy-Startseite danach aus */
         @JavascriptInterface public String ich() { return prefs.getString(AnwesenheitDienst.P_NAME, "").trim(); }
+        /** "1" = im Heim-WLAN, "0" = kein WLAN bzw. fremdes WLAN / unterwegs mit unserem Tunnel – sofort, ohne auf die Anwesenheit zu warten */
+        @JavascriptInterface public String zuHause() { return WireGuardSteuerung.imHeimWlan(MainActivity.this, url()) ? "1" : "0"; }
     }
 
     /** private Adressen: 192.168.x.x, 10.x.x.x, 172.16–31.x.x, 127.x, *.local, *.fritz.box, Rechnernamen ohne Punkt */
@@ -206,6 +210,11 @@ public class MainActivity extends Activity {
         if (rahmen != null) rahmen.requestApplyInsets();
     }
 
+    /** dem Dashboard sagen, dass sich das Netz geändert hat (Handy-Startseite: zu Hause ↔ unterwegs) */
+    private void netzMelden() {
+        try { web.evaluateJavascript("window.appNetzGeaendert && window.appNetzGeaendert()", null); } catch (Exception ignored) { }
+    }
+
     private void netzBeobachten() {
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm == null) return;
@@ -213,8 +222,10 @@ public class MainActivity extends Activity {
             @Override
             public void onAvailable(Network n) {
                 // WLAN wieder da (z. B. nach Heimkommen) → war die Seite nicht erreichbar, gleich neu laden
-                handler.postDelayed(() -> { if (fehler) laden(); }, 1500);
+                handler.postDelayed(() -> { if (fehler) laden(); netzMelden(); }, 1500);
             }
+            @Override
+            public void onLost(Network n) { handler.postDelayed(MainActivity.this::netzMelden, 800); }
         };
         try { cm.registerDefaultNetworkCallback(netz); } catch (Exception ignored) { }
     }
@@ -351,6 +362,13 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        handler.removeCallbacks(wgAus);
+        if (!isChangingConfigurations()) handler.postDelayed(wgAus, 60000);
+    }
+
+    @Override
     protected void onPause() {
         super.onPause();
         pausiertSeit = System.currentTimeMillis();
@@ -360,6 +378,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        handler.removeCallbacks(wgAus);
         web.onResume();
         // nach längerer Pause frisch laden – die Verbindung zum ioBroker ist dann oft schon getrennt
         if (pausiertSeit > 0 && System.currentTimeMillis() - pausiertSeit > PAUSE_NEU_MS && !url().isEmpty()) laden();
@@ -377,6 +396,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
+        if (isFinishing()) WireGuardSteuerung.aus(this, "App geschlossen");
         try {
             ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm != null && netz != null) cm.unregisterNetworkCallback(netz);
