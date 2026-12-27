@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.1
+- Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert).
+
 ## 0.36.0
 - Neu: Wohnmobil-Wächter (lib/womowaechter.js, Reiter „Wohnmobil“). Regel 1: Steht das Wohnmobil zu Hause und keine der eingetragenen Personen ist daheim, kann es keiner von ihnen fahren, deshalb kommt sofort ALARM. Regel 2: Sind alle eingetragenen Personen zu Hause, darf sich das Wohnmobil nicht bewegen, sonst gilt es als gestohlen.
 - Als Bewegung zählen Zündung an, mehr als 10 km/h oder mehr als 300 m vom Abstellort, auch Abschleppen ohne Zündung.

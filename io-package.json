@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.36.0",
+    "version": "0.36.1",
     "news": {
+      "0.36.1": {
+        "de": "Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert)",
+        "en": "Motorhome page: guard row with the workshop button now appears (the dashboard did not subscribe to the guard datapoints)"
+      },
       "0.36.0": {
         "de": "Wohnmobil-Wächter: steht es zu Hause und keiner der eingetragenen Personen ist daheim, sofort ALARM; sind alle zu Hause, ALARM nach der Prüfzeit (20 Min, gegen Fehlalarm bei gemeinsamer Abfahrt); Telegram an die Familiengruppe mit Kartenlink und laufendem Standort; Ausnahme Werkstatt (Dashboard oder Knopf); Warnung, wenn sich der Tracker lange nicht meldet; Erinnerung mit Knopf, wenn „Werkstatt“ seit 3 Tagen an ist und das Wohnmobil wieder zu Hause steht (enthält 0.35.5)",
         "en": "Motorhome guard: immediate alarm if it moves away from home while none of the listed persons is home; alarm after a grace period if all are home; Telegram to the family group with map link and live position; workshop exception; warning if the tracker stays silent; reminder with button if workshop mode is still on after 3 days with the motorhome back home (includes 0.35.5)"
