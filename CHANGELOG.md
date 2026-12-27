@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.7
+- Kaminofen: Der Anheiz-Balken erscheint auch dann, wenn der Ofen keinen Prozentwert schickt, z. B. nach dem Nachlegen. Dann läuft der Balken durch und zeigt „seit … Min“ seit Beginn der Anheizphase.
+- Kaminofen: Die Ereignis-Marken im Verlauf richten sich nach der echten Breite. Am Handy erscheinen nur Symbole, gleiche Ereignisse kurz hintereinander werden zusammengefasst (×2). Was nicht mehr passt, entfällt, statt zu überlappen.
+
 ## 0.36.6
 - Tavascan: Das Winter-Nachladen griff nur in den evcc-Modi „pv“ und „minpv“. Jetzt greift es in jedem Modus außer „Aus“ und „Sofort“.
 - Tavascan: Nach dem Start steht im Log eine Zeile „Start-Prüfung“ mit Ladestand (evcc und VW-Cloud), Modus, Limit und Ladezustand. Liegt der Ladestand unter der Reserve und wird trotzdem nicht nachgeladen, steht der Grund im Log.

@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.6",
+        "version": "0.36.7",
         "news": {
+            "0.36.7": {
+                "de": "Kaminofen: Anheiz-Balken auch ohne Prozentwert vom Ofen (z. B. nach dem Nachlegen) mit Zeit seit Beginn; Ereignis-Marken im Verlauf überlappen am Handy nicht mehr",
+                "en": "Stove: heat-up bar also without percentage from the stove; event markers no longer overlap on phones"
+            },
             "0.36.6": {
                 "de": "Tavascan: Winter-Nachladen auch bei anderen evcc-Modusnamen (nur „Aus“ und „Sofort“ ausgenommen); Log erklärt beim Start und wenn nicht nachgeladen wird, warum",
                 "en": "Tavascan: winter top-up also for other evcc mode names; log explains why it does or does not charge"
