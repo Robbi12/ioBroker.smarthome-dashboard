@@ -94,6 +94,11 @@ class SmarthomeDashboard extends utils.Adapter {
         if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
         await this.modulStarten('tavAktiv', 'Tavascan', () => new Tavascan(this, this.config));
         await this.modulStarten('womoAktiv', 'Wohnmobil-Wächter', () => new WomoWaechter(this, this.config));
+        // Dunstabzug: Leistung je Stufe/Licht fürs Dashboard (Reiter Kaminofen)
+        try { const n = v => { const x = Number(v); return x > 0 ? x : null; }, c = this.config;
+            await this.setObjectNotExistsAsync('dashboard.dunstabzug', { type: 'state', common: { name: 'Dunstabzug: Leistung je Stufe (aus den Einstellungen)', type: 'string', role: 'json', read: true, write: false }, native: {} });
+            await this.setStateAsync('dashboard.dunstabzug', JSON.stringify({ stufen: [n(c.dunstS1), n(c.dunstS2), n(c.dunstS3), n(c.dunstBooster)], licht: n(c.dunstLicht) }), true);
+        } catch (e) { this.log.warn('Dunstabzug-Werte: ' + e.message); }
         if (this.config.sysAktiv !== false) { try { const m = new Systemzustand(this, this.config); this.module.push(m); await m.start(); } catch (e) { this.log.error('Systemzustand: ' + e.message); } }   // Standard: an
         const solar = await this.modulStarten('solarAktiv', 'Solar-Prognose', () => new SolarPrognose(this, this.config));
         await this.modulStarten('energieAktiv', 'Energie-Tagesbilanz', () => new EnergieBilanz(this, this.config));

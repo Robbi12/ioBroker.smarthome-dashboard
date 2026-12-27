@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.2",
+        "version": "0.36.4",
         "news": {
+            "0.36.4": {
+                "de": "Dunstabzug: Leistung je Stufe und Licht in den Einstellungen anpassbar (Reiter Kaminofen); wirkt im Dashboard sofort",
+                "en": "Cooker hood: power per level and light adjustable in the settings (Kaminofen tab); applies to the dashboard immediately"
+            },
+            "0.36.3": {
+                "de": "Dunstabzug: Licht wird auch bei schwankender Leistung erkannt (Mittelwert der letzten 40 s statt Einzelwerte), z. B. „Stufe 1 + Licht“ bei 101–108 W",
+                "en": "Cooker hood: light is detected even with fluctuating power (40 s average instead of single readings)"
+            },
             "0.36.2": {
                 "de": "Systemzustand: ausgeblendete Meldungen verschwinden sofort aus der Liste und zählen nicht mehr bei der Zahl am Warnsymbol",
                 "en": "System status: hidden entries disappear from the list immediately and no longer count in the warning badge"
@@ -600,7 +608,12 @@
         "sysWartenMin": 10,
         "sysBleStunden": 48,
         "sysTrackerStunden": 26,
-        "sysIgnorieren": ""
+        "sysIgnorieren": "",
+        "dunstS1": "",
+        "dunstS2": "",
+        "dunstS3": "",
+        "dunstBooster": "",
+        "dunstLicht": ""
     },
     "encryptedNative": [
         "fritzPass",

@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.4
+- Dunstabzug: Neu im Reiter „Kaminofen“ ist der Abschnitt „Dunstabzug: Stufen-Erkennung“. Dort trägst du die Leistung von Stufe 1–3 und Booster (jeweils ohne Licht) sowie die Leistung des Lichts selbst ein. Das Dashboard übernimmt die Werte nach dem Speichern sofort. Leere Felder behalten die Standardwerte (97/120/142/196 W, Licht 9 W).
+
+## 0.36.3
+- Dunstabzug: Das Licht wird jetzt auch erkannt, wenn die Leistung stark schwankt (bei Stufe 1 + Licht 101–108 W, das Licht selbst braucht nur ≈ 9 W). Maßgeblich ist der Mittelwert der letzten 40 Sekunden statt einzelner Messwerte. Die Anzeige wechselt dadurch nach etwa 15–30 Sekunden und springt nicht mehr hin und her. Stufenwechsel erscheinen weiterhin sofort.
+
 ## 0.36.2
 - Systemzustand: Ausgeblendete Meldungen verschwinden sofort aus der oberen Liste und zählen nicht mehr bei der Zahl am Warnsymbol. Das Dashboard filtert sie jetzt selbst, auch wenn der Adapter sie noch mitliefert.
 

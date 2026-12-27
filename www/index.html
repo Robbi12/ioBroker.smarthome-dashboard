@@ -1717,7 +1717,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '296';
+const VERSION = '298';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1791,7 +1791,7 @@ function allIds(){
     for (const a of c.alarms || []) { if (a.id) ids.add(a.id); if (a.avail) ids.add(a.avail); }
     for (const d of c.devices || []) { [d.id, d.textFrom, d.progress, d.remaining, d.flag && d.flag.id, d.flag && d.flag.auto, d.watt && d.watt.id, d.tv && d.tv.json, d.tv && d.tv.now].forEach(x => typeof x === 'string' && x && ids.add(x)); } }
   if (liveCfg()) ids.add(liveCfg().dp);
-  ids.add(SYS_ID); ids.add(SYS_AUS);
+  ids.add(SYS_ID); ids.add(SYS_AUS); ids.add(DUNST_ID);
   // Wohnmobil: Diebstahl-Wächter des Adapters
   for (const w of Object.values(CFG.widgets)) if (w.type === 'RVPage') { const WA = ((w.config || {}).waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''); ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => ids.add(WA + '.' + k)); }
   // Handy-Startseite: Rollo-Zentrale, Klingelbilder, Personen
@@ -3584,19 +3584,27 @@ W.HomeStart = (w, body, card, wid) => {
           // Der Lüfter schwankt langsam (bei dir Stufe 2 mit Licht 120–131 W), das Licht schaltet dagegen als Sprung von ~7–11 W.
           // Deshalb: Stufe nach nächstliegendem Wert, Licht an/aus nur bei einem solchen Sprung zwischen zwei Messungen.
           const H = HAUBE[d.watt.id] || (HAUBE[d.watt.id] = { last: null, wahl: null });
-          const LW = d.watt.lightW || 9, kand = [{ k: 'aus', w: 0 }, { k: 'licht', w: LW }];
-          for (const x of d.watt.stages) { const b = x[3] ?? {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[x[1]] ?? x[0]; kand.push({ k: x[1], st: x, w: b }, { k: x[1] + '+L', st: x, w: b + LW, l: true }); }
-          const naechst = () => kand.reduce((a, c) => Math.abs(c.w - w) < Math.abs(a.w - w) ? c : a);
-          if (w !== H.last) {
-            const diff = H.last == null ? null : w - H.last, c = H.wahl;
-            if (!c || !c.st || diff == null || Math.abs(diff) > 25) {   // Stufenwechsel: Licht-Zustand möglichst beibehalten
-              const gleich = c && c.st ? kand.filter(x => x.st && !!x.l === !!c.l).reduce((a, x) => Math.abs(x.w - w) < Math.abs(a.w - w) ? x : a) : null;
-              H.wahl = gleich && Math.abs(gleich.w - w) <= 8 ? gleich : naechst(); }
-            else if (c.st && diff >= 6 && diff <= 14 && !c.l) H.wahl = kand.find(x => x.k === c.st[1] + '+L');
-            else if (c.st && diff <= -6 && diff >= -14 && c.l) H.wahl = kand.find(x => x.k === c.st[1]);
-            else if (Math.abs(w - c.w) > 16) H.wahl = naechst();   // weit weg vom bisherigen Zustand → neu einordnen
-            H.last = w;
-          }
+          // Werte aus den Adapter-Einstellungen (Reiter Kaminofen → Dunstabzug) haben Vorrang
+          let DA = {}; try { DA = JSON.parse(val(DUNST_ID) || '{}') || {}; } catch (e) {}
+          const LW = DA.licht || d.watt.lightW || 9, kand = [{ k: 'aus', w: 0 }, { k: 'licht', w: LW }];
+          d.watt.stages.forEach((x, i) => { const b = (DA.stufen || [])[i] || x[3] || {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[x[1]] || x[0]; kand.push({ k: x[1], st: x, w: b }, { k: x[1] + '+L', st: x, w: b + LW, l: true }); });
+          const naechst = (x = w, l = kand) => l.reduce((a, c) => Math.abs(c.w - x) < Math.abs(a.w - x) ? c : a);
+          // Die Leistung schwankt so stark wie das Licht selbst (Stufe 1 + Licht: 101–108 W, Licht ≈ 9 W). Deshalb:
+          //  • Stufe sofort bei großem Sprung (> 25 W), Licht-Zustand dabei beibehalten
+          //  • Licht an/aus nach dem Mittelwert der letzten 40 s (mit etwas Hysterese), nicht nach Einzelwerten
+          const jetzt = Date.now(); H.hist = (H.hist || []).filter(x => jetzt - x.t <= 40000);
+          if (w !== H.last || !H.hist.length || jetzt - H.hist[H.hist.length - 1].t > 5000) { H.hist.push({ t: jetzt, w }); H.last = w; }
+          if (H.wahl) H.wahl = kand.find(x => x.k === H.wahl.k) || null;   // Kandidaten werden jedes Mal neu gebaut
+          const c0 = H.wahl;
+          if (!c0 || Math.abs(w - c0.w) > 25) {
+            const gleich = c0 ? naechst(w, kand.filter(x => !!x.st === !!naechst().st && !!x.l === !!c0.l)) : null;
+            H.wahl = gleich && Math.abs(gleich.w - w) <= 12 ? gleich : naechst(); H.hist = [{ t: jetzt, w }]; }
+          else if (H.hist.length >= 3 && jetzt - H.hist[0].t >= 15000) {
+            const m = H.hist.reduce((a, x) => a + x.w, 0) / H.hist.length, c = H.wahl;
+            const paar = c.st ? kand.filter(x => x.st === c.st) : kand.filter(x => !x.st);
+            const n = naechst(m, paar);
+            if (n !== c && Math.abs(n.w - m) + 2 < Math.abs(c.w - m)) H.wahl = n; }
+          clearTimeout(H.t); H.t = setTimeout(up, 16000);   // auch ohne neue Werte nachprüfen
           const c = H.wahl; stufe = c.st || null; fan = !!stufe; light = !fan && c.k === 'licht'; mitLicht = !!c.l;
         } else { stufe = null; fan = w >= d.watt.fan; light = !fan && w >= d.watt.light; }
         let bz = e.querySelector('.hs-licht'); if (!bz) { bz = document.createElement('span'); bz.className = 'hs-licht mdi mdi-lightbulb-on'; e.appendChild(bz); }
@@ -3616,7 +3624,7 @@ W.HomeStart = (w, body, card, wid) => {
       e.classList.toggle('on', st === 'on'); e.classList.toggle('done', st === 'done'); e.querySelector('small').textContent = txt || '–';
       let bar = e.querySelector('.hs-pb'); if (pct != null) { if (!bar) { bar = el('i', 'hs-pb'); e.appendChild(bar); } bar.style.width = pct + '%'; } else if (bar) bar.remove(); };
     if (d.open === 'sonos' && CFG.sonos && CFG.sonos.players) CFG.sonos.players.forEach(pl => ['state', 'state_simple', 'current_title', 'current_artist', 'current_station', 'coordinator', 'alive'].forEach(k => sub(`${CFG.sonos.prefix}.${pl.id}.${k}`, up)));
-    sub(d.id, up); sub(d.textFrom, up); sub(d.progress, up); sub(d.remaining, up); if (d.flag) { sub(d.flag.id, up); sub(d.flag.auto, up); } if (d.watt) sub(d.watt.id, up); if (d.tv && d.tv.now) sub(d.tv.now, up);
+    sub(d.id, up); sub(d.textFrom, up); sub(d.progress, up); sub(d.remaining, up); if (d.flag) { sub(d.flag.id, up); sub(d.flag.auto, up); } if (d.watt) { sub(d.watt.id, up); if (d.watt.stages) sub(DUNST_ID, up); } if (d.tv && d.tv.now) sub(d.tv.now, up);
     // eigener Schalter zum Antippen (z. B. Dunstabzugschaltung Kaminofen an/aus)
     if (d.flag && d.flag.toggle) { e.classList.add('hs-click'); e.onclick = () => { setState(d.flag.id, !truthy(val(d.flag.id))); e.classList.add('tap'); setTimeout(() => e.classList.remove('tap'), 250); }; }
     if (d.power) { sub(d.power.id, up); e.classList.add('hs-click'); e.onclick = () => setState(d.power.id, String(val(d.power.id)) === d.power.on ? d.power.off : d.power.on); }
@@ -7590,6 +7598,7 @@ document.addEventListener('click', e => {
    So bleiben sie erhalten, auch wenn ein neues Dashboard eingespielt wird. */
 let EDIT = false, ORIG = null, ANP = {}, anpUndo = [];
 const ANP_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.anpassungen';
+const DUNST_ID = ANP_ID.replace(/anpassungen$/, 'dunstabzug');
 const SYS_ID = ANP_ID.replace(/dashboard\.anpassungen$/, 'system.probleme'), SYS_AUS = SYS_ID.replace(/probleme$/, 'ausgeblendet');
 const clone = o => JSON.parse(JSON.stringify(o));
 function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } catch(e){ ANP = {}; } }

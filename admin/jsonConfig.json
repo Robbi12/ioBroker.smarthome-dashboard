@@ -4860,6 +4860,81 @@
           "md": 12,
           "lg": 12,
           "newLine": true
+        },
+        "_hDunst": {
+          "type": "header",
+          "text": "Dunstabzug: Stufen-Erkennung im Dashboard",
+          "size": 2,
+          "newLine": true
+        },
+        "_tDunst": {
+          "type": "staticText",
+          "text": "Das Dashboard erkennt Stufe und Licht an der Leistung der Steckdose. Trage hier ein, was deine Haube wirklich braucht: Stufe ohne Licht, als Mittelwert (z. B. schwankt Stufe 1 zwischen 94 und 101 W → 97). Licht = wie viel W das Licht dazu braucht. Leer lassen = Standardwert. Änderungen wirken nach dem Speichern sofort, das Dashboard muss nicht neu geladen werden.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "newLine": true
+        },
+        "dunstS1": {
+          "type": "number",
+          "label": "Stufe 1 (W, ohne Licht)",
+          "placeholder": "97",
+          "min": 1,
+          "max": 400,
+          "xs": 6,
+          "sm": 4,
+          "md": 2,
+          "lg": 2,
+          "newLine": true
+        },
+        "dunstS2": {
+          "type": "number",
+          "label": "Stufe 2 (W, ohne Licht)",
+          "placeholder": "120",
+          "min": 1,
+          "max": 400,
+          "xs": 6,
+          "sm": 4,
+          "md": 2,
+          "lg": 2,
+          "newLine": false
+        },
+        "dunstS3": {
+          "type": "number",
+          "label": "Stufe 3 (W, ohne Licht)",
+          "placeholder": "142",
+          "min": 1,
+          "max": 400,
+          "xs": 6,
+          "sm": 4,
+          "md": 2,
+          "lg": 2,
+          "newLine": false
+        },
+        "dunstBooster": {
+          "type": "number",
+          "label": "Booster (W, ohne Licht)",
+          "placeholder": "196",
+          "min": 1,
+          "max": 400,
+          "xs": 6,
+          "sm": 4,
+          "md": 2,
+          "lg": 2,
+          "newLine": false
+        },
+        "dunstLicht": {
+          "type": "number",
+          "label": "Licht (W zusätzlich)",
+          "placeholder": "9",
+          "min": 1,
+          "max": 400,
+          "xs": 6,
+          "sm": 4,
+          "md": 2,
+          "lg": 2,
+          "newLine": false
         }
       }
     },
