@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.10
+- Systemzustand: Zigbee2MQTT lässt „available“ manchmal auf false stehen, obwohl das Gerät weiter Werte schickt. Kam nach dem Ausfall noch ein Wert an, gilt das Gerät jetzt als erreichbar und wird nicht gemeldet. Ein Hinweis steht einmal im Log.
+
 ## 0.36.9
 - Der Reiter „Ladestand Wohnmobil“ heißt jetzt „Dashboard Wohnmobil“. Die Umbenennung passiert automatisch beim Laden, ein neuer Import ist nicht nötig. Hast du den Reiter selbst umbenannt, bleibt dein Name.
 

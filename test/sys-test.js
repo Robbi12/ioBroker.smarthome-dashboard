@@ -39,6 +39,12 @@ const adapter = { namespace: 'smarthome-dashboard.0', log: { info() {}, warn: m 
     objs['zigbee2mqtt.0.0xbb'] = { type: 'device', common: { name: 'Rollo Cara' } }; states['zigbee2mqtt.0.0xbb.available'] = { val: false, ack: true, ts: Date.now(), lc: Date.now() - 3600000 };
     const S2 = new Systemzustand(adapter, { _sysTakt: 0.001, sysIgnorieren: 'zigbee2mqtt.0.0xaa' }); await S2.start(); await S2.pruefen();
     ok(/Rollo Cara/.test(own['system.probleme']), 'nach Neustart sofort da, weil schon lange nicht erreichbar');
+    // „available“ hängt auf false, aber das Gerät schickt danach noch Werte → nicht anzeigen
+    objs['zigbee2mqtt.0.0xcc'] = { type: 'device', common: { name: 'Fühler Ben' } };
+    states['zigbee2mqtt.0.0xcc.available'] = { val: false, ack: true, ts: Date.now() - 7200000, lc: Date.now() - 7200000 };
+    states['zigbee2mqtt.0.0xcc.temperature'] = { val: 21.5, ack: true, ts: Date.now() - 60000, lc: Date.now() - 60000 };
+    await S2.pruefen();
+    ok(!/Fühler Ben/.test(own['system.probleme']) && /Rollo Cara/.test(own['system.probleme']), 'hängendes „available“ mit frischen Werten wird nicht gemeldet');
     await S2.stop();
     await S.stop(); console.log('alle Tests ok'); process.exit(0);
 })().catch(e => fail(e.stack));

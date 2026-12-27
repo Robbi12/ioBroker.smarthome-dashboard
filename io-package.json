@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.9",
+        "version": "0.36.10",
         "news": {
+            "0.36.10": {
+                "de": "Systemzustand: Zigbee-Geräte, deren „available“ auf false hängt, die aber weiter Werte schicken, werden nicht mehr als „nicht erreichbar“ gemeldet",
+                "en": "System status: Zigbee devices whose “available” flag is stuck at false but still send values are no longer reported"
+            },
             "0.36.9": {
                 "de": "Reiter „Ladestand Wohnmobil“ heißt jetzt „Dashboard Wohnmobil“",
                 "en": "Tab “Ladestand Wohnmobil” renamed to “Dashboard Wohnmobil”"
