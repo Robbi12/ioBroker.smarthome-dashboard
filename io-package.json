@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.4",
+        "version": "0.36.5",
         "news": {
+            "0.36.5": {
+                "de": "Systemzustand: Nach einem Neustart des Adapters (z. B. beim Update) erscheinen Geräte, die schon länger ausgefallen sind, sofort wieder statt erst nach der Wartezeit; Anwesenheit: Handy-App zählt nicht mehr 25 Min weiter, wenn sie sich seit 15 Min nicht gemeldet hat und weder UniFi noch Fritzbox das Handy sehen und tado „unterwegs“ meldet; „zuletzt bestätigt“ zeigt die echte letzte App-Meldung; Entfernung (tado) zeigt tados eigenen Wert",
+                "en": "System status: after an adapter restart, devices that have been offline for a while show up immediately instead of after the waiting time; presence: phone app no longer held for 25 min when silent for 15 min and neither UniFi nor Fritzbox see the phone and tado reports away; tado distance shows tado’s own value"
+            },
             "0.36.4": {
                 "de": "Dunstabzug: Leistung je Stufe und Licht in den Einstellungen anpassbar (Reiter Kaminofen); wirkt im Dashboard sofort",
                 "en": "Cooker hood: power per level and light adjustable in the settings (Kaminofen tab); applies to the dashboard immediately"

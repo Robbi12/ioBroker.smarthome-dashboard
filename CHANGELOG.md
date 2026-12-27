@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.5
+- Systemzustand: Die Wartezeit zählt jetzt ab dem Zeitpunkt, an dem das Gerät ausgefallen ist (letzte Änderung des Datenpunkts). Bisher galt der Start des Adapters. Nach einem Neustart oder Update erscheinen Geräte, die schon länger offline sind, deshalb sofort wieder, statt 10 Minuten zu fehlen.
+- Anwesenheit: Bisher galt die Handy-App nach ihrer letzten Meldung noch 25 Minuten als „im Heim-WLAN“. Hat sie sich jetzt seit über 15 Minuten nicht gemeldet, sehen weder UniFi noch die Fritzbox das Handy und meldet tado „unterwegs“, zählt sie nicht mehr. Die tado-Bedingung schützt die Nacht: Dann schläft das Handy, und die App ist still, aber tado meldet „zu Hause“. Wer weggeht, ohne dass die App „verlassen“ meldet, wird so früher als unterwegs erkannt.
+- Anwesenheit: Meldet sich die App nach einer Pause wieder aus dem Heim-WLAN, wird sofort geprüft statt erst beim nächsten Takt.
+- Personen-Seite: „zuletzt bestätigt“ zeigt bei der App die Zeit ihrer letzten echten Meldung. „Entfernung (tado)“ zeigt tados eigenen Wert statt des Gesamtergebnisses. Bisher stand dort „im Haus“, während tado „unterwegs“ meldete.
+
 ## 0.36.4
 - Dunstabzug: Neu im Reiter „Kaminofen“ ist der Abschnitt „Dunstabzug: Stufen-Erkennung“. Dort trägst du die Leistung von Stufe 1–3 und Booster (jeweils ohne Licht) sowie die Leistung des Lichts selbst ein. Das Dashboard übernimmt die Werte nach dem Speichern sofort. Leere Felder behalten die Standardwerte (97/120/142/196 W, Licht 9 W).
 

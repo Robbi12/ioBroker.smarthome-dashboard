@@ -35,5 +35,10 @@ const adapter = { namespace: 'smarthome-dashboard.0', log: { info() {}, warn: m 
     ok(l.length === 2 && !/doorbird/.test(JSON.stringify(l)) && own['system.anzahl'] === 2, 'ausgeblendet → nicht mehr in Liste und Anzahl');
     S.stateChange('smarthome-dashboard.0.system.ausgeblendet', { val: '[]', ack: false }); await warte(50); await S.pruefen();
     ok(/doorbird/.test(own['system.probleme']), 'wieder anzeigen → erscheint wieder');
+    // Neustart: Zigbee-Gerät ist seit 1 Std weg (lc) → erscheint sofort, nicht erst nach der Wartezeit
+    objs['zigbee2mqtt.0.0xbb'] = { type: 'device', common: { name: 'Rollo Cara' } }; states['zigbee2mqtt.0.0xbb.available'] = { val: false, ack: true, ts: Date.now(), lc: Date.now() - 3600000 };
+    const S2 = new Systemzustand(adapter, { _sysTakt: 0.001, sysIgnorieren: 'zigbee2mqtt.0.0xaa' }); await S2.start(); await S2.pruefen();
+    ok(/Rollo Cara/.test(own['system.probleme']), 'nach Neustart sofort da, weil schon lange nicht erreichbar');
+    await S2.stop();
     await S.stop(); console.log('alle Tests ok'); process.exit(0);
 })().catch(e => fail(e.stack));

@@ -99,7 +99,8 @@ srv.listen(49000, '127.0.0.1', async () => {
     // Handy-App meldet sich selbst (HTTP auf appPort)
     const holen = pfad => new Promise((ok2, f2) => http.get({ host: '127.0.0.1', port: 18096, path: pfad }, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => ok2({ code: r.statusCode, j: JSON.parse(d) })); }).on('error', f2));
     const Cx = new Anwesenheit(adapter, { anwProbe: true, fritzIp: '127.0.0.1', fritzUser: 'u', fritzPass: 'p', intervallSek: 600, nachtVon: 0, nachtBis: 0, karenzMin: 0,
-        appPort: 18096, nutzeUnifi: false, personen: [{ name: 'Cara', ip: '10.0.0.7' }] });
+        appPort: 18096, nutzeUnifi: false, personen: [{ name: 'Cara', ip: '10.0.0.7', tado: 'tado.0.1.Mobile_Devices.9' }] });
+    setS('tado.0.1.Mobile_Devices.9.location.atHome', true); states['tado.0.1.Mobile_Devices.9.location.atHome'].lc = Date.now() - 7200e3; setS('tado.0.1.Mobile_Devices.9.location.stale', false);
     ok(await Cx.start(), 'Start mit Handy-App-Dienst'); await warte(100);
     ok(states[N + '.Cara'].val === false, 'Cara anfangs abwesend');
     let ra = await holen('/personen'); ok(ra.j.personen.includes('Cara'), 'Personenliste für die App');
@@ -112,6 +113,14 @@ srv.listen(49000, '127.0.0.1', async () => {
     // Herzschlag bleibt aus → nach appMax gilt die App nicht mehr als „da“
     await holen('/anwesenheit?name=Cara&wlan=1&grund=da'); await warte(100);
     ok(states[N + '.Cara'].val === true, 'wieder da');
+    // App seit 18 Min still, Fritzbox sieht nichts, tado „zu Hause“ (z. B. nachts) → bleibt anwesend
+    Cx.zustand.Cara.app.ts = Date.now() - 18 * 60000; Cx.zustand.Cara.ankunftTs = Date.now() - 40 * 60000; Cx.zustand.Cara.gesehen = Date.now() - 1 * 60000; await Cx.lauf();
+    ok(states[N + '.Cara'].val === true, 'App still seit 18 Min, aber tado zu Hause → bleibt anwesend (Nacht)');
+    // … und tado meldet unterwegs → nicht bis appMax (25) warten
+    setS('tado.0.1.Mobile_Devices.9.location.atHome', false); Cx.cache.set('tado.0.1.Mobile_Devices.9.location.atHome', states['tado.0.1.Mobile_Devices.9.location.atHome']); await Cx.lauf();
+    ok(states[N + '.Cara'].val === false && logs.some(l => /App zählt nicht mehr/.test(l)), 'App still + Fritzbox nichts + tado unterwegs → abwesend');
+    setS('tado.0.1.Mobile_Devices.9.location.atHome', true); states['tado.0.1.Mobile_Devices.9.location.atHome'].lc = Date.now() - 7200e3; Cx.cache.set('tado.0.1.Mobile_Devices.9.location.atHome', states['tado.0.1.Mobile_Devices.9.location.atHome']);
+    await holen('/anwesenheit?name=Cara&wlan=1&grund=da'); await warte(100); ok(states[N + '.Cara'].val === true, 'wieder da (2)');
     Cx.zustand.Cara.app.ts = Date.now() - 30 * 60000; Cx.zustand.Cara.ankunftTs = Date.now() - 40 * 60000; Cx.zustand.Cara.gesehen = Date.now() - 30 * 60000; await Cx.lauf();
     ok(states[N + '.Cara'].val === false && states[N + '.Details.Cara_App'].val === false, 'ohne Herzschlag seit 25 Min → abwesend');
     // radar2-Zeitformat _lastHere
