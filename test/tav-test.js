@@ -119,7 +119,8 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
       ok(mode() === 'now' && limit() === L.c.winterSoc && L.z.winter, 'Standverlust unter Winter-Reserve → Zwangsladung');
       L.z.winter = false; setS(LP + '.mode', 'pv'); await warte(20); L.socGeaendert(L.c.winterSoc - 2); await warte(20);
       ok(mode() === 'pv', 'nur knapp unter der Reserve → kein Nachladen');
-      setS(LP + '.mode', 'off'); await warte(20); L.socGeaendert(40); await warte(20); ok(mode() === 'off', 'Modus „Aus“ wird respektiert');
+      setS(LP + '.mode', 'off'); await warte(20); L.socGeaendert(40); await warte(20); ok(mode() === 'off' && logs.some(l => /kein Nachladen gestartet \(Modus „Aus“\)/.test(l)), 'Modus „Aus“ wird respektiert und begründet');
+      setS(LP + '.mode', 'smart'); L.z.winter = false; await warte(20); L.socGeaendert(45); await warte(20); ok(mode() === 'now', 'auch bei anderem Modus-Namen (smart) → Zwangsladung');
     } else console.log('(Winter-Test übersprungen – keine Winterzeit)');
     L.z.verbunden = false; L.z.winter = false;
     // unterwegs: VW-Cloud

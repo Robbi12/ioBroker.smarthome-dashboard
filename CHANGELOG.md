@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.6
+- Tavascan: Das Winter-Nachladen griff nur in den evcc-Modi „pv“ und „minpv“. Jetzt greift es in jedem Modus außer „Aus“ und „Sofort“.
+- Tavascan: Nach dem Start steht im Log eine Zeile „Start-Prüfung“ mit Ladestand (evcc und VW-Cloud), Modus, Limit und Ladezustand. Liegt der Ladestand unter der Reserve und wird trotzdem nicht nachgeladen, steht der Grund im Log.
+
 ## 0.36.5
 - Systemzustand: Die Wartezeit zählt jetzt ab dem Zeitpunkt, an dem das Gerät ausgefallen ist (letzte Änderung des Datenpunkts). Bisher galt der Start des Adapters. Nach einem Neustart oder Update erscheinen Geräte, die schon länger offline sind, deshalb sofort wieder, statt 10 Minuten zu fehlen.
 - Anwesenheit: Bisher galt die Handy-App nach ihrer letzten Meldung noch 25 Minuten als „im Heim-WLAN“. Hat sie sich jetzt seit über 15 Minuten nicht gemeldet, sehen weder UniFi noch die Fritzbox das Handy und meldet tado „unterwegs“, zählt sie nicht mehr. Die tado-Bedingung schützt die Nacht: Dann schläft das Handy, und die App ist still, aber tado meldet „zu Hause“. Wer weggeht, ohne dass die App „verlassen“ meldet, wird so früher als unterwegs erkannt.
