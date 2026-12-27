@@ -257,7 +257,7 @@ input[type=range]:focus,input[type=range]:focus-visible{outline:none}
 .td-room.heating .td-foot span:first-child{color:#d89e8b}
 .td-note{font-size:11px;color:#616161;text-align:center;margin-top:auto}
 @media (max-width:600px){ .td-pres{margin-left:0;width:100%} .td-pres button{flex:1} .td-grid{grid-template-columns:1fr} }
-.hd-sys{color:#e6b45a}.hd-btn.hd-sys .bdg{background:#e6b45a;color:#1a1a1a}.sys-l{display:flex;flex-direction:column;gap:8px;padding:6px 2px}.sys-z{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}.sys-z>.mdi{font-size:24px;color:#e6b45a}.sys-z b{display:block;font-weight:500;font-size:14.5px}.sys-z small{color:#8e9196;font-size:12px}.sys-h{color:#8e9196;font-size:12.5px;margin:12px 2px 0}
+.hd-sys{color:#e6b45a}.hd-btn.hd-sys .bdg{background:#e6b45a;color:#1a1a1a}.sys-l{display:flex;flex-direction:column;gap:8px;padding:6px 2px}.sys-z{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}.sys-z>.mdi{font-size:24px;color:#e6b45a}.sys-z b{display:block;font-weight:500;font-size:14.5px}.sys-z small{color:#8e9196;font-size:12px}.sys-h{color:#8e9196;font-size:12.5px;margin:12px 2px 0}.sys-z>div{flex:1;min-width:0}.sys-aus{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#c9ccd1;border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;cursor:pointer}.sys-aus .mdi{font-size:16px}.sys-ag{margin-top:18px}.sys-agt{color:#8e9196;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:0 2px 8px}.sys-agz{display:flex;align-items:center;gap:10px;padding:6px 12px;color:#8e9196;font-size:13.5px}.sys-agz span{flex:1;min-width:0}
 .hd-btn{position:relative;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#9e9e9e;cursor:pointer;flex:none;margin:0 2px}
 .hd-btn.on{color:#72b3bc}
 .hd-btn .bdg{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e53935;color:#fff;font:500 10px/16px Roboto,Arial,sans-serif;text-align:center;display:none}
@@ -1717,7 +1717,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '294';
+const VERSION = '295';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1791,7 +1791,7 @@ function allIds(){
     for (const a of c.alarms || []) { if (a.id) ids.add(a.id); if (a.avail) ids.add(a.avail); }
     for (const d of c.devices || []) { [d.id, d.textFrom, d.progress, d.remaining, d.flag && d.flag.id, d.flag && d.flag.auto, d.watt && d.watt.id, d.tv && d.tv.json, d.tv && d.tv.now].forEach(x => typeof x === 'string' && x && ids.add(x)); } }
   if (liveCfg()) ids.add(liveCfg().dp);
-  ids.add(SYS_ID);
+  ids.add(SYS_ID); ids.add(SYS_AUS);
   // Wohnmobil: Diebstahl-Wächter des Adapters
   for (const w of Object.values(CFG.widgets)) if (w.type === 'RVPage') { const WA = ((w.config || {}).waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''); ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => ids.add(WA + '.' + k)); }
   // Handy-Startseite: Rollo-Zentrale, Klingelbilder, Personen
@@ -6311,9 +6311,17 @@ function openSystem(){
   const devName = pre => { for (const d of Object.values(CFG.devices || {})) for (const st of Object.values(d.states || {})) if (st && typeof st.state === 'string' && st.state.startsWith(pre + '.')) return d.name; return null; };
   const IC = {adapter: 'puzzle-outline', shelly: 'lan-disconnect', sonoff: 'power-plug-off-outline', zigbee: 'zigbee', ble: 'bluetooth-off', tedee: 'lock-alert-outline', tracker: 'rv-truck'};
   const seit = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'seit ' + m + ' Min' : m < 2880 ? 'seit ' + Math.round(m / 60) + ' Std' : 'seit ' + Math.round(m / 1440) + ' Tagen'; };
-  const zeilen = l.map(p => { const n = devName(p.id), t = p.art === 'ble' && n ? `„${n}“ meldet sich nicht mehr` : p.text;
-    return `<div class="sys-z"><span class="mdi mdi-${IC[p.art] || 'alert-outline'}"></span><div><b>${esc(t)}</b><small>${esc(p.art === 'ble' ? 'kein Signal ' + seit(p.seit) : seit(p.seit))}</small></div></div>`; }).join('');
-  ovlOpen('sys', 'System<em>zustand</em>', 'alert-outline', l.length ? `<div class="sys-l">${zeilen}</div><p class="sys-h">Hier steht nur, was länger als ein paar Minuten ausgefallen ist. Sobald es wieder läuft, verschwindet es von selbst.</p>` : '<p class="sys-h">Alles in Ordnung.</p>');
+  let aus = []; try { aus = JSON.parse(val(SYS_AUS) || '[]') || []; } catch (e) {} if (!Array.isArray(aus)) aus = [];
+  const txt = p => { const n = devName(p.id); return p.art === 'ble' && n ? `„${n}“ meldet sich nicht mehr` : p.text; };
+  const zeilen = l.map((p, i) => `<div class="sys-z"><span class="mdi mdi-${IC[p.art] || 'alert-outline'}"></span><div><b>${esc(txt(p))}</b><small>${esc(p.art === 'ble' ? 'kein Signal ' + seit(p.seit) : seit(p.seit))}</small></div><button class="sys-aus" data-aus="${i}" title="Diese Meldung nicht mehr anzeigen"><span class="mdi mdi-eye-off-outline"></span>Ausblenden</button></div>`).join('');
+  const ausZ = aus.length ? `<div class="sys-ag"><div class="sys-agt">Ausgeblendet (${aus.length})</div>${aus.map((a, i) => `<div class="sys-agz"><span>${esc(typeof a === 'string' ? a : (a.text || a.id))}</span><button class="sys-aus" data-ein="${i}"><span class="mdi mdi-eye-outline"></span>Wieder anzeigen</button></div>`).join('')}</div>` : '';
+  const ov = ovlOpen('sys', 'System<em>zustand</em>', 'alert-outline', l.length ? `<div class="sys-l">${zeilen}</div><p class="sys-h">Hier steht nur, was länger als ein paar Minuten ausgefallen ist. Sobald es wieder läuft, verschwindet es von selbst.</p>${ausZ}` : '<p class="sys-h">Alles in Ordnung.</p>' + ausZ);
+  const schreib = neu => { setState(SYS_AUS, JSON.stringify(neu)); };
+  ov.querySelectorAll('[data-aus]').forEach(b => b.onclick = () => { const p = l[+b.dataset.aus]; if (!p) return; schreib(aus.filter(a => (a.id || a) !== p.id).concat([{id: p.id, text: txt(p)}])); b.closest('.sys-z').remove(); });
+  ov.querySelectorAll('[data-ein]').forEach(b => b.onclick = () => { schreib(aus.filter((a, k) => k !== +b.dataset.ein)); b.closest('.sys-agz').remove(); });
+  const stand = () => (val(SYS_ID) || '') + '|' + (val(SYS_AUS) || ''), war = stand();
+  const neu = () => { if (OVL.cur === 'sys' && stand() !== war) setTimeout(() => OVL.cur === 'sys' && stand() !== war && openSystem(), 0); };
+  ovlSub(SYS_ID, neu); ovlSub(SYS_AUS, neu);
 }
 function ovlOpen(id, title, icon, html, accent){
   ovlClose();
@@ -7578,7 +7586,7 @@ document.addEventListener('click', e => {
    So bleiben sie erhalten, auch wenn ein neues Dashboard eingespielt wird. */
 let EDIT = false, ORIG = null, ANP = {}, anpUndo = [];
 const ANP_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.anpassungen';
-const SYS_ID = ANP_ID.replace(/dashboard\.anpassungen$/, 'system.probleme');
+const SYS_ID = ANP_ID.replace(/dashboard\.anpassungen$/, 'system.probleme'), SYS_AUS = SYS_ID.replace(/probleme$/, 'ausgeblendet');
 const clone = o => JSON.parse(JSON.stringify(o));
 function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } catch(e){ ANP = {}; } }
 function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }

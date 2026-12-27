@@ -1,723 +1,723 @@
 {
-  "common": {
-    "name": "smarthome-dashboard",
-    "version": "0.36.1",
-    "news": {
-      "0.36.1": {
-        "de": "Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert); neu: Systemzustand – Warnsymbol oben im Dashboard mit Liste, wenn ein Adapter nicht läuft, ein Shelly/Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist, ein Bluetooth-Kontakt oder der Tracker sich lange nicht meldet oder die Tedee-Bridge weg ist (keine Nachrichten); flache PC-Fenster: Seiten werden nicht mehr gequetscht, sondern lassen sich scrollen",
-        "en": "Motorhome page: guard row with the workshop button now appears (the dashboard did not subscribe to the guard datapoints); new: system status – warning icon in the dashboard header with a list of failed adapters, offline devices, silent Bluetooth sensors/tracker and an unreachable Tedee bridge (no messages); short PC windows: pages scroll instead of being squeezed"
-      },
-      "0.36.0": {
-        "de": "Wohnmobil-Wächter: steht es zu Hause und keiner der eingetragenen Personen ist daheim, sofort ALARM; sind alle zu Hause, ALARM nach der Prüfzeit (20 Min, gegen Fehlalarm bei gemeinsamer Abfahrt); Telegram an die Familiengruppe mit Kartenlink und laufendem Standort; Ausnahme Werkstatt (Dashboard oder Knopf); Warnung, wenn sich der Tracker lange nicht meldet; Erinnerung mit Knopf, wenn „Werkstatt“ seit 3 Tagen an ist und das Wohnmobil wieder zu Hause steht (enthält 0.35.5)",
-        "en": "Motorhome guard: immediate alarm if it moves away from home while none of the listed persons is home; alarm after a grace period if all are home; Telegram to the family group with map link and live position; workshop exception; warning if the tracker stays silent; reminder with button if workshop mode is still on after 3 days with the motorhome back home (includes 0.35.5)"
-      },
-      "0.35.5": {
-        "de": "Lichtseite: beginnt direkt unter den Unterreitern statt mittig, die Kacheln nutzen den gewonnenen Platz; Kaminofen: Zug (stärkster und mittlerer) und Außentemperatur je Brand in der Statistik („Letzte Brände“); Luftschieber bei 0 % als „zu“; Wohnzimmer-Heizung: nach dem Abkühlen des Ofens kommt „Kaminofen abgekühlt – Heizung wieder an“ statt einer Fenster-Meldung",
-        "en": "Light page: starts directly below the sub-tabs instead of centred; tiles use the gained space; stove: draught (max and mean) and outside temperature per burn in the statistics; air slider at 0 % shown as closed; living-room heating: after the stove cools down the message says so instead of a window message"
-      },
-      "0.35.4": {
-        "de": "Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen",
-        "en": "Phone start page: presence chips are now also shown in the home view and can be tapped"
-      },
-      "0.35.3": {
-        "de": "Handy-Startseite: Antippen von R/M/T öffnet die Anwesenheits-Details mit allen Quellen (wie am Wandtablet)",
-        "en": "Phone start page: tapping a person chip opens the presence details with all sources (as on the wall tablet)"
-      },
-      "0.35.2": {
-        "de": "Handy-App: Ein von der App eingeschalteter WireGuard-Tunnel geht wieder aus, wenn die App geschlossen wird (wegwischen/zurück) oder länger als 1 Minute im Hintergrund ist; Handy-Startseite wechselt sofort zwischen „zu Hause“ und „unterwegs“, sobald das WLAN kommt oder geht",
-        "en": "Phone app: a WireGuard tunnel switched on by the app is switched off again when the app is closed or has been in the background for more than 1 minute; phone start page switches immediately between home and away when Wi-Fi comes or goes"
-      },
-      "0.35.1": {
-        "de": "Handy-App: WireGuard wird zu Hause zuverlässig wieder ausgeschaltet – auch automatisch beim Heimkommen ins WLAN (Anwesenheitsdienst); Status der WireGuard-Steuerung in den App-Einstellungen",
-        "en": "Phone app: WireGuard is reliably switched off again at home – also automatically when joining the home Wi-Fi (presence service); WireGuard status in the app settings"
-      },
-      "0.35.0": {
-        "de": "Kaminofen: Karte auf der Startseite und am Handy, solange er brennt; Wohnzimmer-Temperatur und tado-Heizung auf der Ofenseite; Abbrand-Statistik mit Asche-Erinnerung; Anheizen/Nachlegen/Tür als Marken im Verlauf und Linie bei Tmax; Zug-Tipp aus Wetter und gemessenem Kaminzug",
-        "en": "Stove: card on the start page and phone while burning; living-room temperature and tado heating on the stove page; burn statistics with ash reminder; lighting/refuel/door markers in the chart and Tmax line; draught tip from weather and measured draught"
-      },
-      "0.34.2": {
-        "de": "Kaminofen: Phase direkt vom fire+ – aus der LED-Farbe (Grün blinkt = Anheizen mit Fortschritt in %, Grün = Regelbetrieb, Gelb = Holz nachlegen, Violett = Gluterhaltung, Orange = Glutabbrand). Fehlercodes des fire+ werden im Klartext angezeigt (bisher fälschlich als „Gluterhaltung“). Anheiz-Fortschritt aus parser.0.Anheizen (Item 11).; Kaminofen: Stufe (Eco/Mitte/Power), Abbrand-Modus, fire+ PUK, Bedienart und empfohlene Holzauflage laut fire+-Bedienseite; Kaminofen: Hinweis „Ofentür offen“, Übertemperatur nach der fire+-Grenze (Tmax), Betriebsstunden",
-        "en": "Stove: phase from fire+ LED colour (green blinking = heat-up with %, green = regular, yellow = add wood, violet = ember hold, orange = burn-out); fire+ error codes shown in plain text.; Stove: level (Eco/mid/power), burn-down mode, fire+ PUK, control mode and recommended wood load from the fire+ control page; Stove: 'stove door open' hint, over-temperature from the fire+ limit (Tmax), operating hours"
-      },
-      "0.34.1": {
-        "de": "Eingebettete Seiten (z. B. evcc) werden unter den Unterreitern im selben Verhältnis verkleinert, damit sie ganz in die Kachel passen – auch wenn ein eigener Zoom eingestellt ist.",
-        "en": "Embedded pages (e.g. evcc) are scaled down below sub-tabs so they fit the tile – also with a custom zoom."
-      },
-      "0.34.0": {
-        "de": "Seiten unter den Unterreitern passen wieder ohne Verschieben aufs Tablet (Verbrauch, Wohnmobil, Kaminofen, Haustür; evcc wird auf 85 % verkleinert). PV-Prognose-Balken nutzen die ganze Höhe. Zählerstand Wasser mit Uhrzeit der Ablesung. App: WireGuard unterwegs beim Öffnen automatisch einschalten.",
-        "en": "Pages below sub-tabs fit the tablet again without scrolling (evcc scaled to 85 %). PV forecast bars use the full height. Water meter shows the reading time. App: switch WireGuard on automatically when opened away from home."
-      },
-      "0.33.0": {
-        "de": "Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).",
-        "en": "Doorbird without the app: on ring the dashboard shows the live video full screen – with audio, light and door open. The adapter relays video and audio, credentials stay encrypted in the adapter. \"Live\" button on the door page. Audio starts automatically on ring when the browser allows it."
-      },
-      "0.32.0": {
-        "de": "Tablet/PC: 6 Hauptreiter (Start, Licht & Rollos, Klima, Energie, Unterwegs, Haustür) mit Unterreitern – die bisherigen Seiten werden automatisch nach Inhalt einsortiert. Ruhige Farbwelt auf allen Seiten: kräftige Farben gedämpft, Rot bleibt für echte Probleme und den Netzbezug. Abschaltbar mit \"reiterGruppen\": false in der Dashboard-Konfiguration.",
-        "en": "Tablet/PC: 6 main tabs with sub-tabs – existing pages are sorted in automatically by content. Calm colour scheme on all pages: strong colours muted, red stays for real problems and grid import. Can be turned off with \"reiterGruppen\": false in the dashboard config."
-      },
-      "0.31.2": {
-        "de": "Startseite: Das Haus-Symbol steht fest im oberen Drittel der Karte und wandert nicht mehr, wenn ein Fenster aufgeht (nur bei sehr vielen offenen Fenstern rückt es nach oben). „Haustür aufgesperrt“ wird auf dem Tablet nicht mehr angezeigt. Energieseite neu: dezente Farben (nur das Netz kräftig), im Haus steht die Herkunft des Stroms, Kacheln mit „jetzt“, Tagesbilanz als zwei Balken („Woher kam der Strom?“ / „Wohin ging er?“), PV-Prognose für 5 Tage als Balken und Stromkosten heute.",
-        "en": "Start page: the house shield sits fixed in the upper third of the card and no longer moves when a window opens (only with many open windows it moves up). \"Front door unlocked\" is no longer shown on the tablet. New energy page: muted colours (only the grid stands out), power origin shown in the house, tiles marked \"now\", daily balance as two bars, 5-day PV forecast as bars and today's electricity cost."
-      },
-      "0.31.1": {
-        "de": "Anwesenheit: Die Kachel „Handy-App“ erscheint jetzt – das Dashboard hat die Werte der App bisher nicht abonniert.",
-        "en": "Presence: the \"phone app\" tile now appears – the dashboard did not subscribe to the app values before."
-      },
-      "0.31.0": {
-        "de": "Anwesenheit über die Handy-App: Die App meldet selbst, ob das Handy im Heim-WLAN ist (praktisch kein Akku, kein VPN nötig) – zählt wie UniFi. Neue Kachel „Handy-App“ in der Anwesenheit, Fritzbox-Kachel zeigt „nicht nötig“, solange UniFi das Handy sieht. radar2-Zeitpunkt _lastHere wird jetzt gelesen. Handy-Startseite übernimmt den Namen aus der App. Handy-Startseite: das Abschließen der Haustür wird nicht mehr als offen gewertet, nur eine offen stehende Haustür zählt; Wohnmobil zeigt Bordspannung in Volt und „vor X Min“.",
-        "en": "Presence via the phone app: the app reports itself whether the phone is on the home Wi-Fi (almost no battery, no VPN needed) – counts like UniFi. New \"phone app\" tile in presence, Fritzbox tile shows \"not needed\" while UniFi sees the phone. radar2 _lastHere is now read. Phone start page takes the name from the app. Phone start page: an unlocked front door no longer counts as open, only an open door does; camper shows board voltage and \"x min ago\"."
-      },
-      "0.30.0": {
-        "de": "Handy: eigene Startseite, die sich nach Anwesenheit umstellt (zu Hause: Licht, Knöpfe, Auto, Wohnmobil, Energie – unterwegs: Schließzustand mit Haustür abschließen, Garage, Klingelbild). Neue Leiste unten mit Start, Licht/Kamera, Wohnmobil, Auto und Mehr.",
-        "en": "Phone: own start page that switches with presence (home: lights, buttons, car, camper, energy – away: lock state with lock front door, garage, doorbell image). New bottom bar with Start, Lights/Camera, Camper, Car and More."
-      },
-      "0.29.2": {
-        "en": "Tavascan: on unplug immediately off / 100 % (relays release), after the delay now / 100 % for the next plug-in",
-        "de": "Tavascan: Beim Abstecken sofort „Aus / 100 %“ wie im alten Script (Relais fallen ab, kein PV / 20 % von evcc), nach der Verzögerung „Sofort / 100 %“ fürs nächste Anstecken; bei evcc-Aussetzern kommt die vorherige Einstellung zurück"
-      },
-      "0.29.0": {
-        "en": "TV program: 16 channels in MagentaTV order (button in the TV tab)",
-        "de": "TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben"
-      },
-      "0.28.5": {
-        "en": "Presence: clearer Fritzbox card when the phone is on the UniFi WLAN",
-        "de": "Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)"
-      },
-      "0.28.4": {
-        "en": "Android app: Reload, settings and exit buttons in the page overview",
-        "de": "Android-App: In der Seitenübersicht unten die Knöpfe „Neu laden“, „App“ (Einstellungen) und „Beenden“"
-      },
-      "0.28.3": {
-        "en": "Android app: accepts self-signed certificates of devices in the home network (e.g. Node-RED via https)",
-        "de": "Android-App: nimmt eigene Zertifikate von Geräten im Heimnetz an (z. B. Node-RED über https) – „Ladestand Wohnmobil“ wird angezeigt"
-      },
-      "0.28.2": {
-        "en": "Android app: no overlap with the status bar on Android 15, cookies for embedded pages",
-        "de": "Android-App: Kopfzeile liegt nicht mehr unter der Statusleiste (Android 15); eingebettete Seiten wie Node-RED dürfen Cookies setzen"
-      },
-      "0.28.1": {
-        "en": "Phone: page menu with overview of all pages instead of the narrow swipe bar",
-        "de": "Handy: statt der schmalen Wischleiste oben ein Knopf mit der aktuellen Seite – antippen öffnet eine Übersicht aller Seiten als große Kacheln"
-      },
-      "0.28.0": {
-        "en": "Android app (APK) built automatically by GitHub Actions for every release",
-        "de": "Android-App: Bei jedem Release baut GitHub automatisch eine APK (Vollbild, Bildschirm wach halten, automatisch neu verbinden) und hängt sie an das Release"
-      },
-      "0.27.0": {
-        "en": "Dashboard can be installed as an app on Android (manifest, icons, service worker)",
-        "de": "Dashboard als App fürs Handy: auf Android installierbar – eigenes Symbol, startet ohne Adressleiste im Vollbild"
-      },
-      "0.26.4": {
-        "en": "Wall tablet: no flash when going to deep sleep",
-        "de": "Wandtablet: kein kurzes Aufblitzen mehr beim Übergang vom Bildschirmschoner in den Tiefschlaf"
-      },
-      "0.26.3": {
-        "en": "Wall tablet: detection box freely adjustable",
-        "de": "Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt"
-      }
+    "common": {
+        "name": "smarthome-dashboard",
+        "version": "0.36.1",
+        "news": {
+            "0.36.1": {
+                "de": "Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert); neu: Systemzustand – Warnsymbol oben im Dashboard mit Liste, wenn ein Adapter nicht läuft, ein Shelly/Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist, ein Bluetooth-Kontakt oder der Tracker sich lange nicht meldet oder die Tedee-Bridge weg ist (keine Nachrichten); flache PC-Fenster: Seiten werden nicht mehr gequetscht, sondern lassen sich scrollen; Systemzustand: Knopf „Ausblenden“ pro Meldung, mit „Wieder anzeigen“",
+                "en": "Motorhome page: guard row with the workshop button now appears (the dashboard did not subscribe to the guard datapoints); new: system status – warning icon in the dashboard header with a list of failed adapters, offline devices, silent Bluetooth sensors/tracker and an unreachable Tedee bridge (no messages); short PC windows: pages scroll instead of being squeezed; system status: “hide” button per entry, with “show again”"
+            },
+            "0.36.0": {
+                "de": "Wohnmobil-Wächter: steht es zu Hause und keiner der eingetragenen Personen ist daheim, sofort ALARM; sind alle zu Hause, ALARM nach der Prüfzeit (20 Min, gegen Fehlalarm bei gemeinsamer Abfahrt); Telegram an die Familiengruppe mit Kartenlink und laufendem Standort; Ausnahme Werkstatt (Dashboard oder Knopf); Warnung, wenn sich der Tracker lange nicht meldet; Erinnerung mit Knopf, wenn „Werkstatt“ seit 3 Tagen an ist und das Wohnmobil wieder zu Hause steht (enthält 0.35.5)",
+                "en": "Motorhome guard: immediate alarm if it moves away from home while none of the listed persons is home; alarm after a grace period if all are home; Telegram to the family group with map link and live position; workshop exception; warning if the tracker stays silent; reminder with button if workshop mode is still on after 3 days with the motorhome back home (includes 0.35.5)"
+            },
+            "0.35.5": {
+                "de": "Lichtseite: beginnt direkt unter den Unterreitern statt mittig, die Kacheln nutzen den gewonnenen Platz; Kaminofen: Zug (stärkster und mittlerer) und Außentemperatur je Brand in der Statistik („Letzte Brände“); Luftschieber bei 0 % als „zu“; Wohnzimmer-Heizung: nach dem Abkühlen des Ofens kommt „Kaminofen abgekühlt – Heizung wieder an“ statt einer Fenster-Meldung",
+                "en": "Light page: starts directly below the sub-tabs instead of centred; tiles use the gained space; stove: draught (max and mean) and outside temperature per burn in the statistics; air slider at 0 % shown as closed; living-room heating: after the stove cools down the message says so instead of a window message"
+            },
+            "0.35.4": {
+                "de": "Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen",
+                "en": "Phone start page: presence chips are now also shown in the home view and can be tapped"
+            },
+            "0.35.3": {
+                "de": "Handy-Startseite: Antippen von R/M/T öffnet die Anwesenheits-Details mit allen Quellen (wie am Wandtablet)",
+                "en": "Phone start page: tapping a person chip opens the presence details with all sources (as on the wall tablet)"
+            },
+            "0.35.2": {
+                "de": "Handy-App: Ein von der App eingeschalteter WireGuard-Tunnel geht wieder aus, wenn die App geschlossen wird (wegwischen/zurück) oder länger als 1 Minute im Hintergrund ist; Handy-Startseite wechselt sofort zwischen „zu Hause“ und „unterwegs“, sobald das WLAN kommt oder geht",
+                "en": "Phone app: a WireGuard tunnel switched on by the app is switched off again when the app is closed or has been in the background for more than 1 minute; phone start page switches immediately between home and away when Wi-Fi comes or goes"
+            },
+            "0.35.1": {
+                "de": "Handy-App: WireGuard wird zu Hause zuverlässig wieder ausgeschaltet – auch automatisch beim Heimkommen ins WLAN (Anwesenheitsdienst); Status der WireGuard-Steuerung in den App-Einstellungen",
+                "en": "Phone app: WireGuard is reliably switched off again at home – also automatically when joining the home Wi-Fi (presence service); WireGuard status in the app settings"
+            },
+            "0.35.0": {
+                "de": "Kaminofen: Karte auf der Startseite und am Handy, solange er brennt; Wohnzimmer-Temperatur und tado-Heizung auf der Ofenseite; Abbrand-Statistik mit Asche-Erinnerung; Anheizen/Nachlegen/Tür als Marken im Verlauf und Linie bei Tmax; Zug-Tipp aus Wetter und gemessenem Kaminzug",
+                "en": "Stove: card on the start page and phone while burning; living-room temperature and tado heating on the stove page; burn statistics with ash reminder; lighting/refuel/door markers in the chart and Tmax line; draught tip from weather and measured draught"
+            },
+            "0.34.2": {
+                "de": "Kaminofen: Phase direkt vom fire+ – aus der LED-Farbe (Grün blinkt = Anheizen mit Fortschritt in %, Grün = Regelbetrieb, Gelb = Holz nachlegen, Violett = Gluterhaltung, Orange = Glutabbrand). Fehlercodes des fire+ werden im Klartext angezeigt (bisher fälschlich als „Gluterhaltung“). Anheiz-Fortschritt aus parser.0.Anheizen (Item 11).; Kaminofen: Stufe (Eco/Mitte/Power), Abbrand-Modus, fire+ PUK, Bedienart und empfohlene Holzauflage laut fire+-Bedienseite; Kaminofen: Hinweis „Ofentür offen“, Übertemperatur nach der fire+-Grenze (Tmax), Betriebsstunden",
+                "en": "Stove: phase from fire+ LED colour (green blinking = heat-up with %, green = regular, yellow = add wood, violet = ember hold, orange = burn-out); fire+ error codes shown in plain text.; Stove: level (Eco/mid/power), burn-down mode, fire+ PUK, control mode and recommended wood load from the fire+ control page; Stove: 'stove door open' hint, over-temperature from the fire+ limit (Tmax), operating hours"
+            },
+            "0.34.1": {
+                "de": "Eingebettete Seiten (z. B. evcc) werden unter den Unterreitern im selben Verhältnis verkleinert, damit sie ganz in die Kachel passen – auch wenn ein eigener Zoom eingestellt ist.",
+                "en": "Embedded pages (e.g. evcc) are scaled down below sub-tabs so they fit the tile – also with a custom zoom."
+            },
+            "0.34.0": {
+                "de": "Seiten unter den Unterreitern passen wieder ohne Verschieben aufs Tablet (Verbrauch, Wohnmobil, Kaminofen, Haustür; evcc wird auf 85 % verkleinert). PV-Prognose-Balken nutzen die ganze Höhe. Zählerstand Wasser mit Uhrzeit der Ablesung. App: WireGuard unterwegs beim Öffnen automatisch einschalten.",
+                "en": "Pages below sub-tabs fit the tablet again without scrolling (evcc scaled to 85 %). PV forecast bars use the full height. Water meter shows the reading time. App: switch WireGuard on automatically when opened away from home."
+            },
+            "0.33.0": {
+                "de": "Doorbird ohne App: Beim Klingeln zeigt das Dashboard das Livebild im Vollbild – mit Ton, Licht und Tür öffnen (über Tedee bzw. das Doorbird-Relais). Der Adapter reicht Bild und Ton weiter, die Zugangsdaten bleiben verschlüsselt im Adapter. Auf der Haustürseite gibt es einen Knopf „Live“. Beim Klingeln ist der Ton gleich an (falls der Browser es zulässt, sonst blinkt „Ton antippen“).",
+                "en": "Doorbird without the app: on ring the dashboard shows the live video full screen – with audio, light and door open. The adapter relays video and audio, credentials stay encrypted in the adapter. \"Live\" button on the door page. Audio starts automatically on ring when the browser allows it."
+            },
+            "0.32.0": {
+                "de": "Tablet/PC: 6 Hauptreiter (Start, Licht & Rollos, Klima, Energie, Unterwegs, Haustür) mit Unterreitern – die bisherigen Seiten werden automatisch nach Inhalt einsortiert. Ruhige Farbwelt auf allen Seiten: kräftige Farben gedämpft, Rot bleibt für echte Probleme und den Netzbezug. Abschaltbar mit \"reiterGruppen\": false in der Dashboard-Konfiguration.",
+                "en": "Tablet/PC: 6 main tabs with sub-tabs – existing pages are sorted in automatically by content. Calm colour scheme on all pages: strong colours muted, red stays for real problems and grid import. Can be turned off with \"reiterGruppen\": false in the dashboard config."
+            },
+            "0.31.2": {
+                "de": "Startseite: Das Haus-Symbol steht fest im oberen Drittel der Karte und wandert nicht mehr, wenn ein Fenster aufgeht (nur bei sehr vielen offenen Fenstern rückt es nach oben). „Haustür aufgesperrt“ wird auf dem Tablet nicht mehr angezeigt. Energieseite neu: dezente Farben (nur das Netz kräftig), im Haus steht die Herkunft des Stroms, Kacheln mit „jetzt“, Tagesbilanz als zwei Balken („Woher kam der Strom?“ / „Wohin ging er?“), PV-Prognose für 5 Tage als Balken und Stromkosten heute.",
+                "en": "Start page: the house shield sits fixed in the upper third of the card and no longer moves when a window opens (only with many open windows it moves up). \"Front door unlocked\" is no longer shown on the tablet. New energy page: muted colours (only the grid stands out), power origin shown in the house, tiles marked \"now\", daily balance as two bars, 5-day PV forecast as bars and today's electricity cost."
+            },
+            "0.31.1": {
+                "de": "Anwesenheit: Die Kachel „Handy-App“ erscheint jetzt – das Dashboard hat die Werte der App bisher nicht abonniert.",
+                "en": "Presence: the \"phone app\" tile now appears – the dashboard did not subscribe to the app values before."
+            },
+            "0.31.0": {
+                "de": "Anwesenheit über die Handy-App: Die App meldet selbst, ob das Handy im Heim-WLAN ist (praktisch kein Akku, kein VPN nötig) – zählt wie UniFi. Neue Kachel „Handy-App“ in der Anwesenheit, Fritzbox-Kachel zeigt „nicht nötig“, solange UniFi das Handy sieht. radar2-Zeitpunkt _lastHere wird jetzt gelesen. Handy-Startseite übernimmt den Namen aus der App. Handy-Startseite: das Abschließen der Haustür wird nicht mehr als offen gewertet, nur eine offen stehende Haustür zählt; Wohnmobil zeigt Bordspannung in Volt und „vor X Min“.",
+                "en": "Presence via the phone app: the app reports itself whether the phone is on the home Wi-Fi (almost no battery, no VPN needed) – counts like UniFi. New \"phone app\" tile in presence, Fritzbox tile shows \"not needed\" while UniFi sees the phone. radar2 _lastHere is now read. Phone start page takes the name from the app. Phone start page: an unlocked front door no longer counts as open, only an open door does; camper shows board voltage and \"x min ago\"."
+            },
+            "0.30.0": {
+                "de": "Handy: eigene Startseite, die sich nach Anwesenheit umstellt (zu Hause: Licht, Knöpfe, Auto, Wohnmobil, Energie – unterwegs: Schließzustand mit Haustür abschließen, Garage, Klingelbild). Neue Leiste unten mit Start, Licht/Kamera, Wohnmobil, Auto und Mehr.",
+                "en": "Phone: own start page that switches with presence (home: lights, buttons, car, camper, energy – away: lock state with lock front door, garage, doorbell image). New bottom bar with Start, Lights/Camera, Camper, Car and More."
+            },
+            "0.29.2": {
+                "en": "Tavascan: on unplug immediately off / 100 % (relays release), after the delay now / 100 % for the next plug-in",
+                "de": "Tavascan: Beim Abstecken sofort „Aus / 100 %“ wie im alten Script (Relais fallen ab, kein PV / 20 % von evcc), nach der Verzögerung „Sofort / 100 %“ fürs nächste Anstecken; bei evcc-Aussetzern kommt die vorherige Einstellung zurück"
+            },
+            "0.29.0": {
+                "en": "TV program: 16 channels in MagentaTV order (button in the TV tab)",
+                "de": "TV-Programm: 16 Sender in der Reihenfolge von MagentaTV – Knopf „Senderliste wie MagentaTV“ im Reiter TV-Programm; neue Sender mit eigenen Farben"
+            },
+            "0.28.5": {
+                "en": "Presence: clearer Fritzbox card when the phone is on the UniFi WLAN",
+                "de": "Anwesenheit: Ist das Handy im UniFi-WLAN, zeigt die Fritzbox-Karte „über UniFi“ statt „nicht gemeldet“ (die Fritzbox sieht es dort nur bei Datenverkehr)"
+            },
+            "0.28.4": {
+                "en": "Android app: Reload, settings and exit buttons in the page overview",
+                "de": "Android-App: In der Seitenübersicht unten die Knöpfe „Neu laden“, „App“ (Einstellungen) und „Beenden“"
+            },
+            "0.28.3": {
+                "en": "Android app: accepts self-signed certificates of devices in the home network (e.g. Node-RED via https)",
+                "de": "Android-App: nimmt eigene Zertifikate von Geräten im Heimnetz an (z. B. Node-RED über https) – „Ladestand Wohnmobil“ wird angezeigt"
+            },
+            "0.28.2": {
+                "en": "Android app: no overlap with the status bar on Android 15, cookies for embedded pages",
+                "de": "Android-App: Kopfzeile liegt nicht mehr unter der Statusleiste (Android 15); eingebettete Seiten wie Node-RED dürfen Cookies setzen"
+            },
+            "0.28.1": {
+                "en": "Phone: page menu with overview of all pages instead of the narrow swipe bar",
+                "de": "Handy: statt der schmalen Wischleiste oben ein Knopf mit der aktuellen Seite – antippen öffnet eine Übersicht aller Seiten als große Kacheln"
+            },
+            "0.28.0": {
+                "en": "Android app (APK) built automatically by GitHub Actions for every release",
+                "de": "Android-App: Bei jedem Release baut GitHub automatisch eine APK (Vollbild, Bildschirm wach halten, automatisch neu verbinden) und hängt sie an das Release"
+            },
+            "0.27.0": {
+                "en": "Dashboard can be installed as an app on Android (manifest, icons, service worker)",
+                "de": "Dashboard als App fürs Handy: auf Android installierbar – eigenes Symbol, startet ohne Adressleiste im Vollbild"
+            },
+            "0.26.4": {
+                "en": "Wall tablet: no flash when going to deep sleep",
+                "de": "Wandtablet: kein kurzes Aufblitzen mehr beim Übergang vom Bildschirmschoner in den Tiefschlaf"
+            },
+            "0.26.3": {
+                "en": "Wall tablet: detection box freely adjustable",
+                "de": "Wandtablet: Erkennungsbereich vor dem Tablet frei einstellbar – nach vorn von/bis, zur Seite links und rechts getrennt"
+            }
+        },
+        "titleLang": {
+            "en": "Smarthome Dashboard",
+            "de": "Smarthome Dashboard"
+        },
+        "desc": {
+            "en": "Dashboard in graphite & copper with presence, front door, energy and more",
+            "de": "Dashboard in Graphit & Kupfer mit Anwesenheit, Haustür, Energie und mehr"
+        },
+        "authors": [
+            "Robert"
+        ],
+        "keywords": [
+            "dashboard",
+            "visualization"
+        ],
+        "license": "MIT",
+        "platform": "Javascript/Node.js",
+        "main": "main.js",
+        "icon": "smarthome-dashboard.png",
+        "enabled": true,
+        "mode": "daemon",
+        "type": "visualization",
+        "compact": true,
+        "connectionType": "local",
+        "dataSource": "push",
+        "messagebox": true,
+        "materialize": false,
+        "adminUI": {
+            "config": "json"
+        },
+        "localLinks": {
+            "_default": {
+                "link": "%web_protocol%://%ip%:%web_port%/smarthome-dashboard/index.html",
+                "name": {
+                    "en": "Open dashboard",
+                    "de": "Dashboard öffnen"
+                }
+            }
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=5.0.0"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=6.0.0"
+            }
+        ],
+        "tier": 3,
+        "stopTimeout": 5000,
+        "loglevel": "error"
     },
-    "titleLang": {
-      "en": "Smarthome Dashboard",
-      "de": "Smarthome Dashboard"
+    "native": {
+        "importFile": "0_userdata.0/smarthome.html",
+        "webPort": 8082,
+        "anwAktiv": false,
+        "anwProbe": true,
+        "anwZiel": "0_userdata.0.Anwesenheit",
+        "fritzIp": "192.168.178.1",
+        "fritzUser": "",
+        "fritzPass": "",
+        "personen": [],
+        "nutzeUnifi": true,
+        "unifiInstanz": "unifi-network.0",
+        "nutzeRadar": true,
+        "nutzeTado": true,
+        "tuerDp": "0_userdata.0.Doorbird.Geöffnet_von",
+        "intervallSek": 60,
+        "karenzMin": 5,
+        "radarWegMin": 5,
+        "nachtMin": 30,
+        "ohneTadoMin": 30,
+        "tuerHalteMin": 20,
+        "tadoAnkunftMin": 30,
+        "tadoMaxAlterMin": 20,
+        "nachtVon": 23,
+        "nachtBis": 7,
+        "haustuerAktiv": false,
+        "haustuerProbe": true,
+        "tedeeIp": "",
+        "tedeeToken": "",
+        "tedeeVerschluesselt": true,
+        "webhookPort": 8098,
+        "iobrokerIp": "",
+        "tedeeAbfrageSek": 60,
+        "tedeeKey": "",
+        "tedeeDeviceId": 0,
+        "tedeeNamen": "",
+        "aktivitaetMin": 15,
+        "tedeePrefix": "0_userdata.0.Tedee",
+        "doorbirdPrefix": "0_userdata.0.Doorbird",
+        "doorbirdZutritte": [],
+        "fallePerDoorbird": true,
+        "luxDp": "",
+        "luxGrenze": 150,
+        "nachtDp": "0_userdata.0.Nachtcheck",
+        "daemmerungMin": 30,
+        "lichter": [],
+        "tvAktiv": false,
+        "tvProbe": true,
+        "tvZiel": "0_userdata.0.TV",
+        "tvSender": [
+            {
+                "name": "Das Erste",
+                "alias": "ARD, Das Erste, Das Erste HD, DasErste"
+            },
+            {
+                "name": "ZDF",
+                "alias": "ZDF, ZDF HD"
+            },
+            {
+                "name": "BR",
+                "alias": "BR, BR Fernsehen, Bayerisches Fernsehen, BR Süd, BR Nord, BR Fernsehen Süd"
+            },
+            {
+                "name": "RTL",
+                "alias": "RTL, RTL HD, RTL Television"
+            },
+            {
+                "name": "SAT.1",
+                "alias": "SAT.1, Sat.1, SAT1, Sat1"
+            },
+            {
+                "name": "ProSieben",
+                "alias": "ProSieben, Pro7, Pro Sieben"
+            },
+            {
+                "name": "VOX",
+                "alias": "VOX"
+            },
+            {
+                "name": "kabel eins",
+                "alias": "kabel eins, Kabel Eins, kabel1, Kabel 1, kabeleins"
+            },
+            {
+                "name": "RTLZWEI",
+                "alias": "RTLZWEI, RTL ZWEI, RTL2, RTL 2, RTLII"
+            },
+            {
+                "name": "Super RTL",
+                "alias": "Super RTL, SUPER RTL, SuperRTL, RTL Super, Toggo"
+            },
+            {
+                "name": "KiKA",
+                "alias": "KiKA, KIKA, Kinderkanal, KiKA von ARD und ZDF"
+            },
+            {
+                "name": "Nick / Comedy Central",
+                "alias": "Nickelodeon, Nick, Comedy Central, Nick Comedy Central, Comedy Central Nick"
+            },
+            {
+                "name": "3sat",
+                "alias": "3sat, 3 Sat, 3SAT, Dreisat"
+            },
+            {
+                "name": "WELT",
+                "alias": "WELT, Welt, WeltN24, N24, Welt TV"
+            },
+            {
+                "name": "ntv",
+                "alias": "ntv, n-tv, n tv, NTV"
+            },
+            {
+                "name": "phoenix",
+                "alias": "phoenix, Phoenix, PHOENIX"
+            }
+        ],
+        "tvHauptsender": "Das Erste",
+        "tvXmltvUrl": "https://iptv-epg.org/files/epg-de.xml",
+        "tvStunden": 6,
+        "heizAktiv": false,
+        "heizProbe": true,
+        "heizSchalter": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
+        "heizMqtt": "mqtt.1",
+        "heizTopic": "vito",
+        "heizBetriebsart": "mqtt.1.vito.hk1_betriebsart",
+        "heizSplitter": "mqtt.1.vito.LWT",
+        "heizBaSommer": 1,
+        "heizBaWinter": 2,
+        "heizTado": "",
+        "heizRaeume": "",
+        "wwAktiv": false,
+        "wwProbe": true,
+        "wwPrefix": "0_userdata.0.Warmwasser",
+        "wwMqtt": "mqtt.1",
+        "wwTopic": "vito",
+        "wwZirkulation": "",
+        "wwNormal": 46,
+        "wwBoost": 49,
+        "wwUrlaub": 10,
+        "wwLeg": 60,
+        "wwLegTagWinter": 1,
+        "wwLegTagSommer": 0,
+        "wwLegVorlaufWinter": 300,
+        "wwLegVorlaufSommer": 60,
+        "wwLegZirkMin": 20,
+        "wwGreiferBoost": 5,
+        "wwGreiferLeg": 10,
+        "wwMaxBoost": 120,
+        "wwMaxLeg": 180,
+        "wwPumpeAusSek": 60,
+        "wwZpWinter": "08:00-08:30",
+        "wwZpSommer": "16:00-16:30",
+        "wwWinterMonate": "1, 2, 10, 11, 12",
+        "zirkAktiv": false,
+        "zirkProbe": true,
+        "zirkPrefix": "0_userdata.0.Zirkulation",
+        "zirkRelais": "",
+        "zirkTaster": "",
+        "zirkUrlaub": "0_userdata.0.Warmwasser.Warmwasser_Urlaub",
+        "zirkPersonen": "",
+        "tavAktiv": false,
+        "tavProbe": true,
+        "tavMqtt": "mqtt.1",
+        "tavLadepunkt": 1,
+        "tavPrefix": "0_userdata.0.Tavascan",
+        "tavBatSoc": "mqtt.1.evcc.site.battery.devices.1.soc",
+        "tavVwSoc": "",
+        "tavTelegram": "telegram.0",
+        "tavVerzMin": 5,
+        "tavAnladeMin": 2,
+        "tavLimit": 90,
+        "tavWinterSoc": 50,
+        "tavWinterMonate": "11, 12, 1, 2, 3",
+        "tavAusWinter": 55,
+        "tavAnWinter": 70,
+        "tavAusSommer": 40,
+        "tavAnSommer": 55,
+        "tavVampirAus": 15,
+        "tavVampirAn": 25,
+        "datenProbe": true,
+        "solarAktiv": false,
+        "solarPrefix": "0_userdata.0.Solar",
+        "solarFlaechen": [],
+        "solarVon": 5,
+        "solarBis": 21,
+        "energieAktiv": false,
+        "energiePrefix": "0_userdata.0.Energie",
+        "e3dcEms": "e3dc-rscp.0.EMS",
+        "energieWallbox": "mqtt.1.evcc.loadpoints.1.chargePower",
+        "energieOhneWallbox": true,
+        "abregAktiv": false,
+        "abregPrefix": "0_userdata.0.Abregelung",
+        "abregToleranz": 96,
+        "abregAkkuW": 300,
+        "pollenAktiv": false,
+        "pollenPrefix": "0_userdata.0.Pollen",
+        "pollenRegion": 122,
+        "kaminAktiv": false,
+        "kaminPrefix": "0_userdata.0.Kaminofen",
+        "kaminQuelle": "parser.0.Brennraumtemperatur",
+        "kaminTaktMin": 2,
+        "kaminStunden": 24,
+        "kaminAnheizGrad": 80,
+        "fritzAktiv": false,
+        "fritzProbe": true,
+        "fritzPrefix": "0_userdata.0.Fritz",
+        "gastPrefix": "0_userdata.0.GastWLAN",
+        "fritzZusatz": [],
+        "fritzAnrufe": 30,
+        "fritzMinuten": 2,
+        "gastPwLaenge": 16,
+        "gastBereitSek": 30,
+        "sonosAktiv": false,
+        "sonosProbe": true,
+        "sonosPrefix": "0_userdata.0.SonosDirekt",
+        "sonosKnopfPrefix": "0_userdata.0.Sonos_Lautstärke",
+        "sonosPlayer": [],
+        "sonosKnopfIp": "",
+        "sonosVolAn": 11,
+        "sonosVolAus": 30,
+        "sonosAusblenden": "",
+        "sonosPollMs": 2500,
+        "sonosOfflineSek": 90,
+        "statAktiv": false,
+        "statProbe": true,
+        "statVwReichweite": "",
+        "statHausPreis": 0.2582,
+        "statKmProKwh": 6,
+        "statKmProProzent": 4.5,
+        "fritzZusatzUser": "",
+        "fritzZusatzPass": "",
+        "haushaltAktiv": false,
+        "haushaltProbe": true,
+        "hhAlexa": "",
+        "hhAutoAusMin": 60,
+        "hhHtml": "0_userdata.0.Waschkueche_Anzeige_HTML",
+        "hhWwTemp": "",
+        "hhWwSommer": "",
+        "hhWwPumpe": "",
+        "hhDiagnose": true,
+        "hhDiagOrdner": "0_userdata.0.Waschkueche_Diagnose",
+        "hhDiagMinW": 1.5,
+        "wmAktiv": true,
+        "wmPower": "",
+        "wmEnergy": "",
+        "wmOrdner": "0_userdata.0.Waschmaschine",
+        "wmGrenzW": 5,
+        "wmWarteMin": 7,
+        "trAktiv": true,
+        "trPower": "",
+        "trEnergy": "",
+        "trOrdner": "0_userdata.0.Trockner",
+        "trGrenzW": 35,
+        "trNeustartW": 300,
+        "trWarteMin": 5,
+        "spAktiv": true,
+        "spGeraet": "",
+        "spOrdner": "0_userdata.0.Spülmaschine",
+        "zaehlerAktiv": false,
+        "zaehlerProbe": true,
+        "tibberAktiv": false,
+        "tibberIp": "",
+        "tibberUser": "admin",
+        "tibberPass": "",
+        "tibberNode": 1,
+        "tibberSml": "0_userdata.0.TibberPulse-test.SML",
+        "tibberBasis": "0_userdata.0.Stromzähler",
+        "tibberStartBezug": 0,
+        "tibberStartEinsp": 0,
+        "tibberIntervall": 30,
+        "wasserAktiv": false,
+        "wasserZaehler": "",
+        "wasserOrdner": "0_userdata.0.Wasser",
+        "wasserMaxSprung": 1,
+        "wasserMaxAbweichung": 0.3,
+        "rundAktiv": false,
+        "rundQuelle": "",
+        "rundZiel": "0_userdata.0.E3DC.Batterie_SoC_gerundet",
+        "hhAmpel": true,
+        "hhPrognose": "0_userdata.0.Solar.Prognose",
+        "hhAmpelKw": 1.5,
+        "hhAmpelSoc": 80,
+        "hhWasserHeute": "0_userdata.0.Wasser.Heute",
+        "hhPflegeNach": 5,
+        "kschutzAktiv": false,
+        "kschutzProbe": true,
+        "ksOfflineMin": 2,
+        "ksAnTemp": 60,
+        "ksAusTemp": 40,
+        "ksLed": "parser.0.LED Status",
+        "ksTemp": "parser.0.Brennraumtemperatur",
+        "ksKehrer": "0_userdata.0.Kaminofen.Kaminkehrer",
+        "ksBetrieb": "0_userdata.0.Kaminofen.Kaminofenbetrieb",
+        "ksRelais": "sonoff.0.SteckdoseDunstabzug.POWER",
+        "ksOeffner": "",
+        "ksShelly": "",
+        "glAktiv": false,
+        "glProbe": true,
+        "glPraesenz": "",
+        "glNacht": "0_userdata.0.Nachtcheck",
+        "glJarvis": "",
+        "glShelly": "",
+        "glNachtProzent": 8,
+        "glHandProzent": 50,
+        "glNachlaufSek": 5,
+        "glHandRueckMin": 30,
+        "fhAktiv": false,
+        "fhProbe": true,
+        "fhRaeume": [],
+        "fhSommer": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
+        "fhAussen": "",
+        "fhAnsage": "0_userdata.0.Temperaturansage",
+        "fhAlexa": "",
+        "fhTelegram": "telegram.0",
+        "fhErinnerMin": 15,
+        "fhAussenMax": 15,
+        "fhBrennraum": "parser.0.Brennraumtemperatur",
+        "fhKaminDp": "0_userdata.0.Kaminofen.Kaminofenbetrieb_Temperatur",
+        "fhKaminAn": 75,
+        "fhKaminAus": 65,
+        "egAktiv": false,
+        "egProbe": true,
+        "egTelegram": "telegram.0",
+        "egPushover": "pushover.0",
+        "egNachtAn": true,
+        "egNachtDp": "0_userdata.0.Nachtcheck",
+        "egTuerAn": true,
+        "egJemand": "",
+        "egTueren": [],
+        "egPostAn": true,
+        "egPostBewegung": "",
+        "egPostKlappe": "",
+        "egPostPrefix": "0_userdata.0.Briefkasten",
+        "egPostFilterSek": 6,
+        "egKlingelAn": true,
+        "egKlingelDp": "doorbird.0.Doorbell.1.trigger",
+        "egDbBewegungDp": "doorbird.0.Motion.trigger",
+        "egBilderPrefix": "0_userdata.0.Doorbird_History",
+        "egBildPfad": "/opt/iobroker/iobroker-data/files/doorbird.0/Doorbell1_1.jpg",
+        "egFully": "fullybrowser.0.Tablet_Panel",
+        "egApp": "com.doorbird.doorbird",
+        "egAnsage": "Es steht jemand an der Haustür",
+        "egZone": "0_userdata.0.FP400.Tablet_Zone",
+        "egZurueckSek": 60,
+        "wtAktiv": false,
+        "wtProbe": true,
+        "wtFully": "fullybrowser.0.Tablet_Panel",
+        "wtZoneAn": true,
+        "wtMqtt": "",
+        "wtZ2m": "",
+        "wtFp400Prefix": "0_userdata.0.FP400",
+        "wtYMax": 70,
+        "wtVollBis": 2,
+        "wtWachAn": true,
+        "wtHelligkeit": "5:10; 30:30; 80:70; 120",
+        "wtWachSek": 10,
+        "wtSchlafMin": 2,
+        "wtLadeAn": true,
+        "wtLader": "",
+        "wtLadeAb": 20,
+        "wtLadeBis": 80,
+        "wtAppsAn": true,
+        "wtApps": [],
+        "wasserMaxFluss": 30,
+        "roAktiv": false,
+        "roProbe": true,
+        "roAlleAn": true,
+        "roKnopf": "0_userdata.0.Rollo.Alle_Schliessen",
+        "roTuer": "",
+        "roRollos": [],
+        "roTasterAn": true,
+        "roAussenTaster": "",
+        "roAussenCover": "",
+        "roAussenWert": "",
+        "roZbTaster": "",
+        "roZbCover": "",
+        "roZbAuf": 90,
+        "roZbZu": 30,
+        "roZbLaufSek": 15,
+        "roMarkiseAn": true,
+        "roMarkiseCover": "",
+        "roMarkiseTaster": "",
+        "roMarkiseFenster": "",
+        "roMarkiseVolant": "0_userdata.0.Markise.Volant",
+        "roMarkiseMaxSek": 60,
+        "liAktiv": false,
+        "liProbe": true,
+        "liNacht": "0_userdata.0.Nachtcheck",
+        "liLangMs": 800,
+        "liRolloLaufSek": 15,
+        "liBewegung": [],
+        "liTaster": [],
+        "awAktiv": false,
+        "awProbe": true,
+        "awPushover": "pushover.0",
+        "awTelegram": "",
+        "awMaxProStunde": 3,
+        "awInstanzen": [],
+        "wtYMin": 0,
+        "wtXLinks": 70,
+        "wtXRechts": 70,
+        "appAn": true,
+        "appPort": 8096,
+        "appMaxMin": 25,
+        "egLiveAn": true,
+        "egLiveVollbild": true,
+        "egDbIp": "",
+        "egDbUser": "",
+        "egDbPass": "",
+        "egLivePort": 8097,
+        "kaminLed": "parser.0.LED Status",
+        "kaminTuer": "parser.0.Ofentür",
+        "kaminAussen": "",
+        "womoAktiv": false,
+        "womoTracker": "",
+        "womoPersonen": "",
+        "womoTelegram": "",
+        "womoRadius": 300,
+        "womoTempo": 10,
+        "womoWiederMin": 3,
+        "womoStilleH": 24,
+        "womoPrefix": "0_userdata.0.Wohnmobil",
+        "womoPruefMin": 20,
+        "womoWerkstattTage": 3,
+        "sysAktiv": true,
+        "sysWartenMin": 10,
+        "sysBleStunden": 48,
+        "sysTrackerStunden": 26,
+        "sysIgnorieren": ""
     },
-    "desc": {
-      "en": "Dashboard in graphite & copper with presence, front door, energy and more",
-      "de": "Dashboard in Graphit & Kupfer mit Anwesenheit, Haustür, Energie und mehr"
-    },
-    "authors": [
-      "Robert"
+    "encryptedNative": [
+        "fritzPass",
+        "tedeeToken",
+        "tedeeKey",
+        "fritzZusatzPass",
+        "tibberPass",
+        "egDbPass"
     ],
-    "keywords": [
-      "dashboard",
-      "visualization"
+    "protectedNative": [
+        "fritzPass",
+        "tedeeToken",
+        "tedeeKey",
+        "fritzZusatzPass",
+        "tibberPass",
+        "egDbPass"
     ],
-    "license": "MIT",
-    "platform": "Javascript/Node.js",
-    "main": "main.js",
-    "icon": "smarthome-dashboard.png",
-    "enabled": true,
-    "mode": "daemon",
-    "type": "visualization",
-    "compact": true,
-    "connectionType": "local",
-    "dataSource": "push",
-    "messagebox": true,
-    "materialize": false,
-    "adminUI": {
-      "config": "json"
-    },
-    "localLinks": {
-      "_default": {
-        "link": "%web_protocol%://%ip%:%web_port%/smarthome-dashboard/index.html",
-        "name": {
-          "en": "Open dashboard",
-          "de": "Dashboard öffnen"
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "",
+            "type": "meta",
+            "common": {
+                "name": "Bilder und Dateien des Dashboards",
+                "type": "meta.user"
+            },
+            "native": {}
+        },
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": "Information"
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "role": "indicator.connected",
+                "name": "Adapter läuft",
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard",
+            "type": "channel",
+            "common": {
+                "name": "Dashboard"
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard.config",
+            "type": "state",
+            "common": {
+                "role": "json",
+                "name": "Dashboard-Konfiguration (wird vom Dashboard geladen)",
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": "{}"
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard.anpassungen",
+            "type": "state",
+            "common": {
+                "role": "json",
+                "name": "Eigene Anpassungen aus dem Bearbeiten-Modus (JSON)",
+                "type": "string",
+                "read": true,
+                "write": true,
+                "def": "{}"
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard.pin",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": "PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)",
+                "type": "string",
+                "read": true,
+                "write": true,
+                "def": ""
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard.importieren",
+            "type": "state",
+            "common": {
+                "role": "button",
+                "name": "Konfiguration neu importieren",
+                "type": "boolean",
+                "read": false,
+                "write": true,
+                "def": false
+            },
+            "native": {}
+        },
+        {
+            "_id": "dashboard.stand",
+            "type": "state",
+            "common": {
+                "role": "text",
+                "name": "Stand der Konfiguration",
+                "type": "string",
+                "read": true,
+                "write": false,
+                "def": ""
+            },
+            "native": {}
         }
-      }
-    },
-    "dependencies": [
-      {
-        "js-controller": ">=5.0.0"
-      }
-    ],
-    "globalDependencies": [
-      {
-        "admin": ">=6.0.0"
-      }
-    ],
-    "tier": 3,
-    "stopTimeout": 5000,
-    "loglevel": "error"
-  },
-  "native": {
-    "importFile": "0_userdata.0/smarthome.html",
-    "webPort": 8082,
-    "anwAktiv": false,
-    "anwProbe": true,
-    "anwZiel": "0_userdata.0.Anwesenheit",
-    "fritzIp": "192.168.178.1",
-    "fritzUser": "",
-    "fritzPass": "",
-    "personen": [],
-    "nutzeUnifi": true,
-    "unifiInstanz": "unifi-network.0",
-    "nutzeRadar": true,
-    "nutzeTado": true,
-    "tuerDp": "0_userdata.0.Doorbird.Geöffnet_von",
-    "intervallSek": 60,
-    "karenzMin": 5,
-    "radarWegMin": 5,
-    "nachtMin": 30,
-    "ohneTadoMin": 30,
-    "tuerHalteMin": 20,
-    "tadoAnkunftMin": 30,
-    "tadoMaxAlterMin": 20,
-    "nachtVon": 23,
-    "nachtBis": 7,
-    "haustuerAktiv": false,
-    "haustuerProbe": true,
-    "tedeeIp": "",
-    "tedeeToken": "",
-    "tedeeVerschluesselt": true,
-    "webhookPort": 8098,
-    "iobrokerIp": "",
-    "tedeeAbfrageSek": 60,
-    "tedeeKey": "",
-    "tedeeDeviceId": 0,
-    "tedeeNamen": "",
-    "aktivitaetMin": 15,
-    "tedeePrefix": "0_userdata.0.Tedee",
-    "doorbirdPrefix": "0_userdata.0.Doorbird",
-    "doorbirdZutritte": [],
-    "fallePerDoorbird": true,
-    "luxDp": "",
-    "luxGrenze": 150,
-    "nachtDp": "0_userdata.0.Nachtcheck",
-    "daemmerungMin": 30,
-    "lichter": [],
-    "tvAktiv": false,
-    "tvProbe": true,
-    "tvZiel": "0_userdata.0.TV",
-    "tvSender": [
-      {
-        "name": "Das Erste",
-        "alias": "ARD, Das Erste, Das Erste HD, DasErste"
-      },
-      {
-        "name": "ZDF",
-        "alias": "ZDF, ZDF HD"
-      },
-      {
-        "name": "BR",
-        "alias": "BR, BR Fernsehen, Bayerisches Fernsehen, BR Süd, BR Nord, BR Fernsehen Süd"
-      },
-      {
-        "name": "RTL",
-        "alias": "RTL, RTL HD, RTL Television"
-      },
-      {
-        "name": "SAT.1",
-        "alias": "SAT.1, Sat.1, SAT1, Sat1"
-      },
-      {
-        "name": "ProSieben",
-        "alias": "ProSieben, Pro7, Pro Sieben"
-      },
-      {
-        "name": "VOX",
-        "alias": "VOX"
-      },
-      {
-        "name": "kabel eins",
-        "alias": "kabel eins, Kabel Eins, kabel1, Kabel 1, kabeleins"
-      },
-      {
-        "name": "RTLZWEI",
-        "alias": "RTLZWEI, RTL ZWEI, RTL2, RTL 2, RTLII"
-      },
-      {
-        "name": "Super RTL",
-        "alias": "Super RTL, SUPER RTL, SuperRTL, RTL Super, Toggo"
-      },
-      {
-        "name": "KiKA",
-        "alias": "KiKA, KIKA, Kinderkanal, KiKA von ARD und ZDF"
-      },
-      {
-        "name": "Nick / Comedy Central",
-        "alias": "Nickelodeon, Nick, Comedy Central, Nick Comedy Central, Comedy Central Nick"
-      },
-      {
-        "name": "3sat",
-        "alias": "3sat, 3 Sat, 3SAT, Dreisat"
-      },
-      {
-        "name": "WELT",
-        "alias": "WELT, Welt, WeltN24, N24, Welt TV"
-      },
-      {
-        "name": "ntv",
-        "alias": "ntv, n-tv, n tv, NTV"
-      },
-      {
-        "name": "phoenix",
-        "alias": "phoenix, Phoenix, PHOENIX"
-      }
-    ],
-    "tvHauptsender": "Das Erste",
-    "tvXmltvUrl": "https://iptv-epg.org/files/epg-de.xml",
-    "tvStunden": 6,
-    "heizAktiv": false,
-    "heizProbe": true,
-    "heizSchalter": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
-    "heizMqtt": "mqtt.1",
-    "heizTopic": "vito",
-    "heizBetriebsart": "mqtt.1.vito.hk1_betriebsart",
-    "heizSplitter": "mqtt.1.vito.LWT",
-    "heizBaSommer": 1,
-    "heizBaWinter": 2,
-    "heizTado": "",
-    "heizRaeume": "",
-    "wwAktiv": false,
-    "wwProbe": true,
-    "wwPrefix": "0_userdata.0.Warmwasser",
-    "wwMqtt": "mqtt.1",
-    "wwTopic": "vito",
-    "wwZirkulation": "",
-    "wwNormal": 46,
-    "wwBoost": 49,
-    "wwUrlaub": 10,
-    "wwLeg": 60,
-    "wwLegTagWinter": 1,
-    "wwLegTagSommer": 0,
-    "wwLegVorlaufWinter": 300,
-    "wwLegVorlaufSommer": 60,
-    "wwLegZirkMin": 20,
-    "wwGreiferBoost": 5,
-    "wwGreiferLeg": 10,
-    "wwMaxBoost": 120,
-    "wwMaxLeg": 180,
-    "wwPumpeAusSek": 60,
-    "wwZpWinter": "08:00-08:30",
-    "wwZpSommer": "16:00-16:30",
-    "wwWinterMonate": "1, 2, 10, 11, 12",
-    "zirkAktiv": false,
-    "zirkProbe": true,
-    "zirkPrefix": "0_userdata.0.Zirkulation",
-    "zirkRelais": "",
-    "zirkTaster": "",
-    "zirkUrlaub": "0_userdata.0.Warmwasser.Warmwasser_Urlaub",
-    "zirkPersonen": "",
-    "tavAktiv": false,
-    "tavProbe": true,
-    "tavMqtt": "mqtt.1",
-    "tavLadepunkt": 1,
-    "tavPrefix": "0_userdata.0.Tavascan",
-    "tavBatSoc": "mqtt.1.evcc.site.battery.devices.1.soc",
-    "tavVwSoc": "",
-    "tavTelegram": "telegram.0",
-    "tavVerzMin": 5,
-    "tavAnladeMin": 2,
-    "tavLimit": 90,
-    "tavWinterSoc": 50,
-    "tavWinterMonate": "11, 12, 1, 2, 3",
-    "tavAusWinter": 55,
-    "tavAnWinter": 70,
-    "tavAusSommer": 40,
-    "tavAnSommer": 55,
-    "tavVampirAus": 15,
-    "tavVampirAn": 25,
-    "datenProbe": true,
-    "solarAktiv": false,
-    "solarPrefix": "0_userdata.0.Solar",
-    "solarFlaechen": [],
-    "solarVon": 5,
-    "solarBis": 21,
-    "energieAktiv": false,
-    "energiePrefix": "0_userdata.0.Energie",
-    "e3dcEms": "e3dc-rscp.0.EMS",
-    "energieWallbox": "mqtt.1.evcc.loadpoints.1.chargePower",
-    "energieOhneWallbox": true,
-    "abregAktiv": false,
-    "abregPrefix": "0_userdata.0.Abregelung",
-    "abregToleranz": 96,
-    "abregAkkuW": 300,
-    "pollenAktiv": false,
-    "pollenPrefix": "0_userdata.0.Pollen",
-    "pollenRegion": 122,
-    "kaminAktiv": false,
-    "kaminPrefix": "0_userdata.0.Kaminofen",
-    "kaminQuelle": "parser.0.Brennraumtemperatur",
-    "kaminTaktMin": 2,
-    "kaminStunden": 24,
-    "kaminAnheizGrad": 80,
-    "fritzAktiv": false,
-    "fritzProbe": true,
-    "fritzPrefix": "0_userdata.0.Fritz",
-    "gastPrefix": "0_userdata.0.GastWLAN",
-    "fritzZusatz": [],
-    "fritzAnrufe": 30,
-    "fritzMinuten": 2,
-    "gastPwLaenge": 16,
-    "gastBereitSek": 30,
-    "sonosAktiv": false,
-    "sonosProbe": true,
-    "sonosPrefix": "0_userdata.0.SonosDirekt",
-    "sonosKnopfPrefix": "0_userdata.0.Sonos_Lautstärke",
-    "sonosPlayer": [],
-    "sonosKnopfIp": "",
-    "sonosVolAn": 11,
-    "sonosVolAus": 30,
-    "sonosAusblenden": "",
-    "sonosPollMs": 2500,
-    "sonosOfflineSek": 90,
-    "statAktiv": false,
-    "statProbe": true,
-    "statVwReichweite": "",
-    "statHausPreis": 0.2582,
-    "statKmProKwh": 6,
-    "statKmProProzent": 4.5,
-    "fritzZusatzUser": "",
-    "fritzZusatzPass": "",
-    "haushaltAktiv": false,
-    "haushaltProbe": true,
-    "hhAlexa": "",
-    "hhAutoAusMin": 60,
-    "hhHtml": "0_userdata.0.Waschkueche_Anzeige_HTML",
-    "hhWwTemp": "",
-    "hhWwSommer": "",
-    "hhWwPumpe": "",
-    "hhDiagnose": true,
-    "hhDiagOrdner": "0_userdata.0.Waschkueche_Diagnose",
-    "hhDiagMinW": 1.5,
-    "wmAktiv": true,
-    "wmPower": "",
-    "wmEnergy": "",
-    "wmOrdner": "0_userdata.0.Waschmaschine",
-    "wmGrenzW": 5,
-    "wmWarteMin": 7,
-    "trAktiv": true,
-    "trPower": "",
-    "trEnergy": "",
-    "trOrdner": "0_userdata.0.Trockner",
-    "trGrenzW": 35,
-    "trNeustartW": 300,
-    "trWarteMin": 5,
-    "spAktiv": true,
-    "spGeraet": "",
-    "spOrdner": "0_userdata.0.Spülmaschine",
-    "zaehlerAktiv": false,
-    "zaehlerProbe": true,
-    "tibberAktiv": false,
-    "tibberIp": "",
-    "tibberUser": "admin",
-    "tibberPass": "",
-    "tibberNode": 1,
-    "tibberSml": "0_userdata.0.TibberPulse-test.SML",
-    "tibberBasis": "0_userdata.0.Stromzähler",
-    "tibberStartBezug": 0,
-    "tibberStartEinsp": 0,
-    "tibberIntervall": 30,
-    "wasserAktiv": false,
-    "wasserZaehler": "",
-    "wasserOrdner": "0_userdata.0.Wasser",
-    "wasserMaxSprung": 1,
-    "wasserMaxAbweichung": 0.3,
-    "rundAktiv": false,
-    "rundQuelle": "",
-    "rundZiel": "0_userdata.0.E3DC.Batterie_SoC_gerundet",
-    "hhAmpel": true,
-    "hhPrognose": "0_userdata.0.Solar.Prognose",
-    "hhAmpelKw": 1.5,
-    "hhAmpelSoc": 80,
-    "hhWasserHeute": "0_userdata.0.Wasser.Heute",
-    "hhPflegeNach": 5,
-    "kschutzAktiv": false,
-    "kschutzProbe": true,
-    "ksOfflineMin": 2,
-    "ksAnTemp": 60,
-    "ksAusTemp": 40,
-    "ksLed": "parser.0.LED Status",
-    "ksTemp": "parser.0.Brennraumtemperatur",
-    "ksKehrer": "0_userdata.0.Kaminofen.Kaminkehrer",
-    "ksBetrieb": "0_userdata.0.Kaminofen.Kaminofenbetrieb",
-    "ksRelais": "sonoff.0.SteckdoseDunstabzug.POWER",
-    "ksOeffner": "",
-    "ksShelly": "",
-    "glAktiv": false,
-    "glProbe": true,
-    "glPraesenz": "",
-    "glNacht": "0_userdata.0.Nachtcheck",
-    "glJarvis": "",
-    "glShelly": "",
-    "glNachtProzent": 8,
-    "glHandProzent": 50,
-    "glNachlaufSek": 5,
-    "glHandRueckMin": 30,
-    "fhAktiv": false,
-    "fhProbe": true,
-    "fhRaeume": [],
-    "fhSommer": "0_userdata.0.Heizung.Sommer-/Winterbetrieb",
-    "fhAussen": "",
-    "fhAnsage": "0_userdata.0.Temperaturansage",
-    "fhAlexa": "",
-    "fhTelegram": "telegram.0",
-    "fhErinnerMin": 15,
-    "fhAussenMax": 15,
-    "fhBrennraum": "parser.0.Brennraumtemperatur",
-    "fhKaminDp": "0_userdata.0.Kaminofen.Kaminofenbetrieb_Temperatur",
-    "fhKaminAn": 75,
-    "fhKaminAus": 65,
-    "egAktiv": false,
-    "egProbe": true,
-    "egTelegram": "telegram.0",
-    "egPushover": "pushover.0",
-    "egNachtAn": true,
-    "egNachtDp": "0_userdata.0.Nachtcheck",
-    "egTuerAn": true,
-    "egJemand": "",
-    "egTueren": [],
-    "egPostAn": true,
-    "egPostBewegung": "",
-    "egPostKlappe": "",
-    "egPostPrefix": "0_userdata.0.Briefkasten",
-    "egPostFilterSek": 6,
-    "egKlingelAn": true,
-    "egKlingelDp": "doorbird.0.Doorbell.1.trigger",
-    "egDbBewegungDp": "doorbird.0.Motion.trigger",
-    "egBilderPrefix": "0_userdata.0.Doorbird_History",
-    "egBildPfad": "/opt/iobroker/iobroker-data/files/doorbird.0/Doorbell1_1.jpg",
-    "egFully": "fullybrowser.0.Tablet_Panel",
-    "egApp": "com.doorbird.doorbird",
-    "egAnsage": "Es steht jemand an der Haustür",
-    "egZone": "0_userdata.0.FP400.Tablet_Zone",
-    "egZurueckSek": 60,
-    "wtAktiv": false,
-    "wtProbe": true,
-    "wtFully": "fullybrowser.0.Tablet_Panel",
-    "wtZoneAn": true,
-    "wtMqtt": "",
-    "wtZ2m": "",
-    "wtFp400Prefix": "0_userdata.0.FP400",
-    "wtYMax": 70,
-    "wtVollBis": 2,
-    "wtWachAn": true,
-    "wtHelligkeit": "5:10; 30:30; 80:70; 120",
-    "wtWachSek": 10,
-    "wtSchlafMin": 2,
-    "wtLadeAn": true,
-    "wtLader": "",
-    "wtLadeAb": 20,
-    "wtLadeBis": 80,
-    "wtAppsAn": true,
-    "wtApps": [],
-    "wasserMaxFluss": 30,
-    "roAktiv": false,
-    "roProbe": true,
-    "roAlleAn": true,
-    "roKnopf": "0_userdata.0.Rollo.Alle_Schliessen",
-    "roTuer": "",
-    "roRollos": [],
-    "roTasterAn": true,
-    "roAussenTaster": "",
-    "roAussenCover": "",
-    "roAussenWert": "",
-    "roZbTaster": "",
-    "roZbCover": "",
-    "roZbAuf": 90,
-    "roZbZu": 30,
-    "roZbLaufSek": 15,
-    "roMarkiseAn": true,
-    "roMarkiseCover": "",
-    "roMarkiseTaster": "",
-    "roMarkiseFenster": "",
-    "roMarkiseVolant": "0_userdata.0.Markise.Volant",
-    "roMarkiseMaxSek": 60,
-    "liAktiv": false,
-    "liProbe": true,
-    "liNacht": "0_userdata.0.Nachtcheck",
-    "liLangMs": 800,
-    "liRolloLaufSek": 15,
-    "liBewegung": [],
-    "liTaster": [],
-    "awAktiv": false,
-    "awProbe": true,
-    "awPushover": "pushover.0",
-    "awTelegram": "",
-    "awMaxProStunde": 3,
-    "awInstanzen": [],
-    "wtYMin": 0,
-    "wtXLinks": 70,
-    "wtXRechts": 70,
-    "appAn": true,
-    "appPort": 8096,
-    "appMaxMin": 25,
-    "egLiveAn": true,
-    "egLiveVollbild": true,
-    "egDbIp": "",
-    "egDbUser": "",
-    "egDbPass": "",
-    "egLivePort": 8097,
-    "kaminLed": "parser.0.LED Status",
-    "kaminTuer": "parser.0.Ofentür",
-    "kaminAussen": "",
-    "womoAktiv": false,
-    "womoTracker": "",
-    "womoPersonen": "",
-    "womoTelegram": "",
-    "womoRadius": 300,
-    "womoTempo": 10,
-    "womoWiederMin": 3,
-    "womoStilleH": 24,
-    "womoPrefix": "0_userdata.0.Wohnmobil",
-    "womoPruefMin": 20,
-    "womoWerkstattTage": 3,
-    "sysAktiv": true,
-    "sysWartenMin": 10,
-    "sysBleStunden": 48,
-    "sysTrackerStunden": 26,
-    "sysIgnorieren": ""
-  },
-  "encryptedNative": [
-    "fritzPass",
-    "tedeeToken",
-    "tedeeKey",
-    "fritzZusatzPass",
-    "tibberPass",
-    "egDbPass"
-  ],
-  "protectedNative": [
-    "fritzPass",
-    "tedeeToken",
-    "tedeeKey",
-    "fritzZusatzPass",
-    "tibberPass",
-    "egDbPass"
-  ],
-  "objects": [],
-  "instanceObjects": [
-    {
-      "_id": "",
-      "type": "meta",
-      "common": {
-        "name": "Bilder und Dateien des Dashboards",
-        "type": "meta.user"
-      },
-      "native": {}
-    },
-    {
-      "_id": "info",
-      "type": "channel",
-      "common": {
-        "name": "Information"
-      },
-      "native": {}
-    },
-    {
-      "_id": "info.connection",
-      "type": "state",
-      "common": {
-        "role": "indicator.connected",
-        "name": "Adapter läuft",
-        "type": "boolean",
-        "read": true,
-        "write": false,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard",
-      "type": "channel",
-      "common": {
-        "name": "Dashboard"
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard.config",
-      "type": "state",
-      "common": {
-        "role": "json",
-        "name": "Dashboard-Konfiguration (wird vom Dashboard geladen)",
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": "{}"
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard.anpassungen",
-      "type": "state",
-      "common": {
-        "role": "json",
-        "name": "Eigene Anpassungen aus dem Bearbeiten-Modus (JSON)",
-        "type": "string",
-        "read": true,
-        "write": true,
-        "def": "{}"
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard.pin",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": "PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)",
-        "type": "string",
-        "read": true,
-        "write": true,
-        "def": ""
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard.importieren",
-      "type": "state",
-      "common": {
-        "role": "button",
-        "name": "Konfiguration neu importieren",
-        "type": "boolean",
-        "read": false,
-        "write": true,
-        "def": false
-      },
-      "native": {}
-    },
-    {
-      "_id": "dashboard.stand",
-      "type": "state",
-      "common": {
-        "role": "text",
-        "name": "Stand der Konfiguration",
-        "type": "string",
-        "read": true,
-        "write": false,
-        "def": ""
-      },
-      "native": {}
-    }
-  ]
+    ]
 }

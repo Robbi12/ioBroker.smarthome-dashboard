@@ -10,7 +10,7 @@ const adapter = { namespace: 'smarthome-dashboard.0', log: { info() {}, warn: m 
     async getForeignObjectsAsync(p, t) { const r = {}; for (const id in objs) if (match(p, id) && (!t || objs[id].type === t)) r[id] = objs[id]; return r; },
     async getForeignStatesAsync(p) { const r = {}; for (const id in states) if (match(p, id)) r[id] = states[id]; return r; },
     async getForeignStateAsync(id) { return states[id] || null; },
-    async setObjectNotExistsAsync() {}, async setStateAsync(id, v) { own[id] = v; } };
+    async setObjectNotExistsAsync() {}, async setStateAsync(id, v) { own[id] = v; }, async getStateAsync(id) { return id in own ? { val: own[id] } : null; }, subscribeStates() {} };
 (async () => {
     objs['system.adapter.doorbird.0'] = { type: 'instance', common: { enabled: true, mode: 'daemon' } }; setS('system.adapter.doorbird.0.alive', true); setS('doorbird.0.info.connection', false);
     objs['system.adapter.alt.0'] = { type: 'instance', common: { enabled: false, mode: 'daemon' } }; setS('system.adapter.alt.0.alive', false);
@@ -28,5 +28,12 @@ const adapter = { namespace: 'smarthome-dashboard.0', log: { info() {}, warn: m 
     ok(own['system.anzahl'] === l.length && l.length === 5, 'Anzahl ' + own['system.anzahl']);
     setS('shelly.0.rollo1.online', true); setS('0_userdata.0.Tedee.bridge.isConnected', true); await S.pruefen(); l = JSON.parse(own['system.probleme']);
     ok(l.length === 3 && !/Rollo|Tedee/.test(JSON.stringify(l)), 'wieder online → verschwindet aus der Liste');
+    // „Ausblenden“ aus dem Dashboard
+    const doorId = l.find(p => /doorbird/.test(p.text)).id;
+    S.stateChange('smarthome-dashboard.0.system.ausgeblendet', { val: JSON.stringify([{ id: doorId, text: 'Doorbird' }]), ack: false });
+    await warte(50); l = JSON.parse(own['system.probleme']);
+    ok(l.length === 2 && !/doorbird/.test(JSON.stringify(l)) && own['system.anzahl'] === 2, 'ausgeblendet → nicht mehr in Liste und Anzahl');
+    S.stateChange('smarthome-dashboard.0.system.ausgeblendet', { val: '[]', ack: false }); await warte(50); await S.pruefen();
+    ok(/doorbird/.test(own['system.probleme']), 'wieder anzeigen → erscheint wieder');
     await S.stop(); console.log('alle Tests ok'); process.exit(0);
 })().catch(e => fail(e.stack));
