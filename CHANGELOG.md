@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.9
+- Der Reiter „Ladestand Wohnmobil“ heißt jetzt „Dashboard Wohnmobil“. Die Umbenennung passiert automatisch beim Laden, ein neuer Import ist nicht nötig. Hast du den Reiter selbst umbenannt, bleibt dein Name.
+
+## 0.36.8
+- Kaminofen: Ein Tipp auf den Verlauf öffnet ihn formatfüllend, auf Handy und Tablet. Mit X oder Esc wird er geschlossen. Im Vollbild sind alle Beschriftungen sichtbar.
+- Kaminofen: Die Marken „Letzte Möglichkeit“ wurden wegen einer doppelt belegten CSS-Klasse über die ganze Höhe gestreckt (lange rote Striche bis unter den Verlauf). Behoben.
+- Kaminofen: Marken am rechten Rand (nach links geklappt) überlappen nicht mehr.
+
 ## 0.36.7
 - Kaminofen: Der Anheiz-Balken erscheint auch dann, wenn der Ofen keinen Prozentwert schickt, z. B. nach dem Nachlegen. Dann läuft der Balken durch und zeigt „seit … Min“ seit Beginn der Anheizphase.
 - Kaminofen: Die Ereignis-Marken im Verlauf richten sich nach der echten Breite. Am Handy erscheinen nur Symbole, gleiche Ereignisse kurz hintereinander werden zusammengefasst (×2). Was nicht mehr passt, entfällt, statt zu überlappen.

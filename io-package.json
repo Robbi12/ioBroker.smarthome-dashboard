@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.7",
+        "version": "0.36.9",
         "news": {
+            "0.36.9": {
+                "de": "Reiter „Ladestand Wohnmobil“ heißt jetzt „Dashboard Wohnmobil“",
+                "en": "Tab “Ladestand Wohnmobil” renamed to “Dashboard Wohnmobil”"
+            },
+            "0.36.8": {
+                "de": "Kaminofen: Verlauf antippen öffnet ihn formatfüllend (X zum Schließen); lange rote Striche bei „Letzte Möglichkeit“ behoben; Marken überlappen auch am rechten Rand nicht mehr",
+                "en": "Stove: tap the history to open it full screen (X to close); fixed long red lines for “last chance” markers; no more overlapping markers at the right edge"
+            },
             "0.36.7": {
                 "de": "Kaminofen: Anheiz-Balken auch ohne Prozentwert vom Ofen (z. B. nach dem Nachlegen) mit Zeit seit Beginn; Ereignis-Marken im Verlauf überlappen am Handy nicht mehr",
                 "en": "Stove: heat-up bar also without percentage from the stove; event markers no longer overlap on phones"
