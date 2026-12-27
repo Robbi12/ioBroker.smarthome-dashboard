@@ -48,7 +48,7 @@ srv.listen(18095, async () => {
     setS(E + '.POWER_PV', 7000); setS(E + '.POWER_HOME', 1500); setS(E + '.POWER_GRID', -9900); setS(E + '.POWER_BAT', 0); setS(E + '.BAT_SOC', 100); setS(E + '.DERATE_AT_POWER_VALUE', 9919);
     setS('mqtt.1.evcc.loadpoints.1.chargePower', 500); setS('parser.0.Brennraumtemperatur', '75,5');
 
-    const cfg = { datenProbe: true, _solarApi: 'http://127.0.0.1:18095', _pollenUrl: 'http://127.0.0.1:18095/pollen', _energieTakt: 0.05, _abregTakt: 0.05,
+    const cfg = { datenProbe: true, kaminAussen: 'test.0.aussen', _solarApi: 'http://127.0.0.1:18095', _pollenUrl: 'http://127.0.0.1:18095/pollen', _energieTakt: 0.05, _abregTakt: 0.05,
         solarFlaechen: [{ name: 'Südwest', neigung: 42, ausrichtung: 45, kwp: 9.72 }, { name: 'Nordost', neigung: 42, ausrichtung: -135, kwp: 4.455 }],
         energieWallbox: 'mqtt.1.evcc.loadpoints.1.chargePower', pollenRegion: 122 };
     const S = new SolarPrognose(adapter, cfg), EN = new EnergieBilanz(adapter, cfg), A = new Abregelung(adapter, cfg, S), P = new Pollen(adapter, cfg), K = new Kaminofen(adapter, cfg);
@@ -76,6 +76,7 @@ srv.listen(18095, async () => {
     ok(j.region === 'Donauniederungen' && j.pollen.Hasel.heute === '1-2' && states[PR + '.Pollen.Erle.morgen'].val === '0-1', 'Pollen: Region 122, Hasel heute 1-2, Erle morgen 0-1');
     // Kaminofen
     ok(JSON.parse(states[PR + '.Kaminofen.Verlauf_Brennraum'].val)[0][1] === 76 && states[PR + '.Kaminofen.Max_Heute'].val === 76, 'Kaminofen: Messwert „75,5“ gespeichert');
+    setS('parser.0.Kaminzug', -22.4); setS('test.0.aussen', -3); await warte(10);
     setS('parser.0.Brennraumtemperatur', 210); tick(K, 14, 2); await warte(20);
     ok(states[PR + '.Kaminofen.Angeheizt_Um'].val > 0 && states[PR + '.Kaminofen.Max_Heute'].val === 210, 'Kaminofen: Anheizen erkannt, Tageshöchstwert');
     { const KP = PR + '.Kaminofen', ev = () => JSON.parse(states[KP + '.Ereignisse'].val).map(e => e[1]);
@@ -89,6 +90,7 @@ srv.listen(18095, async () => {
       setS('parser.0.Brennraumtemperatur', 50); tick(K, 15, 2); await warte(20);
       const br = JSON.parse(states[KP + '.Braende'].val);
       ok(br.length === 1 && br[0].max === 210 && br[0].nach === 1 && br[0].e - br[0].s >= 3600 && states[KP + '.Brand_Aktuell'].val === '', 'Kaminofen: Brand abgeschlossen und gespeichert');
+      ok(br[0].zmax === 22.4 && br[0].zmit === 22.4 && br[0].aussen === -3, 'Kaminofen: Zug ' + br[0].zmax + '/' + br[0].zmit + ' Pa und draußen ' + br[0].aussen + ' °C im Brand gespeichert');
       ok(states[KP + '.Asche_Geleert'] && states[KP + '.Asche_Geleert'].val === 0, 'Kaminofen: Asche_Geleert angelegt'); }
     for (const m of M) await m.stop();
 

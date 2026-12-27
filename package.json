@@ -1,6 +1,6 @@
 {
   "name": "iobroker.smarthome-dashboard",
-  "version": "0.35.4",
+  "version": "0.36.0",
   "description": "Smarthome Dashboard (Graphit & Kupfer) mit Anwesenheit, Haustür, Energie und mehr",
   "author": {
     "name": "Robert"

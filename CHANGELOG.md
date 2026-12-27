@@ -8,6 +8,20 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.0
+- Neu: Wohnmobil-Wächter (lib/womowaechter.js, Reiter „Wohnmobil“). Regel 1: Steht das Wohnmobil zu Hause und keine der eingetragenen Personen ist daheim, kann es keiner von ihnen fahren, deshalb kommt sofort ALARM. Regel 2: Sind alle eingetragenen Personen zu Hause, darf sich das Wohnmobil nicht bewegen, sonst gilt es als gestohlen.
+- Als Bewegung zählen Zündung an, mehr als 10 km/h oder mehr als 300 m vom Abstellort, auch Abschleppen ohne Zündung.
+- Bei Regel 2 wartet der Wächter nach der ersten Bewegung die Prüfzeit ab (Standard 20 Min), weil die Anwesenheit „weg“ verzögert meldet. Ist dann noch jeder zu Hause, geht ein ALARM per Telegram an die Familiengruppe, mit Kartenlink und danach alle 3 Min mit dem Standort, bis das Wohnmobil 10 Min steht. Ist jemand unterwegs, gilt es als eigene Fahrt.
+- Einzige Ausnahme ist „Werkstatt“, im Dashboard auf der Wohnmobil-Seite oder per Knopf in der Alarm-Nachricht. Danach wird der Wächter erst am neuen Abstellort wieder scharf.
+- Meldet sich der Tracker länger als 24 Stunden nicht, kommt eine Warnung.
+- Ist „Werkstatt“ seit 3 Tagen an und das Wohnmobil steht wieder zu Hause, kommt einmal täglich eine Erinnerung mit dem Knopf „Werkstatt beenden“.
+
+## 0.35.5
+- Lichtseite: beginnt direkt unter den Unterreitern statt mittig, die Kacheln nutzen den gewonnenen Platz.
+- Kaminofen: Der Adapter schreibt je Brand den stärksten und mittleren Kaminzug sowie die mittlere Außentemperatur mit (Quelle im Reiter „Daten“, leer = Außenfühler der Fensterheizung). Die Statistik zeigt sie unter „Letzte Brände“, Zug über 20 Pa farbig.
+- Kaminofen: Luftschieber bei 0 % wird als „zu – geschlossen“ angezeigt.
+- Fensterheizung Wohnzimmer: Wird die Heizung wieder eingeschaltet, weil der Ofen abgekühlt ist, lautet die Telegram-Meldung jetzt „🔥 Kaminofen abgekühlt – Heizung Wohnzimmer wieder an“. Die Fenster-Meldung kommt nur noch, wenn wirklich das Fenster bzw. die Tür offen war.
+
 ## 0.35.4
 - Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen.
 

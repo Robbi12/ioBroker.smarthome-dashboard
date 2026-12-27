@@ -32,6 +32,7 @@ const { TvProgramm, tvAusScript, STANDARD_SENDER } = require('./lib/tv');
 const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
+const { WomoWaechter } = require('./lib/womowaechter');
 const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
 const { Fritzbox, fritzAusScript } = require('./lib/fritz');
@@ -91,6 +92,7 @@ class SmarthomeDashboard extends utils.Adapter {
         const ww = await this.modulStarten('wwAktiv', 'Warmwasser', () => new Warmwasser(this, this.config));
         if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
         await this.modulStarten('tavAktiv', 'Tavascan', () => new Tavascan(this, this.config));
+        await this.modulStarten('womoAktiv', 'Wohnmobil-Wächter', () => new WomoWaechter(this, this.config));
         const solar = await this.modulStarten('solarAktiv', 'Solar-Prognose', () => new SolarPrognose(this, this.config));
         await this.modulStarten('energieAktiv', 'Energie-Tagesbilanz', () => new EnergieBilanz(this, this.config));
         await this.modulStarten('abregAktiv', 'Abregelung', () => new Abregelung(this, this.config, solar));

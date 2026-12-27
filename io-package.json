@@ -1,8 +1,16 @@
 {
   "common": {
     "name": "smarthome-dashboard",
-    "version": "0.35.4",
+    "version": "0.36.0",
     "news": {
+      "0.36.0": {
+        "de": "Wohnmobil-Wächter: steht es zu Hause und keiner der eingetragenen Personen ist daheim, sofort ALARM; sind alle zu Hause, ALARM nach der Prüfzeit (20 Min, gegen Fehlalarm bei gemeinsamer Abfahrt); Telegram an die Familiengruppe mit Kartenlink und laufendem Standort; Ausnahme Werkstatt (Dashboard oder Knopf); Warnung, wenn sich der Tracker lange nicht meldet; Erinnerung mit Knopf, wenn „Werkstatt“ seit 3 Tagen an ist und das Wohnmobil wieder zu Hause steht (enthält 0.35.5)",
+        "en": "Motorhome guard: immediate alarm if it moves away from home while none of the listed persons is home; alarm after a grace period if all are home; Telegram to the family group with map link and live position; workshop exception; warning if the tracker stays silent; reminder with button if workshop mode is still on after 3 days with the motorhome back home (includes 0.35.5)"
+      },
+      "0.35.5": {
+        "de": "Lichtseite: beginnt direkt unter den Unterreitern statt mittig, die Kacheln nutzen den gewonnenen Platz; Kaminofen: Zug (stärkster und mittlerer) und Außentemperatur je Brand in der Statistik („Letzte Brände“); Luftschieber bei 0 % als „zu“; Wohnzimmer-Heizung: nach dem Abkühlen des Ofens kommt „Kaminofen abgekühlt – Heizung wieder an“ statt einer Fenster-Meldung",
+        "en": "Light page: starts directly below the sub-tabs instead of centred; tiles use the gained space; stove: draught (max and mean) and outside temperature per burn in the statistics; air slider at 0 % shown as closed; living-room heating: after the stove cools down the message says so instead of a window message"
+      },
       "0.35.4": {
         "de": "Handy-Startseite: Die Anwesenheit (R/M/T) steht auch in der Ansicht „zu Hause“ oben und lässt sich antippen",
         "en": "Phone start page: presence chips are now also shown in the home view and can be tapped"
@@ -567,7 +575,19 @@
     "egDbPass": "",
     "egLivePort": 8097,
     "kaminLed": "parser.0.LED Status",
-    "kaminTuer": "parser.0.Ofentür"
+    "kaminTuer": "parser.0.Ofentür",
+    "kaminAussen": "",
+    "womoAktiv": false,
+    "womoTracker": "",
+    "womoPersonen": "",
+    "womoTelegram": "",
+    "womoRadius": 300,
+    "womoTempo": 10,
+    "womoWiederMin": 3,
+    "womoStilleH": 24,
+    "womoPrefix": "0_userdata.0.Wohnmobil",
+    "womoPruefMin": 20,
+    "womoWerkstattTage": 3
   },
   "encryptedNative": [
     "fritzPass",

@@ -3330,6 +3330,135 @@
         }
       }
     },
+    "_womo": {
+      "type": "panel",
+      "label": "Wohnmobil",
+      "items": {
+        "_h0": {
+          "type": "header",
+          "text": "Wohnmobil-Wächter",
+          "size": 2
+        },
+        "_t0": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Diebstahlwarnung über den GPS-Tracker (traccar). Regel 1: Steht das Wohnmobil zu Hause (Adresse aus den ioBroker-Systemeinstellungen) und keine der unten eingetragenen Personen ist daheim, kann es keiner von euch fahren – sofort ALARM. Regel 2: Sind alle eingetragenen Personen zu Hause, darf sich das Wohnmobil nicht bewegen. Weil die Anwesenheit „weg“ erst verzögert meldet, wartet der Wächter dafür die Prüfzeit ab: Ist dann noch jeder zu Hause, kommt der ALARM, sonst fahrt ihr selbst. ALARM = Telegram mit Kartenlink, danach regelmäßig der Standort. Einzige Ausnahme: „Werkstatt“ im Dashboard oder der Knopf in der Alarm-Nachricht."
+        },
+        "womoAktiv": {
+          "type": "checkbox",
+          "label": "Wohnmobil-Wächter im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "womoTracker": {
+          "type": "text",
+          "label": "Tracker (leer = erstes traccar-Gerät)",
+          "placeholder": "z. B. traccar.0.devices.1",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoPersonen": {
+          "type": "text",
+          "label": "Personen – sind alle zu Hause, darf sich das Wohnmobil nicht bewegen",
+          "placeholder": "z. B. 0_userdata.0.Anwesenheit.Anna, 0_userdata.0.Anwesenheit.Ben",
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
+        },
+        "womoTelegram": {
+          "type": "text",
+          "label": "Telegram-Instanz",
+          "placeholder": "telegram.0",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoRadius": {
+          "type": "number",
+          "label": "Alarm ab Entfernung vom Abstellort (m)",
+          "min": 100,
+          "max": 5000,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoTempo": {
+          "type": "number",
+          "label": "Alarm ab Tempo (km/h)",
+          "min": 3,
+          "max": 50,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoPruefMin": {
+          "type": "number",
+          "label": "Prüfzeit nach der ersten Bewegung (Min)",
+          "min": 5,
+          "max": 60,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "help": "so lange braucht die Anwesenheit höchstens, um „weg“ zu melden"
+        },
+        "womoWiederMin": {
+          "type": "number",
+          "label": "Standort bei Alarm alle … Minuten",
+          "min": 1,
+          "max": 30,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoStilleH": {
+          "type": "number",
+          "label": "Warnen, wenn sich der Tracker … Stunden nicht meldet",
+          "min": 2,
+          "max": 168,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoWerkstattTage": {
+          "type": "number",
+          "label": "Erinnern, wenn „Werkstatt“ seit … Tagen an ist (Wohnmobil zu Hause)",
+          "min": 1,
+          "max": 30,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "womoPrefix": {
+          "type": "text",
+          "label": "Datenpunkte unter",
+          "placeholder": "0_userdata.0.Wohnmobil",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        }
+      }
+    },
     "_daten": {
       "type": "panel",
       "label": "Daten",
@@ -3619,6 +3748,15 @@
           "type": "text",
           "label": "Ofentür (fire+)",
           "placeholder": "parser.0.Ofentür",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "kaminAussen": {
+          "type": "text",
+          "label": "Außentemperatur für die Brand-Statistik (leer = die der Fensterheizung)",
+          "placeholder": "leer = Außenfühler der Fensterheizung",
           "xs": 12,
           "sm": 6,
           "md": 4,
