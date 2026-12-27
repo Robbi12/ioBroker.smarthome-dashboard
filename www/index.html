@@ -257,6 +257,7 @@ input[type=range]:focus,input[type=range]:focus-visible{outline:none}
 .td-room.heating .td-foot span:first-child{color:#d89e8b}
 .td-note{font-size:11px;color:#616161;text-align:center;margin-top:auto}
 @media (max-width:600px){ .td-pres{margin-left:0;width:100%} .td-pres button{flex:1} .td-grid{grid-template-columns:1fr} }
+.hd-sys{color:#e6b45a}.hd-btn.hd-sys .bdg{background:#e6b45a;color:#1a1a1a}.sys-l{display:flex;flex-direction:column;gap:8px;padding:6px 2px}.sys-z{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}.sys-z>.mdi{font-size:24px;color:#e6b45a}.sys-z b{display:block;font-weight:500;font-size:14.5px}.sys-z small{color:#8e9196;font-size:12px}.sys-h{color:#8e9196;font-size:12.5px;margin:12px 2px 0}
 .hd-btn{position:relative;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#9e9e9e;cursor:pointer;flex:none;margin:0 2px}
 .hd-btn.on{color:#72b3bc}
 .hd-btn .bdg{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e53935;color:#fff;font:500 10px/16px Roboto,Arial,sans-serif;text-align:center;display:none}
@@ -1716,7 +1717,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '292';
+const VERSION = '293';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1787,6 +1788,7 @@ function allIds(){
     for (const a of c.alarms || []) { if (a.id) ids.add(a.id); if (a.avail) ids.add(a.avail); }
     for (const d of c.devices || []) { [d.id, d.textFrom, d.progress, d.remaining, d.flag && d.flag.id, d.flag && d.flag.auto, d.watt && d.watt.id, d.tv && d.tv.json, d.tv && d.tv.now].forEach(x => typeof x === 'string' && x && ids.add(x)); } }
   if (liveCfg()) ids.add(liveCfg().dp);
+  ids.add(SYS_ID);
   // Wohnmobil: Diebstahl-Wächter des Adapters
   for (const w of Object.values(CFG.widgets)) if (w.type === 'RVPage') { const WA = ((w.config || {}).waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''); ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => ids.add(WA + '.' + k)); }
   // Handy-Startseite: Rollo-Zentrale, Klingelbilder, Personen
@@ -6300,6 +6302,16 @@ function qrSvg(text, px){
 
 /* ---------- Gemeinsames Vollbild-Overlay (Sonos, Fritzbox) ---------- */
 const OVL = {subs: [], cur: null};
+/* Liste der Ausfälle (Systemzustand des Adapters); Gerätenamen aus der Dashboard-Konfiguration, wo möglich */
+function openSystem(){
+  let l = []; try { l = JSON.parse(val(SYS_ID) || '[]') || []; } catch (e) {}
+  const devName = pre => { for (const d of Object.values(CFG.devices || {})) for (const st of Object.values(d.states || {})) if (st && typeof st.state === 'string' && st.state.startsWith(pre + '.')) return d.name; return null; };
+  const IC = {adapter: 'puzzle-outline', shelly: 'lan-disconnect', sonoff: 'power-plug-off-outline', zigbee: 'zigbee', ble: 'bluetooth-off', tedee: 'lock-alert-outline', tracker: 'rv-truck'};
+  const seit = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'seit ' + m + ' Min' : m < 2880 ? 'seit ' + Math.round(m / 60) + ' Std' : 'seit ' + Math.round(m / 1440) + ' Tagen'; };
+  const zeilen = l.map(p => { const n = devName(p.id), t = p.art === 'ble' && n ? `„${n}“ meldet sich nicht mehr` : p.text;
+    return `<div class="sys-z"><span class="mdi mdi-${IC[p.art] || 'alert-outline'}"></span><div><b>${esc(t)}</b><small>${esc(p.art === 'ble' ? 'kein Signal ' + seit(p.seit) : seit(p.seit))}</small></div></div>`; }).join('');
+  ovlOpen('sys', 'System<em>zustand</em>', 'alert-outline', l.length ? `<div class="sys-l">${zeilen}</div><p class="sys-h">Hier steht nur, was länger als ein paar Minuten ausgefallen ist. Sobald es wieder läuft, verschwindet es von selbst.</p>` : '<p class="sys-h">Alles in Ordnung.</p>');
+}
 function ovlOpen(id, title, icon, html, accent){
   ovlClose();
   let ov = document.getElementById('ovl');
@@ -7443,6 +7455,11 @@ function buildNav(){
     const tick = () => { const d = new Date(); const h = '<b>' + d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}) + '</b><small>' + d.toLocaleDateString('de-DE', {weekday: 'short', day: 'numeric', month: 'numeric'}) + '</small>'; document.querySelectorAll('.js-clock').forEach(e => { if (e.innerHTML !== h) e.innerHTML = h; }); };
     window.clockTick = tick;
     tick(); setInterval(tick, 10000); }
+  // Systemzustand (Adapter): Warnsymbol nur, wenn etwas ausgefallen ist
+  { const b = el('div', 'hd-btn hd-sys', '<span class="mdi mdi-alert-outline"></span><i class="bdg show"></i>'); b.title = 'Systemzustand'; b.style.display = 'none';
+    const u = () => { let l = []; try { l = JSON.parse(val(SYS_ID) || '[]') || []; } catch (e) {}
+      b.style.display = l.length ? '' : 'none'; b.querySelector('.bdg').textContent = l.length; };
+    b.onclick = () => openSystem(); onKeep(SYS_ID, u); head.push(b); }
   tools.append(...head, ...dots, conn, set);
 }
 
@@ -7558,6 +7575,7 @@ document.addEventListener('click', e => {
    So bleiben sie erhalten, auch wenn ein neues Dashboard eingespielt wird. */
 let EDIT = false, ORIG = null, ANP = {}, anpUndo = [];
 const ANP_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.anpassungen';
+const SYS_ID = ANP_ID.replace(/dashboard\.anpassungen$/, 'system.probleme');
 const clone = o => JSON.parse(JSON.stringify(o));
 function anpLaden(){ try { ANP = JSON.parse(LS.get('sdAnp') || '{}') || {}; } catch(e){ ANP = {}; } }
 function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }

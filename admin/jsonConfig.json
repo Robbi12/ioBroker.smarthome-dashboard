@@ -6730,6 +6730,70 @@
           "label": "höchstens … Neustarts pro Stunde",
           "min": 1,
           "max": 20
+        },
+        "_hsys": {
+          "type": "header",
+          "text": "Systemzustand im Dashboard",
+          "size": 2,
+          "newLine": true
+        },
+        "_tsys": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Zeigt im Dashboard oben ein Warnsymbol, wenn ein Adapter nicht läuft, ein Shelly/Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist, ein Bluetooth-Kontakt oder der Wohnmobil-Tracker sich lange nicht meldet oder die Tedee-Bridge weg ist. Keine Nachrichten – nur die Anzeige. Antippen zeigt die Liste."
+        },
+        "sysAktiv": {
+          "type": "checkbox",
+          "label": "Systemzustand anzeigen",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sysWartenMin": {
+          "type": "number",
+          "label": "erst anzeigen nach … Minuten",
+          "min": 1,
+          "max": 120,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sysBleStunden": {
+          "type": "number",
+          "label": "Bluetooth-Kontakt still ab … Stunden",
+          "min": 6,
+          "max": 336,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sysTrackerStunden": {
+          "type": "number",
+          "label": "Tracker still ab … Stunden",
+          "min": 2,
+          "max": 336,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "sysIgnorieren": {
+          "type": "text",
+          "label": "Nicht anzeigen (Anfänge von IDs, mit Komma getrennt)",
+          "placeholder": "z. B. homekit-controller.0, zigbee2mqtt.0.0x123…",
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6
         }
       }
     }
