@@ -102,6 +102,26 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     // evcc stellt zurück → Standby wird wiederholt
     setS(LP + '.mode', 'pv'); await warte(60);
     ok(mode() === 'now', 'evcc stellt zurück → Standby erneut gesetzt');
+    // angesteckt, lädt aber nicht: evcc bleibt stehen, VW-Cloud meldet Standverlust → VW-Wert gilt
+    L.z.verbunden = true; setS(LP + '.charging', false); setS(LP + '.vehicleSoc', 50); await warte(10); states[LP + '.vehicleSoc'].lc = Date.now() - 3600e3;
+    setS('vw.0.soc', 45); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === 45, 'angesteckt ohne Laden: neuerer VW-Wert (45) statt evcc (50)');
+    ok(L.autoSoc() === 45, 'autoSoc nimmt den neueren VW-Wert');
+    L.uebernehmeEvcc('Test'); await warte(10); ok(states['0_userdata.0.Tavascan.SoC'].val === 45, 'evcc-Übernahme überschreibt den neueren VW-Wert nicht');
+    // beim Laden ist evcc maßgeblich
+    setS(LP + '.charging', true); setS(LP + '.vehicleSoc', 52); await warte(10); setS('vw.0.soc', 46); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === 52, 'beim Laden zählt evcc, VW-Cloud wird ignoriert');
+    setS(LP + '.charging', false);
+    // Winter: im Stand unter die Reserve gefallen → Zwangsladung (nur wenn Winterzeit)
+    if (L.winterzeit()) {
+      setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 90); Object.assign(L.z, { anlade: false, winter: false, voll: false }); await warte(20);
+      L.socGeaendert(45); await warte(20);
+      ok(mode() === 'now' && limit() === L.c.winterSoc && L.z.winter, 'Standverlust unter Winter-Reserve → Zwangsladung');
+      L.z.winter = false; setS(LP + '.mode', 'pv'); await warte(20); L.socGeaendert(L.c.winterSoc - 2); await warte(20);
+      ok(mode() === 'pv', 'nur knapp unter der Reserve → kein Nachladen');
+      setS(LP + '.mode', 'off'); await warte(20); L.socGeaendert(40); await warte(20); ok(mode() === 'off', 'Modus „Aus“ wird respektiert');
+    } else console.log('(Winter-Test übersprungen – keine Winterzeit)');
+    L.z.verbunden = false; L.z.winter = false;
     // unterwegs: VW-Cloud
     setS('vw.0.soc', 77); await warte(10);
     ok(states['0_userdata.0.Tavascan.SoC'].val === 77, 'unterwegs: Ladestand aus der VW-Cloud');
