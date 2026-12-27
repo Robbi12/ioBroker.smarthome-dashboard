@@ -11,6 +11,7 @@ https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ## 0.36.1
 - Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert).
 - Neu: Systemzustand (lib/systemzustand.js). Oben im Dashboard erscheint ein Warnsymbol mit Zahl, wenn länger als 10 Min eine Adapter-Instanz nicht läuft bzw. keine Verbindung hat, ein Shelly oder Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist oder die Tedee-Bridge fehlt. Dazu kommen Bluetooth-Kontakte nach 48 Std und der Wohnmobil-Tracker nach 26 Std ohne Meldung. Antippen zeigt die Liste mit Gerätenamen. Es gibt keine Nachrichten, die Einstellungen stehen im Reiter „Adapter-Wächter“.
+- Flache PC-Fenster (niedriger als ein Wandtablet, z. B. Browser mit Lesezeichenleiste): Die Seiten rechnen mit mindestens 700 px Höhe und lassen sich scrollen, statt Kacheln wie „Geräte“ zusammenzuquetschen.
 
 ## 0.36.0
 - Neu: Wohnmobil-Wächter (lib/womowaechter.js, Reiter „Wohnmobil“). Regel 1: Steht das Wohnmobil zu Hause und keine der eingetragenen Personen ist daheim, kann es keiner von ihnen fahren, deshalb kommt sofort ALARM. Regel 2: Sind alle eingetragenen Personen zu Hause, darf sich das Wohnmobil nicht bewegen, sonst gilt es als gestohlen.
