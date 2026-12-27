@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.2
+- Systemzustand: Ausgeblendete Meldungen verschwinden sofort aus der oberen Liste und zählen nicht mehr bei der Zahl am Warnsymbol. Das Dashboard filtert sie jetzt selbst, auch wenn der Adapter sie noch mitliefert.
+
 ## 0.36.1
 - Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert).
 - Neu: Systemzustand (lib/systemzustand.js). Oben im Dashboard erscheint ein Warnsymbol mit Zahl, wenn länger als 10 Min eine Adapter-Instanz nicht läuft bzw. keine Verbindung hat, ein Shelly oder Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist oder die Tedee-Bridge fehlt. Dazu kommen Bluetooth-Kontakte nach 48 Std und der Wohnmobil-Tracker nach 26 Std ohne Meldung. Antippen zeigt die Liste mit Gerätenamen. Es gibt keine Nachrichten, die Einstellungen stehen im Reiter „Adapter-Wächter“.

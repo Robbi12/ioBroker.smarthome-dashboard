@@ -1717,7 +1717,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '295';
+const VERSION = '296';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6306,12 +6306,16 @@ function qrSvg(text, px){
 /* ---------- Gemeinsames Vollbild-Overlay (Sonos, Fritzbox) ---------- */
 const OVL = {subs: [], cur: null};
 /* Liste der Ausfälle (Systemzustand des Adapters); Gerätenamen aus der Dashboard-Konfiguration, wo möglich */
+/* ausgeblendete Meldungen auch hier herausfiltern – falls der Adapter sie (noch) mitliefert */
+function sysAusListe(){ let a = []; try { a = JSON.parse(val(SYS_AUS) || '[]') || []; } catch (e) {} return Array.isArray(a) ? a : []; }
+function sysListe(){ let l = []; try { l = JSON.parse(val(SYS_ID) || '[]') || []; } catch (e) {} if (!Array.isArray(l)) return [];
+  const aus = new Set(sysAusListe().map(a => typeof a === 'string' ? a : a && a.id)); return l.filter(p => p && !aus.has(p.id)); }
 function openSystem(){
-  let l = []; try { l = JSON.parse(val(SYS_ID) || '[]') || []; } catch (e) {}
+  const l = sysListe();
   const devName = pre => { for (const d of Object.values(CFG.devices || {})) for (const st of Object.values(d.states || {})) if (st && typeof st.state === 'string' && st.state.startsWith(pre + '.')) return d.name; return null; };
   const IC = {adapter: 'puzzle-outline', shelly: 'lan-disconnect', sonoff: 'power-plug-off-outline', zigbee: 'zigbee', ble: 'bluetooth-off', tedee: 'lock-alert-outline', tracker: 'rv-truck'};
   const seit = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? 'seit ' + m + ' Min' : m < 2880 ? 'seit ' + Math.round(m / 60) + ' Std' : 'seit ' + Math.round(m / 1440) + ' Tagen'; };
-  let aus = []; try { aus = JSON.parse(val(SYS_AUS) || '[]') || []; } catch (e) {} if (!Array.isArray(aus)) aus = [];
+  const aus = sysAusListe();
   const txt = p => { const n = devName(p.id); return p.art === 'ble' && n ? `„${n}“ meldet sich nicht mehr` : p.text; };
   const zeilen = l.map((p, i) => `<div class="sys-z"><span class="mdi mdi-${IC[p.art] || 'alert-outline'}"></span><div><b>${esc(txt(p))}</b><small>${esc(p.art === 'ble' ? 'kein Signal ' + seit(p.seit) : seit(p.seit))}</small></div><button class="sys-aus" data-aus="${i}" title="Diese Meldung nicht mehr anzeigen"><span class="mdi mdi-eye-off-outline"></span>Ausblenden</button></div>`).join('');
   const ausZ = aus.length ? `<div class="sys-ag"><div class="sys-agt">Ausgeblendet (${aus.length})</div>${aus.map((a, i) => `<div class="sys-agz"><span>${esc(typeof a === 'string' ? a : (a.text || a.id))}</span><button class="sys-aus" data-ein="${i}"><span class="mdi mdi-eye-outline"></span>Wieder anzeigen</button></div>`).join('')}</div>` : '';
@@ -7468,9 +7472,9 @@ function buildNav(){
     tick(); setInterval(tick, 10000); }
   // Systemzustand (Adapter): Warnsymbol nur, wenn etwas ausgefallen ist
   { const b = el('div', 'hd-btn hd-sys', '<span class="mdi mdi-alert-outline"></span><i class="bdg show"></i>'); b.title = 'Systemzustand'; b.style.display = 'none';
-    const u = () => { let l = []; try { l = JSON.parse(val(SYS_ID) || '[]') || []; } catch (e) {}
+    const u = () => { const l = sysListe();
       b.style.display = l.length ? '' : 'none'; b.querySelector('.bdg').textContent = l.length; };
-    b.onclick = () => openSystem(); onKeep(SYS_ID, u); head.push(b); }
+    b.onclick = () => openSystem(); onKeep(SYS_ID, u); onKeep(SYS_AUS, u); head.push(b); }
   tools.append(...head, ...dots, conn, set);
 }
 

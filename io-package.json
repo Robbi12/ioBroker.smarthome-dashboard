@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.1",
+        "version": "0.36.2",
         "news": {
+            "0.36.2": {
+                "de": "Systemzustand: ausgeblendete Meldungen verschwinden sofort aus der Liste und zählen nicht mehr bei der Zahl am Warnsymbol",
+                "en": "System status: hidden entries disappear from the list immediately and no longer count in the warning badge"
+            },
             "0.36.1": {
                 "de": "Wohnmobil-Seite: Zeile „Wächter“ mit dem Knopf „Werkstatt“ erscheint jetzt (die Datenpunkte des Wächters wurden vom Dashboard nicht abonniert); neu: Systemzustand – Warnsymbol oben im Dashboard mit Liste, wenn ein Adapter nicht läuft, ein Shelly/Sonoff offline ist, ein Zigbee-Gerät nicht erreichbar ist, ein Bluetooth-Kontakt oder der Tracker sich lange nicht meldet oder die Tedee-Bridge weg ist (keine Nachrichten); flache PC-Fenster: Seiten werden nicht mehr gequetscht, sondern lassen sich scrollen; Systemzustand: Knopf „Ausblenden“ pro Meldung, mit „Wieder anzeigen“",
                 "en": "Motorhome page: guard row with the workshop button now appears (the dashboard did not subscribe to the guard datapoints); new: system status – warning icon in the dashboard header with a list of failed adapters, offline devices, silent Bluetooth sensors/tracker and an unreachable Tedee bridge (no messages); short PC windows: pages scroll instead of being squeezed; system status: “hide” button per entry, with “show again”"
