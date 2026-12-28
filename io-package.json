@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.18",
+        "version": "0.36.19",
         "news": {
+            "0.36.19": {
+                "de": "Einstellungen (Zahnrad): Innenabstand rundherum, Text klebt nicht mehr am Rand bzw. an der Scrollleiste",
+                "en": "Settings dialog: proper inner padding"
+            },
             "0.36.18": {
                 "de": "Telefon & Netz: Anrufliste startet beim Öffnen immer mit „Alle“",
                 "en": "Phone & network: call list always opens with “All”"

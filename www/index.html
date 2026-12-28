@@ -1584,7 +1584,7 @@ select option{background:#222}
 #pop .box>*{position:relative}
 #pop .whead{padding:20px 16px 14px 24px;font-size:20px;font-weight:500}
 #pop .whead .x{margin-left:auto;background:none;border:0;color:#ddd;font-size:26px;cursor:pointer}
-#pop .wbody{overflow:auto;border-top:1px solid rgba(255,255,255,.15)}
+#pop .wbody{overflow:auto;border-top:1px solid rgba(255,255,255,.15)}#pop.pad .wbody{padding:14px 22px 18px 24px;scrollbar-gutter:stable}#pop.pad .box{max-height:min(85vh,calc(100vh - 32px))}
 #pop .list{padding:0}
 #pop .item{border-bottom:1px solid rgba(255,255,255,.15);min-height:48px;padding:6px 14px}
 #pop .item .title{font-size:14px}
@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '312';
+const VERSION = '313';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7590,10 +7590,12 @@ function openDevice(did){
     list.appendChild(renderItem({device: did, primary: k, body: k, label: itemLabel(did, k) || s.label || k, showState: s.actionElement ? false : true}, {inPopup: true}));
   }
   document.getElementById('popFoot').style.display = '';
+  document.getElementById('pop').classList.remove('pad');
   document.getElementById('pop').classList.add('open');
 }
 function openSettings(required){
   document.getElementById('popTitle').textContent = 'Verbindung zu ioBroker';
+  document.getElementById('pop').classList.add('pad');   // Einstellungen: Innenabstand, damit nichts am Rand klebt
   document.getElementById('popIcon').innerHTML = iconHtml('lan-connect');
   const body = document.getElementById('popBody');
   body.innerHTML = '<div id="settings"><label>Adresse des ioBroker-Web-Adapters<input id="iobIn" type="text" placeholder="http://192.168.178.10:8082" value="' + esc(iobUrl() || '') + '"></label>'
@@ -7626,6 +7628,7 @@ function openSettings(required){
   document.getElementById('pop').classList.add('open');
 }
 function closePop(){
+  document.getElementById('pop').classList.remove('pad');
   document.getElementById('pop').classList.remove('open');
   document.getElementById('popBody').innerHTML = '';
   if (current) showTab(current);   // Listener neu aufbauen
