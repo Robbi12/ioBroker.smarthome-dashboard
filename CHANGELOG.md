@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.20
+- Einstellungen: Die unteren Abschnitte (Adresse des Web-Adapters, Abstand auf der Licht-Seite, Zurück zur Startseite, Versionsnummer) waren noch eingerückt. Jetzt stehen sie bündig mit dem Rest.
+
 ## 0.36.19
 - Einstellungen (Zahnrad): Der Inhalt hat jetzt rundherum Abstand. Text und Knöpfe kleben nicht mehr am linken Rand und an der Scrollleiste.
 

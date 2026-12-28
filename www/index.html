@@ -1584,7 +1584,7 @@ select option{background:#222}
 #pop .box>*{position:relative}
 #pop .whead{padding:20px 16px 14px 24px;font-size:20px;font-weight:500}
 #pop .whead .x{margin-left:auto;background:none;border:0;color:#ddd;font-size:26px;cursor:pointer}
-#pop .wbody{overflow:auto;border-top:1px solid rgba(255,255,255,.15)}#pop.pad .wbody{padding:14px 22px 18px 24px;scrollbar-gutter:stable}#pop.pad .box{max-height:min(85vh,calc(100vh - 32px))}
+#pop .wbody{overflow:auto;border-top:1px solid rgba(255,255,255,.15)}#pop.pad .wbody{padding:14px 22px 18px 24px;scrollbar-gutter:stable}#pop.pad #settings label{padding:12px 0}#pop.pad #settings .row{padding:0 0 14px}#pop.pad .wbody>.unsupported{padding:0 0 4px!important}#pop.pad .box{max-height:min(85vh,calc(100vh - 32px))}
 #pop .list{padding:0}
 #pop .item{border-bottom:1px solid rgba(255,255,255,.15);min-height:48px;padding:6px 14px}
 #pop .item .title{font-size:14px}
@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '313';
+const VERSION = '314';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');

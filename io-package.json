@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.19",
+        "version": "0.36.20",
         "news": {
+            "0.36.20": {
+                "de": "Einstellungen: untere Abschnitte (Adresse, Abstand Licht-Seite, Zurück zur Startseite, Version) bündig mit dem Rest",
+                "en": "Settings: lower sections aligned with the rest"
+            },
             "0.36.19": {
                 "de": "Einstellungen (Zahnrad): Innenabstand rundherum, Text klebt nicht mehr am Rand bzw. an der Scrollleiste",
                 "en": "Settings dialog: proper inner padding"
