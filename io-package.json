@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.10",
+        "version": "0.36.11",
         "news": {
+            "0.36.11": {
+                "de": "Heizung: Wenn tado den Kessel regelt, zeigt der Heizkreis statt der wirkungslosen Heizkurve, welche Räume Wärme anfordern (Ist, Soll, Heizleistung); Soll-Werte der Viessmann ausgeblendet",
+                "en": "Heating: when tado controls the boiler, the heating circuit shows which rooms request heat instead of the ineffective heating curve"
+            },
             "0.36.10": {
                 "de": "Systemzustand: Zigbee-Geräte, deren „available“ auf false hängt, die aber weiter Werte schicken, werden nicht mehr als „nicht erreichbar“ gemeldet",
                 "en": "System status: Zigbee devices whose “available” flag is stuck at false but still send values are no longer reported"

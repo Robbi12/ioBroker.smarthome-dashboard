@@ -128,7 +128,7 @@ input[type=range]:focus,input[type=range]:focus-visible{outline:none}
 .hz-temps b{font-size:24px;font-weight:400;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hz-temps i{font-style:normal;font-size:11px;color:#8a8a8a}
 .hz-temps .hot b{color:#d89e8b}
-.hz-curve{flex:1;min-height:120px;display:flex}
+.hz-tr{display:flex;flex-direction:column;gap:4px;margin:10px 0 6px}.hz-trh{font-size:12.5px;color:#9aa0a6;margin:0 2px 4px}.hz-trh b{color:#e8e3da;font-weight:600}.hz-trr{display:grid;grid-template-columns:minmax(0,1.3fr) 78px minmax(40px,1fr) 38px;align-items:center;gap:10px;padding:5px 8px;border-radius:9px;font-size:13.5px;color:#9aa0a6}.hz-trr.an{background:rgba(230,150,110,.08);color:#e8e3da}.hz-trn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hz-trn .mdi{color:#7fb6d6;margin-right:4px}.hz-trt{text-align:right;font-variant-numeric:tabular-nums}.hz-trt small{margin-left:5px;color:#8e9196;font-size:11.5px}.hz-trb{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}.hz-trb i{display:block;height:100%;background:linear-gradient(90deg,#d98b62,#f0a477);border-radius:3px}.hz-trp{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#e6a07c}.hz-trf{font-size:11.5px;color:#6f7378;margin:6px 2px 0}.hz-curve{flex:1;min-height:120px;display:flex}
 .hz-curve svg{width:100%;height:100%;overflow:visible}
 .hz-grid{stroke:rgba(255,255,255,.07)}
 .hz-ax{fill:#757575;font-size:10px}
@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '303';
+const VERSION = '304';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4501,6 +4501,9 @@ W.CarCharge = (w, body) => {
 W.Heating = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
   const box = el('div', 'hz'); body.appendChild(box);
+  // tado regelt den Kessel (OpenTherm/Extension Kit): Heizkennlinie der Viessmann wirkt nicht → statt Kurve und Soll-Werten zeigen, was tado anfordert.
+  // Abschalten mit config.tadoRegelt = false
+  const TR = !!(c.tado && c.tadoRegelt !== false);
   const MODES = {dhwAndHeating:'Heizen + Warmwasser', dhw:'Nur Warmwasser', heating:'Nur Heizen', standby:'Standby', forcedNormal:'Dauernd normal', forcedReduced:'Dauernd reduziert',
     0:'Abschaltbetrieb', 1:'Nur Warmwasser', 2:'Heizen + Warmwasser', 3:'Dauernd reduziert', 4:'Dauernd normal'};
   const PROGS = {normal:'Normal', reduced:'Reduziert', comfort:'Komfort', eco:'Sparbetrieb', party:'Party', external:'Extern', standby:'Standby', holiday:'Urlaub'};
@@ -4539,7 +4542,7 @@ W.Heating = (w, body) => {
       <div><small>Kessel</small><b data-v="boiler">–</b><i data-v="boilerSetTxt"></i></div>
       <div><small>Raum</small><b data-v="room">–</b><i data-v="roomSet"></i></div>
     </div>
-    <div class="hz-curve"><svg viewBox="0 0 320 170" data-curve></svg></div>
+    ${TR ? '<div class="hz-tr" data-tr></div>' : '<div class="hz-curve"><svg viewBox="0 0 320 170" data-curve></svg></div>'}
     <div class="hz-rows">
       <div><span class="mdi mdi-cog-outline"></span>Betriebsart<b data-v="mode">–</b></div>
       <div><span class="mdi mdi-snowflake"></span>Frostschutz<b data-v="frost">–</b></div>
@@ -4576,7 +4579,22 @@ W.Heating = (w, body) => {
   const onoff = k => val(dp[k]) == null ? '–' : (bool(k) ? 'läuft' : 'aus');
   // Heizkurve nach Viessmann-Formel
   const curveVL = (at, rt, slope, shift) => { const d = at - rt; return rt + shift - slope * d * (1.4347 + 0.021 * d + 247.9e-6 * d * d); };
+  const drawTado = () => {
+    const box2 = q('[data-tr]'); if (!box2) return; const P = c.tado.prefix, g = (r, k) => val(`${P}.Rooms.${r}.${k}`);
+    const rs = c.tado.rooms.map(r => { const an = String(g(r, 'setting.power') || '').toUpperCase() !== 'OFF';
+      return { r, name: g(r, 'name') || 'Raum ' + r, ist: parseFloat(g(r, 'sensorDataPoints.insideTemperature.celsius')), soll: an ? parseFloat(g(r, 'setting.temperature.celsius')) : null,
+        pw: parseFloat(g(r, 'activityDataPoints.heatingPower.percentage')) || 0, fen: !!g(r, 'openWindow.detectedTime') }; })
+      .sort((a, b) => b.pw - a.pw || (b.soll != null) - (a.soll != null) || a.name.localeCompare(b.name));
+    const n = rs.filter(x => x.pw > 0).length, mx = Math.max(0, ...rs.map(x => x.pw));
+    box2.innerHTML = `<div class="hz-trh">${n ? `<b>${n} ${n === 1 ? 'Raum fordert' : 'Räume fordern'} Wärme an</b> · höchste Anforderung ${Math.round(mx)} %` : '<b>Kein Raum fordert gerade Wärme an</b> · Brenner bleibt aus'}</div>` +
+      rs.map(x => `<div class="hz-trr${x.pw > 0 ? ' an' : ''}"><span class="hz-trn">${x.fen ? '<span class="mdi mdi-window-open-variant"></span>' : ''}${esc(x.name)}</span>` +
+        `<span class="hz-trt">${isNaN(x.ist) ? '–' : nf.format(Math.round(x.ist * 10) / 10) + '°'}<small>${x.soll == null ? 'aus' : isNaN(x.soll) ? '' : '→ ' + nf.format(x.soll) + '°'}</small></span>` +
+        `<span class="hz-trb"><i style="width:${Math.min(100, x.pw)}%"></i></span><span class="hz-trp">${x.pw > 0 ? Math.round(x.pw) + ' %' : ''}</span></div>`).join('') +
+      '<div class="hz-trf">tado regelt den Kessel nach Raumbedarf – die Heizkurve der Viessmann ist dabei ohne Wirkung.</div>';
+    setT('prog', 'tado regelt' + (n ? ' · ' + n + ' heizen' : ''));
+  };
   const drawCurve = () => {
+    if (TR) return drawTado();
     const svg = q('[data-curve]'), slope = num('slope'), shift = num('shift'), rt = num('roomSet') ?? 20, at = num('outside'), vl = num('supply');
     if (slope == null || shift == null){ svg.innerHTML = '<text x="160" y="90" text-anchor="middle" class="hz-ax">Heizkurve nicht verfügbar</text>'; return; }
     const X = t => 34 + (t + 20) / 40 * 276, Y = v => 150 - (v - 10) / 70 * 135;
@@ -4617,12 +4635,12 @@ W.Heating = (w, body) => {
     // Heizkreis
     setT('outside', deg(num('outside'))); setT('supply', deg(num('supply'))); setT('boiler', deg(num('boiler'))); setT('room', deg(num('room')));
     const ss = num('supplySet'), bs = num('boilerSet');
-    setT('supplySetTxt', ss != null && ss > 0 ? 'Soll ' + nf.format(Math.round(ss)) + ' °C' : '');
-    setT('boilerSetTxt', bs != null && bs > 10 ? 'Soll ' + nf.format(Math.round(bs)) + ' °C' : '');
+    setT('supplySetTxt', !TR && ss != null && ss > 0 ? 'Soll ' + nf.format(Math.round(ss)) + ' °C' : '');
+    setT('boilerSetTxt', !TR && bs != null && bs > 10 ? 'Soll ' + nf.format(Math.round(bs)) + ' °C' : '');
     const prog = dp.program ? val(dp.program) : bool('party') ? 'party' : bool('eco') ? 'eco' : 'normal';
-    setT('prog', bool('summer') ? 'Sommerbetrieb' : prog ? (PROGS[prog] || prog) + (num('roomSet') != null ? ' · ' + nf.format(num('roomSet')) + ' °C' : '') : '');
+    if (!TR) setT('prog', bool('summer') ? 'Sommerbetrieb' : prog ? (PROGS[prog] || prog) + (num('roomSet') != null ? ' · ' + nf.format(num('roomSet')) + ' °C' : '') : '');
     setT('frost', val(dp.frost) == null ? '–' : bool('frost') ? 'aktiv' : 'aus');
-    setT('roomSet', num('roomSet') != null ? 'Soll ' + nf.format(num('roomSet')) + ' °C' : '');
+    setT('roomSet', !TR && num('roomSet') != null ? 'Soll ' + nf.format(num('roomSet')) + ' °C' : '');
     const m = val(dp.mode); setT('mode', m ? (MODES[m] || m) : '–');
     // Brenner
     const act = bool('burner'), mod = num('modulation') ?? 0;
@@ -4668,6 +4686,7 @@ W.Heating = (w, body) => {
     const sumUpd = () => { let h = 0, w = 0; for (const r of c.tado.rooms){ if ((parseFloat(val(`${c.tado.prefix}.Rooms.${r}.activityDataPoints.heatingPower.percentage`)) || 0) > 0) h++; if (val(`${c.tado.prefix}.Rooms.${r}.openWindow.detectedTime`)) w++; }
       setT('tadoSum', `${c.tado.rooms.length} Räume · ${h} heizen` + (w ? ` · ${w} Fenster offen` : '')); };
     for (const r of c.tado.rooms) for (const k of ['activityDataPoints.heatingPower.percentage', 'openWindow.detectedTime']) on(`${c.tado.prefix}.Rooms.${r}.${k}`, sumUpd);
+    if (TR) for (const r of c.tado.rooms) for (const k of ['name', 'sensorDataPoints.insideTemperature.celsius', 'setting.temperature.celsius', 'setting.power', 'activityDataPoints.heatingPower.percentage', 'openWindow.detectedTime']) on(`${c.tado.prefix}.Rooms.${r}.${k}`, drawTado);
     sumUpd();
   }
   q('[data-boost]').addEventListener('click', () => { const st = num('dhwSet'); if (!bool('boost') && !bool('charging') && !bool('primPump') && !(st != null && st >= (c.boostSet ?? 49) - 0.1)) setState(dp.boost, true); });

@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.11
+- Heizung: Regelt tado den Kessel, ist die Heizkennlinie der Viessmann ohne Wirkung. Der Heizkreis zeigt deshalb statt der Kurve eine Liste aller tado-Räume mit Ist- und Solltemperatur, Heizleistung in Prozent und offenen Fenstern, sortiert nach Wärmeanforderung. Oben steht „tado regelt · X heizen“. Die Soll-Werte der Viessmann (Vorlauf, Kessel, Raum) sind ausgeblendet. Abschaltbar mit `tadoRegelt: false` in der Widget-Konfiguration.
+
 ## 0.36.10
 - Systemzustand: Zigbee2MQTT lässt „available“ manchmal auf false stehen, obwohl das Gerät weiter Werte schickt. Kam nach dem Ausfall noch ein Wert an, gilt das Gerät jetzt als erreichbar und wird nicht gemeldet. Ein Hinweis steht einmal im Log.
 
