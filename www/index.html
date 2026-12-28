@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '321';
+const VERSION = '322';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -2099,7 +2099,7 @@ function renderItem(item, opts={}){
   const pmSt = item.primary === 'power' && dev.states && dev.states.powerMeter && dev.states.powerMeter.state ? dev.states.powerMeter : null;
   if (pmSt && item.showPower !== false){
     const pw = el('span', 'sub pw'); txt.appendChild(pw);
-    const updPw = () => { const w = parseFloat(val(pmSt.state)), an = truthy(val(st.state));
+    const updPw = () => { const pX = values[pmSt.state], sX = values[st.state], an = truthy(val(st.state)), w = pX && (!sX || (pX.ts || 0) >= (sX.lc || 0) - 2000) ? parseFloat(pX.val) : NaN;   // nur Messwerte nach dem Einschalten
       pw.textContent = !isNaN(w) && an ? (w >= 1000 ? nf.format(Math.round(w / 100) / 10) + ' kW' : nf.format(Math.round(w)) + ' W') : '';
       pw.classList.toggle('hot', !isNaN(w) && w >= 1); };
     on(pmSt.state, updPw); on(st.state, updPw);
@@ -4259,7 +4259,7 @@ W.LightRooms = (w, body, card, wid) => {
         const lvl = l.dimSt != null ? Math.round(+val(l.dimSt) || 0) : null;
         const mv = l.modus ? val(l.modus) : null, mt = mv == null ? '' : (mv === true || mv === 'true' ? ' · Auto' : ' · Hand');
         // Steckdosen mit Strommessung: momentane Leistung dazu (z. B. „an · 135 W“)
-        const pw = l.pm ? parseFloat(val(l.pm)) : NaN, pwT = !isNaN(pw) && on ? ' · ' + (pw >= 1000 ? nf.format(Math.round(pw / 100) / 10) + ' kW' : nf.format(Math.round(pw)) + ' W') : '';
+        const pmX = l.pm && values[l.pm], swX = values[l.st], frisch = pmX && (!swX || (pmX.ts || 0) >= (swX.lc || 0) - 2000), pw = frisch ? parseFloat(pmX.val) : NaN, pwT = !isNaN(pw) && on ? ' · ' + (pw >= 1000 ? nf.format(Math.round(pw / 100) / 10) + ' kW' : nf.format(Math.round(pw)) + ' W') : '';
         t.querySelector('.lr-s').textContent = (on ? (lvl != null ? lvl + ' %' : 'an') : 'aus') + pwT + mt; t.classList.toggle('hand', mv === false || mv === 'false');
         if (l.dim) { const inp = t.querySelector('.lr-dim'); if (document.activeElement !== inp && lvl != null) inp.value = Math.max(1, lvl); t.style.setProperty('--lv', on && lvl != null ? lvl / 100 : 1); }
       });

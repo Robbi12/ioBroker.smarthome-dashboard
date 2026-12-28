@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.28
+- Steckdosen: Die Leistung erscheint erst, wenn nach dem Einschalten ein neuer Messwert gekommen ist. Tasmota/Sonoff meldet die Leistung standardmäßig nur alle 5 Minuten (TelePeriod). Bis dahin stand „an · 0 W“ aus der Zeit vor dem Einschalten.
+
 ## 0.36.27
 - tado (Raumklima): Der tado-Adapter aktualisiert `Home.state.presence` nur selten. Deshalb stand dort „abwesend“, obwohl die tado-App längst „Home“ zeigte. Im Automatik-Modus leitet das Dashboard den Zustand jetzt aus den Handys mit Geofencing ab (`Mobile_Devices.*.location.atHome`): Ist eines zu Hause, gilt „zu Hause“. Ist der Zustand von Hand festgelegt, zählt weiter der Wert von tado.
 - Steckdosen: Die Leistung erscheint nur noch bei eingeschalteter Steckdose. Ausgeschaltete Sonoffs melden oft noch den letzten Messwert, das führte zu „aus · 8 W“.
