@@ -1,8 +1,24 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.21",
+        "version": "0.36.25",
         "news": {
+            "0.36.25": {
+                "de": "Heizung am Handy: Kacheln 2×2, Raumliste ohne Umbrüche und Überlappungen; tado-Sollwerte auf 0,5 °C gerundet (statt z. B. 16,82°)",
+                "en": "Heating on phones: 2×2 tiles, clean room list; tado setpoints rounded to 0.5 °C"
+            },
+            "0.36.24": {
+                "de": "Steckdosen: fehlende Leistungs-Datenpunkte werden automatisch ergänzt (Sonoff/Tasmota ENERGY_Power, Shelly Relay.Power), z. B. beim Christbaum",
+                "en": "Plugs: missing power datapoints are linked automatically (Sonoff/Tasmota, Shelly)"
+            },
+            "0.36.23": {
+                "de": "Steckdosen, die über eine ioBroker-Szene geschaltet wurden, obwohl das Gerät die Kanäle selbst hat (z. B. Sonoff mit 2 Relais), werden jetzt direkt geschaltet; alle Kanäle schalten gemeinsam",
+                "en": "Plugs switched via an ioBroker scene although the device has its own channels are now switched directly"
+            },
+            "0.36.22": {
+                "de": "Licht-Seite: Steckdosen mit Strommessung zeigen die momentane Leistung (z. B. „an · 135 W“)",
+                "en": "Light page: plugs with power metering show current power"
+            },
             "0.36.21": {
                 "de": "Startseite: „aus“ bei Zirkulation entfällt (läuft sie, ist die Zeile hervorgehoben)",
                 "en": "Start page: “off” removed from circulation row"

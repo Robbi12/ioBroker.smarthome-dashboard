@@ -8,6 +8,19 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.25
+- Heizung am Handy: Die vier Temperatur-Kacheln stehen 2 × 2 statt nebeneinander, dadurch überlappen die Werte nicht mehr. Die Raumliste bricht nicht mehr um, Ist- und Sollwert stehen in einer Zeile.
+- Heizung: tado meldet Sollwerte teils krumm (z. B. 16,82 °C). Sie werden jetzt auf 0,5 °C gerundet angezeigt.
+
+## 0.36.24
+- Steckdosen: Ist bei einer Steckdose kein Leistungs-Datenpunkt hinterlegt, ergänzt das Dashboard ihn automatisch: bei Sonoff/Tasmota `…ENERGY_Power`, bei Shelly `…Relay0.Power`. So zeigt z. B. der Christbaum (Gosund SP211) jetzt seine Leistung. Gibt es den Datenpunkt nicht (Gerät ohne Messung), bleibt die Anzeige leer.
+
+## 0.36.23
+- Steckdosen mit mehreren Kanälen (z. B. Sonoff mit 2 Relais), die bisher über eine ioBroker-Szene geschaltet wurden, schaltet das Dashboard jetzt direkt: Kanal 1 ist der Schalter, die weiteren Kanäle werden mitgeschaltet. Die Umstellung passiert automatisch beim Laden, ein neuer Import ist nicht nötig. Neu ist dafür die Eigenschaft `mit` an einem Datenpunkt (Liste von Datenpunkten, die mitgeschaltet werden).
+
+## 0.36.22
+- Licht-Seite (und Gerätelisten): Steckdosen mit Strommessung (Datenpunkt `powerMeter`) zeigen unter dem Namen die momentane Leistung, z. B. „an · 135 W“ bzw. ab 1000 W in kW. Ist die Steckdose aus und zieht nichts, bleibt es bei „aus“.
+
 ## 0.36.21
 - Startseite: In „Heute & Morgen“ steht bei der Zirkulation kein „aus“ mehr. Läuft sie, ist die Zeile hervorgehoben und zeigt „an“.
 
