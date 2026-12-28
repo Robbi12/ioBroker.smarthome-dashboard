@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.18
+- Telefon & Netz: Die Anrufliste startet beim Öffnen immer mit „Alle“ statt mit „Verpasst“.
+
 ## 0.36.17
 - Heizung: Die Raumliste nutzt den freien Platz der Karte. Ist Platz da (Tablet), werden Zeilen und Schrift größer. Ist es eng (PC mit niedrigem Fenster), bleibt sie kompakt. Gescrollt werden muss nie.
 

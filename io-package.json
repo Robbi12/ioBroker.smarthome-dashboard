@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.17",
+        "version": "0.36.18",
         "news": {
+            "0.36.18": {
+                "de": "Telefon & Netz: Anrufliste startet beim Öffnen immer mit „Alle“",
+                "en": "Phone & network: call list always opens with “All”"
+            },
             "0.36.17": {
                 "de": "Heizung: Raumliste nutzt den freien Platz der Karte (größere Zeilen und Schrift auf dem Tablet, kompakt am PC)",
                 "en": "Heating: room list grows to use the free space of the card"

@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '311';
+const VERSION = '312';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -6822,7 +6822,7 @@ function openFritz(c){
   const ov = ovlOpen('fritz', 'Telefon &amp; Netz <em>Fritzbox</em>', 'router-wireless', `
     <div class="fb-grid">
       <section class="fb-card fb-calls"><header><span class="mdi mdi-phone-log-outline"></span>Anrufe
-        <div class="fb-seg">${[['missed', 'Verpasst'], ['all', 'Alle'], ['inbound', 'Angenommen'], ['outbound', 'Ausgehend']].map(([k, l], i) => `<button data-l="${k}" class="${i ? '' : 'act'}">${l}</button>`).join('')}</div></header>
+        <div class="fb-seg">${[['missed', 'Verpasst'], ['all', 'Alle'], ['inbound', 'Angenommen'], ['outbound', 'Ausgehend']].map(([k, l]) => `<button data-l="${k}" class="${k === 'all' ? 'act' : ''}">${l}</button>`).join('')}</div></header>
         <div class="fb-list" data-list></div></section>
       <section class="fb-card fb-net"><header><span class="mdi mdi-wifi"></span>Netz</header>
         ${sw('wlan24', 'wifi', 'WLAN 2,4 GHz')}${sw('wlan50', 'wifi-strength-4', 'WLAN 5 GHz')}${sw('wlanGuest', 'account-group-outline', 'Gast-WLAN')}${sw('ab', 'voicemail', 'Anrufbeantworter')}
@@ -6831,7 +6831,7 @@ function openFritz(c){
           <button data-newpw><span class="mdi mdi-refresh"></span> Neues Passwort</button></div></div>` : ''}
       </section>
     </div>`, '#9fc9dc');
-  let list = 'missed';
+  let list = 'all';   // beim Öffnen immer „Alle“
   const icon = t => ({'1': ['phone-incoming', 'in', 'angenommen'], '2': ['phone-missed', 'miss', 'verpasst'], '3': ['phone-outgoing', 'out', 'ausgehend'], '9': ['phone-incoming', 'in', 'aktiv'], '10': ['phone-cancel', 'miss', 'abgelehnt'], '11': ['phone-outgoing', 'out', 'aktiv']})[t] || ['phone', 'in', ''];
   const when = d => { const m = String(d || '').match(/(\d+)\.(\d+)\.(\d+)\s+(\d+):(\d+)/); if (!m) return d || '';
     const dt = new Date(2000 + +m[3], m[2] - 1, +m[1], +m[4], +m[5]), today = new Date(); today.setHours(0, 0, 0, 0);
