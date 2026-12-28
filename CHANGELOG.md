@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.15
+- Heizung: Die Raumliste im Heizkreis zeigt nur noch Räume mit Wärmeanforderung (höchstens 4) und Räume mit offenem Fenster. Der Rest steht in einer Zeile („4 Räume ohne Wärmebedarf“). Der erklärende Hinweis entfällt. Damit passt die Karte auf Tablet und PC ohne Scrollen. Alle Räume sind über „Räume einstellen“ bzw. einen Tipp auf die Liste erreichbar.
+
 ## 0.36.14
 - Heizung: Durch die neue Raumliste rutschte der Knopf zur tado-Steuerung am Tablet unter den sichtbaren Rand. Jetzt steht er als „Räume einstellen“ direkt unter den Temperaturen. Auch ein Tipp auf die Raumliste öffnet die Steuerung. Die Karte lässt sich scrollen, falls sie nicht ganz passt.
 

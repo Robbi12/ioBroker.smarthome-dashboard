@@ -128,7 +128,7 @@ input[type=range]:focus,input[type=range]:focus-visible{outline:none}
 .hz-temps b{font-size:24px;font-weight:400;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hz-temps i{font-style:normal;font-size:11px;color:#8a8a8a}
 .hz-temps .hot b{color:#d89e8b}
-.hz-temps>div{min-width:0}.hz-temps .hz-rng b{white-space:nowrap}.hz-temps .hz-rng i{display:block;max-width:100%}.hz-temps .hz-rng i span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hz-circ:has(.hz-tr){overflow-y:auto}.hz-tr{display:flex;flex-direction:column;gap:2px;margin:8px 0 6px;cursor:pointer}.hz-tr+*{margin-top:0}.hz-circ .hz-tado+.hz-tr{margin-top:8px}.hz-trh{font-size:12.5px;color:#9aa0a6;margin:0 2px 4px}.hz-trh b{color:#e8e3da;font-weight:600}.hz-trr{display:grid;grid-template-columns:minmax(0,1.3fr) 78px minmax(40px,1fr) 38px;align-items:center;gap:10px;padding:4px 8px;border-radius:9px;font-size:13.5px;color:#9aa0a6}.hz-trr.an{background:rgba(230,150,110,.08);color:#e8e3da}.hz-trn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hz-trn .mdi{color:#7fb6d6;margin-right:4px}.hz-trt{text-align:right;font-variant-numeric:tabular-nums}.hz-trt small{margin-left:5px;color:#8e9196;font-size:11.5px}.hz-trb{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}.hz-trb i{display:block;height:100%;background:linear-gradient(90deg,#d98b62,#f0a477);border-radius:3px}.hz-trp{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#e6a07c}.hz-trf{font-size:11.5px;color:#6f7378;margin:6px 2px 0}.hz-curve{flex:1;min-height:120px;display:flex}
+.hz-temps>div{min-width:0}.hz-temps .hz-rng b{white-space:nowrap}.hz-temps .hz-rng i{display:block;max-width:100%}.hz-temps .hz-rng i span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hz-tr{display:flex;flex-direction:column;gap:2px;margin:8px 0 6px;cursor:pointer}.hz-tr+*{margin-top:0}.hz-circ .hz-tado+.hz-tr{margin-top:8px}.hz-trh{font-size:12.5px;color:#9aa0a6;margin:0 2px 4px}.hz-trh b{color:#e8e3da;font-weight:600}.hz-trr{display:grid;grid-template-columns:minmax(0,1.3fr) 78px minmax(40px,1fr) 38px;align-items:center;gap:10px;padding:4px 8px;border-radius:9px;font-size:13.5px;color:#9aa0a6}.hz-trr.an{background:rgba(230,150,110,.08);color:#e8e3da}.hz-trn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hz-trn .mdi{color:#7fb6d6;margin-right:4px}.hz-trt{text-align:right;font-variant-numeric:tabular-nums}.hz-trt small{margin-left:5px;color:#8e9196;font-size:11.5px}.hz-trb{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}.hz-trb i{display:block;height:100%;background:linear-gradient(90deg,#d98b62,#f0a477);border-radius:3px}.hz-trp{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#e6a07c}.hz-trw{display:flex;align-items:center;gap:4px;font-size:12.5px;color:#8e9196;padding:4px 8px}.hz-trw .mdi{margin-left:auto;font-size:16px}.hz-curve{flex:1;min-height:120px;display:flex}
 .hz-curve svg{width:100%;height:100%;overflow:visible}
 .hz-grid{stroke:rgba(255,255,255,.07)}
 .hz-ax{fill:#757575;font-size:10px}
@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '308';
+const VERSION = '309';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4590,11 +4590,13 @@ W.Heating = (w, body) => {
     const gm = rs.filter(x => !isNaN(x.ist)).sort((a, b) => a.ist - b.ist), f1 = v => nf.format(Math.round(v * 10) / 10);
     if (gm.length) { const lo = gm[0], hi = gm[gm.length - 1];
       setT('room', `${f1(lo.ist)}–${f1(hi.ist)}°`); { const e = q('[data-v="roomSet"]'); if (e) e.innerHTML = `<span>↓ ${esc(lo.name)}</span><span>↑ ${esc(hi.name)}</span>`; } const tt = q('[data-v="room"]'); if (tt) tt.parentElement.title = `kältester Raum: ${lo.name} ${f1(lo.ist)} °C · wärmster Raum: ${hi.name} ${f1(hi.ist)} °C`; }
+    // nur Räume mit Wärmeanforderung (max. 4) und offene Fenster zeigen, Rest als eine Zeile – die Karte muss ohne Scrollen passen
+    const zeig = rs.filter(x => x.pw > 0 || x.fen), haupt = zeig.slice(0, 4), rest = rs.length - haupt.length, restHeiz = zeig.slice(4).filter(x => x.pw > 0).length;
     box2.innerHTML = `<div class="hz-trh">${n ? `<b>${n} ${n === 1 ? 'Raum fordert' : 'Räume fordern'} Wärme an</b> · höchste Anforderung ${Math.round(mx)} %` : '<b>Kein Raum fordert gerade Wärme an</b> · Brenner bleibt aus'}</div>` +
-      rs.map(x => `<div class="hz-trr${x.pw > 0 ? ' an' : ''}"><span class="hz-trn">${x.fen ? '<span class="mdi mdi-window-open-variant"></span>' : ''}${esc(x.name)}</span>` +
+      haupt.map(x => `<div class="hz-trr${x.pw > 0 ? ' an' : ''}"><span class="hz-trn">${x.fen ? '<span class="mdi mdi-window-open-variant"></span>' : ''}${esc(x.name)}</span>` +
         `<span class="hz-trt">${isNaN(x.ist) ? '–' : nf.format(Math.round(x.ist * 10) / 10) + '°'}<small>${x.soll == null ? 'aus' : isNaN(x.soll) ? '' : '→ ' + nf.format(x.soll) + '°'}</small></span>` +
         `<span class="hz-trb"><i style="width:${Math.min(100, x.pw)}%"></i></span><span class="hz-trp">${x.pw > 0 ? Math.round(x.pw) + ' %' : ''}</span></div>`).join('') +
-      '<div class="hz-trf">tado regelt den Kessel nach Raumbedarf – die Heizkurve der Viessmann ist dabei ohne Wirkung.</div>';
+      (rest > 0 ? `<div class="hz-trw">${restHeiz ? `+ ${restHeiz} weitere heizen · ` : ''}${rest - restHeiz} ${rest - restHeiz === 1 ? 'Raum' : 'Räume'} ohne Wärmebedarf<span class="mdi mdi-chevron-right"></span></div>` : '');
     setT('prog', 'tado regelt' + (n ? ' · ' + n + ' heizen' : ''));
   };
   const drawCurve = () => {
