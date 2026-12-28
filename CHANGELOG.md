@@ -8,6 +8,13 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.27
+- tado (Raumklima): Der tado-Adapter aktualisiert `Home.state.presence` nur selten. Deshalb stand dort „abwesend“, obwohl die tado-App längst „Home“ zeigte. Im Automatik-Modus leitet das Dashboard den Zustand jetzt aus den Handys mit Geofencing ab (`Mobile_Devices.*.location.atHome`): Ist eines zu Hause, gilt „zu Hause“. Ist der Zustand von Hand festgelegt, zählt weiter der Wert von tado.
+- Steckdosen: Die Leistung erscheint nur noch bei eingeschalteter Steckdose. Ausgeschaltete Sonoffs melden oft noch den letzten Messwert, das führte zu „aus · 8 W“.
+
+## 0.36.26
+- tado (Raumklima): Der Schalter Zuhause/Abwesend/Automatisch berücksichtigt jetzt `presenceLocked`. Ist der Zustand nicht von Hand festgelegt, ist „Automatisch“ markiert und zeigt, was tado erkennt (z. B. „Automatisch · zu Hause“). Nur wenn von Hand festgelegt, ist „Zuhause“ bzw. „Abwesend“ markiert. Bisher war bei Geofencing immer „Zuhause“ oder „Abwesend“ markiert, und es sah aus, als sei das fest eingestellt.
+
 ## 0.36.25
 - Heizung am Handy: Die vier Temperatur-Kacheln stehen 2 × 2 statt nebeneinander, dadurch überlappen die Werte nicht mehr. Die Raumliste bricht nicht mehr um, Ist- und Sollwert stehen in einer Zeile.
 - Heizung: tado meldet Sollwerte teils krumm (z. B. 16,82 °C). Sie werden jetzt auf 0,5 °C gerundet angezeigt.

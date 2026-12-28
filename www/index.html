@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '319';
+const VERSION = '321';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1826,6 +1826,12 @@ function idsNachladen(){
   const neu = allIds().filter(i => !abonniert.has(i)); if (!neu.length) return;
   neu.forEach(i => abonniert.add(i));
   socket.emit('subscribe', neu);
+  socket.emit('getStates', neu, (e, r) => { if (!e && r) for (const id in r) if (r[id]) emitState(id, r[id]); });
+}
+// einzelne zusätzliche Datenpunkte abonnieren (z. B. per Muster gefundene)
+function idsAbonnieren(liste){
+  if (!socket || DEMO) return; const neu = liste.filter(i => i && !abonniert.has(i)); if (!neu.length) return;
+  neu.forEach(i => abonniert.add(i)); socket.emit('subscribe', neu);
   socket.emit('getStates', neu, (e, r) => { if (!e && r) for (const id in r) if (r[id]) emitState(id, r[id]); });
 }
 async function connect(){
@@ -2094,7 +2100,7 @@ function renderItem(item, opts={}){
   if (pmSt && item.showPower !== false){
     const pw = el('span', 'sub pw'); txt.appendChild(pw);
     const updPw = () => { const w = parseFloat(val(pmSt.state)), an = truthy(val(st.state));
-      pw.textContent = !isNaN(w) && (an || w >= 1) ? (w >= 1000 ? nf.format(Math.round(w / 100) / 10) + ' kW' : nf.format(Math.round(w)) + ' W') : '';
+      pw.textContent = !isNaN(w) && an ? (w >= 1000 ? nf.format(Math.round(w / 100) / 10) + ' kW' : nf.format(Math.round(w)) + ' W') : '';
       pw.classList.toggle('hot', !isNaN(w) && w >= 1); };
     on(pmSt.state, updPw); on(st.state, updPw);
   }
@@ -4253,7 +4259,7 @@ W.LightRooms = (w, body, card, wid) => {
         const lvl = l.dimSt != null ? Math.round(+val(l.dimSt) || 0) : null;
         const mv = l.modus ? val(l.modus) : null, mt = mv == null ? '' : (mv === true || mv === 'true' ? ' · Auto' : ' · Hand');
         // Steckdosen mit Strommessung: momentane Leistung dazu (z. B. „an · 135 W“)
-        const pw = l.pm ? parseFloat(val(l.pm)) : NaN, pwT = !isNaN(pw) && (on || pw >= 1) ? ' · ' + (pw >= 1000 ? nf.format(Math.round(pw / 100) / 10) + ' kW' : nf.format(Math.round(pw)) + ' W') : '';
+        const pw = l.pm ? parseFloat(val(l.pm)) : NaN, pwT = !isNaN(pw) && on ? ' · ' + (pw >= 1000 ? nf.format(Math.round(pw / 100) / 10) + ' kW' : nf.format(Math.round(pw)) + ' W') : '';
         t.querySelector('.lr-s').textContent = (on ? (lvl != null ? lvl + ' %' : 'an') : 'aus') + pwT + mt; t.classList.toggle('hand', mv === false || mv === 'false');
         if (l.dim) { const inp = t.querySelector('.lr-dim'); if (document.activeElement !== inp && lvl != null) inp.value = Math.max(1, lvl); t.style.setProperty('--lv', on && lvl != null ? lvl / 100 : 1); }
       });
@@ -5022,7 +5028,7 @@ W.BatteryRings = (w, body) => {
 /* ---------- Tado-Unterseite (Overlay) ---------- */
 const TADO = {cfg: null, subs: [], pend: {}};
 function tadoIds(cfg){
-  const P = cfg.prefix, ids = [P + '.Home.state.presence'];
+  const P = cfg.prefix, ids = [P + '.Home.state.presence', P + '.Home.state.presenceLocked'];
   for (const r of cfg.rooms) for (const k of TADO_KEYS) ids.push(`${P}.Rooms.${r}.${k}`);
   return ids;
 }
@@ -5074,12 +5080,24 @@ function openTado(cfg){
     const warm = !isNaN(ist) && !isNaN(soll) && pw ? Math.max(-1, Math.min(1, (ist - soll) / 2)) : 0;
     e.style.setProperty('--warm', warm.toFixed(2));
   };
-  const updPres = () => { const p = String(val(P + '.Home.state.presence') || '').toUpperCase(); ov.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('act', b.dataset.p === p)); };
+  // tado: presence = aktueller Zustand (HOME/AWAY), presenceLocked = von Hand festgelegt. Nicht festgelegt → „Automatisch“ (Geofencing) markieren
+  // und den erkannten Zustand dazuschreiben; festgelegt → Zuhause bzw. Abwesend markieren.
+  // Home.state.presence aktualisiert der tado-Adapter nur selten – im Automatik-Modus deshalb aus den Handys (Mobile_Devices.*.location.atHome) ableiten
+  let handys = [];
+  const handyZustand = () => { const w = handys.map(id => val(id)).filter(v => v != null); return w.length ? (w.some(v => v === true || v === 'true') ? 'HOME' : 'AWAY') : null; };
+  if (socket && !DEMO) socket.emit('getForeignStates', P + '.Mobile_Devices.*.location.atHome', (e, r) => { if (e || !r) return;
+    handys = Object.keys(r).filter(id => { const g = val(id.replace(/location\.atHome$/, 'settings.geoTrackingEnabled')); return g !== false && g !== 'false'; });
+    for (const id of Object.keys(r)) if (r[id]) emitState(id, r[id]); idsAbonnieren(handys); handys.forEach(id => sub(id, updPres)); updPres(); });
+  const updPres = () => { const lk = val(P + '.Home.state.presenceLocked'), fest0 = lk === true || lk === 'true', hz = !fest0 ? handyZustand() : null;
+    const p = hz || String(val(P + '.Home.state.presence') || '').toUpperCase();
+    const fest = lk === true || lk === 'true', akt = lk == null ? p : (fest ? p : 'AUTO');
+    ov.querySelectorAll('[data-p]').forEach(b => { b.classList.toggle('act', b.dataset.p === akt);
+      if (b.dataset.p === 'AUTO') b.innerHTML = 'Automatisch' + (akt === 'AUTO' && (p === 'HOME' || p === 'AWAY') ? `<small> · ${p === 'HOME' ? 'zu Hause' : 'abwesend'}</small>` : ''); }); };
   // eigene Beobachter, beim Schließen wieder entfernt
   TADO.subs.forEach(([id, fn]) => keepListeners[id] && keepListeners[id].delete(fn)); TADO.subs = [];
   const sub = (id, fn) => { onKeep(id, fn); TADO.subs.push([id, fn]); };
   for (const r of cfg.rooms){ const fn = () => updRoom(r); for (const k of TADO_KEYS) sub(`${P}.Rooms.${r}.${k}`, fn); updRoom(r); }
-  sub(P + '.Home.state.presence', updPres); updPres();
+  sub(P + '.Home.state.presence', updPres); sub(P + '.Home.state.presenceLocked', updPres); updPres();
   // Bedienung
   const timers = {};
   ov.onclick = ev => {

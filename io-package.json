@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.25",
+        "version": "0.36.27",
         "news": {
+            "0.36.27": {
+                "de": "tado: Automatik-Zustand aus den Handys abgeleitet (Home.state.presence wird vom Adapter kaum aktualisiert); Steckdosen zeigen Leistung nur, wenn eingeschaltet",
+                "en": "tado: automatic presence derived from mobile devices; plugs show power only when on"
+            },
+            "0.36.26": {
+                "de": "tado: Schalter Zuhause/Abwesend/Automatisch zeigt jetzt, ob von Hand festgelegt oder automatisch (Geofencing), mit erkanntem Zustand",
+                "en": "tado: presence switch shows manual vs. automatic (geofencing) with detected state"
+            },
             "0.36.25": {
                 "de": "Heizung am Handy: Kacheln 2×2, Raumliste ohne Umbrüche und Überlappungen; tado-Sollwerte auf 0,5 °C gerundet (statt z. B. 16,82°)",
                 "en": "Heating on phones: 2×2 tiles, clean room list; tado setpoints rounded to 0.5 °C"
