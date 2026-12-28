@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.15",
+        "version": "0.36.16",
         "news": {
+            "0.36.16": {
+                "de": "Heizung: wieder alle Räume in der Liste, kompakter; Knopf „Räume einstellen“ entfällt, ein Tipp auf die Raumliste öffnet die tado-Steuerung",
+                "en": "Heating: all rooms listed again in compact form; tapping the list opens tado control"
+            },
             "0.36.15": {
                 "de": "Heizung: Raumliste kompakt (nur Räume mit Wärmeanforderung, max. 4, plus offene Fenster; Rest als eine Zeile) – Heizkreis passt ohne Scrollen",
                 "en": "Heating: compact room list so the heating circuit fits without scrolling"
