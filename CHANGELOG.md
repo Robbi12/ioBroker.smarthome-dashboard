@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.12
+- Heizung (tado regelt): Die Kachel „Raum“ zeigte die Raumtemperatur der Viessmann. Unklar war, zu welchem Raum sie gehört, und für die Regelung ist sie ohne Bedeutung. Jetzt heißt die Kachel „Räume“ und zeigt den kältesten bis wärmsten Raum laut tado (z. B. „17–23,4°“), darunter die beiden Raumnamen.
+
 ## 0.36.11
 - Heizung: Regelt tado den Kessel, ist die Heizkennlinie der Viessmann ohne Wirkung. Der Heizkreis zeigt deshalb statt der Kurve eine Liste aller tado-Räume mit Ist- und Solltemperatur, Heizleistung in Prozent und offenen Fenstern, sortiert nach Wärmeanforderung. Oben steht „tado regelt · X heizen“. Die Soll-Werte der Viessmann (Vorlauf, Kessel, Raum) sind ausgeblendet. Abschaltbar mit `tadoRegelt: false` in der Widget-Konfiguration.
 

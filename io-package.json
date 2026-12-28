@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.11",
+        "version": "0.36.12",
         "news": {
+            "0.36.12": {
+                "de": "Heizung (tado regelt): Kachel „Räume“ zeigt kältesten bis wärmsten Raum laut tado statt der Raumtemperatur der Viessmann",
+                "en": "Heating (tado mode): “rooms” tile shows coldest to warmest room from tado"
+            },
             "0.36.11": {
                 "de": "Heizung: Wenn tado den Kessel regelt, zeigt der Heizkreis statt der wirkungslosen Heizkurve, welche Räume Wärme anfordern (Ist, Soll, Heizleistung); Soll-Werte der Viessmann ausgeblendet",
                 "en": "Heating: when tado controls the boiler, the heating circuit shows which rooms request heat instead of the ineffective heating curve"
