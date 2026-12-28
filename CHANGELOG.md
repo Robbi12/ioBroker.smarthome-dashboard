@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.21
+- Startseite: In „Heute & Morgen“ steht bei der Zirkulation kein „aus“ mehr. Läuft sie, ist die Zeile hervorgehoben und zeigt „an“.
+
 ## 0.36.20
 - Einstellungen: Die unteren Abschnitte (Adresse des Web-Adapters, Abstand auf der Licht-Seite, Zurück zur Startseite, Versionsnummer) waren noch eingerückt. Jetzt stehen sie bündig mit dem Rest.
 

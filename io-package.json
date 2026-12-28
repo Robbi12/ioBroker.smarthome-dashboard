@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.20",
+        "version": "0.36.21",
         "news": {
+            "0.36.21": {
+                "de": "Startseite: „aus“ bei Zirkulation entfällt (läuft sie, ist die Zeile hervorgehoben)",
+                "en": "Start page: “off” removed from circulation row"
+            },
             "0.36.20": {
                 "de": "Einstellungen: untere Abschnitte (Adresse, Abstand Licht-Seite, Zurück zur Startseite, Version) bündig mit dem Rest",
                 "en": "Settings: lower sections aligned with the rest"
