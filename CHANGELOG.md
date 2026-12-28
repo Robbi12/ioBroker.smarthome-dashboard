@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.14
+- Heizung: Durch die neue Raumliste rutschte der Knopf zur tado-Steuerung am Tablet unter den sichtbaren Rand. Jetzt steht er als „Räume einstellen“ direkt unter den Temperaturen. Auch ein Tipp auf die Raumliste öffnet die Steuerung. Die Karte lässt sich scrollen, falls sie nicht ganz passt.
+
+## 0.36.13
+- Heizung: In der Kachel „Räume“ stehen kältester und wärmster Raum jetzt in zwei Zeilen (↓ kältester, ↑ wärmster), damit die Namen nicht mehr abgeschnitten werden.
+
 ## 0.36.12
 - Heizung (tado regelt): Die Kachel „Raum“ zeigte die Raumtemperatur der Viessmann. Unklar war, zu welchem Raum sie gehört, und für die Regelung ist sie ohne Bedeutung. Jetzt heißt die Kachel „Räume“ und zeigt den kältesten bis wärmsten Raum laut tado (z. B. „17–23,4°“), darunter die beiden Raumnamen.
 

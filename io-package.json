@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.12",
+        "version": "0.36.14",
         "news": {
+            "0.36.14": {
+                "de": "Heizung: Knopf zur tado-Steuerung („Räume einstellen“) wieder sichtbar, direkt unter den Temperaturen; Antippen der Raumliste öffnet ebenfalls die Steuerung",
+                "en": "Heating: tado control button visible again; tapping the room list also opens it"
+            },
+            "0.36.13": {
+                "de": "Heizung: Kachel „Räume“ zeigt kältesten und wärmsten Raum in zwei Zeilen (↓/↑), damit die Namen nicht abgeschnitten werden",
+                "en": "Heating: “rooms” tile shows coldest and warmest room on two lines"
+            },
             "0.36.12": {
                 "de": "Heizung (tado regelt): Kachel „Räume“ zeigt kältesten bis wärmsten Raum laut tado statt der Raumtemperatur der Viessmann",
                 "en": "Heating (tado mode): “rooms” tile shows coldest to warmest room from tado"
