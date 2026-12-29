@@ -8,6 +8,25 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.48
+- Grundriss: Steckdosen und Schalter hatten ein festes, durchgestrichenes Symbol. Jetzt leuchten sie grün, wenn sie an sind, und zeigen darunter die momentane Leistung (z. B. „45 W“). Ein Tipp schaltet sie.
+
+## 0.36.47
+- Grundriss: Schornsteine (`kamine` im Plan) werden als Mauerblock mit zwei Zügen gezeichnet, wie im Bauplan.
+
+## 0.36.46
+- Grundriss: Unter den Raumnamen erscheint kein Bewegungssymbol mehr. Bewegung zeigen nur noch die einzelnen Melder an ihrem Platz.
+
+## 0.36.45
+- Grundriss: Ein JSON mit `"ergaenzen": true` fügt nur die mitgeschickten Geschosse hinzu bzw. ersetzt gleichnamige. Der übrige Plan mit allen Positionen bleibt erhalten. Die Geschosse werden nach Ebene sortiert (Keller, Erdgeschoss, Obergeschoss).
+- Bearbeiten-Modus: Räume antippen und umbenennen. Neue Geräte aus „Hinzufügen“ landen im gewählten Raum.
+
+## 0.36.44
+- Grundriss: Hat ein Raum kein Thermometer bzw. keine Heizung, kommt die Temperatur von einem anderen Gerät im Raum, das sie misst, z. B. dem Bewegungsmelder im Vorhaus. Sie erscheint im Plan und in der Raumkachel.
+
+## 0.36.43
+- Grundriss: Unter dem Raumnamen erscheint kein Sammelsymbol für Bewegung mehr, wenn der Bewegungsmelder im Raum platziert ist. Dasselbe gilt fürs Licht, wenn die Lampen platziert sind. Die Symbole an ihrem Platz zeigen den Zustand selbst.
+
 ## 0.36.42
 - Grundriss: Lampen mit mehreren Kanälen in einem Gerät (z. B. „Licht WC“ mit Decke und Spiegel) bekommen je Kanal ein eigenes Symbol. Jedes lässt sich einzeln platzieren und schalten und steht einzeln in der Liste „Licht an“.
 

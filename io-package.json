@@ -1,8 +1,32 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.42",
+        "version": "0.36.48",
         "news": {
+            "0.36.48": {
+                "de": "Grundriss: Steckdosen zeigen an/aus (grün) und die Leistung, Tippen schaltet",
+                "en": "Floor plan: sockets show state and power, tap to switch"
+            },
+            "0.36.47": {
+                "de": "Grundriss: Schornstein (kamine) wird als Mauerblock mit Zügen gezeichnet",
+                "en": "Floor plan: chimney drawn as wall block"
+            },
+            "0.36.46": {
+                "de": "Grundriss: kein Bewegungs-Sammelsymbol mehr unter den Raumnamen",
+                "en": "Floor plan: no room-level motion icon"
+            },
+            "0.36.45": {
+                "de": "Grundriss: mehrere Geschosse ergänzen, ohne den bestehenden Plan zu überschreiben („ergaenzen“); Räume im Bearbeiten-Modus umbenennen; neue Geräte landen im gewählten Raum",
+                "en": "Floor plan: add floors without overwriting, rename rooms in editor"
+            },
+            "0.36.44": {
+                "de": "Grundriss: Raumtemperatur auch von Bewegungsmeldern u. a., wenn im Raum kein Thermometer ist (z. B. Vorhaus)",
+                "en": "Floor plan: room temperature also from motion sensors etc. when no thermometer"
+            },
+            "0.36.43": {
+                "de": "Grundriss: Sammelsymbol für Bewegung und Licht unter dem Raumnamen entfällt, wenn die Melder bzw. Lampen im Raum platziert sind",
+                "en": "Floor plan: room summary icons hidden when sensors/lamps are placed"
+            },
             "0.36.42": {
                 "de": "Grundriss: Lampen mit mehreren Kanälen (z. B. WC Decke und Spiegel) bekommen je ein eigenes Symbol zum Platzieren und Schalten",
                 "en": "Floor plan: multi-channel lamps get one marker per channel"

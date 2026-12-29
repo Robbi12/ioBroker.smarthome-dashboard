@@ -260,7 +260,24 @@ class SmarthomeDashboard extends utils.Adapter {
         if (this.sicherung && state) this.sicherung.stateChange(id);
         if (!state || state.ack) return;
         if (id.endsWith('.dashboard.grundriss')) {
-            try { await this.grundrissEinbauen(); await this.setStateAsync('dashboard.grundriss', state.val, true); }
+            try {
+                let txt = state.val;
+                // „ergaenzen“: nur die mitgeschickten Geschosse einfügen bzw. ersetzen (gleicher Name), der Rest des Plans bleibt
+                const neu = typeof txt === 'string' && txt.trim() ? JSON.parse(txt) : null;
+                if (neu && neu.ergaenzen) {
+                    const cs = await this.getStateAsync('dashboard.config');
+                    const alt = (cs && cs.val && JSON.parse(cs.val).grundriss) || { geschosse: [] };
+                    const gs = (alt.geschosse || []).slice();
+                    for (const g of neu.geschosse || []) { const i = gs.findIndex(x => x.name === g.name); if (i >= 0) gs[i] = g; else gs.push(g); }
+                    const eb = g => typeof g.ebene === 'number' ? g.ebene : (/keller|ug/i.test(g.name) ? -1 : /ober|og|dach/i.test(g.name) ? 1 : 0);
+                    gs.sort((a, b) => eb(a) - eb(b));
+                    const plan = Object.assign({}, alt, { geschosse: gs }); delete plan.ergaenzen;
+                    txt = JSON.stringify(plan);
+                    this.log.info('Grundriss ergänzt: ' + (neu.geschosse || []).map(g => g.name).join(', '));
+                }
+                await this.setStateAsync('dashboard.grundriss', txt, true);
+                await this.grundrissEinbauen();
+            }
             catch (e) { this.log.warn('Grundriss: ' + e.message); }
             return;
         }
