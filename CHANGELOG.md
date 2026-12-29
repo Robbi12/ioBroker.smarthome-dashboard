@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.61
+- Grundriss: Beim Öffnen des Reiters ist immer das Erdgeschoss gewählt. Bisher blieb das zuletzt gewählte Geschoss stehen.
+
 ## 0.36.60
 - Grundriss, Bearbeiten: Neuer Knopf „Symbol ausblenden“ bzw. „Symbol einblenden“ für ein gewähltes Gerät. Das Symbol verschwindet aus dem Plan, das Gerät bleibt aber dem Raum zugeordnet und liefert weiter Raumtemperatur, Wärmekarte und die Warnung „Fenster offen + Heizung“. Im Bearbeiten-Modus erscheinen ausgeblendete Symbole blass.
 

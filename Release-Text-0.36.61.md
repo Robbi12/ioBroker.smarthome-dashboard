@@ -1,0 +1,166 @@
+## 0.36.61
+
+### Grundriss
+- Startet immer mit dem Erdgeschoss
+
+### Aus 0.36.60
+
+### Grundriss: Symbole ausblenden
+- „Symbol ausblenden“ im Bearbeiten-Modus: das Symbol verschwindet, das Gerät liefert weiter Raumtemperatur, Wärmekarte und Warnungen
+
+### Aus 0.36.59
+
+### Handy: Abfallkalender
+- Kachel „Abfall“ auf der Handy-Startseite mit den nächsten zwei Abholungen; heute/morgen gelb hervorgehoben
+- Antippen öffnet den ganzen Abfallkalender
+
+### Aus 0.36.58
+
+### Wärmekarte
+- Wohnen und Essen werden als ein großer Raum gefärbt; allgemein übernimmt ein Raum ohne Thermometer die Temperatur des offen verbundenen Nachbarraums
+
+### Aus 0.36.57
+
+### Grundriss bei Tag und Nacht
+- Tag: Hausschatten wandert mit der Sonne, Fenster auf der Sonnenseite glänzen
+- Nacht: Licht fällt durch die Fenster nach draußen (bei geschlossenem Rollo schwächer), Außenlampen leuchten ihre Fläche aus, schwacher Sternenhimmel
+- Weicher Farbübergang nach Sonnenhöhe
+
+### Aus 0.36.56
+
+### Grundriss
+- Sonnen-/Mondanzeige oben links entfernt; Farben nach Tageszeit und Sonnenlicht bleiben
+
+### Aus 0.36.55
+
+### Grundriss: Zoomen
+- Zwei Finger, Mausrad oder Knöpfe unten rechts (+, −, Einpassen), bis vierfach
+- Vergrößert mit einem Finger verschieben
+- Zoom bleibt beim Wechsel der Geschosse
+
+### Aus 0.36.54
+
+### Grundriss
+- Alle Geschosse im selben Maßstab, kein Springen beim Umschalten
+- Sonnenlicht aus der richtigen Himmelsrichtung (Ausrichtung unter „Plan bearbeiten“ änderbar)
+- Wärmekarte: Räume nach Temperatur blau/rot
+- Fenster offen und Heizung an: Raum blinkt rot, Hinweis „Heizung läuft!“
+- Rollos als Lamellen über den Fenstern
+- Langes Drücken auf eine dimmbare Lampe: Helligkeitsschieber
+- Haushaltsgeräte mit drehendem Ring und Restzeit, grün wenn fertig
+- Klingel: Haustür blinkt gelb, Hinweis in der Leiste
+
+### Aus 0.36.53
+
+### Grundriss nach Tageszeit
+- Tag hell und warm, Dämmerung orange-violett, Nacht dunkelblau
+- Sonne auf ihrem Tagesbogen mit Sonnenuntergang; nachts Mond in der aktuellen Phase mit Sternen und Sonnenaufgang
+
+### Licht realistischer
+- Räume leuchten nach Helligkeit: 8 % Bewegungslicht glimmt, 50 % leuchtet deutlich
+- Licht im Treppenraum scheint leicht ins Geschoss darüber bzw. darunter
+
+### Aus 0.36.52
+
+### Grundriss: Leiste springt nicht mehr
+- Nach dem Umschalten der Geschosse schrieben die vorher gezeigten Geschosse weiter in die rechte Leiste, sodass Kacheln und Werte hin und her wechselten. Behoben.
+
+### Aus 0.36.51
+
+### Grundriss: kein Flackern mehr
+- Die rechte Leiste wird nur neu gezeichnet, wenn sich ein angezeigter Wert wirklich ändert
+
+### Aus 0.36.50
+
+### Grundriss: Sicherung des vorherigen Plans
+- Bei jeder Änderung bleibt der vorherige Plan in `dashboard.grundriss_vorher` erhalten; zum Wiederherstellen zurück nach `dashboard.grundriss` kopieren
+
+### Aus 0.36.49
+
+### Tavascan: Abstecken-Meldung geht nicht mehr verloren
+- Die Telegram-Meldung „ausgesteckt“ kommt gleich nach der Bestätigung (1 Min), nicht erst nach 5 Min
+- Wird das Auto während eines Adapter-Neustarts (z. B. Update) ausgesteckt, kommt die Meldung danach, genau einmal
+
+### Aus 0.36.48
+
+### Grundriss: Steckdosen
+- Steckdosen und Schalter leuchten grün, wenn sie an sind, und zeigen die Leistung
+- Ein Tipp schaltet sie
+
+### Aus 0.36.47
+
+### Grundriss
+- Schornstein wird als Mauerblock mit zwei Zügen gezeichnet
+
+### Aus 0.36.46
+
+### Grundriss
+- Kein Bewegungssymbol mehr unter den Raumnamen; Bewegung zeigen die einzelnen Melder an ihrem Platz
+
+### Aus 0.36.45
+
+### Grundriss: Keller und Obergeschoss
+- Weitere Geschosse lassen sich ergänzen, ohne den bestehenden Plan zu überschreiben
+- Im Bearbeiten-Modus Räume antippen und umbenennen
+- Neue Geräte landen im gewählten Raum
+
+### Aus 0.36.44
+
+### Grundriss: Temperatur auch vom Bewegungsmelder
+- Räume ohne Thermometer nehmen die Temperatur von einem anderen Gerät, das sie misst, z. B. vom Bewegungsmelder im Vorhaus
+
+### Aus 0.36.43
+
+### Grundriss aufgeräumt
+- Kein Sammelsymbol mehr für Bewegung oder Licht unter dem Raumnamen, wenn die Melder bzw. Lampen im Raum platziert sind
+
+### Aus 0.36.42
+
+### Grundriss: Lampen mit mehreren Kanälen
+- „Licht WC“ hat jetzt zwei Symbole, Decke und Spiegel. Beide lassen sich getrennt platzieren und schalten.
+
+### Aus 0.36.41
+
+### Grundriss selbst bearbeiten
+- Knopf „Plan bearbeiten“ rechts oben, mit PIN, falls gesetzt
+- Geräte, Fenster, Türen und Ofen mit dem Finger verschieben; ein Gerät in einen anderen Raum ziehen ordnet es dort zu
+- Fenster und Türen breiter, schmaler, drehen oder löschen; Kontakt und Rollo auswählen
+- Geräte, Fenster und Türen hinzufügen
+- „Speichern“ übernimmt den Plan dauerhaft
+- Platzierte Lampen leuchten im Plan und schalten per Tippen
+
+### Aus 0.36.40
+
+### Grundriss: Kaminofen im Plan
+- Eigenes Symbol, glüht orange bei Betrieb und zeigt die Brennraumtemperatur
+- Antippen öffnet den Kaminofen
+
+### Aus 0.36.39
+
+### Grundriss: rechte Seite mit Kacheln
+- Oben drei Zähler (Licht an, Offen, Bewegung), die farbig werden, wenn etwas zutrifft
+- Offene Fenster und Türen mit Raum und „seit …“
+- Raumkacheln mit Temperatur und Symbolen, warm getönt bei Licht; antippen öffnet den Raum
+- Liste der Lichter, die an sind
+
+### Aus 0.36.38
+
+### Grundriss nutzt die Werte der Kacheln
+- Licht an/aus, offen/zu und Bewegung werden genau wie in den Kacheln gelesen: gleicher Hauptwert, gleicher Anzeige-Text, gleiches Symbol.
+- Damit stimmt auch das Garagentor (1 = geschlossen), das vorher als offen gezeigt wurde.
+
+### Aus 0.36.36
+
+### Neu (Test): Reiter „Grundriss“
+- Räume mit Licht (Raum leuchtet warm), offenen Fenstern und Türen (rot), Bewegung und Temperatur
+- Rollos färben das Fenster dunkel
+- Raum antippen: alle Geräte des Raums zum Schalten
+- Rechts die Listen „Licht an“, „Offen“ und „Bewegung“
+- Der Plan selbst liegt nur in ioBroker im Datenpunkt `smarthome-dashboard.0.dashboard.grundriss` (JSON), nicht im Adapter. Ist der Datenpunkt leer, erscheint kein Reiter.
+
+### Enthält auch 0.36.20 bis 0.36.35
+- Strom heute mit kW-Skala und „Spitze Haus“
+- Tavascan-Ring, Haustür live (Licht, Nachtlicht, Ton), Steckdosen-Leistung, tado-Automatik, Heizung am Handy u. a.
+
+### Installation
+Über `https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/0.36.61` installieren, danach Dashboard bzw. App neu laden.

@@ -1741,7 +1741,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '354';
+const VERSION = '355';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4004,7 +4004,8 @@ W.FloorPlan = (w, body) => {
   let ED = null, sel = null, gen = 0, ZM = { z: 1, x: 0, y: 0 };   // ZM: Zoom und Verschiebung (bleibt beim Umschalten der Geschosse)   // gen: nur die zuletzt gezeichnete Ansicht darf aktualisieren (sonst schreiben alte Geschosse in dieselbe Leiste)   // Bearbeiten: Arbeitskopie des Plans und ausgewähltes Element
   body.innerHTML = '';
   if (!G || !Array.isArray(G.geschosse) || !G.geschosse.length) { body.innerHTML = '<div class="unsupported" style="padding:30px;text-align:center">Noch kein Grundriss hinterlegt (Datenpunkt dashboard.grundriss).</div>'; return; }
-  let gi = Math.min(+(LS.get('grGeschoss') || 0) || 0, G.geschosse.length - 1);
+  // beim Öffnen immer das Erdgeschoss (Ebene 0) – der Hauptbereich
+  let gi = Math.max(0, G.geschosse.findIndex(x => typeof x.ebene === 'number' ? x.ebene === 0 : /erd|eg\b/i.test(x.name || '')));
   // Beschreibung eines Geräts aus den vorhandenen Kacheln übernehmen (Hauptwert, Unterzeile, Schieber)
   const itemIdx = {}; for (const x of Object.values(CFG.widgets)) for (const it of x.items || []) if (it.device && it.primary && !itemIdx[it.device]) itemIdx[it.device] = it;
   const S = (d, re) => { const s = d && d.states || {}; const k = Object.keys(s).find(k => re.test(k) && s[k] && s[k].state); return k ? s[k].state : null; };
@@ -4293,7 +4294,7 @@ W.FloorPlan = (w, body) => {
       st._h = h; st.innerHTML = h;
       st.querySelectorAll('[data-rn]').forEach(e => e.onclick = () => raumPop(alle.find(x => x.name === e.dataset.rn)));
     };
-    if (G.geschosse.length > 1) { const fl = el('div', 'gr-fl'); G.geschosse.forEach((x, i) => { const b = el('button', 'btn' + (i === gi ? ' on' : ''), esc(x.name)); b.onclick = () => { gi = i; LS.set('grGeschoss', String(i)); zeichnen(); }; fl.appendChild(b); }); side.appendChild(fl); }
+    if (G.geschosse.length > 1) { const fl = el('div', 'gr-fl'); G.geschosse.forEach((x, i) => { const b = el('button', 'btn' + (i === gi ? ' on' : ''), esc(x.name)); b.onclick = () => { gi = i; zeichnen(); }; fl.appendChild(b); }); side.appendChild(fl); }
     side.appendChild(el('div', 'gr-st'));
     if (!ED) { const row = el('div', 'gr-top'), hb = el('button', 'btn gr-edb' + (LS.get('grHeat') === '1' ? ' on' : ''), iconHtml('thermometer') + 'Wärmekarte'), eb = el('button', 'btn gr-edb', iconHtml('pencil-outline') + 'Plan bearbeiten');
       hb.onclick = () => { LS.set('grHeat', LS.get('grHeat') === '1' ? '0' : '1'); hb.classList.toggle('on'); upd(); };

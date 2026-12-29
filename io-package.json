@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.60",
+        "version": "0.36.61",
         "news": {
+            "0.36.61": {
+                "de": "Grundriss startet immer mit dem Erdgeschoss",
+                "en": "Floor plan always opens on the ground floor"
+            },
             "0.36.60": {
                 "de": "Grundriss: „Symbol ausblenden“ – Gerät bleibt dem Raum zugeordnet (Temperatur, Wärmekarte, Warnungen), nur das Symbol verschwindet",
                 "en": "Floor plan: hide a device symbol while keeping it assigned to the room"
