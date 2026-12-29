@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.36",
+        "version": "0.36.38",
         "news": {
+            "0.36.38": {
+                "de": "Grundriss liest Licht, offen/zu und Bewegung genau wie die Kacheln (Anzeige-Text, Symbol, Hauptwert)",
+                "en": "Floor plan reads light, open/closed and motion exactly like the tiles"
+            },
+            "0.36.37": {
+                "de": "Grundriss: offen/zu wie in der Kachel (Garagentor 1 = geschlossen wurde als offen gezeigt)",
+                "en": "Floor plan: open/closed uses the tile display text (garage door was shown open)"
+            },
             "0.36.36": {
                 "de": "Neu (Test): Reiter „Grundriss“ – Räume mit Licht, offenen Fenstern/Türen, Bewegung und Temperatur. Plan wird privat im Datenpunkt dashboard.grundriss hinterlegt.",
                 "en": "New (test): floor plan tab with lights, open windows/doors, motion and temperature; plan stored privately in dashboard.grundriss"

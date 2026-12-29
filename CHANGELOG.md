@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.38
+- Grundriss: Licht an/aus, offen/zu und Bewegung werden genau wie in den Kacheln gelesen. Er nimmt denselben Hauptwert, denselben Anzeige-Text (z. B. „Offen“, „Gekippt“, auch Vergleiche wie „>0“) und dasselbe Symbol. Was eine Kachel richtig zeigt, zeigt damit auch der Plan richtig.
+
+## 0.36.37
+- Grundriss: Ob ein Fenster, eine Tür oder ein Tor offen ist, richtet sich jetzt nach dem Anzeige-Text der Kachel („Offen“, „Gekippt“, „Geschlossen“). Das Garagentor meldet 1 für geschlossen und wurde deshalb fälschlich als offen gezeigt.
+
 ## 0.36.36
 - Neu (Test): Reiter „Grundriss“. Er zeigt die Räume mit Licht (Raum leuchtet), offenen Fenstern und Türen (rot), Bewegung und Temperatur. Rollos färben das Fenster dunkel. Antippen eines Raums zeigt alle seine Geräte zum Schalten. Rechts stehen Listen „Licht an“, „Offen“ und „Bewegung“.
 - Der Plan liegt nur in ioBroker im Datenpunkt `smarthome-dashboard.0.dashboard.grundriss` (JSON) und nicht im Adapter. Ist er leer, gibt es keinen Reiter.
