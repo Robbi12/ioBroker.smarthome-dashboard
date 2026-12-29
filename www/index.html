@@ -1725,7 +1725,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '337';
+const VERSION = '338';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3996,7 +3996,12 @@ W.FloorPlan = (w, body) => {
   const bewId = d => haupt(kOf(d), /^occupancy$|^presence$|^motion$/i);
   const tempId = d => S(d, /^temperature$/i);
   const istAuf = d => aktiv(d, offenId(d));
-  const name = k => (D[k] && (D[k]._name || D[k].name)) || k;
+  const lichtKeys = d => { const s = d.states || {}; return Object.keys(s).filter(k => s[k] && s[k].state && (/^power(\d+|[A-Z]\w*)?$/.test(k) && !/Meter|Current|Consumption|Counter/.test(k) || k === 'state')); };
+  // Lampen mit mehreren Kanälen (z. B. WC Decke + Spiegel): je Kanal ein eigenes Symbol, Schlüssel „Gerät|Kanal“
+  const kanaele = k => { const d = D[k]; if (!d || art(d) !== 'licht') return [k]; const ks = lichtKeys(d); return ks.length > 1 ? ks.map(c => k + '|' + c) : [k]; };
+  const name0 = k => (D[k] && (D[k]._name || D[k].name)) || k;
+  const name = e => { const [k, c] = String(e).split('|'); if (!c) return name0(k); const st = (D[k].states || {})[c] || {}; const lb = (typeof itemLabel === 'function' && itemLabel(k, c)) || st.label || c.replace(/^power/, ''); const n0 = name0(k), w0 = new Set(n0.toLowerCase().split(/\s+/)), rest = String(lb).split(/\s+/).filter(w => !w0.has(w.toLowerCase())).join(' '); return rest ? n0 + ' ' + rest : n0 + ' ' + lb; };
+  const kIds = e => { const [k, c] = String(e).split('|'); return c ? [D[k].states[c].state] : lichtIds(D[k]); };
   // Schalten wie der Schalter in der Kachel (ON/OFF, 1/0, true/false, eigene an/aus-Werte)
   const schalte = (d, id, an) => { const st = stOf(d, id), pr = st.properties && typeof st.properties === 'object' ? st.properties : {}, cur = val(id), tgt = st.action || id;
     let nv = an; if (pr.on !== undefined || pr.off !== undefined) { const w = an ? pr.on : pr.off; if (w !== undefined) nv = w === 'true' ? true : w === 'false' ? false : (w !== '' && !isNaN(Number(w)) ? Number(w) : w); }
@@ -4013,9 +4018,9 @@ W.FloorPlan = (w, body) => {
           if (weg) fertig(s0, (u.clientX - x0) * cmPx(), (u.clientY - y0) * cmPx()); else waehle(); zeichnen(); };
         e.addEventListener('pointermove', mv); e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up); }); };
     const setz = (e, x, y) => { const vb = svg.viewBox.baseVal; e.style.left = (x - vb.x) / vb.width * 100 + '%'; e.style.top = (y - vb.y) / vb.height * 100 + '%'; };
-    for (const [k, e, r, p] of mks) ziehe(e, () => p.slice(), (s0, dx, dy) => setz(e, s0[0] + dx, s0[1] + dy),
+    for (const [k, e, r, p, k0] of mks) ziehe(e, () => p.slice(), (s0, dx, dy) => setz(e, s0[0] + dx, s0[1] + dy),
       (s0, dx, dy) => { const x = r5(s0[0] + dx), y = r5(s0[1] + dy); g.pos = g.pos || {}; g.pos[k] = [x, y]; const ziel = raumAn(g, x, y);
-        if (ziel && !(ziel.geraete || []).includes(k)) { for (const q of alle) q.geraete = (q.geraete || []).filter(x2 => x2 !== k); (ziel.geraete = ziel.geraete || []).push(k); }
+        if (ziel && !(ziel.geraete || []).includes(k0)) { for (const q of alle) q.geraete = (q.geraete || []).filter(x2 => x2 !== k0); (ziel.geraete = ziel.geraete || []).push(k0); }
         sel = { typ: 'geraet', k }; }, () => { sel = { typ: 'geraet', k }; });
     for (const [o, e] of obs) ziehe(e, () => o.r.slice(), (s0, dx, dy) => setz(e, s0[0] + s0[2] / 2 + dx, s0[1] + s0[3] / 2 + dy),
       (s0, dx, dy) => { o.r = [r5(s0[0] + dx), r5(s0[1] + dy), s0[2], s0[3]]; sel = { typ: 'objekte', i: g.objekte.indexOf(o) }; }, () => { sel = { typ: 'objekte', i: g.objekte.indexOf(o) }; });
@@ -4031,7 +4036,7 @@ W.FloorPlan = (w, body) => {
     const nach = fn => Object.keys(D).filter(k => D[k] && D[k].states && fn(D[k])).sort((a, b) => name(a).localeCompare(name(b), 'de'));
     let h = card('Plan bearbeiten', '<div class="gr-hint">Symbole, Fenster, Türen und den Ofen mit dem Finger verschieben. Ziehst du ein Gerät in einen anderen Raum, gehört es danach dorthin. Antippen wählt aus.</div>');
     let sh = '<div class="gr-hint">Nichts ausgewählt.</div>';
-    if (sel && sel.typ === 'geraet') sh = `<b class="gr-seln">${esc(name(sel.k))}</b><div class="gr-btns"><button class="btn" data-a="weg">${iconHtml('delete-outline')}Aus dem Plan nehmen</button></div>`;
+    if (sel && sel.typ === 'geraet') sh = `<b class="gr-seln">${esc(name(sel.k))}</b><div class="gr-btns"><button class="btn" data-a="weg">${iconHtml('delete-outline')}Aus dem Plan nehmen</button></div>` + (sel.k.includes('|') ? '<div class="gr-hint" style="margin-top:6px">Entfernt das ganze Gerät mit allen Kanälen.</div>' : '');
     if (sel && (sel.typ === 'fenster' || sel.typ === 'tueren')) { const f = g[sel.typ][sel.i];
       sh = `<b class="gr-seln">${sel.typ === 'fenster' ? 'Fenster' : 'Tür'} · ${Math.round(Math.max(f.r[2], f.r[3]))} cm</b><div class="gr-btns"><button class="btn" data-a="schmal">${iconHtml('minus')}schmaler</button><button class="btn" data-a="breit">${iconHtml('plus')}breiter</button><button class="btn" data-a="dreh">${iconHtml('rotate-right')}drehen</button><button class="btn" data-a="weg">${iconHtml('delete-outline')}löschen</button></div>`
         + `<label class="gr-lab">Kontakt<select data-s="sensor">${opt(nach(d => ['window', 'door'].includes(d.function) || art(d) === 'tor'), f.sensor)}</select></label><label class="gr-lab">Rollo<select data-s="rollo">${opt(nach(d => d.function === 'blind'), f.rollo)}</select></label>`; }
@@ -4048,7 +4053,7 @@ W.FloorPlan = (w, body) => {
       if (a === 'neu' && b.value) { const k = b.value, [x, y] = mitte(), r = raumAn(g, x, y) || alle[0]; (r.geraete = r.geraete || []).push(k); g.pos = g.pos || {}; g.pos[k] = [x, y]; sel = { typ: 'geraet', k }; return zeichnen(); }
       if (a === 'nf' || a === 'nt') { const typ = a === 'nf' ? 'fenster' : 'tueren', [x, y] = mitte(); (g[typ] = g[typ] || []).push({ r: [x - 50, y - 18, 100, 36.5] }); sel = { typ, i: g[typ].length - 1 }; return zeichnen(); }
       if (!sel) return;
-      if (sel.typ === 'geraet' && a === 'weg') { for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== sel.k); if (g.pos) delete g.pos[sel.k]; sel = null; return zeichnen(); }
+      if (sel.typ === 'geraet' && a === 'weg') { const k0 = sel.k.split('|')[0]; for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== k0); if (g.pos) for (const x of Object.keys(g.pos)) if (x === k0 || x.startsWith(k0 + '|')) delete g.pos[x]; sel = null; return zeichnen(); }
       if (sel.typ === 'fenster' || sel.typ === 'tueren') { const f = g[sel.typ][sel.i], hz = f.r[2] >= f.r[3], i2 = hz ? 2 : 3;
         if (a === 'breit' || a === 'schmal') { const d2 = a === 'breit' ? 10 : -10; if (f.r[i2] + d2 >= 30) { f.r[i2] += d2; f.r[i2 - 2] -= d2 / 2; } }
         if (a === 'dreh') { const cx = f.r[0] + f.r[2] / 2, cy = f.r[1] + f.r[3] / 2; f.r = [cx - f.r[3] / 2, cy - f.r[2] / 2, f.r[3], f.r[2]]; }
@@ -4082,15 +4087,15 @@ W.FloorPlan = (w, body) => {
     // Geräte als Symbole an ihrem Platz (g.pos). Im Bearbeiten-Modus auch die noch nicht platzierten (im Raum gestapelt)
     const icFor = d => ({ licht: 'lightbulb', bew: 'motion-sensor', temp: 'thermometer', fenster: 'window-closed-variant', tuer: 'door', rollo: 'window-shutter', tor: 'garage' })[art(d)] || defaultIcon(d, Object.keys(d.states || {})[0], null) || 'devices';
     const mks = [];
-    for (const r of alle) { let n = 0; for (const k of (r.geraete || []).filter(k => D[k])) {
-      let p = g.pos && g.pos[k]; const neu = !p;
+    for (const r of alle) { let n = 0; for (const k0 of (r.geraete || []).filter(k => D[k])) for (const k of kanaele(k0)) {
+      let p = g.pos && (g.pos[k] || (k !== k0 && g.pos[k0])); const neu = !p;
       if (!p) { if (!ED) continue; const per = Math.max(1, Math.floor((r.r[2] - 30) / 50)); p = [r.r[0] + 30 + (n % per) * 50, r.r[1] + 30 + Math.floor(n / per) * 50]; n++; }
-      const e = el('div', 'gr-mk ' + art(D[k]) + (neu ? ' neu' : '') + (sel && sel.typ === 'geraet' && sel.k === k ? ' sel' : ''));
+      const e = el('div', 'gr-mk ' + art(D[k0]) + (neu ? ' neu' : '') + (sel && sel.typ === 'geraet' && sel.k === k ? ' sel' : ''));
       e.setAttribute('style', pos([p[0], p[1], 0, 0])); e.title = name(k);
-      e.innerHTML = `<i class="mdi mdi-${icFor(D[k])}"></i>` + (ED && sel && sel.typ === 'geraet' && sel.k === k ? `<small>${esc(name(k))}</small>` : '<small></small>');
-      box.appendChild(e); mks.push([k, e, r, p]);
-      if (!ED) e.onclick = ev => { ev.stopPropagation(); const d = D[k];
-        if (art(d) === 'licht') { const ids = lichtIds(d), an = ids.some(id => aktiv(d, id)); ids.forEach(id => schalte(d, id, !an)); } else openDevice(k); };
+      e.innerHTML = `<i class="mdi mdi-${icFor(D[k0])}"></i>` + (ED && sel && sel.typ === 'geraet' && sel.k === k ? `<small>${esc(name(k))}</small>` : '<small></small>');
+      box.appendChild(e); mks.push([k, e, r, p, k0]);
+      if (!ED) e.onclick = ev => { ev.stopPropagation(); const d = D[k0];
+        if (art(d) === 'licht') { const ids = kIds(k), an = ids.some(id => aktiv(d, id)); ids.forEach(id => schalte(d, id, !an)); } else openDevice(k0); };
     } }
     if (ED) bearbeiten(g, box, svg, mks, obs, alle, () => VW / box.clientWidth);
     const passen = () => { const W0 = pl.clientWidth, H0 = pl.clientHeight; if (!W0 || !H0) return; const k = Math.min(W0 / VW, H0 / VH); box.style.width = VW * k + 'px'; box.style.height = VH * k + 'px'; };
@@ -4101,7 +4106,7 @@ W.FloorPlan = (w, body) => {
       for (const r of alle) {
         const ks = (r.geraete || []).filter(k => D[k]); let nL = 0, t = null, m = false, o = false;
         for (const k of ks) { const d = D[k], a = art(d);
-          if (a === 'licht' && lichtIds(d).some(id => aktiv(d, id))) { nL++; an.push([name(k), r.name]); }
+          if (a === 'licht') for (const e of kanaele(k)) if (kIds(e).some(id => aktiv(d, id))) { nL++; an.push([name(e), r.name]); }
           if (a === 'temp' && t == null) { const v = parseFloat(val(tempId(d))); if (!isNaN(v)) t = v; }
           if (a === 'bew' && aktiv(d, bewId(d))) { m = true; bew.push([name(k), r.name]); }
           if ((a === 'fenster' || a === 'tuer' || a === 'tor') && istAuf(d)) { o = true; offen.push([name(k), r.name, offenId(d)]); } }
@@ -4116,8 +4121,8 @@ W.FloorPlan = (w, body) => {
         const auf = d ? istAuf(d) : false, lv = ro ? parseFloat(val(S(ro, /^level$/))) : NaN;
         e.classList.toggle('auf', auf); e.setAttribute('fill', auf ? '#ef6a4f' : !isNaN(lv) && lv < 95 ? (lv <= 5 ? '#5b6168' : '#46637d') : '#4f7fa8'); });
       (g.tueren || []).forEach((f, i) => { const e = svg.querySelector(`[data-t="${i}"]`), d = D[f.sensor]; const auf = d ? istAuf(d) : false; e.classList.toggle('auf', auf); e.setAttribute('fill', auf ? '#e39a4f' : '#1c1f23'); });
-      for (const [k, e] of mks) { const d = D[k], a = art(d);
-        e.classList.toggle('an', a === 'licht' ? lichtIds(d).some(id => aktiv(d, id)) : a === 'bew' ? aktiv(d, bewId(d)) : (a === 'fenster' || a === 'tuer' || a === 'tor') ? istAuf(d) : false);
+      for (const [k, e, , , k0] of mks) { const d = D[k0], a = art(d);
+        e.classList.toggle('an', a === 'licht' ? kIds(k).some(id => aktiv(d, id)) : a === 'bew' ? aktiv(d, bewId(d)) : (a === 'fenster' || a === 'tuer' || a === 'tor') ? istAuf(d) : false);
         if (a === 'temp' && !ED) { const v = parseFloat(val(tempId(d))); e.querySelector('small').textContent = isNaN(v) ? '' : nf.format(Math.round(v * 10) / 10) + '°'; } }
       if (ED) return;
       const zeit = id => { const x = values[id]; return x && (x.lc || x.ts) ? ago(x.lc || x.ts) : ''; };

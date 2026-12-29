@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.42
+- Grundriss: Lampen mit mehreren Kanälen in einem Gerät (z. B. „Licht WC“ mit Decke und Spiegel) bekommen je Kanal ein eigenes Symbol. Jedes lässt sich einzeln platzieren und schalten und steht einzeln in der Liste „Licht an“.
+
 ## 0.36.41
 - Grundriss: neuer Knopf „Plan bearbeiten“ (mit PIN, falls gesetzt). Geräte, Fenster, Türen und Objekte lassen sich mit dem Finger verschieben. Ein Gerät, das in einen anderen Raum gezogen wird, gehört danach dorthin. Fenster und Türen kann man breiter, schmaler oder gedreht machen, löschen und ihnen Kontakt und Rollo zuordnen. Neue Geräte, Fenster und Türen lassen sich hinzufügen. „Speichern“ schreibt den Plan in dashboard.grundriss.
 - Platzierte Geräte erscheinen im Plan als Symbol: Lampen leuchten, wenn sie an sind, und schalten per Tippen. Temperaturfühler zeigen ihren Wert. Andere Geräte öffnen per Tippen ihre Werte.

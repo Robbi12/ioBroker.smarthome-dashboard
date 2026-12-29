@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.41",
+        "version": "0.36.42",
         "news": {
+            "0.36.42": {
+                "de": "Grundriss: Lampen mit mehreren Kanälen (z. B. WC Decke und Spiegel) bekommen je ein eigenes Symbol zum Platzieren und Schalten",
+                "en": "Floor plan: multi-channel lamps get one marker per channel"
+            },
             "0.36.41": {
                 "de": "Grundriss: „Plan bearbeiten“ – Geräte, Fenster, Türen und Ofen per Finger verschieben, Fenster/Türen breiter/schmaler/drehen, Kontakt und Rollo zuordnen, Geräte hinzufügen; Lampen im Plan per Tippen schalten",
                 "en": "Floor plan editor: drag devices, windows, doors; tap lamps to switch"
