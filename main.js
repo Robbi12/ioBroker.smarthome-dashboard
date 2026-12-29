@@ -72,6 +72,9 @@ class SmarthomeDashboard extends utils.Adapter {
         // PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN) – zum Zurücksetzen den Wert leeren
         await this.setObjectNotExistsAsync('dashboard.pin', { type: 'state', common: { role: 'text', name: 'PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)', type: 'string', read: true, write: true, def: '' }, native: {} });
 
+        // Grundriss (privat, nur in ioBroker): JSON hier eintragen → Reiter „Grundriss“ erscheint im Dashboard
+        await this.setObjectNotExistsAsync('dashboard.grundriss', { type: 'state', common: { role: 'json', name: 'Grundriss fürs Dashboard (JSON, leer = kein Reiter)', type: 'string', read: true, write: true, def: '' }, native: {} });
+        this.subscribeStates('dashboard.grundriss');
         this.sicherung = new Sicherung(this);
         await this.sicherung.start().catch(e => this.log.warn('Sicherung: ' + e.message));
         this.subscribeStates('dashboard.sicherung.vorher');
@@ -82,6 +85,7 @@ class SmarthomeDashboard extends utils.Adapter {
             try { await this.importieren(this.config.importFile); }
             catch (e) { this.log.warn('Import nicht möglich: ' + e.message + ' – im Admin unter „Allgemein“ die Datei prüfen und „Konfiguration jetzt importieren“ drücken.'); }
         }
+        await this.grundrissEinbauen().catch(e => this.log.warn('Grundriss: ' + e.message));
         const port = this.config.webPort || 8082;
         this.log.info(`Dashboard: http://<ioBroker-IP>:${port}/smarthome-dashboard/index.html`);
         await this.anwesenheitStarten();
@@ -183,6 +187,7 @@ class SmarthomeDashboard extends utils.Adapter {
         const stand = `Version ${ver} aus ${datei}, übernommen ${new Date().toLocaleString('de-DE')} – ${cfg.tabs.length} Seiten, ${Object.keys(cfg.widgets).length} Kacheln` + (bilder ? `, ${bilder} Bilder als Dateien` : '') + (kopiert ? `, ${kopiert} Bilder aus ioBroker-Dateien übernommen` : '');
         await this.setStateAsync('dashboard.stand', stand, true);
         this.log.info('Dashboard-Konfiguration übernommen: ' + stand);
+        await this.grundrissEinbauen().catch(e => this.log.warn('Grundriss: ' + e.message));
         return stand;
     }
 
@@ -254,11 +259,39 @@ class SmarthomeDashboard extends utils.Adapter {
         if (this.module) this.module.forEach(m => m.stateChange(id, state));
         if (this.sicherung && state) this.sicherung.stateChange(id);
         if (!state || state.ack) return;
+        if (id.endsWith('.dashboard.grundriss')) {
+            try { await this.grundrissEinbauen(); await this.setStateAsync('dashboard.grundriss', state.val, true); }
+            catch (e) { this.log.warn('Grundriss: ' + e.message); }
+            return;
+        }
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
             catch (e) { this.log.warn('Import fehlgeschlagen: ' + e.message); }
             await this.setStateAsync('dashboard.importieren', false, true);
         }
+    }
+
+    /** Grundriss aus dashboard.grundriss in die Konfiguration übernehmen (Reiter „Grundriss“ nach „Start“) – leer = Reiter entfernen */
+    async grundrissEinbauen() {
+        const gs = await this.getStateAsync('dashboard.grundriss');
+        const cs = await this.getStateAsync('dashboard.config');
+        if (!cs || !cs.val || cs.val === '{}') return;
+        const cfg = JSON.parse(cs.val), roh = gs && typeof gs.val === 'string' ? gs.val.trim() : '';
+        let plan = null;
+        if (roh) { plan = JSON.parse(roh); if (!plan || !Array.isArray(plan.geschosse)) throw new Error('JSON braucht „geschosse“: [...]'); }
+        const vorher = JSON.stringify(cfg);
+        cfg.tabs = (cfg.tabs || []).filter(t => t.id !== 'grundriss');
+        if (cfg.widgets) delete cfg.widgets.grundriss;
+        delete cfg.grundriss;
+        if (plan) {
+            cfg.grundriss = plan;
+            cfg.widgets.grundriss = { type: 'FloorPlan', title: '', hideTitle: true, items: [] };
+            const tab = { id: 'grundriss', title: 'Grundriss', icon: 'floor-plan', rowHeight: 48, gap: 2, fitHeight: true, mobileCells: [], cells: [{ x: 0, y: 0, w: 12, h: 12, widgets: ['grundriss'] }] };
+            const i = cfg.tabs.findIndex(t => t.id === (plan.nach || 'start0'));
+            cfg.tabs.splice(i >= 0 ? i + 1 : 1, 0, tab);
+        }
+        const txt = JSON.stringify(cfg);
+        if (txt !== vorher) { await this.setStateAsync('dashboard.config', txt, true); this.log.info(plan ? `Grundriss übernommen (${plan.geschosse.length} Geschoss(e))` : 'Grundriss entfernt'); }
     }
 
     async onMessage(obj) {

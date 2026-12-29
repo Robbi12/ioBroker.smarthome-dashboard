@@ -941,6 +941,8 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .ko-ph.ok,.ko-ph.an{background:rgba(191,140,64,.15);color:#d2ae7a}.ko-ph.heiss{background:rgba(229,57,53,.18);color:#ef9a9a}.ko-ph.glut{background:rgba(200,116,89,.14);color:#d89e8b}
 .ko-flag{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;margin-top:8px}.ko-flag i{width:9px;height:9px;border-radius:50%;background:#92b594}.ko-flag i.rot{background:#e53935}.ko-flag i.gelb{background:#bf9940}
 .ko-txt{font-size:13px;color:#8e9196;margin-top:12px;line-height:1.6}.ko-txt b{color:#e8e3dc;font-weight:500}.ko-ts{font-size:11px;color:#6f7378}
+.gr{display:flex;gap:14px;height:100%;min-height:0;padding:4px 2px}.gr-pl{flex:1;min-width:0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}.gr-wrap{position:relative}.gr-wrap svg{position:absolute;inset:0;width:100%;height:100%}.gr-r{cursor:pointer;transition:fill .4s}.gr-r:hover{fill:#23272c}.gr-glow{pointer-events:none;transition:opacity .5s}.gr-lb{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;line-height:1.2;white-space:nowrap}.gr-lb b{display:block;font-weight:500;font-size:clamp(11px,1.15vw,14px);color:#d9d4cc}.gr-lb small{display:block;font-size:clamp(10.5px,1vw,12.5px);color:#8e9196;font-variant-numeric:tabular-nums}.gr-lb .gi{display:flex;gap:3px;justify-content:center;font-size:15px;margin-top:1px}.gr-lb.zo b{color:#8e9196;font-weight:400}.gi .l{color:#f3b54a}.gi .m{color:#6fb3e0}.gi .o{color:#ef6a4f}.gr-win{transition:fill .4s}.gr-win.auf{fill:#ef6a4f;animation:grP 1.6s ease-in-out infinite}.gr-door.auf{fill:#e39a4f}@keyframes grP{50%{opacity:.45}}.gr-side{width:270px;flex:none;display:flex;flex-direction:column;gap:10px;overflow:auto}.gr-sec{background:rgba(255,255,255,.035);border-radius:12px;padding:10px 12px}.gr-sec h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:#8e9196;display:flex;align-items:center;gap:6px}.gr-sec h4 .mdi{font-size:16px}.gr-sec h4 em{margin-left:auto;font-style:normal;color:#d9d4cc}.gr-sec div{font-size:13.5px;color:#d9d4cc;padding:2px 0;display:flex;gap:6px}.gr-sec div span{color:#8e9196;margin-left:auto;white-space:nowrap}.gr-sec .leer{color:#6c7075}.gr-fl{display:flex;gap:6px}.gr-fl button{flex:1}
+@media (max-width:600px){.gr{flex-direction:column;height:auto}.gr-pl{height:62vh;flex:none}.gr-side{width:auto;overflow:visible}}
 .ko-cw{flex:1;position:relative;min-height:120px;margin-top:6px;display:flex}.ko-cw .ko-curve{margin-top:0}.ko-anb i.lauf{overflow:hidden;position:relative}.ko-anb i.lauf b{position:absolute;top:0;width:35%!important;animation:koLauf 2.4s ease-in-out infinite}@keyframes koLauf{0%{left:-35%}100%{left:100%}}.ko-vl{cursor:zoom-in;display:flex;flex-direction:column;flex:1;min-height:0}.ko-vl .ko-lbl{display:flex;align-items:center;gap:8px}.ko-vlh{margin-left:auto;opacity:.45;font-size:15px}.ko-vlx{display:none}
 .ko-vl.voll{position:fixed;inset:0;z-index:9500;cursor:default;background:#0e0f11;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box}
 .ko-vl.voll .ko-cw{flex:1;min-height:0}.ko-vl.voll .ko-curve{height:auto;flex:1;min-height:0}.ko-vl.voll .ko-vlh{display:none}.ko-vl.voll .ko-lbl{font-size:15px}
@@ -1723,7 +1725,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '329';
+const VERSION = '330';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3967,6 +3969,84 @@ function kofenStatistik(dp, c) {
   };
   zeichne();
 }
+// ---------- Grundriss: Räume mit Licht, Fenstern, Türen, Bewegung und Temperatur (Plan liegt privat in dashboard.grundriss) ----------
+W.FloorPlan = (w, body) => {
+  const G = CFG.grundriss, D = CFG.devices;
+  body.innerHTML = '';
+  if (!G || !Array.isArray(G.geschosse) || !G.geschosse.length) { body.innerHTML = '<div class="unsupported" style="padding:30px;text-align:center">Noch kein Grundriss hinterlegt (Datenpunkt dashboard.grundriss).</div>'; return; }
+  let gi = Math.min(+(LS.get('grGeschoss') || 0) || 0, G.geschosse.length - 1);
+  // Beschreibung eines Geräts aus den vorhandenen Kacheln übernehmen (Hauptwert, Unterzeile, Schieber)
+  const itemIdx = {}; for (const x of Object.values(CFG.widgets)) for (const it of x.items || []) if (it.device && it.primary && !itemIdx[it.device]) itemIdx[it.device] = it;
+  const S = (d, re) => { const s = d && d.states || {}; const k = Object.keys(s).find(k => re.test(k) && s[k] && s[k].state); return k ? s[k].state : null; };
+  const lichtIds = d => { const s = d.states || {}; return Object.keys(s).filter(k => s[k] && s[k].state && (/^power(\d+|[A-Z]\w*)?$/.test(k) && !/Meter|Current|Consumption|Counter/.test(k) || k === 'state')).map(k => s[k].state); };
+  const art = d => d.function === 'light' ? 'licht' : d.function === 'window' ? 'fenster' : d.function === 'door' ? 'tuer' : d.function === 'motion' ? 'bew' : (d.function === 'heating' || d.function === 'sensor') ? 'temp' : d.function === 'blind' ? 'rollo' : d.function === 'switch' && S(d, /ffnungsstatus|opened|contact/i) ? 'tor' : 'sonst';
+  const offenId = d => S(d, /^opened$|^contact$|ffnungsstatus|^window$/i);
+  const bewId = d => S(d, /^occupancy$|^presence$|^motion$/i);
+  const tempId = d => S(d, /^temperature$/i);
+  const istAuf = d => { const id = offenId(d); if (!id) return false; const v = val(id); return d.states && d.states.contact && d.states.contact.state === id ? !truthy(v) : truthy(v); };
+  const name = k => (D[k] && (D[k]._name || D[k].name)) || k;
+  const wrapSide = el('div', 'gr'), pl = el('div', 'gr-pl'), side = el('div', 'gr-side');
+  wrapSide.append(pl, side); body.appendChild(wrapSide);
+  const zeichnen = () => {
+    const g = G.geschosse[gi]; pl.innerHTML = ''; side.innerHTML = '';
+    const alle = [...(g.raeume || []), ...(g.zonen || [])];
+    const rects = [g.aussen, ...alle.map(r => r.r), ...(g.fenster || []).map(f => f.r), ...(g.tueren || []).map(f => f.r)].filter(Boolean);
+    const x0 = Math.min(...rects.map(r => r[0])) - 20, y0 = Math.min(...rects.map(r => r[1])) - 20, x1 = Math.max(...rects.map(r => r[0] + r[2])) + 20, y1 = Math.max(...rects.map(r => r[1] + r[3])) + 20, VW = x1 - x0, VH = y1 - y0;
+    const box = el('div', 'gr-wrap'); pl.appendChild(box);
+    const R = r => `x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"`;
+    let s = `<svg viewBox="${x0} ${y0} ${VW} ${VH}" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="grG"><stop offset="0" stop-color="#ffbf5e" stop-opacity=".36"/><stop offset=".75" stop-color="#ffbf5e" stop-opacity=".1"/><stop offset="1" stop-color="#ffbf5e" stop-opacity="0"/></radialGradient></defs>`;
+    for (const z of g.zonen || []) s += `<rect class="gr-r" data-z="${esc(z.name)}" ${R(z.r)} fill="#15181b" stroke="#353a40" stroke-width="5" stroke-dasharray="14 10" rx="6"/>`;
+    if (g.aussen) s += `<rect ${R(g.aussen)} fill="#40464d"/>`;
+    for (const r of g.raeume || []) s += `<rect class="gr-r" data-z="${esc(r.name)}" ${R(r.r)} fill="#1c1f23"/><rect class="gr-glow" data-g="${esc(r.name)}" ${R(r.r)} fill="url(#grG)" opacity="0"/>`;
+    for (const t of g.treppen || []) { const [x, y, w2, h] = t.r, n = t.stufen || 12, hz = w2 > h; s += `<g stroke="#30353a" stroke-width="4" pointer-events="none">`; for (let i = 1; i < n; i++) s += hz ? `<line x1="${x + i * w2 / n}" x2="${x + i * w2 / n}" y1="${y}" y2="${y + h}"/>` : `<line x1="${x}" x2="${x + w2}" y1="${y + i * h / n}" y2="${y + i * h / n}"/>`; s += '</g>'; }
+    (g.tueren || []).forEach((t, i) => s += `<rect class="gr-door" data-t="${i}" ${R(t.r)} fill="#1c1f23"/>`);
+    (g.fenster || []).forEach((f, i) => s += `<rect class="gr-win" data-f="${i}" ${R(f.r)} fill="#4f7fa8"/>`);
+    box.innerHTML = s + '</svg>';
+    const svg = box.firstChild;
+    const pos = (r, dy) => `left:${(r[0] + r[2] / 2 - x0) / VW * 100}%;top:${(r[1] + r[3] / 2 - y0) / VH * 100 + (dy || 0)}%`;
+    const lbs = {};
+    for (const r of alle) { const zo = !(g.raeume || []).includes(r); const lb = el('div', 'gr-lb' + (zo ? ' zo' : '')); lb.setAttribute('style', pos(r.r)); lb.innerHTML = `<b>${esc(r.name)}</b><small></small><div class="gi"></div>`; box.appendChild(lb); lbs[r.name] = lb; }
+    const passen = () => { const W0 = pl.clientWidth, H0 = pl.clientHeight; if (!W0 || !H0) return; const k = Math.min(W0 / VW, H0 / VH); box.style.width = VW * k + 'px'; box.style.height = VH * k + 'px'; };
+    passen(); if (window.ResizeObserver) { const ro = new ResizeObserver(passen); ro.observe(pl); } else addEventListener('resize', passen);
+    // Zustände
+    const upd = () => {
+      const an = [], offen = [], bew = [];
+      for (const r of alle) {
+        const ks = (r.geraete || []).filter(k => D[k]); let nL = 0, t = null, m = false, o = false;
+        for (const k of ks) { const d = D[k], a = art(d);
+          if (a === 'licht' && lichtIds(d).some(id => truthy(val(id)))) { nL++; an.push([name(k), r.name]); }
+          if (a === 'temp' && t == null) { const v = parseFloat(val(tempId(d))); if (!isNaN(v)) t = v; }
+          if (a === 'bew' && truthy(val(bewId(d)))) { m = true; bew.push([name(k), r.name]); }
+          if ((a === 'fenster' || a === 'tuer' || a === 'tor') && istAuf(d)) { o = true; offen.push([name(k), r.name]); } }
+        const lb = lbs[r.name]; lb.querySelector('small').textContent = t != null ? nf.format(Math.round(t * 10) / 10) + ' °C' : '';
+        lb.querySelector('.gi').innerHTML = (nL ? `<span class="mdi mdi-lightbulb-on l"></span>` : '') + (m ? `<span class="mdi mdi-motion-sensor m"></span>` : '') + (o ? `<span class="mdi mdi-window-open-variant o"></span>` : '');
+        const gl = svg.querySelector(`[data-g="${CSS.escape(r.name)}"]`); if (gl) gl.setAttribute('opacity', nL ? Math.min(1, .55 + nL * .15) : 0);
+      }
+      (g.fenster || []).forEach((f, i) => { const e = svg.querySelector(`[data-f="${i}"]`), d = D[f.sensor], ro = D[f.rollo];
+        const auf = d ? istAuf(d) : false, lv = ro ? parseFloat(val(S(ro, /^level$/))) : NaN;
+        e.classList.toggle('auf', auf); e.setAttribute('fill', auf ? '#ef6a4f' : !isNaN(lv) && lv < 95 ? (lv <= 5 ? '#5b6168' : '#46637d') : '#4f7fa8'); });
+      (g.tueren || []).forEach((f, i) => { const e = svg.querySelector(`[data-t="${i}"]`), d = D[f.sensor]; const auf = d ? istAuf(d) : false; e.classList.toggle('auf', auf); e.setAttribute('fill', auf ? '#e39a4f' : '#1c1f23'); });
+      const liste = (ic, titel, l, leer) => `<div class="gr-sec"><h4><span class="mdi mdi-${ic}"></span>${titel}<em>${l.length || ''}</em></h4>` + (l.length ? l.map(([n, r]) => `<div>${esc(n)}<span>${esc(r)}</span></div>`).join('') : `<div class="leer">${leer}</div>`) + '</div>';
+      side.querySelector('.gr-st').innerHTML = liste('lightbulb-on-outline', 'Licht an', an, 'alles aus') + liste('window-open-variant', 'Offen', offen, 'alles zu') + liste('motion-sensor', 'Bewegung', bew, 'keine');
+    };
+    if (G.geschosse.length > 1) { const fl = el('div', 'gr-fl'); G.geschosse.forEach((x, i) => { const b = el('button', 'btn' + (i === gi ? ' on' : ''), esc(x.name)); b.onclick = () => { gi = i; LS.set('grGeschoss', String(i)); zeichnen(); }; fl.appendChild(b); }); side.appendChild(fl); }
+    side.appendChild(el('div', 'gr-st'));
+    const ids = new Set(); for (const r of alle) for (const k of r.geraete || []) { const d = D[k]; if (d) for (const s2 of Object.values(d.states || {})) s2 && s2.state && ids.add(s2.state); }
+    for (const f of [...(g.fenster || []), ...(g.tueren || [])]) for (const k of [f.sensor, f.rollo]) { const d = D[k]; if (d) for (const s2 of Object.values(d.states || {})) s2 && s2.state && ids.add(s2.state); }
+    let tm = null; const bald = () => { clearTimeout(tm); tm = setTimeout(upd, 60); };
+    ids.forEach(id => on(id, bald)); upd();
+    // Raum antippen → alle Geräte des Raums
+    svg.querySelectorAll('.gr-r').forEach(e => e.onclick = () => { const r = alle.find(x => x.name === e.dataset.z); if (!r) return;
+      document.getElementById('popTitle').textContent = r.name; document.getElementById('popIcon').innerHTML = iconHtml('floor-plan');
+      const b = document.getElementById('popBody'); b.innerHTML = ''; const list = el('div', 'list'); b.appendChild(list);
+      for (const k of (r.geraete || []).filter(k => D[k])) { const d = D[k], it = itemIdx[k]; let p = it && it.primary;
+        if (!p) { const a = art(d), s3 = d.states || {}; p = Object.keys(s3).find(x => a === 'licht' ? lichtIds(d).includes(s3[x].state) : a === 'temp' ? x === 'temperature' : a === 'bew' ? s3[x].state === bewId(d) : a === 'rollo' ? x === 'level' : s3[x].state === offenId(d)) || Object.keys(s3)[0]; }
+        list.appendChild(renderItem(Object.assign({}, it || {}, { device: k, primary: p, label: name(k) }), { inPopup: true })); }
+      if (!list.children.length) list.innerHTML = '<div class="unsupported" style="padding:16px">Keine Geräte zugeordnet.</div>';
+      document.getElementById('popFoot').style.display = ''; document.getElementById('pop').classList.remove('pad'); document.getElementById('pop').classList.add('open'); });
+  };
+  zeichnen();
+};
 W.KaminofenPage = (w, body) => {
   const c = w.config || {};
   const dp = Object.assign({}, KOFEN_DP, c.dp || {});

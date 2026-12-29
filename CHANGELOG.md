@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.36
+- Neu (Test): Reiter „Grundriss“. Er zeigt die Räume mit Licht (Raum leuchtet), offenen Fenstern und Türen (rot), Bewegung und Temperatur. Rollos färben das Fenster dunkel. Antippen eines Raums zeigt alle seine Geräte zum Schalten. Rechts stehen Listen „Licht an“, „Offen“ und „Bewegung“.
+- Der Plan liegt nur in ioBroker im Datenpunkt `smarthome-dashboard.0.dashboard.grundriss` (JSON) und nicht im Adapter. Ist er leer, gibt es keinen Reiter.
+
 ## 0.36.35
 - Strom heute: Der Verlauf hat jetzt eine Skala in kW mit Hilfslinien (Schritte 0,5 / 1 / 2 / 5 kW, je nach Höhe). Rechts unten steht zusätzlich die Spitze des Hausverbrauchs mit Uhrzeit, z. B. „Spitze Haus 2,3 kW um 8:25 · Sonne 0,0 kW“.
 

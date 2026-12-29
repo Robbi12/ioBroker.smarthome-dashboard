@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.35",
+        "version": "0.36.36",
         "news": {
+            "0.36.36": {
+                "de": "Neu (Test): Reiter „Grundriss“ – Räume mit Licht, offenen Fenstern/Türen, Bewegung und Temperatur. Plan wird privat im Datenpunkt dashboard.grundriss hinterlegt.",
+                "en": "New (test): floor plan tab with lights, open windows/doors, motion and temperature; plan stored privately in dashboard.grundriss"
+            },
             "0.36.35": {
                 "de": "Strom heute: Skala in kW am Verlauf und „Spitze Haus … kW um …“",
                 "en": "Power today: kW scale and house peak with time"
