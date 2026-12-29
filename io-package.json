@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.59",
+        "version": "0.36.60",
         "news": {
+            "0.36.60": {
+                "de": "Grundriss: „Symbol ausblenden“ – Gerät bleibt dem Raum zugeordnet (Temperatur, Wärmekarte, Warnungen), nur das Symbol verschwindet",
+                "en": "Floor plan: hide a device symbol while keeping it assigned to the room"
+            },
             "0.36.59": {
                 "de": "Handy-Startseite: Abfallkalender mit den nächsten zwei Abholungen, heute/morgen hervorgehoben; Antippen öffnet alle Termine",
                 "en": "Phone start page: waste calendar"
