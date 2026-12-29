@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.39
+- Grundriss: Die rechte Seite besteht jetzt aus Kacheln im Stil des übrigen Dashboards. Oben stehen drei Zähler (Licht an, Offen, Bewegung), die farbig werden, wenn etwas zutrifft. Offene Fenster und Türen stehen mit Raum und „seit …“ darunter. Dazu kommen Raumkacheln mit Temperatur und Symbolen (warm getönt bei Licht, antippen öffnet den Raum) und die Liste der Lichter, die an sind.
+
 ## 0.36.38
 - Grundriss: Licht an/aus, offen/zu und Bewegung werden genau wie in den Kacheln gelesen. Er nimmt denselben Hauptwert, denselben Anzeige-Text (z. B. „Offen“, „Gekippt“, auch Vergleiche wie „>0“) und dasselbe Symbol. Was eine Kachel richtig zeigt, zeigt damit auch der Plan richtig.
 

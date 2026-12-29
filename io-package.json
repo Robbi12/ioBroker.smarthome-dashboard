@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.38",
+        "version": "0.36.39",
         "news": {
+            "0.36.39": {
+                "de": "Grundriss: rechte Seite mit Kacheln – Zähler (Licht an, Offen, Bewegung), offene Fenster mit „seit“, Raumkacheln mit Temperatur, Lichterliste",
+                "en": "Floor plan: side panel with tiles (counters, open since, room tiles, lights list)"
+            },
             "0.36.38": {
                 "de": "Grundriss liest Licht, offen/zu und Bewegung genau wie die Kacheln (Anzeige-Text, Symbol, Hauptwert)",
                 "en": "Floor plan reads light, open/closed and motion exactly like the tiles"
