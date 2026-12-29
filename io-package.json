@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.66",
+        "version": "0.36.67",
         "news": {
+            "0.36.67": {
+                "de": "Grundriss: Thermometer und sonstige Geräte nur beim Zoomen; Rauch-, CO- und Wassermelder erscheinen nur bei Alarm (rot blinkend, Alarm-Kachel)",
+                "en": "Floor plan: thermometers only when zoomed; smoke/CO/water sensors only on alarm"
+            },
             "0.36.66": {
                 "de": "Grundriss: auch das allgemeine Sonos-Gerät wird ausgeblendet, wenn keine Musik läuft (Player nach Raum)",
                 "en": "Floor plan: generic Sonos device hidden when not playing"

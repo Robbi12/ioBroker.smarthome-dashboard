@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.67
+- Grundriss: Thermometer und sonstige Geräte sind in der Gesamtansicht ausgeblendet, die Temperatur steht ja unter dem Raumnamen. Beim Zoomen erscheinen sie mit ihrem Wert.
+- Rauch-, CO- und Wassermelder werden als Melder erkannt. Der Wassermelder wurde bisher fälschlich als Thermometer gezeigt. Sie erscheinen nur bei Alarm, dann rot blinkend, und oben rechts steht eine rote Alarm-Kachel mit Melder und Raum.
+
 ## 0.36.66
 - Grundriss: Das allgemeine Lautsprecher-Gerät „Sonos“ aus der Konfiguration wurde wie ein beliebiges Gerät behandelt und blieb immer sichtbar. Jetzt zählt es als Sonos: Der Player richtet sich nach dem Raum, in dem es steht (Wohnzimmer bzw. Küche). Es erscheint nur, wenn dort Musik läuft, mit Schallwellen, und langes Drücken öffnet die Lautstärke.
 
