@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.57",
+        "version": "0.36.58",
         "news": {
+            "0.36.58": {
+                "de": "Wärmekarte: offene Räume (z. B. Wohnen und Essen) werden als ein Raum gefärbt",
+                "en": "Heat map: open-plan rooms colored as one"
+            },
             "0.36.57": {
                 "de": "Grundriss Tag/Nacht: Hausschatten wandert mit der Sonne, Fenster auf der Sonnenseite glänzen, nachts fällt Licht durch die Fenster nach draußen, Außenlampen leuchten ihre Fläche aus, schwacher Sternenhimmel, weiche Farbübergänge",
                 "en": "Floor plan day/night: moving shadow, sunny windows, window light spill, outdoor lamps, stars, smooth transitions"

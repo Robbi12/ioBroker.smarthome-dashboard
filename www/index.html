@@ -1740,7 +1740,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '351';
+const VERSION = '352';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4116,6 +4116,12 @@ W.FloorPlan = (w, body) => {
   const zeichnen = () => {
     const my = ++gen; const g = (ED || G).geschosse[gi]; pl.innerHTML = ''; side.innerHTML = ''; wrapSide.classList.toggle('ed', !!ED);
     const alle = [...(g.raeume || []), ...(g.zonen || [])];
+    // offene Verbindungen (Durchgänge ohne Kontakt) zwischen Räumen – z. B. Wohnen/Essen als ein Raum für die Wärmekarte
+    const verbund = []; for (const d2 of g.tueren || []) { if (d2.sensor) continue; const [x, y, w2, h2] = d2.r, hz = w2 >= h2, cx = x + w2 / 2, cy = y + h2 / 2;
+      const p1 = hz ? [cx, y - 40] : [x - 40, cy], p2 = hz ? [cx, y + h2 + 40] : [x + w2 + 40, cy], an = p => (g.raeume || []).find(q => p[0] >= q.r[0] && p[0] <= q.r[0] + q.r[2] && p[1] >= q.r[1] && p[1] <= q.r[1] + q.r[3]);
+      const a2 = an(p1), b2 = an(p2); if (a2 && b2 && a2 !== b2) verbund.push([a2, b2, Math.max(w2, h2), (g.tueren || []).indexOf(d2)]); }
+    const raumTemp = r => { let t1 = null, t2 = null; for (const k of (r.geraete || []).filter(k => D[k])) { const d = D[k], v = parseFloat(val(tempId(d))); if (isNaN(v)) continue; if (art(d) === 'temp') { if (t1 == null) t1 = v; } else if (t2 == null) t2 = v; } return t1 ?? t2; };
+    const nachbarTemp = r => { const l = verbund.filter(v => v[0] === r || v[1] === r).sort((p, q) => q[2] - p[2]); for (const [a2, b2] of l) { const v = raumTemp(a2 === r ? b2 : a2); if (v != null) return v; } return null; };   // breitester Durchgang zuerst
     const ebene = x => typeof x.ebene === 'number' ? x.ebene : /keller|ug\b/i.test(x.name || '') ? -1 : /ober|og\b|dach/i.test(x.name || '') ? 1 : 0;
     const nachbarTreppen = () => { const P = (ED || G).geschosse, e0 = ebene(g), out = [];
       P.forEach((h, i) => { if (h === g || Math.abs(ebene(h) - e0) !== 1 || !(h.treppen || []).length) return; const tr = h.treppen[0].r, cx = tr[0] + tr[2] / 2, cy = tr[1] + tr[3] / 2;
@@ -4134,6 +4140,7 @@ W.FloorPlan = (w, body) => {
     for (const k of g.kamine || []) { const [x, y, w2, h] = k.r, rr = Math.min(w2, h) * .28; s += `<rect ${R(k.r)} fill="#40464d"/><g fill="none" stroke="#23272b" stroke-width="4" pointer-events="none"><circle cx="${x + w2 * .3}" cy="${y + h / 2}" r="${rr}"/><circle cx="${x + w2 * .7}" cy="${y + h / 2}" r="${rr}"/></g>`; }   // Schornstein
     (g.treppen || []).forEach((t, i) => s += `<rect class="gr-tg" data-tg="${i}" ${R([t.r[0] - 30, t.r[1] - 30, t.r[2] + 60, t.r[3] + 60])} fill="url(#grT)" opacity="0" pointer-events="none"/>`);   // Licht vom anderen Geschoss über die Treppe
     (g.tueren || []).forEach((t, i) => s += `<rect class="gr-door${sel && sel.typ === 'tueren' && sel.i === i ? ' sel' : ''}" data-t="${i}" ${R(t.r)} style="fill:var(--gr-room)"/>`);
+    (g.tueren || []).forEach((d2, i) => { if (!d2.sensor) s += `<rect class="gr-heat" data-hd="${i}" ${R(d2.r)} opacity="0" pointer-events="none"/>`; });   // Durchgang in der Wärmekarte mitfärben
     (g.fenster || []).forEach((f, i) => s += `<rect class="gr-win${sel && sel.typ === 'fenster' && sel.i === i ? ' sel' : ''}" data-f="${i}" ${R(f.r)} fill="#4f7fa8"/>`);
     const A = g.aussen, seite = r => !A ? null : r[1] <= A[1] + 6 ? 'T' : r[1] + r[3] >= A[1] + A[3] - 6 ? 'B' : r[0] <= A[0] + 6 ? 'L' : r[0] + r[2] >= A[0] + A[2] - 6 ? 'R' : null;
     const raumBei = (r, sd) => { const cx = r[0] + r[2] / 2 + (sd === 'L' ? 60 : sd === 'R' ? -60 : 0), cy = r[1] + r[3] / 2 + (sd === 'T' ? 60 : sd === 'B' ? -60 : 0); return (g.raeume || []).find(q => cx >= q.r[0] && cx <= q.r[0] + q.r[2] && cy >= q.r[1] && cy <= q.r[1] + q.r[3]); };
@@ -4238,7 +4245,8 @@ W.FloorPlan = (w, body) => {
         const platz = typ => ks.some(k => art(D[k]) === typ && g.pos && kanaele(k).some(e => g.pos[e] || g.pos[k]));   // eigenes Symbol im Plan → kein Sammelsymbol unter dem Raumnamen
         lb.querySelector('.gi').innerHTML = (nL && !platz('licht') ? `<span class="mdi mdi-lightbulb-on l"></span>` : '')  + (o ? `<span class="mdi mdi-window-open-variant o"></span>` : '');
         // Wärmekarte: kalt blau, warm rot; Fenster offen und Heizung an → Raum blinkt
-        const hz = svg.querySelector(`[data-h="${CSS.escape(r.name)}"]`); if (hz) { const on = heat && t != null, df = on ? t - 20.5 : 0; hz.setAttribute('fill', df < 0 ? '#4a8fe0' : '#e0663f'); hz.setAttribute('opacity', on ? Math.min(.55, .08 + Math.abs(df) * .17).toFixed(2) : 0); }
+        const hz = svg.querySelector(`[data-h="${CSS.escape(r.name)}"]`), tw = t ?? nachbarTemp(r); if (hz) { const on = heat && tw != null, df = on ? tw - 20.5 : 0; hz.setAttribute('fill', df < 0 ? '#4a8fe0' : '#e0663f'); hz.setAttribute('opacity', on ? Math.min(.55, .08 + Math.abs(df) * .17).toFixed(2) : 0); }
+        if (hz && t == null && tw != null) { const v = verbund.filter(v2 => v2[0] === r || v2[1] === r).sort((p2, q2) => q2[2] - p2[2])[0], e = v && svg.querySelector(`[data-hd="${v[3]}"]`); if (e) { e.setAttribute('fill', hz.getAttribute('fill')); e.setAttribute('opacity', hz.getAttribute('opacity')); } }   // Durchgang zum Raum, von dem die Temperatur kommt, mitfärben
         const heizt = ks.some(k => { const d = D[k]; if (d.function !== 'heating') return false; const vp = parseFloat(val(S(d, /^valvePosition$/i))), ist = parseFloat(val(S(d, /^temperature$/i))), soll = parseFloat(val(S(d, /^settemperature$/i))); return vp > 3 || (soll - ist > .4); });
         const fOff = ks.some(k => art(D[k]) === 'fenster' && istAuf(D[k])), wr = svg.querySelector(`[data-w="${CSS.escape(r.name)}"]`); if (wr) wr.classList.toggle('an', fOff && heizt);
         if (fOff && heizt) warn.push(r.name);

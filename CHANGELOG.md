@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.58
+- Wärmekarte: Ein Raum ohne eigenes Thermometer übernimmt die Temperatur des Nachbarraums, mit dem er über den breitesten offenen Durchgang ohne Türkontakt verbunden ist. Der Durchgang wird mitgefärbt. So erscheinen Wohnen und Essen als ein Raum.
+
 ## 0.36.57
 - Grundriss, Tag: Das Haus wirft einen weichen Schatten auf die sonnenabgewandte Seite. Er wandert mit der Sonne und ist mittags kurz, abends lang. Fenster auf der Sonnenseite glänzen hellblau.
 - Grundriss, Nacht: Aus beleuchteten Räumen fällt warmes Licht durch die Fenster nach draußen, bei geschlossenem Rollo schwächer. Außenlampen (z. B. Eingang) leuchten ihre Fläche aus. Im Hintergrund erscheint ein schwacher Sternenhimmel.
