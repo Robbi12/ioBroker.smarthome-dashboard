@@ -1754,7 +1754,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '365';
+const VERSION = '366';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4030,12 +4030,12 @@ W.FloorPlan = (w, body) => {
   for (const h0 of HAUBEN) SODEV['haube:' + h0.watt.id] = { name: h0.label || 'Dunstabzug', function: 'haube', states: {}, _h: h0 };
   let G = CFG.grundriss; const D = Object.assign({}, CFG.devices, SODEV), GR_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.grundriss';
   let ED = null, sel = null, gen = 0, ZM = { z: 1, x: 0, y: 0 };
-  if (SO && G && G.geschosse) { const drin = new Set(G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])));
+  if (SO && G && G.geschosse) { const drin = new Set([...G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])), ...(G.entfernt || [])]);   // selbst herausgenommene nicht wieder automatisch einsetzen
     const syn = n => /k(ü|ue)che|koch/i.test(n) ? /k(ü|ue)che|koch/i : /wohn/i.test(n) ? /wohn/i : /ess/i.test(n) ? /ess/i : /schlaf/i.test(n) ? /schlaf/i : /bad/i.test(n) ? /bad/i : new RegExp(n.replace(/[^\wäöüß]/gi, ''), 'i');
     for (const pl0 of SO.players) { const k = SOK(pl0.id); if (drin.has(k)) continue;
       for (const h of [...G.geschosse].sort((a2, b2) => Math.abs(a2.ebene || 0) - Math.abs(b2.ebene || 0))) { const r = (h.raeume || []).find(q => syn(pl0.name).test(q.name) && !(/wasch/i.test(q.name) && !/wasch/i.test(pl0.name))); if (!r) continue;
         (r.geraete = r.geraete || []).push(k); h.pos = h.pos || {}; h.pos[k] = [Math.round(r.r[0] + r.r[2] * .82), Math.round(r.r[1] + r.r[3] * .22)]; break; } } }
-  if (HAUBEN.length && G && G.geschosse) { const drin = new Set(G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])));
+  if (HAUBEN.length && G && G.geschosse) { const drin = new Set([...G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])), ...(G.entfernt || [])]);
     for (const h0 of HAUBEN) { const k = 'haube:' + h0.watt.id; if (drin.has(k)) continue;
       for (const h of [...G.geschosse].sort((a2, b2) => Math.abs(a2.ebene || 0) - Math.abs(b2.ebene || 0))) { const r = (h.raeume || []).find(q => /k(ü|ue)che|koch/i.test(q.name) && !/wasch/i.test(q.name)); if (!r) continue; (r.geraete = r.geraete || []).push(k); h.pos = h.pos || {}; h.pos[k] = [Math.round(r.r[0] + r.r[2] * .5), Math.round(r.r[1] + r.r[3] * .2)]; break; } } }   // ZM: Zoom und Verschiebung (bleibt beim Umschalten der Geschosse)   // gen: nur die zuletzt gezeichnete Ansicht darf aktualisieren (sonst schreiben alte Geschosse in dieselbe Leiste)   // Bearbeiten: Arbeitskopie des Plans und ausgewähltes Element
   body.innerHTML = '';
@@ -4153,7 +4153,7 @@ W.FloorPlan = (w, body) => {
     st.querySelectorAll('[data-a]').forEach(b => (b.tagName === 'SELECT' ? b.onchange : null, b[b.tagName === 'SELECT' ? 'onchange' : 'onclick'] = () => { const a = b.dataset.a;
       if (a === 'ab') { ED = null; sel = null; return zeichnen(); }
       if (a === 'ok') { const txt = JSON.stringify(ED); G = CFG.grundriss = ED; ED = null; sel = null; setState(GR_ID, txt); zeichnen(); return; }
-      if (a === 'neu' && b.value) { const k = b.value, rs = sel && sel.typ === 'raum' && alle.find(q => q.name === sel.name), [x, y] = rs ? [r5(rs.r[0] + rs.r[2] / 2), r5(rs.r[1] + rs.r[3] / 2)] : mitte(), r = rs || raumAn(g, x, y) || alle[0]; (r.geraete = r.geraete || []).push(k); g.pos = g.pos || {}; g.pos[k] = [x, y]; sel = { typ: 'geraet', k }; return zeichnen(); }
+      if (a === 'neu' && b.value) { if (ED.entfernt) { ED.entfernt = ED.entfernt.filter(x => x !== b.value); if (!ED.entfernt.length) delete ED.entfernt; } const k = b.value, rs = sel && sel.typ === 'raum' && alle.find(q => q.name === sel.name), [x, y] = rs ? [r5(rs.r[0] + rs.r[2] / 2), r5(rs.r[1] + rs.r[3] / 2)] : mitte(), r = rs || raumAn(g, x, y) || alle[0]; (r.geraete = r.geraete || []).push(k); g.pos = g.pos || {}; g.pos[k] = [x, y]; sel = { typ: 'geraet', k }; return zeichnen(); }
       if (a === 'nf' || a === 'nt') { const typ = a === 'nf' ? 'fenster' : 'tueren', [x, y] = mitte(); (g[typ] = g[typ] || []).push({ r: [x - 50, y - 18, 100, 36.5] }); sel = { typ, i: g[typ].length - 1 }; return zeichnen(); }
       if (!sel) return;
       if (sel.typ === 'geraet' && a === 'raumweit') { const L = g.raumweit = (g.raumweit || []); if (L.includes(sel.k)) g.raumweit = L.filter(x => x !== sel.k); else L.push(sel.k); if (!g.raumweit.length) delete g.raumweit; return zeichnen(); }
@@ -4161,7 +4161,7 @@ W.FloorPlan = (w, body) => {
         if (a === 'teilplus') { const n = Math.max(1, ...L) + 1; L.push(n); const p0 = (g.pos || {})[sel.k] || mitte(); g.pos = g.pos || {}; g.pos[b0 + '#' + n] = [p0[0] + 45, p0[1]]; sel = { typ: 'geraet', k: b0 + '#' + n }; }
         else { const n = +/#(\d+)$/.exec(sel.k)[1]; g.teile[b0] = L.filter(x => x !== n); if (!g.teile[b0].length) delete g.teile[b0]; if (g.pos) delete g.pos[sel.k]; g.versteckt = (g.versteckt || []).filter(x => x !== sel.k); sel = { typ: 'geraet', k: b0 }; } return zeichnen(); }
       if (sel.typ === 'geraet' && (a === 'versteck' || a === 'zeig')) { g.versteckt = (g.versteckt || []).filter(x => x !== sel.k); if (a === 'versteck') g.versteckt.push(sel.k); return zeichnen(); }
-      if (sel.typ === 'geraet' && a === 'weg') { const k0 = sel.k.split('|')[0]; for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== k0); if (g.pos) for (const x of Object.keys(g.pos)) if (x === k0 || x.startsWith(k0 + '|') || x.startsWith(k0 + '#')) delete g.pos[x]; if (g.teile) for (const x of Object.keys(g.teile)) if (x === k0 || x.startsWith(k0 + '|')) delete g.teile[x]; sel = null; return zeichnen(); }
+      if (sel.typ === 'geraet' && a === 'weg') { const k0 = sel.k.split('|')[0].replace(/#\d+$/, ''); if (/^(sonos|haube):/.test(k0)) { ED.entfernt = [...new Set([...(ED.entfernt || []), k0])]; } for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== k0); if (g.pos) for (const x of Object.keys(g.pos)) if (x === k0 || x.startsWith(k0 + '|') || x.startsWith(k0 + '#')) delete g.pos[x]; if (g.teile) for (const x of Object.keys(g.teile)) if (x === k0 || x.startsWith(k0 + '|')) delete g.teile[x]; sel = null; return zeichnen(); }
       if (sel.typ === 'fenster' || sel.typ === 'tueren') { const f = g[sel.typ][sel.i], hz = f.r[2] >= f.r[3], i2 = hz ? 2 : 3;
         if (a === 'breit' || a === 'schmal') { const d2 = a === 'breit' ? 10 : -10; if (f.r[i2] + d2 >= 30) { f.r[i2] += d2; f.r[i2 - 2] -= d2 / 2; } }
         if (a === 'durchg') f.durchgang = !istDurchgang(f);

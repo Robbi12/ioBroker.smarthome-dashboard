@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.69",
+        "version": "0.36.70",
         "news": {
+            "0.36.70": {
+                "de": "Grundriss: herausgenommene Sonos/Dunstabzug kommen nicht mehr automatisch zurück; über „Hinzufügen“ wieder einsetzbar",
+                "en": "Floor plan: removed auto devices stay removed"
+            },
             "0.36.69": {
                 "de": "Grundriss: Türen haben eine Farbe (holzfarben, mit Kontakt kräftiger, offen orange); breite Öffnungen bleiben Durchgang, umschaltbar im Bearbeiten-Modus",
                 "en": "Floor plan: doors are colored; wide openings stay passages"

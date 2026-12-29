@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.70
+- Grundriss: Automatisch eingesetzte Sonos-Lautsprecher und der Dunstabzug kamen nach dem Herausnehmen beim nächsten Laden wieder. Jetzt merkt sich der Plan das Herausnehmen. Über „Hinzufügen“ lassen sie sich jederzeit wieder einsetzen.
+- „Aus dem Plan nehmen“ auf einem zusätzlichen Symbol (Gerät#2) entfernt jetzt korrekt das ganze Gerät.
+
 ## 0.36.69
 - Grundriss: Türen sahen geschlossen wie eine Lücke aus. Jetzt sind sie holzfarben: mit Türkontakt kräftiger (geschlossen) bzw. orange (offen), ohne Kontakt gedämpft. Öffnungen ab 2 m Breite gelten als Durchgang ohne Türblatt (z. B. Wohnen/Essen). Im Bearbeiten-Modus lässt sich eine Öffnung ohne Kontakt zwischen „Tür“ und „Durchgang“ umschalten.
 
