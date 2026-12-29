@@ -8,6 +8,14 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.65
+- Grundriss, Gesamtansicht: Ausgeschaltete Geräte werden nicht mehr als Punkt gezeigt, sondern ganz ausgeblendet. Sichtbar ist nur, was gerade an ist, offen ist oder läuft. Beim Zoomen erscheinen sie wieder, damit man sie einschalten kann.
+- Sonos-Lautsprecher erscheinen nur, wenn Musik läuft, auch beim Zoomen.
+
+## 0.36.64
+- Grundriss: Der Lichtschein einer Lampe oder des Dunstabzugs bleibt in seinem Raum und scheint nicht mehr durch die Wände in den Nachbarraum.
+- Bearbeiten: Für Lampen gibt es den Knopf „erhellt ganzen Raum“. So markierte Lampen, z. B. „Küche komplett“, lassen beim Einschalten den ganzen Raum hell leuchten statt eines einzelnen Lichtscheins.
+
 ## 0.36.63
 - Grundriss, Dunstabzug: Wird automatisch in der Küche platziert und ist verschiebbar. Ist das Licht an, gibt es einen Lichtschein. Läuft der Lüfter, dreht sich das Symbol je nach Stufe schneller und Dampf steigt auf, darunter steht die Stufe. Erkennung wie auf der Startseite, über die Leistung und die Werte aus den Adapter-Einstellungen.
 - Grundriss, Kaminofen: Flammen züngeln über dem Ofen, beim Glutabbrand nur eine kleine rote Glut, bei Übertemperatur rot pulsierend. Ein warmer Wärmeschein strahlt in den Raum, je heißer, desto größer und kräftiger. Darunter stehen Temperatur und Phase (z. B. „320 °C · Abbrand“). Ofentür offen: gestrichelter Rahmen. „Asche leeren“, wenn fällig.

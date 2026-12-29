@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.63",
+        "version": "0.36.65",
         "news": {
+            "0.36.65": {
+                "de": "Grundriss: Ausgeschaltetes ist in der Gesamtansicht ganz ausgeblendet (beim Zoomen wieder da), Sonos nur wenn Musik läuft",
+                "en": "Floor plan: idle devices hidden in overview, Sonos only while playing"
+            },
+            "0.36.64": {
+                "de": "Grundriss: Lichtschein bleibt im Raum (nicht durch Wände); Lampen können „ganzen Raum erhellen“ (z. B. Küche komplett)",
+                "en": "Floor plan: light clipped to room; whole-room lights"
+            },
             "0.36.63": {
                 "de": "Grundriss: Dunstabzug in der Küche (Licht als Lichtschein, Lüfter dreht je Stufe, Dampf steigt auf) und Kaminofen mit Flammen, Wärmeschein nach Temperatur, Glut und Asche-Hinweis",
                 "en": "Floor plan: range hood and stove effects"
