@@ -8,6 +8,10 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.49
+- Tavascan: Die Telegram-Meldung „ausgesteckt“ mit der Zusammenfassung kommt jetzt gleich nach der Bestätigung (1 Min). Bisher kam sie erst nach der Standby-Verzögerung (5 Min), und ein Adapter-Neustart in dieser Zeit, z. B. durch ein Update, hat sie verschluckt.
+- Tavascan: Der Adapter merkt sich, ob das Auto angesteckt ist (`tavascan.angesteckt`). Wird es während eines Neustarts ausgesteckt, kommt die Meldung danach mit dem Hinweis „während eines Adapter-Neustarts“, genau einmal.
+
 ## 0.36.48
 - Grundriss: Steckdosen und Schalter hatten ein festes, durchgestrichenes Symbol. Jetzt leuchten sie grün, wenn sie an sind, und zeigen darunter die momentane Leistung (z. B. „45 W“). Ein Tipp schaltet sie.
 

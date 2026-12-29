@@ -24,6 +24,9 @@ const adapter = {
         if (evccFolgt && /\.set$/.test(id)) setTimeout(() => setS(id.replace(/\.set$/, ''), val), 2);   // evcc übernimmt
     },
     async setForeignObjectNotExistsAsync(id, o) { if (!objs[id]) objs[id] = o; },
+    async setObjectNotExistsAsync(id, o) { const f = 'smarthome-dashboard.0.' + id; if (!objs[f]) objs[f] = o; },
+    async setStateAsync(id, val, ack) { states['smarthome-dashboard.0.' + id] = { val, ack: !!ack, ts: Date.now(), lc: Date.now() }; },
+    async getStateAsync(id) { return states['smarthome-dashboard.0.' + id] || null; },
     subscribeForeignStates() {}, unsubscribeForeignStates() {},
     sendTo(inst, cmd, msg) { tg.push(msg.text); },
 };
@@ -90,6 +93,7 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(mode() === 'off' && limit() === 100, 'evcc stellt beim Abstecken PV / 20 % ein → nach 3 s wieder off / 100 %');
     await warte(80);
     ok(mode() === 'off' && limit() === 100, 'Abstecken bestätigt → off bleibt bis zur Verzögerung');
+    ok(tg.some(t => /ausgesteckt/.test(t)) && states['smarthome-dashboard.0.tavascan.angesteckt'].val === false, 'Telegram schon beim bestätigten Abstecken (nicht erst nach der Verzögerung), „angesteckt“ gemerkt = nein');
     await warte(400);
     ok(tg.some(t => /ausgesteckt[\s\S]*12\.35 kWh[\s\S]*95 Minuten[\s\S]*3\.20 €/.test(t)), 'Telegram: Zusammenfassung mit kWh, Dauer, Kosten');
     ok(mode() === 'now' && limit() === 100, 'Standby now / 100 % für das nächste Anstecken');
@@ -127,6 +131,25 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     setS('vw.0.soc', 77); await warte(10);
     ok(states['0_userdata.0.Tavascan.SoC'].val === 77, 'unterwegs: Ladestand aus der VW-Cloud');
     await L.stop();
+
+    // ===== Abstecken während eines Neustarts (Update) =====
+    tg.length = 0; logs.length = 0;
+    setS(LP + '.connected', true);
+    const N1 = new Tavascan(adapter, { tavProbe: false, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [N1];
+    await N1.start(); await warte(20);
+    ok(states['smarthome-dashboard.0.tavascan.angesteckt'].val === true, 'Start angesteckt → gemerkt');
+    await N1.stop(); M = [];
+    setS(LP + '.connected', false);   // Abstecken, während der Adapter neu startet
+    tg.length = 0;
+    const N2 = new Tavascan(adapter, { tavProbe: false, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [N2];
+    await N2.start(); await warte(80);
+    ok(tg.filter(t => /ausgesteckt \(während eines Adapter-Neustarts\)[\s\S]*kWh/.test(t)).length === 1 && states['smarthome-dashboard.0.tavascan.angesteckt'].val === false, 'während Neustart ausgesteckt → Meldung nachgeholt (einmal)');
+    await N2.stop();
+    tg.length = 0;
+    const N3 = new Tavascan(adapter, { tavProbe: false, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [N3];
+    await N3.start(); await warte(80);
+    ok(!tg.some(t => /ausgesteckt/.test(t)), 'nächster Neustart, weiter abgesteckt → keine doppelte Meldung');
+    await N3.stop();
 
     const dir = process.argv[2];
     if (dir) {

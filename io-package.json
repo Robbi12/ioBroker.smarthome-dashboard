@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.48",
+        "version": "0.36.49",
         "news": {
+            "0.36.49": {
+                "de": "Tavascan: Abstecken-Meldung sofort nach Bestätigung (1 Min) statt nach 5 Min; Abstecken während eines Adapter-Neustarts (Update) wird nachgemeldet",
+                "en": "Tavascan: unplug message sent right after confirmation; unplug during adapter restart is reported afterwards"
+            },
             "0.36.48": {
                 "de": "Grundriss: Steckdosen zeigen an/aus (grün) und die Leistung, Tippen schaltet",
                 "en": "Floor plan: sockets show state and power, tap to switch"
