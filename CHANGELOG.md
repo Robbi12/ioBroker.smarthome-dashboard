@@ -8,6 +8,17 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.57
+- Grundriss, Tag: Das Haus wirft einen weichen Schatten auf die sonnenabgewandte Seite. Er wandert mit der Sonne und ist mittags kurz, abends lang. Fenster auf der Sonnenseite glänzen hellblau.
+- Grundriss, Nacht: Aus beleuchteten Räumen fällt warmes Licht durch die Fenster nach draußen, bei geschlossenem Rollo schwächer. Außenlampen (z. B. Eingang) leuchten ihre Fläche aus. Im Hintergrund erscheint ein schwacher Sternenhimmel.
+- Farben wechseln weich mit der Sonnenhöhe von Nacht über Dämmerung zu Tag, statt hart umzuschalten.
+
+## 0.36.56
+- Grundriss: Die Sonnen- bzw. Mondanzeige oben links ist entfernt. Die Farben nach Tageszeit und das einfallende Sonnenlicht bleiben.
+
+## 0.36.55
+- Grundriss: Zoomen mit zwei Fingern, mit dem Mausrad oder mit den Knöpfen unten rechts (+, −, Einpassen), bis vierfach. Vergrößert lässt sich der Plan mit einem Finger verschieben. Nach dem Verschieben schaltet der Finger nichts versehentlich. Zoom und Ausschnitt bleiben beim Wechsel der Geschosse gleich.
+
 ## 0.36.54
 - Grundriss: Alle Geschosse haben denselben Maßstab und dieselbe Lage, beim Umschalten springt nichts mehr.
 - Sonnenlicht fällt tagsüber von der Seite ein, auf der die Sonne gerade steht. Standard-Ausrichtung: Terrasse nach Südwest, abgeleitet aus der Dachausrichtung der PV (45° / −135°). Unter „Plan bearbeiten“ → „Ausrichtung“ änderbar.

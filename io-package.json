@@ -1,8 +1,20 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.54",
+        "version": "0.36.57",
         "news": {
+            "0.36.57": {
+                "de": "Grundriss Tag/Nacht: Hausschatten wandert mit der Sonne, Fenster auf der Sonnenseite glänzen, nachts fällt Licht durch die Fenster nach draußen, Außenlampen leuchten ihre Fläche aus, schwacher Sternenhimmel, weiche Farbübergänge",
+                "en": "Floor plan day/night: moving shadow, sunny windows, window light spill, outdoor lamps, stars, smooth transitions"
+            },
+            "0.36.56": {
+                "de": "Grundriss: Sonnen-/Mondanzeige oben links entfernt (Farben nach Tageszeit und Sonnenlicht bleiben)",
+                "en": "Floor plan: sun/moon widget removed"
+            },
+            "0.36.55": {
+                "de": "Grundriss: Zoomen mit zwei Fingern, Mausrad oder Knöpfen (+ / − / Einpassen), verschieben mit einem Finger; Zoom bleibt beim Geschosswechsel",
+                "en": "Floor plan: pinch/wheel/button zoom with panning"
+            },
             "0.36.54": {
                 "de": "Grundriss: gleicher Maßstab für alle Geschosse, Sonnenlicht aus der richtigen Richtung, Wärmekarte, Warnung Fenster offen + Heizung, Rollos als Lamellen, Dimmer per langem Druck, Haushaltsgeräte mit Laufanzeige, Klingel lässt die Haustür aufleuchten",
                 "en": "Floor plan: same scale, sunlight direction, heat map, window+heating warning, blind slats, long-press dimmer, appliances, doorbell"
