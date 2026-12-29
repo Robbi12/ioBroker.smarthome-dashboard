@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.35
+- Strom heute: Der Verlauf hat jetzt eine Skala in kW mit Hilfslinien (Schritte 0,5 / 1 / 2 / 5 kW, je nach Höhe). Rechts unten steht zusätzlich die Spitze des Hausverbrauchs mit Uhrzeit, z. B. „Spitze Haus 2,3 kW um 8:25 · Sonne 0,0 kW“.
+
 ## 0.36.34
 - Tavascan: Bei niedrigem Fenster (PC) wurde der Bereich des Laderings zusammengedrückt, der Ring selbst blieb aber 200 px hoch und ragte in die Modus-Knöpfe. Jetzt skaliert der Ring mit, und zur Knopfleiste bleibt Abstand. „Ladeziel …“ steht innerhalb des Rings.
 

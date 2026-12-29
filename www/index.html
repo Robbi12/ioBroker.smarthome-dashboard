@@ -1309,7 +1309,7 @@ body.editing #tabs button.ed-aus{opacity:.4;text-decoration:line-through}
 .info-leiste{position:fixed;left:0;right:0;top:0;z-index:99997;background:#c49c5a;color:#1a1a1a;font-size:16px;padding:8px 14px;display:flex;align-items:center;gap:10px}.info-leiste.unter{top:38px}.info-leiste .mdi{font-size:20px}.info-leiste span{flex:1}.info-leiste button{background:none;border:0;color:#1a1a1a;font-size:18px;padding:0 4px}
 .alarm-leiste{position:fixed;left:0;right:0;top:0;z-index:99998;background:#c62828;color:#fff;font-weight:700;font-size:16px;padding:8px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}.alarm-leiste small{font-weight:400;opacity:.85;margin-left:auto}
 .hs-d small{transition:opacity .25s}.hs-d small.roll{opacity:0}
-.item .txt .sub.pw{font-variant-numeric:tabular-nums}.item .txt .sub.pw.hot{color:#e6a07c}.item .txt .sub.pw:empty{display:none}</style>
+.item .txt .sub.pw{font-variant-numeric:tabular-nums}.item .txt .sub.pw.hot{color:#e6a07c}.item .txt .sub.pw:empty{display:none}.us-dcw{position:relative;flex:1;display:flex;flex-direction:column;min-height:140px}.us-dcw .us-dc{display:block}.us-dy{position:absolute;inset:0;pointer-events:none}.us-dy span{position:absolute;left:2px;transform:translateY(-110%);font-size:10.5px;color:#7d8186;font-variant-numeric:tabular-nums}</style>
 <link rel="stylesheet" href="../0_userdata.0/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{
@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '328';
+const VERSION = '329';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3783,7 +3783,7 @@ W.UsagePage = (w, body) => {
       <div class="us-cmp" data-k="ratio"></div>
     </section>
     <section class="us-card us-day"><div class="us-lbl">${iconHtml('chart-areaspline')}Strom heute<em class="us-ts" data-k="dts"></em></div>
-      <svg class="us-dc" data-k="dcurve" viewBox="0 0 600 188" preserveAspectRatio="none"></svg><div class="ch-ax" data-k="dax"></div>
+      <div class="us-dcw"><svg class="us-dc" data-k="dcurve" viewBox="0 0 600 188" preserveAspectRatio="none"></svg><div class="us-dy" data-k="dyax"></div></div><div class="ch-ax" data-k="dax"></div>
       <div class="us-leg"><span><i style="background:#d3be7b"></i>Sonne</span><span><i style="background:#aac7df"></i>Haus</span><span data-k="dsum" style="margin-left:auto"></span></div>
     </section>`;
   const K = k => box.querySelector(`[data-k="${k}"]`), T = (k, t) => { const e = K(k); if (e) e.textContent = t; };
@@ -3828,9 +3828,14 @@ W.UsagePage = (w, body) => {
         const top = Math.max(1000, ...v.map(p => Math.max(p[1] || 0, p[2] || 0))) * 1.1, X = m => ((m - x0) / (x1 - x0) * 600).toFixed(1), Y = w => (185 - (w || 0) / top * 175).toFixed(1);
         const pv = 'M' + v.map(p => X(p[0]) + ' ' + Y(p[1])).join(' L'), ha = 'M' + v.map(p => X(p[0]) + ' ' + Y(p[2])).join(' L');
         let ax = ''; for (let h = Math.ceil(x0 / 180) * 180; h <= x1; h += 180) ax += `<span style="left:${X(h) / 6}%">${h / 60}:00</span>`; K('dax').innerHTML = ax;
-        svg.innerHTML = `<g class="gr"><line x1="0" x2="600" y1="${Y(top / 1.1 / 2)}" y2="${Y(top / 1.1 / 2)}"/></g><path d="${pv} L${X(v[v.length - 1][0])} 185 L${X(v[0][0])} 185Z" fill="rgba(211,190,123,.18)"/><path d="${pv}" fill="none" stroke="#d3be7b" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${ha}" fill="none" stroke="#aac7df" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${X(nm)}" x2="${X(nm)}" y1="0" y2="185" stroke="rgba(255,255,255,.3)"/>`;
-        T('dsum', `Spitze Sonne ${de(Math.max(...v.map(p => p[1] || 0)) / 1000)} kW`);
-      } else { svg.innerHTML = ''; K('dax').innerHTML = ''; T('dsum', 'Verlauf wird aufgezeichnet …'); } }
+        // Skala in kW: Schrittweite 0,5 / 1 / 2 / 5 kW, so dass 2–4 Linien entstehen
+        const maxW = top / 1.1, st = [500, 1000, 2000, 5000].find(x => maxW / x <= 4) || 10000; let gl = '', yl = '';
+        for (let w = st; w <= maxW * 1.05; w += st) { gl += `<line x1="0" x2="600" y1="${Y(w)}" y2="${Y(w)}"/>`; yl += `<span style="top:${(Y(w) / 188 * 100).toFixed(1)}%">${de(w / 1000)} kW</span>`; }
+        K('dyax').innerHTML = yl;
+        svg.innerHTML = `<g class="gr">${gl}</g><path d="${pv} L${X(v[v.length - 1][0])} 185 L${X(v[0][0])} 185Z" fill="rgba(211,190,123,.18)"/><path d="${pv}" fill="none" stroke="#d3be7b" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${ha}" fill="none" stroke="#aac7df" stroke-width="1.6" vector-effect="non-scaling-stroke"/><line x1="${X(nm)}" x2="${X(nm)}" y1="0" y2="185" stroke="rgba(255,255,255,.3)"/>`;
+        const spH = v.reduce((a, p) => (p[2] || 0) > (a[2] || 0) ? p : a, v[0]), hm2 = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+        T('dsum', `Spitze Haus ${de((spH[2] || 0) / 1000)} kW um ${hm2(spH[0])} · Sonne ${de(Math.max(...v.map(p => p[1] || 0)) / 1000)} kW`);
+      } else { svg.innerHTML = ''; K('dax').innerHTML = ''; K('dyax').innerHTML = ''; T('dsum', 'Verlauf wird aufgezeichnet …'); } }
   };
   Object.values(dp).forEach(id => id && on(id, upd)); upd(); timers.push(setInterval(() => { if (box.isConnected) upd(); }, 60000));
 };

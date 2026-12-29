@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.34",
+        "version": "0.36.35",
         "news": {
+            "0.36.35": {
+                "de": "Strom heute: Skala in kW am Verlauf und „Spitze Haus … kW um …“",
+                "en": "Power today: kW scale and house peak with time"
+            },
             "0.36.34": {
                 "de": "Tavascan: Ladering ragte bei niedrigem Fenster (PC) in die Modus-Knöpfe – Ring skaliert jetzt mit, mit Abstand zur Knopfleiste",
                 "en": "Tavascan: charge ring no longer overlaps the mode buttons on short windows"
