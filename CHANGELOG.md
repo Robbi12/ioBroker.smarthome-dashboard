@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.59
+- Handy-Startseite: Kachel „Abfall“ mit den nächsten zwei Abholungen, Tonne in ihrer Farbe, Datum und „heute / morgen / in X Tagen“. Ist eine Abholung heute oder morgen, ist sie gelb hervorgehoben. Antippen öffnet den ganzen Abfallkalender. Zu sehen zu Hause und unterwegs.
+
 ## 0.36.58
 - Wärmekarte: Ein Raum ohne eigenes Thermometer übernimmt die Temperatur des Nachbarraums, mit dem er über den breitesten offenen Durchgang ohne Türkontakt verbunden ist. Der Durchgang wird mitgefärbt. So erscheinen Wohnen und Essen als ein Raum.
 

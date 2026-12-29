@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.58",
+        "version": "0.36.59",
         "news": {
+            "0.36.59": {
+                "de": "Handy-Startseite: Abfallkalender mit den nächsten zwei Abholungen, heute/morgen hervorgehoben; Antippen öffnet alle Termine",
+                "en": "Phone start page: waste calendar"
+            },
             "0.36.58": {
                 "de": "Wärmekarte: offene Räume (z. B. Wohnen und Essen) werden als ein Raum gefärbt",
                 "en": "Heat map: open-plan rooms colored as one"

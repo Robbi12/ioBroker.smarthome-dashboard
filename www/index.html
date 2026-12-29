@@ -1407,6 +1407,7 @@ body.gruppen #tabs button:after{display:none}
 .hst-g{font:500 24px Roboto,Arial,sans-serif;color:#fff}
 .hst-kl{font:400 12px Roboto,Arial,sans-serif;color:#9aa5b4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hst-bal{height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}.hst-bal i{display:block;height:100%;border-radius:3px}
+.hst-muell .hst-mz{display:flex;align-items:center;gap:10px;padding:4px 0}.hst-mz span{flex:1;min-width:0;font:400 14px Roboto,Arial,sans-serif;color:#e6ebf1}.hst-mz small{display:block;font-size:11.5px;color:#8b96a5}.hst-mz em{font:500 12.5px Roboto,Arial,sans-serif;font-style:normal;color:#9aa5b4;white-space:nowrap}.hst-mz.hl em{color:#e2c46a}.hst-muell.bald{border-color:rgba(226,196,106,.35)}
 .hst-reihe{display:flex;gap:10px}.hst-reihe>.hst-k{flex:1}
 .hst-en{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font:400 11px Roboto,Arial,sans-serif;color:#9aa5b4}
 .hst-en b{display:block;font:500 16px Roboto,Arial,sans-serif;color:#fff;margin:2px 0}.hst-en .mdi{font-size:20px}
@@ -1740,7 +1741,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '352';
+const VERSION = '353';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7676,10 +7677,14 @@ function handyStart(main){
     const ofen = ko && (ko.I.aktiv || zh) ? `<div class="hst-k hst-ofen ${ko.cls}" data-a="ofen"><div class="hst-t">Kaminofen<span style="color:${ko.cls === 'heiss' ? '#ef8a7a' : ko.cls === 'asche' ? '#e6c37a' : ''}">${esc(ko.titel)}</span></div>`
       + (ko.I.aktiv && ko.I.t != null ? `<div class="hst-g" style="color:${ko.farbe}">${Math.round(ko.I.t)} °C</div>` : '') + (ko.unter ? `<div class="hst-kl">${esc(ko.unter)}</div>` : '')
       + (ko.bar != null ? `<i class="hs-ofb"><u style="width:${ko.bar}%"></u></i>` : '') + `</div>` : '';
+    // Abfall: die nächsten zwei Abholungen, heute/morgen hervorgehoben – Antippen öffnet den Abfallkalender
+    const muell = c.trash ? (() => { const L = trashTypes(c.trash).sort((a2, b2) => a2.days - b2.days).slice(0, c.trashCount || 2); if (!L.length) return '';
+      const rel = n => n === 0 ? 'heute' : n === 1 ? 'morgen' : 'in ' + n + ' Tagen';
+      return `<div class="hst-k hst-muell${L[0].days <= 1 ? ' bald' : ''}" data-a="muell"><div class="hst-t">Abfall</div>${L.map(x => `<div class="hst-mz${x.days <= 1 ? ' hl' : ''}">${trashBin(x.color, 18)}<span>${esc(x.name)}<small>${x.date ? x.date.toLocaleDateString('de-DE', {weekday: 'short', day: 'numeric', month: 'numeric'}) : ''}</small></span><em>${rel(x.days)}</em></div>`).join('')}</div>`; })() : '';
     const ichChip = P.length ? `<button class="hst-ich" data-a="ich">${iconHtml('account')}${esc(ich || 'Wer bist du?')}</button>` : '';
     box.innerHTML = `<div class="hst-kopf"><div><h1>${zh ? gruss : 'Zuhause'}</h1><small><span class="hst-mod ${zh ? 'haus' : 'weg'}">${iconHtml(zh ? 'home' : 'map-marker-distance')}${zh ? 'zu Hause' : 'unterwegs'}</span>${tA != null ? ' ' + de(tA, 0) + ' °C draußen' : ''}</small></div>${ichChip}</div>
-      ${zh ? (hausAuf ? schloss.replace('<div class="hst-k hst-schloss', '<div data-a="haus" class="hst-k hst-schloss') : schlossKurz) + ofen + licht + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + energie
-           : schloss + ofen + knoepfe + `<div class="hst-reihe">${auto}${womo}</div>` + kamera + energie}`;
+      ${zh ? (hausAuf ? schloss.replace('<div class="hst-k hst-schloss', '<div data-a="haus" class="hst-k hst-schloss') : schlossKurz) + ofen + licht + knoepfe + muell + `<div class="hst-reihe">${auto}${womo}</div>` + energie
+           : schloss + ofen + knoepfe + muell + `<div class="hst-reihe">${auto}${womo}</div>` + kamera + energie}`;
     box.querySelectorAll('[data-a]').forEach(e => e.onclick = ev => { ev.stopPropagation(); aktion(e.dataset.a); });
   };
   const zu = t => t && showTab(t.id);
@@ -7699,12 +7704,14 @@ function handyStart(main){
     if (a === 'energie') return zu(tabMitTyp('EnergyFlow'));
     if (a === 'ofen') return zu(tabMitTyp('KaminofenPage'));
     if (a === 'haus') { hausAuf = !hausAuf; return render(); }
+    if (a === 'muell' && c.trash) return openAbfall(c.trash);
     if (/^pers\d+$/.test(a)) { const p = (c.people || [])[+a.slice(4)]; if (p) openPerson(p); return; }
   };
   let geplant = null; const bald = () => { if (geplant) return; geplant = setTimeout(() => { geplant = null; if (box.isConnected) { render(); handyNav(); } }, 250); };
   const ids = new Set([c.lockState, tAussen, ...(c.openings || []).map(o => o.id), ...(c.alarms || []).map(a => a.id), ...(c.people || []).map(p => p.id),
     dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.power, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
     bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st)), ...((kofenKurz() || {}).ids || (() => { const K0 = kofenCfg(); return K0 ? [K0.dp.temp, K0.dp.led, K0.dp.glut, K0.dp.braende, K0.dp.asche] : []; })())].filter(Boolean));
+  if (c.trash) { const tr = c.trash.types.flatMap(x => [c.trash.prefix + '.type.' + x.key + '.daysLeft', c.trash.prefix + '.type.' + x.key + '.nextDate']); idsAbonnieren(tr); tr.forEach(id => ids.add(id)); }
   ids.forEach(id => on(id, bald));
   timers.push(setInterval(() => box.isConnected && render(), 60000));
   render();
