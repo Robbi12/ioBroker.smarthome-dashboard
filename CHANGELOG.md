@@ -8,6 +8,13 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.41
+- Grundriss: neuer Knopf „Plan bearbeiten“ (mit PIN, falls gesetzt). Geräte, Fenster, Türen und Objekte lassen sich mit dem Finger verschieben. Ein Gerät, das in einen anderen Raum gezogen wird, gehört danach dorthin. Fenster und Türen kann man breiter, schmaler oder gedreht machen, löschen und ihnen Kontakt und Rollo zuordnen. Neue Geräte, Fenster und Türen lassen sich hinzufügen. „Speichern“ schreibt den Plan in dashboard.grundriss.
+- Platzierte Geräte erscheinen im Plan als Symbol: Lampen leuchten, wenn sie an sind, und schalten per Tippen. Temperaturfühler zeigen ihren Wert. Andere Geräte öffnen per Tippen ihre Werte.
+
+## 0.36.40
+- Grundriss: Objekte im Plan, z. B. der Kaminofen. Er hat ein eigenes Symbol, glüht orange, sobald die Brennraumtemperatur über der Schwelle liegt, und zeigt die Temperatur an. Antippen öffnet das Gerät.
+
 ## 0.36.39
 - Grundriss: Die rechte Seite besteht jetzt aus Kacheln im Stil des übrigen Dashboards. Oben stehen drei Zähler (Licht an, Offen, Bewegung), die farbig werden, wenn etwas zutrifft. Offene Fenster und Türen stehen mit Raum und „seit …“ darunter. Dazu kommen Raumkacheln mit Temperatur und Symbolen (warm getönt bei Licht, antippen öffnet den Raum) und die Liste der Lichter, die an sind.
 

@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.39",
+        "version": "0.36.41",
         "news": {
+            "0.36.41": {
+                "de": "Grundriss: „Plan bearbeiten“ – Geräte, Fenster, Türen und Ofen per Finger verschieben, Fenster/Türen breiter/schmaler/drehen, Kontakt und Rollo zuordnen, Geräte hinzufügen; Lampen im Plan per Tippen schalten",
+                "en": "Floor plan editor: drag devices, windows, doors; tap lamps to switch"
+            },
+            "0.36.40": {
+                "de": "Grundriss: Objekte wie der Kaminofen – Symbol im Plan, glüht bei Betrieb und zeigt die Brennraumtemperatur",
+                "en": "Floor plan: objects such as the stove, glowing while burning"
+            },
             "0.36.39": {
                 "de": "Grundriss: rechte Seite mit Kacheln – Zähler (Licht an, Offen, Bewegung), offene Fenster mit „seit“, Raumkacheln mit Temperatur, Lichterliste",
                 "en": "Floor plan: side panel with tiles (counters, open since, room tiles, lights list)"
