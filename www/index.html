@@ -1723,7 +1723,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '322';
+const VERSION = '327';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3812,9 +3812,13 @@ W.UsagePage = (w, body) => {
     const dh = N('dHome'), dpv = N('dPv'), di = N('dIn'), dout = N('dOut');
     T('dh', dh == null ? '–' : de(dh) + ' kWh'); T('di', di == null ? '–' : de(di) + ' kWh'); T('do', dout == null ? '–' : de(dout) + ' kWh');
     { // Eigenversorgung aufteilen: direkt von der Sonne vs. aus dem Akku (Sonne von gestern)
-      const ak = N('dBatOut'), eig = dh && di != null ? Math.max(0, dh - di) : null;
+      // Basis ist der Gesamtverbrauch aus der Energiebilanz (inkl. Wallbox) – „Haus“ des Speichers enthält die Wallbox nicht,
+      // der Netzbezug schon; sonst wird Bezug > Haus und der Sonnenanteil fälschlich 0 %
+      const ak = N('dBatOut'), bi = N('dBatIn');
+      const ges = dpv != null && di != null ? Math.max(dh || 0, dpv + di + (ak || 0) - (dout || 0) - (bi || 0)) : dh;
+      const eig = ges && di != null ? Math.max(0, ges - di) : null;
       const akk = ak != null && eig != null ? Math.min(eig, ak) : null, son = eig != null ? (akk != null ? Math.max(0, eig - akk) : (dpv ? Math.min(eig, dpv) : 0)) : null;
-      const pc = x => Math.round(x / dh * 100);
+      const pc = x => Math.round(x / ges * 100);
       K('dsl').textContent = akk ? 'davon Sonne · Akku' : 'davon aus Sonne';
       T('ds', son == null ? '–' : akk ? pc(son) + ' % · ' + pc(akk) + ' %' : pc(son) + ' %'); }
     // Tagesverlauf Sonne/Haus (vom Adapter in 5-Minuten-Schritten aufgezeichnet: [Minute, PV W, Haus W])
@@ -6596,7 +6600,10 @@ function speicherHeute(S, kw, f1){
     ${prPts ? `<polyline points="${prPts}" class="pr"/>` : ''}${hausPts ? `<polyline points="${hausPts}" class="hs"/>` : ''}
     ${jm >= m0 && jm <= m1 ? `<line x1="${X(jm)}" x2="${X(jm)}" y1="0" y2="${Hh}" class="now"/>` : ''}</svg>`;
   const pv = H('PV'), haus = H('Hausverbrauch'), bez = H('Netzbezug'), ein = H('Einspeisung'), ag = H('AkkuGeladen'), ae = H('AkkuEntladen');
-  const aut = haus ? Math.max(0, Math.min(100, (1 - (bez || 0) / haus) * 100)) : null, eig = pv ? Math.max(0, Math.min(100, (1 - (ein || 0) / pv) * 100)) : null;
+  // Autarkie über den gesamten Verbrauch aus der Energiebilanz (PV + Bezug + Akku entladen − Einspeisung − Akku geladen).
+  // „Hausverbrauch“ des Speichers enthält z. B. die Wallbox nicht – damit wurde Bezug/Haus > 1 und die Autarkie 0 %.
+  const gesamt = pv != null && bez != null ? pv + bez + (ae || 0) - (ein || 0) - (ag || 0) : null, basis = gesamt > 0 ? Math.max(gesamt, haus || 0) : haus;
+  const aut = basis ? Math.max(0, Math.min(100, (1 - (bez || 0) / basis) * 100)) : null, eig = pv ? Math.max(0, Math.min(100, (1 - (ein || 0) / pv) * 100)) : null;
   const kwh = v => v == null ? '–' : f1(v, v >= 10 ? 0 : 1) + ' kWh';
   const progH = prog && prog.heute != null ? +prog.heute : null;
   const kv = (ic, t, v, sub, farbe) => `<div><small>${iconHtml(ic)}${t}</small><b${farbe ? ` style="color:${farbe}"` : ''}>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
@@ -7107,10 +7114,12 @@ function liveTon(L){
   fetch(L.base + '/ton', { signal: ab.signal }).then(async r => {
     if (!r.ok || !r.body) throw new Error(r.status);
     const rd = r.body.getReader(); let summe = 0;
+    let erst = true;
     for (;;) { const { value, done } = await rd.read(); if (done) break;
+      if (erst) { erst = false; stopp.daten = true; if (stopp.melde) stopp.melde(); }
       const f = new Float32Array(value.length); for (let i = 0; i < value.length; i++) f[i] = ULAW[value[i]];
       puffer.push(f); summe += f.length; if (summe >= 1600) { summe = 0; spielen(); } }
-  }).catch(() => {});
+  }).catch(() => { stopp.fehler = true; if (stopp.melde) stopp.melde(); });
   const stopp = () => { ab.abort(); try { ctx.close(); } catch (e) {} };
   stopp.ctx = ctx;
   if (ctx.state === 'suspended') try { ctx.resume(); } catch (e) {}
@@ -7133,6 +7142,7 @@ function openLive(grund){
     <div class="lv-leiste">
       <button data-a="ton">${iconHtml('volume-off')}<span>Ton</span></button>
       <button data-a="licht">${iconHtml('lightbulb-on-outline')}<span>Licht</span></button>
+      <button data-a="nacht" title="Infrarot-Licht der Doorbird – schaltet sich nach 3 Minuten selbst aus">${iconHtml('weather-night')}<span>Nachtlicht</span></button>
       ${sprechen}
       <button data-a="auf" class="lv-auf">${iconHtml('door-open')}<span>Tür öffnen</span></button>
     </div>`;
@@ -7151,8 +7161,27 @@ function openLive(grund){
   A('zu').onclick = () => liveSchliessen(true);
   A('ton').onclick = () => { const b = A('ton');
     if (tonStopp) { tonStopp(); tonStopp = null; b.classList.remove('an'); b.querySelector('.mdi').className = 'mdi mdi-volume-off'; }
-    else { tonStopp = liveTon(L); b.classList.add('an'); b.classList.remove('hinweis'); b.querySelector('span:last-child').textContent = 'Ton'; b.querySelector('.mdi').className = 'mdi mdi-volume-high'; } autoZu(); };
-  A('licht').onclick = () => { fetch(L.base + '/licht', { method: 'POST' }).catch(() => {}); A('licht').classList.add('an'); setTimeout(() => A('licht') && A('licht').classList.remove('an'), 3000); autoZu(); };
+    else { tonStopp = liveTon(L); b.classList.add('an'); b.classList.remove('hinweis'); b.querySelector('span:last-child').textContent = 'Ton …'; b.querySelector('.mdi').className = 'mdi mdi-volume-high';
+      // Rückmeldung, damit man sieht, woran es hängt: kommt Ton von der Doorbird an, und darf der Browser abspielen?
+      const t = tonStopp; t.melde = () => { if (tonStopp !== t) return; const sp = b.querySelector('span:last-child');
+        sp.textContent = t.fehler ? 'Ton nicht erreichbar' : (t.ctx && t.ctx.state !== 'running') ? 'Ton blockiert' : 'Ton'; };
+      setTimeout(() => t.melde && t.melde(), 2500); } autoZu(); };
+  // Licht: das Außenlicht an der Haustür (Datenpunkt vom Adapter über /status) ein- und ausschalten; der Knopf zeigt den echten Zustand,
+  // auch wenn das Licht anders geschaltet wird (App, Schalter, Automatik). Ohne Außenlicht: Doorbird-Licht (nur Impuls, kein Zustand).
+  let lichtDp = (CFG.tuerLive && CFG.tuerLive.licht) || null;
+  const lichtZeigen = () => { const b = A('licht'); if (!b || !lichtDp) return; const an = truthy(val(lichtDp)); b.classList.toggle('an', an); b.querySelector('.mdi').className = 'mdi mdi-' + (an ? 'lightbulb-on' : 'lightbulb-outline'); b.querySelector('span:last-child').textContent = an ? 'Licht an' : 'Licht'; };
+  let lichtFn = null; const lichtAbo = () => { if (!lichtDp) return; idsAbonnieren([lichtDp]); lichtFn = () => ov.isConnected && lichtZeigen(); onKeep(lichtDp, lichtFn); lichtZeigen(); };
+  if (lichtDp) lichtAbo(); else fetch(L.base + '/status').then(r => r.json()).then(j => { if (j && j.licht) { lichtDp = j.licht; lichtAbo(); } }).catch(() => {});
+  A('licht').onclick = () => { autoZu();
+    if (lichtDp) { setState(lichtDp, !truthy(val(lichtDp))); return; }
+    fetch(L.base + '/licht', { method: 'POST' }).catch(() => {}); A('licht').classList.add('an'); setTimeout(() => A('licht') && A('licht').classList.remove('an'), 3000); };
+  // Nachtlicht: Infrarot-Licht der Doorbird (light-on.cgi). Ausschalten/Abfragen gibt die Doorbird-Schnittstelle nicht her –
+  // die Doorbird schaltet nach 3 Minuten selbst aus; so lange zeigt der Knopf einen Countdown. Erneutes Tippen startet die 3 Minuten neu.
+  let nachtBis = 0, nachtT = null;
+  const nachtZeigen = () => { const b = A('nacht'); if (!b) { clearInterval(nachtT); return; } const r = Math.max(0, Math.round((nachtBis - Date.now()) / 1000));
+    b.classList.toggle('an', r > 0); b.querySelector('span:last-child').textContent = r > 0 ? `Nachtlicht ${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}` : 'Nachtlicht';
+    if (!r) { clearInterval(nachtT); nachtT = null; } };
+  A('nacht').onclick = () => { autoZu(); fetch(L.base + '/licht', { method: 'POST' }).catch(() => {}); nachtBis = Date.now() + 180000; clearInterval(nachtT); nachtT = setInterval(nachtZeigen, 1000); nachtZeigen(); };
   if (A('app')) A('app').onclick = () => { try { fully.startApplication('com.doorbird.doorbird'); } catch (e) {} };
   const auf = A('auf');
   auf.onclick = () => {
@@ -7168,7 +7197,7 @@ function openLive(grund){
     A('ton').onclick();
     setTimeout(() => { if (tonStopp && tonStopp.ctx && tonStopp.ctx.state !== 'running') { A('ton').onclick(); const b = A('ton'); b.classList.add('hinweis'); b.querySelector('span:last-child').textContent = 'Ton antippen'; } }, 700);
   }
-  liveOffen = { el: ov, grund, klingel: () => { setTitel(true); autoZu(); }, stopp: () => { clearInterval(ersatz); clearTimeout(zu); if (tonStopp) tonStopp(); img.src = ''; } };
+  liveOffen = { el: ov, grund, klingel: () => { setTitel(true); autoZu(); }, stopp: () => { clearInterval(ersatz); clearTimeout(zu); if (tonStopp) tonStopp(); img.src = ''; if (lichtFn && keepListeners[lichtDp]) keepListeners[lichtDp].delete(lichtFn); clearInterval(nachtT); } };
 }
 function liveBeobachten(){
   const L = liveCfg(); if (!L) return;
@@ -7698,6 +7727,9 @@ function cfgNachziehen(cfg){
     if (st && st.length === 4 && st[0][0] === 40 && st[1][0] === 118 && st.every(x => x.length < 4))
       d.watt.stages = [[40, 'Stufe 1', 1.6, 97], [112, 'Stufe 2', 1.1, 120], [136, 'Stufe 3', 0.7, 142], [174, 'Booster', 0.4, 196]];
   }
+  // Verbrauchsseite: „Akku geladen heute“ ergänzen (für die Energiebilanz beim Sonnenanteil)
+  for (const w of Object.values(cfg.widgets || {})) { const d = w && w.config && w.config.dp;
+    if (d && d.dBatOut && !d.dBatIn && /AkkuEntladen$/.test(d.dBatOut)) d.dBatIn = d.dBatOut.replace(/AkkuEntladen$/, 'AkkuGeladen'); }
   // Reiter „Ladestand Wohnmobil“ heißt jetzt „Dashboard Wohnmobil“ (zeigt die ganze Node-RED-Seite, nicht nur den Ladestand)
   for (const t of (cfg.tabs || [])) if (t && t.title === 'Ladestand Wohnmobil') t.title = 'Dashboard Wohnmobil';
   // Steckdosen, die über eine ioBroker-Szene geschaltet werden, obwohl das Gerät die Kanäle selbst hat (power1/power2, z. B. Sonoff Dual):

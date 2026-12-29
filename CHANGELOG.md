@@ -8,6 +8,21 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.33
+- Verbrauch (Strom seit …): „davon aus Sonne“ bzw. „davon Sonne · Akku“ wurde aus Hausverbrauch minus Netzbezug berechnet. Der Hausverbrauch des Speichers enthält die Wallbox nicht. Wurde das Auto geladen, ergab das 0 %. Jetzt dient der Gesamtverbrauch aus der Energiebilanz als Basis (Sonne + Bezug + Akku entladen − Einspeisung − Akku geladen). Der Datenpunkt „Akku geladen heute“ wird automatisch ergänzt.
+
+## 0.36.32
+- Haustür live: Der Ton-Knopf meldet nach dem Einschalten, ob es klappt: „Ton“ (läuft), „Ton nicht erreichbar“ (keine Verbindung zum Ton der Doorbird) oder „Ton blockiert“ (der Browser bzw. Fully lässt das Abspielen nicht zu).
+
+## 0.36.31
+- Haustür live: Ein neuer Knopf „Nachtlicht“ schaltet das Infrarot-Licht der Doorbird ein (`light-on.cgi`). Die Doorbird-Schnittstelle kennt weder Ausschalten noch eine Zustandsabfrage, und die Doorbird schaltet das Licht nach 3 Minuten selbst aus. So lange zeigt der Knopf einen Countdown. Erneutes Tippen startet die 3 Minuten neu. Der Knopf „Licht“ schaltet weiter das Außenlicht.
+
+## 0.36.30
+- Haustür live: Der Licht-Knopf löste bisher das Doorbird-Licht aus (`light-on.cgi`). Das ist nur ein Impuls ohne Zustand und lässt sich nicht ausschalten. Jetzt schaltet der Knopf das **Außenlicht an der Haustür** (aus der Haustür-Lichtliste: Licht mit „außen“ im Namen bzw. ohne Bewegungsmelder, oder eigene Angabe `egLicht`) ein und aus. Er zeigt dessen echten Zustand, auch wenn das Licht per App, Schalter oder Automatik geschaltet wird. Der Adapter meldet den Datenpunkt über `/status` des Livebild-Dienstes.
+
+## 0.36.29
+- Hausspeicher-Seite: Die Autarkie wurde als 1 − Netzbezug ÷ Hausverbrauch berechnet. Der Hausverbrauch des E3DC enthält die Wallbox aber nicht. Wurde das Auto geladen, war der Bezug größer als der Hausverbrauch, und die Autarkie stand auf 0 %. Jetzt dient der Gesamtverbrauch aus der Energiebilanz als Basis (PV + Bezug + Akku entladen − Einspeisung − Akku geladen).
+
 ## 0.36.28
 - Steckdosen: Die Leistung erscheint erst, wenn nach dem Einschalten ein neuer Messwert gekommen ist. Tasmota/Sonoff meldet die Leistung standardmäßig nur alle 5 Minuten (TelePeriod). Bis dahin stand „an · 0 W“ aus der Zeit vor dem Einschalten.
 

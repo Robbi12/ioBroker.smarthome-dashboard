@@ -1,8 +1,28 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.28",
+        "version": "0.36.33",
         "news": {
+            "0.36.33": {
+                "de": "Verbrauch: „davon aus Sonne“ aus der Energiebilanz inkl. Wallbox berechnet (vorher 0 %, wenn das Auto geladen wurde)",
+                "en": "Consumption: solar share computed from the energy balance including the wallbox"
+            },
+            "0.36.32": {
+                "de": "Haustür live: Ton-Knopf zeigt, woran es hängt („Ton nicht erreichbar“ bzw. „Ton blockiert“)",
+                "en": "Door live view: sound button shows why there is no sound"
+            },
+            "0.36.31": {
+                "de": "Haustür live: zusätzlicher Knopf „Nachtlicht“ für das Infrarot-Licht der Doorbird mit 3-Minuten-Countdown",
+                "en": "Door live view: extra “night light” button for the DoorBird IR light with 3-minute countdown"
+            },
+            "0.36.30": {
+                "de": "Haustür live: Licht-Knopf schaltet das Außenlicht an der Haustür ein und aus und zeigt dessen echten Zustand (auch wenn anders geschaltet)",
+                "en": "Door live view: light button toggles the outdoor door light and shows its real state"
+            },
+            "0.36.29": {
+                "de": "Hausspeicher: Autarkie aus der Energiebilanz berechnet (inkl. Wallbox) – vorher 0 %, wenn das Auto geladen wurde",
+                "en": "Storage: autarky computed from the energy balance including the wallbox"
+            },
             "0.36.28": {
                 "de": "Steckdosen: Leistung erst anzeigen, wenn nach dem Einschalten ein neuer Messwert gekommen ist (kein „an · 0 W“ mehr durch alte Werte)",
                 "en": "Plugs: power only shown once a new reading arrived after switching on"
