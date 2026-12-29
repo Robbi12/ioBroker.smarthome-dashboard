@@ -262,6 +262,10 @@ class SmarthomeDashboard extends utils.Adapter {
         if (id.endsWith('.dashboard.grundriss')) {
             try {
                 let txt = state.val;
+                // vorherigen Plan aufheben (zum Wiederherstellen einfach den Wert zurück nach dashboard.grundriss kopieren)
+                try { const cs0 = await this.getStateAsync('dashboard.config'), alt0 = cs0 && cs0.val && JSON.parse(cs0.val).grundriss;
+                    if (alt0) { await this.setObjectNotExistsAsync('dashboard.grundriss_vorher', { type: 'state', common: { role: 'json', name: 'Grundriss vor der letzten Änderung (zum Wiederherstellen nach dashboard.grundriss kopieren)', type: 'string', read: true, write: true, def: '' }, native: {} });
+                        await this.setStateAsync('dashboard.grundriss_vorher', JSON.stringify(alt0), true); } } catch (e) { /* kein alter Plan */ }
                 // „ergaenzen“: nur die mitgeschickten Geschosse einfügen bzw. ersetzen (gleicher Name), der Rest des Plans bleibt
                 const neu = typeof txt === 'string' && txt.trim() ? JSON.parse(txt) : null;
                 if (neu && neu.ergaenzen) {

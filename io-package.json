@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.49",
+        "version": "0.36.50",
         "news": {
+            "0.36.50": {
+                "de": "Grundriss: vorheriger Plan wird bei jeder Änderung in dashboard.grundriss_vorher aufgehoben",
+                "en": "Floor plan: previous plan kept in dashboard.grundriss_vorher"
+            },
             "0.36.49": {
                 "de": "Tavascan: Abstecken-Meldung sofort nach Bestätigung (1 Min) statt nach 5 Min; Abstecken während eines Adapter-Neustarts (Update) wird nachgemeldet",
                 "en": "Tavascan: unplug message sent right after confirmation; unplug during adapter restart is reported afterwards"
