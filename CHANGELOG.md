@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.51
+- Grundriss: Die rechte Leiste wurde bei jedem eingehenden Messwert neu aufgebaut, auch wenn sich an der Anzeige nichts änderte, z. B. bei der Leistung einer Steckdose. Dadurch sprang und flackerte sie ständig. Jetzt wird sie nur neu gezeichnet, wenn sich ein angezeigter Wert wirklich ändert, höchstens alle 0,4 s.
+
 ## 0.36.50
 - Grundriss: Bei jeder Änderung bleibt der vorherige Plan im Datenpunkt `dashboard.grundriss_vorher` erhalten. Zum Wiederherstellen den Wert zurück nach `dashboard.grundriss` kopieren.
 

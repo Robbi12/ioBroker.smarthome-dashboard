@@ -1725,7 +1725,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '344';
+const VERSION = '345';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4139,7 +4139,8 @@ W.FloorPlan = (w, body) => {
       if (offen.length) h += `<div class="gr-card"><h4>Offen</h4><div class="gr-chips">${offen.map(([n, r, id]) => `<div class="gr-chip"><span class="mdi mdi-window-open-variant"></span>${esc(n)}<small>${esc(r)}${zeit(id) ? ' · ' + esc(zeit(id)) : ''}</small></div>`).join('')}</div></div>`;
       h += `<div class="gr-card"><h4>Räume</h4><div class="gr-rooms">${raumInfo.map(x => `<div class="gr-room${x.nL ? ' hell' : ''}" data-rn="${esc(x.name)}"><span>${esc(x.name)}</span>${x.t != null ? `<b>${nf.format(Math.round(x.t * 10) / 10)}°</b>` : `<b class="leer">${x.nL ? x.nL + ' Licht' + (x.nL > 1 ? 'er' : '') : '–'}</b>`}<em>${x.nL ? '<span class="mdi mdi-lightbulb-on l"></span>' : ''}${x.m ? '<span class="mdi mdi-motion-sensor m"></span>' : ''}${x.o ? '<span class="mdi mdi-window-open-variant o"></span>' : ''}</em></div>`).join('')}</div></div>`;
       if (an.length) h += `<div class="gr-card"><h4>Licht an</h4><div class="gr-chips">${an.map(([n, r]) => `<div class="gr-chip l"><span class="mdi mdi-lightbulb-on"></span>${esc(n)}<small>${esc(r)}</small></div>`).join('')}</div></div>`;
-      const st = side.querySelector('.gr-st'); st.innerHTML = h;
+      const st = side.querySelector('.gr-st'); if (st._h === h) return;   // nur neu aufbauen, wenn sich wirklich etwas geändert hat (sonst flackert die Leiste bei jedem Messwert)
+      st._h = h; st.innerHTML = h;
       st.querySelectorAll('[data-rn]').forEach(e => e.onclick = () => raumPop(alle.find(x => x.name === e.dataset.rn)));
     };
     if (G.geschosse.length > 1) { const fl = el('div', 'gr-fl'); G.geschosse.forEach((x, i) => { const b = el('button', 'btn' + (i === gi ? ' on' : ''), esc(x.name)); b.onclick = () => { gi = i; LS.set('grGeschoss', String(i)); zeichnen(); }; fl.appendChild(b); }); side.appendChild(fl); }
@@ -4150,7 +4151,7 @@ W.FloorPlan = (w, body) => {
     for (const f of [...(g.fenster || []), ...(g.tueren || [])]) for (const k of [f.sensor, f.rollo]) { const d = D[k]; if (d) for (const s2 of Object.values(d.states || {})) s2 && s2.state && ids.add(s2.state); }
     for (const k of Object.keys(g.pos || {})) { const d = D[k]; if (d) for (const s2 of Object.values(d.states || {})) s2 && s2.state && ids.add(s2.state); }
     for (const o of g.objekte || []) { const d = D[o.geraet]; if (d) for (const s2 of Object.values(d.states || {})) s2 && s2.state && ids.add(s2.state); }
-    let tm = null; const bald = () => { clearTimeout(tm); tm = setTimeout(upd, 60); };
+    let tm = null; const bald = () => { if (!tm) tm = setTimeout(() => { tm = null; upd(); }, 400); };
     ids.forEach(id => on(id, bald)); upd();
     // Raum antippen → alle Geräte des Raums
     if (!ED) svg.querySelectorAll('.gr-r').forEach(e => e.onclick = () => raumPop(alle.find(x => x.name === e.dataset.z)));

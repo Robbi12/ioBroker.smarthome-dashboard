@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.50",
+        "version": "0.36.51",
         "news": {
+            "0.36.51": {
+                "de": "Grundriss: rechte Leiste flackert nicht mehr – wird nur neu aufgebaut, wenn sich die Anzeige wirklich ändert",
+                "en": "Floor plan: side panel no longer flickers"
+            },
             "0.36.50": {
                 "de": "Grundriss: vorheriger Plan wird bei jeder Änderung in dashboard.grundriss_vorher aufgehoben",
                 "en": "Floor plan: previous plan kept in dashboard.grundriss_vorher"
