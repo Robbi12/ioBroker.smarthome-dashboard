@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.61",
+        "version": "0.36.63",
         "news": {
+            "0.36.63": {
+                "de": "Grundriss: Dunstabzug in der Küche (Licht als Lichtschein, Lüfter dreht je Stufe, Dampf steigt auf) und Kaminofen mit Flammen, Wärmeschein nach Temperatur, Glut und Asche-Hinweis",
+                "en": "Floor plan: range hood and stove effects"
+            },
+            "0.36.62": {
+                "de": "Grundriss: kleine Punkte für Ausgeschaltetes, volle Symbole mit Namen beim Zoomen, Lichtschein an jeder Lampe, Sonos mit Schallwellen und Musik-Kachel, Fernseher-Flimmern, weitere Symbole je Gerät (z. B. zwei Lichtauslässe, Sub + Boxen)",
+                "en": "Floor plan: dots for idle devices, semantic zoom, light pools, Sonos, TV, extra symbols per device"
+            },
             "0.36.61": {
                 "de": "Grundriss startet immer mit dem Erdgeschoss",
                 "en": "Floor plan always opens on the ground floor"

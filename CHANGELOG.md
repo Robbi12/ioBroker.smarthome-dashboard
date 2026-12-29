@@ -8,6 +8,20 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.63
+- Grundriss, Dunstabzug: Wird automatisch in der Küche platziert und ist verschiebbar. Ist das Licht an, gibt es einen Lichtschein. Läuft der Lüfter, dreht sich das Symbol je nach Stufe schneller und Dampf steigt auf, darunter steht die Stufe. Erkennung wie auf der Startseite, über die Leistung und die Werte aus den Adapter-Einstellungen.
+- Grundriss, Kaminofen: Flammen züngeln über dem Ofen, beim Glutabbrand nur eine kleine rote Glut, bei Übertemperatur rot pulsierend. Ein warmer Wärmeschein strahlt in den Raum, je heißer, desto größer und kräftiger. Darunter stehen Temperatur und Phase (z. B. „320 °C · Abbrand“). Ofentür offen: gestrichelter Rahmen. „Asche leeren“, wenn fällig.
+- Die Dunstabzug-Erkennung ist jetzt eine gemeinsame Funktion für Startseite und Grundriss.
+
+## 0.36.62
+- Grundriss, Gesamtansicht: Symbole sind kleiner. Was aus ist (Lampe, Steckdose, Melder, Sonos, Fernseher), erscheint nur als kleiner Punkt. Aktives zeigt das volle Symbol.
+- Zoomen: Ab etwa 1,6-fach erscheinen alle Symbole voll und mit Namen. Die Symbole wachsen beim Zoomen nicht mit.
+- Lichtschein an der Stelle jeder eingeschalteten Lampe, Größe und Stärke nach Helligkeit. Der Raum selbst leuchtet dann nur noch leicht.
+- Sonos: Die Lautsprecher aus der Sonos-Einstellung werden automatisch dem passenden Raum zugeordnet (Küche → Kochen, Wohnzimmer → Wohnen). Spielt Musik, gehen Schallwellen vom Symbol aus. Rechts erscheint die Kachel „Musik“ mit Cover, Titel, Pause und Weiter. Tippen öffnet Sonos, langes Drücken die Lautstärke.
+- Fernseher an: bläuliches Flimmern im Raum. Tippen öffnet das TV-Programm.
+- Bearbeiten: „weiteres Symbol“ setzt dasselbe Gerät mehrfach, z. B. eine Lampe mit zwei Auslässen oder Sonos aus Subwoofer und zwei Boxen. Alle Symbole schalten gemeinsam, gezählt wird das Gerät einmal.
+- An/aus wird zuverlässiger erkannt, wenn die Kachel einen ganzen Satz anzeigt, z. B. „Fernseher Wohnzimmer eingeschaltet“.
+
 ## 0.36.61
 - Grundriss: Beim Öffnen des Reiters ist immer das Erdgeschoss gewählt. Bisher blieb das zuletzt gewählte Geschoss stehen.
 
