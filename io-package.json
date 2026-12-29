@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.65",
+        "version": "0.36.66",
         "news": {
+            "0.36.66": {
+                "de": "Grundriss: auch das allgemeine Sonos-Gerät wird ausgeblendet, wenn keine Musik läuft (Player nach Raum)",
+                "en": "Floor plan: generic Sonos device hidden when not playing"
+            },
             "0.36.65": {
                 "de": "Grundriss: Ausgeschaltetes ist in der Gesamtansicht ganz ausgeblendet (beim Zoomen wieder da), Sonos nur wenn Musik läuft",
                 "en": "Floor plan: idle devices hidden in overview, Sonos only while playing"

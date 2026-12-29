@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.66
+- Grundriss: Das allgemeine Lautsprecher-Gerät „Sonos“ aus der Konfiguration wurde wie ein beliebiges Gerät behandelt und blieb immer sichtbar. Jetzt zählt es als Sonos: Der Player richtet sich nach dem Raum, in dem es steht (Wohnzimmer bzw. Küche). Es erscheint nur, wenn dort Musik läuft, mit Schallwellen, und langes Drücken öffnet die Lautstärke.
+
 ## 0.36.65
 - Grundriss, Gesamtansicht: Ausgeschaltete Geräte werden nicht mehr als Punkt gezeigt, sondern ganz ausgeblendet. Sichtbar ist nur, was gerade an ist, offen ist oder läuft. Beim Zoomen erscheinen sie wieder, damit man sie einschalten kann.
 - Sonos-Lautsprecher erscheinen nur, wenn Musik läuft, auch beim Zoomen.

@@ -1752,7 +1752,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '360';
+const VERSION = '361';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4019,6 +4019,10 @@ W.FloorPlan = (w, body) => {
   // Sonos-Lautsprecher als eigene Geräte im Plan („sonos:<id>“), Zuordnung zum Raum über den Namen
   const SO = CFG.sonos && Array.isArray(CFG.sonos.players) ? CFG.sonos : null, SOK = id => 'sonos:' + id;
   const SODEV = {}; if (SO) for (const pl0 of SO.players) SODEV[SOK(pl0.id)] = { name: 'Sonos ' + pl0.name, function: 'sonos', states: {}, _so: pl0 };
+  // auch ein normales Lautsprecher-Gerät aus der Konfiguration zählt als Sonos, wenn seine Datenpunkte zu einem Sonos-Player gehören
+  const soOf = d => { if (!d || !SO) return null; if (d._so) return d._so; if (d.function !== 'speaker') return null;
+    for (const s0 of Object.values(d.states || {})) { const m = s0 && s0.state && String(s0.state).startsWith(SO.prefix + '.') ? String(s0.state).slice(SO.prefix.length + 1).split('.')[0] : null; const pl0 = m && SO.players.find(x => x.id === m); if (pl0) return pl0; }
+    return SO.players[0] || null; };
   // Dunstabzug aus der Startseite (Leistungsmessung mit Stufen) als eigenes Gerät „haube:…“
   const HAUBEN = []; for (const w0 of Object.values(CFG.widgets)) for (const d0 of ((w0.config || {}).devices || [])) if (d0 && d0.watt && d0.watt.stages) HAUBEN.push(d0);
   for (const h0 of HAUBEN) SODEV['haube:' + h0.watt.id] = { name: h0.label || 'Dunstabzug', function: 'haube', states: {}, _h: h0 };
@@ -4052,7 +4056,7 @@ W.FloorPlan = (w, body) => {
   // Hauptwert aus der Kachel bevorzugen, sonst den passenden Datenpunkt des Geräts
   const haupt = (k, re) => { const d = D[k], it = itemIdx[k], s = d.states || {}; if (it && s[it.primary] && s[it.primary].state && re.test(it.primary)) return s[it.primary].state; return S(d, re); };
   const lichtIds = d => { const s = d.states || {}; return Object.keys(s).filter(k => s[k] && s[k].state && (/^power(\d+|[A-Z]\w*)?$/.test(k) && !/Meter|Current|Consumption|Counter/.test(k) || k === 'state')).map(k => s[k].state); };
-  const art = d => d.function === 'light' ? 'licht' : d.function === 'window' ? 'fenster' : d.function === 'door' ? 'tuer' : d.function === 'motion' ? 'bew' : (d.function === 'heating' || d.function === 'sensor') ? 'temp' : d.function === 'blind' ? 'rollo' : d.function === 'switch' && S(d, /ffnungsstatus|opened|contact/i) ? 'tor' : (d.function === 'socket' || d.function === 'switch') && lichtKeys(d).length ? 'dose' : d.function === 'household' ? 'haus' : d.function === 'sonos' ? 'sonos' : d.function === 'tv' ? 'tv' : d.function === 'haube' ? 'haube' : 'sonst';
+  const art = d => d.function === 'light' ? 'licht' : d.function === 'window' ? 'fenster' : d.function === 'door' ? 'tuer' : d.function === 'motion' ? 'bew' : (d.function === 'heating' || d.function === 'sensor') ? 'temp' : d.function === 'blind' ? 'rollo' : d.function === 'switch' && S(d, /ffnungsstatus|opened|contact/i) ? 'tor' : (d.function === 'socket' || d.function === 'switch') && lichtKeys(d).length ? 'dose' : d.function === 'household' ? 'haus' : d.function === 'sonos' || (d.function === 'speaker' && soOf(d)) ? 'sonos' : d.function === 'tv' ? 'tv' : d.function === 'haube' ? 'haube' : 'sonst';
   const kOf = d => Object.keys(D).find(k => D[k] === d);
   const offenId = d => haupt(kOf(d), /^opened$|^contact$|ffnungsstatus|^window$|^open$/i);
   const bewId = d => haupt(kOf(d), /^occupancy$|^presence$|^motion$/i);
@@ -4221,7 +4225,8 @@ W.FloorPlan = (w, body) => {
       box.appendChild(e); let pool = null;
       if (!ED && (art(D[k0]) === 'licht' || art(D[k0]) === 'haube')) { pool = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); pool.setAttribute('cx', p[0]); pool.setAttribute('cy', p[1]); pool.setAttribute('r', 140); pool.setAttribute('fill', 'url(#grPool)'); pool.setAttribute('opacity', 0); pool.classList.add('gr-pool'); const ri = (g.raeume || []).indexOf(r); if (ri >= 0) pool.setAttribute('clip-path', `url(#grCl${ri})`); if ((g.raumweit || []).includes(k)) pool.dataset.raum = '1'; svg.querySelector('.gr-pools').appendChild(pool); }
       mks.push([k, e, r, p, k0, pool]);
-      if (!ED && art(D[k0]) === 'sonos') langDruck(e, () => sonosLaut(D[k0]._so, e));
+      if (art(D[k0]) === 'sonos') { const pr = D[k0]._so || (SO && SO.players.find(x => { const n = x.name.toLowerCase(); return /k(ü|ue)che|koch/.test(n) ? /k(ü|ue)che|koch/i.test(r.name) && !/wasch/i.test(r.name) : /wohn/.test(n) ? /wohn/i.test(r.name) : r.name.toLowerCase().includes(n); })) || soOf(D[k0]); e._so = pr; }   // allgemeines Sonos-Gerät: Player nach dem Raum
+      if (!ED && art(D[k0]) === 'sonos') langDruck(e, () => sonosLaut(e._so, e));
       if (!ED && art(D[k0]) === 'licht' && S(D[k0], /^(level|brightness)$/i)) langDruck(e, () => dimmen(k0, k, e));
       if (!ED) e.onclick = ev => { ev.stopPropagation(); if (e._lang) { e._lang = false; return; } const d = D[k0];
         if (art(d) === 'licht' || art(d) === 'dose') { const ids = art(d) === 'dose' ? [d.states[lichtKeys(d)[0]].state] : kIds(k), an = ids.some(id => aktiv(d, id)); ids.forEach(id => schalte(d, id, !an)); }
@@ -4341,7 +4346,7 @@ W.FloorPlan = (w, body) => {
         if (a === 'haube') { const hz2 = haubeZustand(d._h.watt, parseFloat(val(d._h.watt.id)), bald), li = !!(hz2.light || hz2.mitLicht), st2 = hz2.stufe;
           e.classList.toggle('an', !!(hz2.fan || li)); e.classList.toggle('lauf', !!hz2.fan); e.classList.toggle('still', !(hz2.fan || li)); e.style.setProperty('--dreh', (st2 && st2[2] ? st2[2] : 1.2) + 's');
           if (pool) { pool.setAttribute('opacity', li ? .75 : 0); pool.setAttribute('r', 110); } if (!ED) e.querySelector('small').textContent = hz2.fan ? (st2 ? st2[1] : 'läuft') : li ? 'Licht' : ''; continue; }
-        if (a === 'sonos') { const l = soLaeuft(d._so.id); e.classList.toggle('an', l); e.classList.toggle('still', !l); continue; }
+        if (a === 'sonos') { const l = !!e._so && soLaeuft(e._so.id); e.classList.toggle('an', l); e.classList.toggle('still', !l); continue; }
         if (a === 'tv') { const on = tvAn(d); e.classList.toggle('an', on); e.classList.toggle('still', !on); continue; }
         if (a === 'dose') { const id = d.states[lichtKeys(d)[0]].state, an = aktiv(d, id), pm = d.states.powerMeter && d.states.powerMeter.state, w = pm ? parseFloat(val(pm)) : NaN; e.classList.toggle('an', an); e.classList.toggle('still', !an); e.querySelector('small').textContent = an && !isNaN(w) && !ED ? (w >= 1000 ? nf.format(Math.round(w / 100) / 10) + ' kW' : nf.format(Math.round(w)) + ' W') : ''; continue; }
         e.classList.toggle('an', a === 'licht' ? hell(k0, k) > 0 : a === 'bew' ? aktiv(d, bewId(d)) : (a === 'fenster' || a === 'tuer' || a === 'tor') ? istAuf(d) : false);
