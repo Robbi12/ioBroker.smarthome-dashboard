@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.69
+- Grundriss: Türen sahen geschlossen wie eine Lücke aus. Jetzt sind sie holzfarben: mit Türkontakt kräftiger (geschlossen) bzw. orange (offen), ohne Kontakt gedämpft. Öffnungen ab 2 m Breite gelten als Durchgang ohne Türblatt (z. B. Wohnen/Essen). Im Bearbeiten-Modus lässt sich eine Öffnung ohne Kontakt zwischen „Tür“ und „Durchgang“ umschalten.
+
+## 0.36.68
+- Grundriss: In der Kachel „Offen“ steht der Name in der ersten Zeile, Raum, Hinweis und Zeit darunter. Bisher brach der Name über vier Zeilen um, und die Zeit lief aus der Kachel. Ein vorangestelltes „Sensor“ entfällt. Raumnamen in den Raumkacheln werden nur noch so weit gekürzt, wie die Symbole Platz brauchen.
+
 ## 0.36.67
 - Grundriss: Thermometer und sonstige Geräte sind in der Gesamtansicht ausgeblendet, die Temperatur steht ja unter dem Raumnamen. Beim Zoomen erscheinen sie mit ihrem Wert.
 - Rauch-, CO- und Wassermelder werden als Melder erkannt. Der Wassermelder wurde bisher fälschlich als Thermometer gezeigt. Sie erscheinen nur bei Alarm, dann rot blinkend, und oben rechts steht eine rote Alarm-Kachel mit Melder und Raum.

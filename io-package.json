@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.67",
+        "version": "0.36.69",
         "news": {
+            "0.36.69": {
+                "de": "Grundriss: Türen haben eine Farbe (holzfarben, mit Kontakt kräftiger, offen orange); breite Öffnungen bleiben Durchgang, umschaltbar im Bearbeiten-Modus",
+                "en": "Floor plan: doors are colored; wide openings stay passages"
+            },
+            "0.36.68": {
+                "de": "Grundriss: Kachel „Offen“ zweizeilig (Name oben, Raum und Zeit darunter), Raumnamen nur so weit gekürzt wie nötig",
+                "en": "Floor plan: two-line open chips, less truncation of room names"
+            },
             "0.36.67": {
                 "de": "Grundriss: Thermometer und sonstige Geräte nur beim Zoomen; Rauch-, CO- und Wassermelder erscheinen nur bei Alarm (rot blinkend, Alarm-Kachel)",
                 "en": "Floor plan: thermometers only when zoomed; smoke/CO/water sensors only on alarm"
