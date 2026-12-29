@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.51",
+        "version": "0.36.52",
         "news": {
+            "0.36.52": {
+                "de": "Grundriss: nach dem Umschalten der Geschosse schrieben alte Geschosse weiter in die rechte Leiste (Werte/Kacheln sprangen) – behoben",
+                "en": "Floor plan: stale floors no longer overwrite the side panel after switching"
+            },
             "0.36.51": {
                 "de": "Grundriss: rechte Leiste flackert nicht mehr – wird nur neu aufgebaut, wenn sich die Anzeige wirklich ändert",
                 "en": "Floor plan: side panel no longer flickers"

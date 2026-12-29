@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.52
+- Grundriss: Nach dem Umschalten zwischen Keller, Erdgeschoss und Obergeschoss aktualisierten die vorher gezeigten Geschosse weiter dieselbe rechte Leiste. Die Kacheln und Werte wechselten dadurch ständig zwischen den Geschossen hin und her. Jetzt aktualisiert nur noch das angezeigte Geschoss.
+
 ## 0.36.51
 - Grundriss: Die rechte Leiste wurde bei jedem eingehenden Messwert neu aufgebaut, auch wenn sich an der Anzeige nichts änderte, z. B. bei der Leistung einer Steckdose. Dadurch sprang und flackerte sie ständig. Jetzt wird sie nur neu gezeichnet, wenn sich ein angezeigter Wert wirklich ändert, höchstens alle 0,4 s.
 

@@ -1725,7 +1725,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '345';
+const VERSION = '346';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3972,7 +3972,7 @@ function kofenStatistik(dp, c) {
 // ---------- Grundriss: Räume mit Licht, Fenstern, Türen, Bewegung und Temperatur (Plan liegt privat in dashboard.grundriss) ----------
 W.FloorPlan = (w, body) => {
   let G = CFG.grundriss; const D = CFG.devices, GR_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.grundriss';
-  let ED = null, sel = null;   // Bearbeiten: Arbeitskopie des Plans und ausgewähltes Element
+  let ED = null, sel = null, gen = 0;   // gen: nur die zuletzt gezeichnete Ansicht darf aktualisieren (sonst schreiben alte Geschosse in dieselbe Leiste)   // Bearbeiten: Arbeitskopie des Plans und ausgewähltes Element
   body.innerHTML = '';
   if (!G || !Array.isArray(G.geschosse) || !G.geschosse.length) { body.innerHTML = '<div class="unsupported" style="padding:30px;text-align:center">Noch kein Grundriss hinterlegt (Datenpunkt dashboard.grundriss).</div>'; return; }
   let gi = Math.min(+(LS.get('grGeschoss') || 0) || 0, G.geschosse.length - 1);
@@ -4067,7 +4067,7 @@ W.FloorPlan = (w, body) => {
   const wrapSide = el('div', 'gr'), pl = el('div', 'gr-pl'), side = el('div', 'gr-side');
   wrapSide.append(pl, side); body.appendChild(wrapSide);
   const zeichnen = () => {
-    const g = (ED || G).geschosse[gi]; pl.innerHTML = ''; side.innerHTML = ''; wrapSide.classList.toggle('ed', !!ED);
+    const my = ++gen; const g = (ED || G).geschosse[gi]; pl.innerHTML = ''; side.innerHTML = ''; wrapSide.classList.toggle('ed', !!ED);
     const alle = [...(g.raeume || []), ...(g.zonen || [])];
     const rects = [g.aussen, ...alle.map(r => r.r), ...(g.fenster || []).map(f => f.r), ...(g.tueren || []).map(f => f.r)].filter(Boolean);
     const x0 = Math.min(...rects.map(r => r[0])) - 20, y0 = Math.min(...rects.map(r => r[1])) - 20, x1 = Math.max(...rects.map(r => r[0] + r[2])) + 20, y1 = Math.max(...rects.map(r => r[1] + r[3])) + 20, VW = x1 - x0, VH = y1 - y0;
@@ -4105,7 +4105,7 @@ W.FloorPlan = (w, body) => {
     const passen = () => { const W0 = pl.clientWidth, H0 = pl.clientHeight; if (!W0 || !H0) return; const k = Math.min(W0 / VW, H0 / VH); box.style.width = VW * k + 'px'; box.style.height = VH * k + 'px'; };
     passen(); if (window.ResizeObserver) { const ro = new ResizeObserver(passen); ro.observe(pl); } else addEventListener('resize', passen);
     // Zustände
-    const upd = () => {
+    const upd = () => { if (my !== gen) return;
       const an = [], offen = [], bew = [], raumInfo = [];
       for (const r of alle) {
         const ks = (r.geraete || []).filter(k => D[k]); let nL = 0, t = null, t2 = null, m = false, o = false;
