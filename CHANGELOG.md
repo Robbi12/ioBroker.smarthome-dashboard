@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.34
+- Tavascan: Bei niedrigem Fenster (PC) wurde der Bereich des Laderings zusammengedrückt, der Ring selbst blieb aber 200 px hoch und ragte in die Modus-Knöpfe. Jetzt skaliert der Ring mit, und zur Knopfleiste bleibt Abstand. „Ladeziel …“ steht innerhalb des Rings.
+
 ## 0.36.33
 - Verbrauch (Strom seit …): „davon aus Sonne“ bzw. „davon Sonne · Akku“ wurde aus Hausverbrauch minus Netzbezug berechnet. Der Hausverbrauch des Speichers enthält die Wallbox nicht. Wurde das Auto geladen, ergab das 0 %. Jetzt dient der Gesamtverbrauch aus der Energiebilanz als Basis (Sonne + Bezug + Akku entladen − Einspeisung − Akku geladen). Der Datenpunkt „Akku geladen heute“ wird automatisch ergänzt.
 

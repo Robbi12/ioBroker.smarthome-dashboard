@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.33",
+        "version": "0.36.34",
         "news": {
+            "0.36.34": {
+                "de": "Tavascan: Ladering ragte bei niedrigem Fenster (PC) in die Modus-Knöpfe – Ring skaliert jetzt mit, mit Abstand zur Knopfleiste",
+                "en": "Tavascan: charge ring no longer overlaps the mode buttons on short windows"
+            },
             "0.36.33": {
                 "de": "Verbrauch: „davon aus Sonne“ aus der Energiebilanz inkl. Wallbox berechnet (vorher 0 %, wenn das Auto geladen wurde)",
                 "en": "Consumption: solar share computed from the energy balance including the wallbox"
