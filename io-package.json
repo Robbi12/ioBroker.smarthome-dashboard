@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.52",
+        "version": "0.36.54",
         "news": {
+            "0.36.54": {
+                "de": "Grundriss: gleicher Maßstab für alle Geschosse, Sonnenlicht aus der richtigen Richtung, Wärmekarte, Warnung Fenster offen + Heizung, Rollos als Lamellen, Dimmer per langem Druck, Haushaltsgeräte mit Laufanzeige, Klingel lässt die Haustür aufleuchten",
+                "en": "Floor plan: same scale, sunlight direction, heat map, window+heating warning, blind slats, long-press dimmer, appliances, doorbell"
+            },
+            "0.36.53": {
+                "de": "Grundriss: Farben nach Tageszeit, Sonne auf ihrem Bogen bzw. Mond und Sterne; Raumleuchten nach Helligkeit (8 % glimmt, 50 % hell); Licht scheint über die Treppe ins andere Geschoss",
+                "en": "Floor plan: time-of-day colors, sun/moon, brightness-based glow, light through the stairs"
+            },
             "0.36.52": {
                 "de": "Grundriss: nach dem Umschalten der Geschosse schrieben alte Geschosse weiter in die rechte Leiste (Werte/Kacheln sprangen) – behoben",
                 "en": "Floor plan: stale floors no longer overwrite the side panel after switching"

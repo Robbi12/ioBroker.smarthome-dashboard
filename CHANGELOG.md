@@ -8,6 +8,21 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.54
+- Grundriss: Alle Geschosse haben denselben Maßstab und dieselbe Lage, beim Umschalten springt nichts mehr.
+- Sonnenlicht fällt tagsüber von der Seite ein, auf der die Sonne gerade steht. Standard-Ausrichtung: Terrasse nach Südwest, abgeleitet aus der Dachausrichtung der PV (45° / −135°). Unter „Plan bearbeiten“ → „Ausrichtung“ änderbar.
+- Wärmekarte (Knopf oben): Räume werden nach Temperatur gefärbt, unter 20,5 °C blau, darüber rot, je stärker, desto größer der Abstand.
+- Fenster offen und Heizung im selben Raum an (Ventil > 3 % oder Soll über Ist): Der Raum blinkt rot, in „Offen“ steht „Heizung läuft!“.
+- Rollos als Lamellen über Fenster bzw. Tür, je weiter zu, desto deutlicher. Ist das Fenster offen, bleibt es rot.
+- Langes Drücken auf eine dimmbare Lampe öffnet einen Helligkeitsschieber. Ist die Lampe aus, wird sie dabei eingeschaltet.
+- Haushaltsgeräte (Waschmaschine, Trockner, Spülmaschine, Kaffeemaschine) als Symbol: Läuft eins, dreht sich ein Ring um das Symbol, darunter steht die Restzeit bzw. Laufzeit. Ist es fertig, leuchtet es grün. Sie lassen sich über „Hinzufügen“ platzieren.
+- Klingel: Die Haustür blinkt gelb, und rechts erscheint „Es klingelt an der Haustür“.
+
+## 0.36.53
+- Grundriss nach Tageszeit: Tags ist der Plan heller und warm, in der Morgen- und Abenddämmerung orange-violett getönt, nachts dunkelblau. Oben links steht die Sonne auf ihrem Tagesbogen mit Sonnenuntergang, nachts der Mond in der aktuellen Phase mit funkelnden Sternen und der Zeit des Sonnenaufgangs. Gerechnet wird mit dem Standort aus den ioBroker-Systemeinstellungen.
+- Raumleuchten nach Helligkeit: Gedimmte Lampen leuchten schwächer, z. B. glimmt der Gang OG mit 8 % bei Bewegung nur leicht, mit 50 % per Schalter deutlich. Bei Shelly-Dimmern zählt auch der echte Schaltzustand, nicht nur der Schalter aus Jarvis.
+- Licht über die Treppe: Brennt im Treppenraum eines Geschosses Licht, scheint es im Geschoss darüber bzw. darunter leicht über die Treppe herein, je nach Helligkeit.
+
 ## 0.36.52
 - Grundriss: Nach dem Umschalten zwischen Keller, Erdgeschoss und Obergeschoss aktualisierten die vorher gezeigten Geschosse weiter dieselbe rechte Leiste. Die Kacheln und Werte wechselten dadurch ständig zwischen den Geschossen hin und her. Jetzt aktualisiert nur noch das angezeigte Geschoss.
 
