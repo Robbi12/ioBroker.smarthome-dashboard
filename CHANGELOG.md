@@ -8,6 +8,15 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.74
+- Tavascan: Neuer Datenpunkt `tavascan.hinweis`. Stellt der Vampir-Schutz evcc auf „Aus“, weil der Hausspeicher bei 15 % oder darunter liegt, steht unter den Modus-Knöpfen der Grund, z. B. „Vampir-Schutz: Hausspeicher 14 % – zurück auf PV ab 25 %“. Der Wert wird laufend aktualisiert. Der Hinweis verschwindet, sobald es wieder auf PV geht oder der Modus von Hand geändert wird.
+
+## 0.36.73
+- Zirkulation: Übersprungene Läufe des Zeitplans bzw. beim Heimkommen erscheinen in der Tagesliste mit Grund, z. B. „05:00 · Zeitplan · übersprungen (niemand zu Hause)“ oder „(Urlaubsmodus)“.
+
+## 0.36.72
+- Zirkulation: Neuer Datenpunkt `Heute_Liste` mit allen Läufen des Tages: Uhrzeit, Grund (Zeitplan, Taster, Dashboard, Heimkommen oder „Extern“ für Shelly-App bzw. Legionellenschutz) und Dauer. Im Dashboard steht die Liste in der Kachel „Heute“, das Neueste oben. So ist nachvollziehbar, welcher Lauf gezählt wurde.
+
 ## 0.36.71
 - Grundriss: Der Lichtschein wurde auf den Raum begrenzt, dem die Lampe zugeordnet ist, auch wenn sie auf der Kante zum Nachbarraum stand. Er strahlte dann nur in eine Richtung. Jetzt zählt der Raum, in dem das Symbol tatsächlich steht. Durch offene Durchgänge (z. B. Wohnen/Essen) reicht das Licht in den verbundenen Raum, durch Wände und Türen nicht.
 

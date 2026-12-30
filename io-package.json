@@ -1,8 +1,20 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.71",
+        "version": "0.36.74",
         "news": {
+            "0.36.74": {
+                "de": "Tavascan: Steht der Modus wegen Vampir-Schutz auf „Aus“, zeigt das Dashboard den Grund und ab welchem Hausspeicher-Stand es wieder auf PV geht",
+                "en": "Tavascan: dashboard shows why mode is off (vampire protection)"
+            },
+            "0.36.73": {
+                "de": "Zirkulation: übersprungene Zeitplan-Läufe stehen mit Grund (niemand zu Hause, Urlaubsmodus) in der Tagesliste",
+                "en": "Circulation: skipped scheduled runs listed with reason"
+            },
+            "0.36.72": {
+                "de": "Zirkulation: Liste der heutigen Läufe mit Uhrzeit, Grund (Zeitplan, Taster, Dashboard, Heimkommen, extern) und Dauer",
+                "en": "Circulation: list of today’s runs with time, reason and duration"
+            },
             "0.36.71": {
                 "de": "Grundriss: Lichtschein richtet sich nach dem Raum, in dem die Lampe steht, und reicht durch offene Durchgänge (z. B. Wohnen/Essen)",
                 "en": "Floor plan: light follows the room at the lamp position and spreads through open passages"

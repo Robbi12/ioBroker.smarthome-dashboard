@@ -693,6 +693,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .zk-sl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:14px}.zk-sl b{font-weight:500;color:#e3baac}.zk-sl input{grid-column:1 / 3;width:100%;accent-color:#d89e8b}
 .zk-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .zk-kpi div{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 4px}.zk-kpi b{display:block;font-size:24px;font-weight:400}.zk-kpi small{color:#9aa3ab;font-size:12px}
+.zk-liste{display:flex;flex-direction:column;gap:3px;margin:8px 0 6px;max-height:120px;overflow:auto}.zk-liste div{display:flex;gap:10px;font-size:13px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.03)}.zk-liste b{font-weight:500;color:#e8e3da;min-width:42px}.zk-liste span{flex:1;color:#b8bec4}.zk-liste em{font-style:normal;color:#8e9196}.zk-liste .weg{opacity:.6}.zk-liste .weg span{color:#d9a25c}
 .zk-hint{margin:0;color:#757575;font-size:12px;line-height:1.4}
 @media (max-width:800px){ .zk-cards{grid-template-columns:1fr} .zk-hero{flex-direction:column} .zk-act{align-items:center} }
 .hd-lock{color:#7ba67d}.hd-lock.lk-open{color:#72b3bc}.hd-lock.lk-bad{color:#ef5350;animation:lkBlink 1s infinite}.hd-lock.lk-move{animation:lkBlink .6s infinite}
@@ -782,6 +783,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .cp-mid .mdi{font-size:26px;color:var(--cc)}.cp-mid b{font-size:38px;font-weight:300;line-height:1.05}.cp-mid span{font-size:14px;color:#b0bec5}.cp-mid small{font-size:12.5px;color:var(--cc);margin-top:2px}
 .cp-goal{text-align:center;font-size:13px;color:#90a4ae;margin-top:-30px;min-height:16px;position:relative}.cp-goal+.cp-ctl{margin-top:26px}
 .cp-ctl{background:#141619;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.cp-hinweis{display:flex;align-items:center;gap:6px;margin:6px 2px 0;font-size:12.5px;color:#e2b46a;line-height:1.3}.cp-hinweis .mdi{font-size:16px}
 .cp-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .cp-modes button{height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#1b1f23;color:#b0bec5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:500 12px Roboto,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cp-modes button .mdi{font-size:18px}.cp-modes button.on{border-color:#72b3bc;color:#e6f2f4;background:rgba(114,179,188,.14);box-shadow:0 0 14px -4px #72b3bc}
@@ -1754,7 +1756,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '367';
+const VERSION = '370';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1816,7 +1818,7 @@ function allIds(){
   if (CFG.fritz) fritzIds(CFG.fritz).forEach(id => ids.add(id));
   if (CFG.speicher) speicherIds(CFG.speicher).forEach(id => ids.add(id));
   for (const w of Object.values(CFG.widgets)) if (w.config && w.config.tado) tadoIds(w.config.tado).forEach(id => ids.add(id));
-  for (const w of Object.values(CFG.widgets)) if (w.config && w.config.circ) ['Ende', 'Grund', 'Naechster', 'Zeiten', 'Automatik', 'NurAnwesend', 'Heimkommen', 'Laufzeit_Min', 'Sperre_Min', 'Heute_Laeufe', 'Heute_Minuten', 'Letzter'].forEach(k => ids.add(w.config.circ + '.' + k));
+  for (const w of Object.values(CFG.widgets)) if (w.config && w.config.circ) ['Ende', 'Grund', 'Naechster', 'Zeiten', 'Automatik', 'NurAnwesend', 'Heimkommen', 'Laufzeit_Min', 'Sperre_Min', 'Heute_Laeufe', 'Heute_Minuten', 'Letzter', 'Heute_Liste'].forEach(k => ids.add(w.config.circ + '.' + k));
   if (CFG.tedee){ const T = CFG.tedee, B = `${T.prefix}.${T.lock}`;
     ['state', 'jammed', 'isConnected', 'batteryLevel', 'isCharging', 'autoLock', 'autoLockDelay', 'lastChange'].forEach(k => ids.add(B + '.' + k));
     ['bridge.isConnected', 'bridge.webhook'].forEach(k => ids.add(T.prefix + '.' + k)); if (T.openedBy) ids.add(T.openedBy); if (T.openedAt) ids.add(T.openedAt); }
@@ -4783,6 +4785,7 @@ W.LightRooms = (w, body, card, wid) => {
 
 /* ---------- Tavascan: Auto mit Wallbox und Ladekabel (grün = eigener Strom, gelb = Netz) ---------- */
 /* ---------- Tavascan: Akku-Ring, evcc-Steuerung, Kacheln ---------- */
+const HINWEIS_ID = 'smarthome-dashboard.' + (new URLSearchParams(location.search).get('inst') || '0') + '.tavascan.hinweis';
 W.CarPanel = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
   const num = k => { const v = parseFloat(val(dp[k])); return isNaN(v) ? null : v; };
@@ -4803,7 +4806,7 @@ W.CarPanel = (w, body) => {
     </section>
     <div class="cp-goal" data-k="goal"></div>
     <section class="cp-ctl">
-      <div class="cp-modes">${MODES.map(([m, t, i]) => `<button data-mode="${m}">${iconHtml(i)}<span>${t}</span></button>`).join('')}</div>
+      <div class="cp-modes">${MODES.map(([m, t, i]) => `<button data-mode="${m}">${iconHtml(i)}<span>${t}</span></button>`).join('')}</div><div class="cp-hinweis" data-k="hinweis"></div>
       <div class="cp-sl"><span>Ladeziel</span><b data-k="limt">–</b><input type="range" min="20" max="100" step="5" data-k="limr"></div>
     </section>
     <section class="cp-kpis">
@@ -4844,6 +4847,7 @@ W.CarPanel = (w, body) => {
     const hl = mode === 'off' ? 'off' : mode === 'now' ? 'now' : mode === 'minpv' || (mode === 'smart' && dauerhaft) ? 'minpv' : mode === 'pv' || mode === 'smart' ? 'pv' : '';
     if (Date.now() - modeClick > 5000) box.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === hl));
     box.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('spin', chg && b.classList.contains('on')));
+    { const hw = String(val(HINWEIS_ID) || ''), he = box.querySelector('[data-k="hinweis"]'); if (he) { he.innerHTML = hw && mode === 'off' ? iconHtml('information-outline') + esc(hw) : ''; he.style.display = hw && mode === 'off' ? '' : 'none'; } }
     if (Date.now() - (+rng.dataset.busy || 0) > 4000 && lim != null) rng.value = lim;
     T('limt', rng.value + ' %');
     T('pow', chg ? de((pw || 0) / 1000) + ' kW' : '0 kW');
@@ -4869,6 +4873,7 @@ W.CarPanel = (w, body) => {
     if (!chg && conn && pa === 'enable' && prm > 0) T('goal', 'Sonne reicht – Start in ' + dur(prm));
     else if (chg && pa === 'disable' && prm > 0) T('goal', 'zu wenig Sonne – Stopp in ' + dur(prm));
   };
+  idsAbonnieren([HINWEIS_ID]); on(HINWEIS_ID, upd);   // warum „Aus“ (z. B. Vampir-Schutz)
   Object.values(dp).forEach(id => id && on(id, upd));
   box.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { modeClick = Date.now(); setState(c.set.mode, b.dataset.mode); box.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); setTimeout(upd, 5200); });
   if (c.popupDevice) box.querySelector('.cp-h').onclick = () => openDevice(c.popupDevice);
@@ -5341,6 +5346,7 @@ function openZirkulation(P, relay){
         <div class="zk-sl"><span>Mindestabstand zwischen Läufen</span><b data-z="sp"></b><input type="range" min="0" max="120" step="5" data-zrg="Sperre_Min"></div></section>
       <section class="zk-card"><header><span class="mdi mdi-chart-box-outline"></span>Heute</header>
         <div class="zk-kpi"><div><b data-z="runs">–</b><small>Läufe</small></div><div><b data-z="mins">–</b><small>Minuten</small></div><div><b data-z="last">–</b><small>letzter Start</small></div></div>
+        <div class="zk-liste" data-z="liste"></div>
         <p class="zk-hint">Taster am Shelly startet ebenfalls einen Durchgang. Legionellenschutz und Shelly-App werden nicht verkürzt; der Shelly schaltet spätestens nach 30 Minuten selbst ab.</p></section>
     </div></div>`, '#d89e8b');
   const q = s => ov.querySelector(s), Z = (k, t) => { const e = q(`[data-z="${k}"]`); if (e) e.textContent = t; };
@@ -5370,8 +5376,12 @@ function openZirkulation(P, relay){
     Z('runs', val(P + '.Heute_Laeufe') ?? '–');
     const m = parseFloat(val(P + '.Heute_Minuten')); Z('mins', isNaN(m) ? '–' : Math.round(m));
     const l = parseFloat(val(P + '.Letzter')); Z('last', l ? tm(l) : '–');
+    // Liste der heutigen Läufe: Uhrzeit, Grund, Dauer
+    let li = []; try { li = JSON.parse(val(P + '.Heute_Liste') || '[]'); } catch (e) {}
+    const lb = q('[data-z="liste"]'), lh = Array.isArray(li) && li.length ? li.slice().reverse().map(x => `<div${x.x ? ' class="weg"' : ''}><b>${tm(x.t)}</b><span>${esc(String(x.g || '').replace(/^Zeitplan \d+:\d+$/, 'Zeitplan') || '–')}${x.x ? ' · übersprungen (' + esc(x.x) + ')' : ''}</span><em>${x.x ? '–' : x.m != null ? x.m + ' Min' : 'läuft'}</em></div>`).join('') : '';
+    if (lb && lb.dataset.h !== lh) { lb.innerHTML = lh; lb.dataset.h = lh; }
   };
-  [relay, ...['Ende', 'Grund', 'Naechster', 'Zeiten', 'Automatik', 'NurAnwesend', 'Heimkommen', 'Laufzeit_Min', 'Sperre_Min', 'Heute_Laeufe', 'Heute_Minuten', 'Letzter'].map(k => P + '.' + k)].forEach(id => ovlSub(id, upd));
+  [relay, ...['Ende', 'Grund', 'Naechster', 'Zeiten', 'Automatik', 'NurAnwesend', 'Heimkommen', 'Laufzeit_Min', 'Sperre_Min', 'Heute_Laeufe', 'Heute_Minuten', 'Letzter', 'Heute_Liste'].map(k => P + '.' + k)].forEach(id => ovlSub(id, upd));
   const tid = setInterval(() => { if (OVL.cur !== 'zirk') return clearInterval(tid); upd(); }, 5000);
   q('[data-zgo]').onclick = () => setState(P + (B(relay) ? '.Stop' : '.Start'), true);
   ov.querySelectorAll('[data-zsw]').forEach(cb => cb.onchange = () => setState(P + '.' + cb.dataset.zsw, cb.checked));

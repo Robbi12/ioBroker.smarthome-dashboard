@@ -79,8 +79,10 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(mode() === 'pv', 'Vampir-Schutz wartet 3 Min auf Bestätigung');
     await warte(250);
     ok(mode() === 'off', 'Vampir-Schutz: Speicher 14 % (bestätigt) → off');
+    ok(/Vampir-Schutz: Hausspeicher 14 % – zurück auf PV ab 25 %/.test((states['smarthome-dashboard.0.tavascan.hinweis'] || {}).val || ''), 'Hinweis fürs Dashboard gesetzt');
     setS('mqtt.1.evcc.site.battery.devices.1.soc', 26); await warte(20);
     ok(mode() === 'pv', 'Vampir-Schutz: Speicher 26 % → pv');
+    await warte(20); ok(!(states['smarthome-dashboard.0.tavascan.hinweis'] || {}).val, 'Hinweis wieder leer');
     // kurzer evcc-Aussetzer: connected false → true innerhalb 1 Min → sofort Standby, danach vorherige Einstellung zurück
     const limVor = limit();
     setS(LP + '.connected', false); await warte(20);
