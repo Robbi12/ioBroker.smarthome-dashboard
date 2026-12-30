@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.82
+- Tavascan: Ist im Winter die Sofort-Ladung bis zur Winter-Reserve fertig, kommt eine Telegram-Nachricht, z. B. „🔋 Tavascan: Winter-Reserve 50 % erreicht (50 %) – lädt jetzt mit PV-Überschuss weiter bis 90 %“. Bei Min+PV steht „mit Min+PV“ darin. „Geladen!“ kommt weiterhin erst beim Ladeziel.
+
 ## 0.36.81
 - Grundriss: Der Tavascan wird mit deinem Fahrzeugbild gezeigt statt mit einem Symbol. Das Bild kommt aus der Lade-Kachel (Bild „image“ der CarCharge-Kachel bzw. der Tavascan-Kachel). Darunter stehen ein Leuchten in der Ladestand-Farbe, Prozent, kW und ein schmaler Ladestand-Balken, der beim Laden läuft. In der Seitenleisten-Karte steht das Bild ebenfalls. Ohne Bild bleibt es beim Ring-Symbol.
 

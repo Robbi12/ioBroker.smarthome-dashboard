@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.81",
+        "version": "0.36.82",
         "news": {
+            "0.36.82": {
+                "de": "Tavascan: Telegram-Nachricht, wenn die Winter-Reserve erreicht ist und er mit PV-Überschuss bzw. Min+PV weiterlädt",
+                "en": "Tavascan: Telegram message when the winter reserve is reached"
+            },
             "0.36.81": {
                 "de": "Grundriss: Tavascan mit deinem Fahrzeugbild (aus der Lade-Kachel) statt Symbol – Leuchten beim Laden, Ladestand-Balken",
                 "en": "Floor plan: car shown with your vehicle picture"

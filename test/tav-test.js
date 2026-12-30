@@ -61,6 +61,7 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(mode() === 'now' && limit() === 50, 'Winter, 40 % → Zwangsladung now / 50 %');
     setS(LP + '.vehicleSoc', 50); await warte(20);
     ok(states['0_userdata.0.Tavascan.SoC'].val === 50 && mode() === 'pv' && limit() === 90, '50 % erreicht → pv, Limit 90 %');
+    ok(tg.some(t => /Winter-Reserve 50 % erreicht \(50 %\) – lädt jetzt mit PV-Überschuss weiter bis 90 %/.test(t)) && !tg.some(t => /geladen!/.test(t)), 'Telegram: Winter-Reserve erreicht (aber nicht „geladen“)');
     setS(LP + '.vehicleSoc', 90); await warte(20);
     ok(tg.some(t => /Ladelimit von 90% wurde erreicht/.test(t)), 'Telegram: Limit erreicht');
     // Min+PV und Hysterese
