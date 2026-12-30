@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.83
+- Grundriss-Seitenleiste: Die wechselnden Karten (Tavascan, Musik) stehen jetzt direkt unter „Offen“ und vor der Raumübersicht. Auf dem Tablet sind sie so ohne Scrollen ganz zu sehen. Räume und „Licht an“ folgen darunter.
+
 ## 0.36.82
 - Tavascan: Ist im Winter die Sofort-Ladung bis zur Winter-Reserve fertig, kommt eine Telegram-Nachricht, z. B. „🔋 Tavascan: Winter-Reserve 50 % erreicht (50 %) – lädt jetzt mit PV-Überschuss weiter bis 90 %“. Bei Min+PV steht „mit Min+PV“ darin. „Geladen!“ kommt weiterhin erst beim Ladeziel.
 

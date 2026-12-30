@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.82",
+        "version": "0.36.83",
         "news": {
+            "0.36.83": {
+                "de": "Grundriss-Seitenleiste: Tavascan und Musik stehen jetzt direkt unter „Offen“, vor den Räumen – auf dem Tablet ohne Scrollen sichtbar",
+                "en": "Floor plan side panel: car and music cards moved above rooms"
+            },
             "0.36.82": {
                 "de": "Tavascan: Telegram-Nachricht, wenn die Winter-Reserve erreicht ist und er mit PV-Überschuss bzw. Min+PV weiterlädt",
                 "en": "Tavascan: Telegram message when the winter reserve is reached"
