@@ -68,6 +68,54 @@
           "sm": 6,
           "md": 4,
           "lg": 3
+        },
+        "_htausch": {
+          "type": "header",
+          "text": "Gerät getauscht",
+          "size": 3,
+          "newLine": true
+        },
+        "_ttausch": {
+          "type": "staticText",
+          "text": "Neues Gerät angelernt (z. B. Zigbee-Sensor)? Alte und neue Adresse eintragen und „Jetzt ersetzen“ drücken. Die Adresse wird im Dashboard, im Grundriss und in diesen Einstellungen ersetzt. Danach „Speichern und schließen“ und das Dashboard neu laden. Der alte Stand bleibt in dashboard.config_vorher.",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12
+        },
+        "tauschAlt": {
+          "type": "text",
+          "label": "alte Adresse",
+          "help": "z. B. 0x00158d0001111111",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "tauschNeu": {
+          "type": "text",
+          "label": "neue Adresse",
+          "help": "z. B. 0x00158d0002222222",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
+        },
+        "_tauschBtn": {
+          "type": "sendTo",
+          "command": "geraetTauschen",
+          "label": "Jetzt ersetzen",
+          "variant": "contained",
+          "showProcess": true,
+          "useNative": true,
+          "jsonData": "{\"alt\":\"${data.tauschAlt}\",\"neu\":\"${data.tauschNeu}\"}",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3
         }
       }
     },

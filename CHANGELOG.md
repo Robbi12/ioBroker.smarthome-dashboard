@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.79
+- Gerät tauschen jetzt auch in den Adapter-Einstellungen: Reiter „Allgemein“ → „Gerät getauscht“. Dort alte und neue Adresse eintragen und „Jetzt ersetzen“ drücken. Dashboard und Grundriss werden sofort angepasst, die geänderten Einstellungen erscheinen im Formular. Danach „Speichern und schließen“.
+
+## 0.36.78
+- Neu: Datenpunkt `dashboard.geraetTauschen`. Nach dem Tausch eines Geräts, z. B. eines neuen Zigbee-Sensors, trägst du dort „alte Adresse → neue Adresse“ ein. Der Adapter ersetzt die Adresse dann im Dashboard, im Grundriss und in den Adapter-Einstellungen und schreibt danach das Ergebnis in den Datenpunkt. Den vorherigen Stand hebt er in `dashboard.config_vorher` auf.
+
 ## 0.36.77
 - Protokollstufe: Der Merker „schon einmal auf error gestellt“ lag in den Instanz-Einstellungen und ging beim Speichern der Einstellungen verloren. Dann stellte der Adapter die Stufe wieder auf „error“ und startete ein zweites Mal neu. Der Merker ist jetzt ein eigener Datenpunkt (`info.logStufeGesetzt`). Die Stufe, die du einstellst, bleibt erhalten.
 

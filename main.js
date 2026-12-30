@@ -74,6 +74,9 @@ class SmarthomeDashboard extends utils.Adapter {
         }
         await this.setStateAsync('info.connection', true, true);
         this.subscribeStates('dashboard.importieren');
+        // Gerät getauscht (z. B. neuer Zigbee-Sensor): „alte Adresse → neue Adresse“ eintragen – ersetzt sie im Dashboard, Grundriss und in den Adapter-Einstellungen
+        await this.setObjectNotExistsAsync('dashboard.geraetTauschen', { type: 'state', common: { role: 'text', name: 'Gerät getauscht: „alt → neu“ eintragen (z. B. 0x00158d0001111111 → 0x00158d0002222222)', type: 'string', read: true, write: true, def: '' }, native: {} });
+        this.subscribeStates('dashboard.geraetTauschen');
         // PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN) – zum Zurücksetzen den Wert leeren
         await this.setObjectNotExistsAsync('dashboard.pin', { type: 'state', common: { role: 'text', name: 'PIN für den Bearbeiten-Modus (Prüfsumme, leer = keine PIN)', type: 'string', read: true, write: true, def: '' }, native: {} });
 
@@ -290,11 +293,51 @@ class SmarthomeDashboard extends utils.Adapter {
             catch (e) { this.log.warn('Grundriss: ' + e.message); }
             return;
         }
+        if (id.endsWith('.dashboard.geraetTauschen') && state.val) {
+            let txt;
+            try { txt = await this.geraetTauschen(String(state.val)); } catch (e) { txt = 'Fehler: ' + e.message; this.log.warn('Gerät tauschen: ' + e.message); }
+            await this.setStateAsync('dashboard.geraetTauschen', txt, true);
+            return;
+        }
         if (id.endsWith('.dashboard.importieren') && state.val) {
             try { await this.importieren(this.config.importFile); }
             catch (e) { this.log.warn('Import fehlgeschlagen: ' + e.message); }
             await this.setStateAsync('dashboard.importieren', false, true);
         }
+    }
+
+    /** „alt → neu“: Adresse/ID überall im Dashboard, im Grundriss und in den Adapter-Einstellungen ersetzen.
+     *  Vorher-Stand bleibt in dashboard.config_vorher. Ergebnis steht danach im Datenpunkt selbst. */
+    async geraetTauschen(eingabe, ausAdmin) {
+        const m = /^\s*(\S+?)\s*(?:→|->|=>|>|\s)\s*(\S+)\s*$/.exec(eingabe);
+        if (!m) throw new Error('bitte „alt → neu“ eintragen');
+        const alt = m[1], neu = m[2];
+        if (alt.length < 6 || alt === neu) throw new Error('Adressen ungültig');
+        const zaehl = s => s.split(alt).length - 1, tausch = s => s.split(alt).join(neu);
+        let nCfg = 0, nGr = 0, nAd = 0;
+        const cs = await this.getStateAsync('dashboard.config');
+        if (cs && cs.val && (nCfg = zaehl(cs.val))) {
+            await this.setObjectNotExistsAsync('dashboard.config_vorher', { type: 'state', common: { role: 'json', name: 'Dashboard-Konfiguration vor dem letzten Gerätetausch', type: 'string', read: true, write: true, def: '' }, native: {} });
+            await this.setStateAsync('dashboard.config_vorher', cs.val, true);
+            await this.setStateAsync('dashboard.config', tausch(cs.val), true);
+        }
+        const gs = await this.getStateAsync('dashboard.grundriss');
+        if (gs && gs.val && (nGr = zaehl(gs.val))) await this.setStateAsync('dashboard.grundriss', tausch(gs.val), true);
+        const obj = await this.getForeignObjectAsync('system.adapter.' + this.namespace);
+        const nat = JSON.stringify((obj && obj.native) || {});
+        nAd = zaehl(nat);
+        const txt = `${alt} → ${neu}: Dashboard ${nCfg}×, Grundriss ${nGr}×, Adapter-Einstellungen ${nAd}× ersetzt (${new Date().toLocaleString('de-DE')})` + (nCfg + nGr + nAd ? '' : ' – nichts gefunden');
+        this.log.info('Gerät getauscht: ' + txt);
+        if (ausAdmin) {   // aus dem Einstellungs-Reiter: geänderte Einstellungen ins offene Formular zurückgeben (dort „Speichern“)
+            const n0 = (obj && obj.native) || {}, geaendert = { tauschAlt: '', tauschNeu: '' };
+            for (const k of Object.keys(n0)) { const s = JSON.stringify(n0[k]); if (s && s.includes(alt)) geaendert[k] = JSON.parse(tausch(s)); }
+            return { txt, native: geaendert };
+        }
+        if (nAd) {   // ändert die Instanz → Adapter startet neu; Ergebnis vorher schreiben
+            await this.setStateAsync('dashboard.geraetTauschen', txt, true);
+            await this.extendForeignObjectAsync('system.adapter.' + this.namespace, { native: JSON.parse(tausch(nat)) });
+        }
+        return txt;
     }
 
     /** Grundriss aus dashboard.grundriss in die Konfiguration übernehmen (Reiter „Grundriss“ nach „Start“) – leer = Reiter entfernen */
@@ -353,6 +396,12 @@ class SmarthomeDashboard extends utils.Adapter {
                 if (!t && !st) throw new Error('Kein Tavascan-Script gefunden.');
                 const native = Object.assign({}, t ? tavascanAusScript(t.common.source) : {}, st ? statistikAusScript(st.common.source) : {});
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + [t, st].filter(Boolean).map(o => o.common.name).join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
+            } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'geraetTauschen') {
+            try {
+                const m = obj.message || {}, r = await this.geraetTauschen(`${String(m.alt || '').trim()} → ${String(m.neu || '').trim()}`, true);
+                await this.setStateAsync('dashboard.geraetTauschen', r.txt, true);
+                if (obj.callback) this.sendTo(obj.from, obj.command, { native: r.native, result: r.txt + '. Jetzt „Speichern und schließen“ und das Dashboard neu laden.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'datenAusScripten') {
             try {

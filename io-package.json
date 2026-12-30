@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.77",
+        "version": "0.36.79",
         "news": {
+            "0.36.79": {
+                "de": "Gerät tauschen jetzt auch in den Einstellungen: Reiter „Allgemein“ → „Gerät getauscht“ – alte und neue Adresse eintragen, „Jetzt ersetzen“, speichern",
+                "en": "Device swap also in the settings (tab General)"
+            },
+            "0.36.78": {
+                "de": "Neu: Datenpunkt dashboard.geraetTauschen – „alte Adresse → neue Adresse“ eintragen, ersetzt ein getauschtes Gerät im Dashboard, Grundriss und in den Adapter-Einstellungen",
+                "en": "New: dashboard.geraetTauschen – replace a swapped device address everywhere"
+            },
             "0.36.77": {
                 "de": "Protokollstufe: wird wirklich nur noch einmal (bei der Erstinstallation) auf „error“ gestellt – nicht mehr nach jedem Speichern der Einstellungen, kein doppelter Neustart mehr",
                 "en": "Log level is set to \"error\" only once (first install), no longer after every settings save"
