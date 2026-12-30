@@ -1754,7 +1754,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '366';
+const VERSION = '367';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4100,6 +4100,7 @@ W.FloorPlan = (w, body) => {
   const alarmAn = d => alarmIds(d).some(id => truthy(val(id)));
   const alarmIcon = d => S(d, /^carbon_monoxide$/i) ? 'molecule-co' : S(d, /^(detected|water_leak|leak)$/i) ? 'water-alert' : S(d, /^gas$/i) ? 'gas-cylinder' : 'smoke-detector-variant';
   const istDurchgang = f => typeof f.durchgang === 'boolean' ? f.durchgang : Math.max(f.r[2], f.r[3]) >= 200;   // breite Öffnung ohne Türblatt (z. B. Wohnen/Essen)
+  const abst = (q, p) => Math.hypot(Math.max(q[0] - p[0], 0, p[0] - q[0] - q[2]), Math.max(q[1] - p[1], 0, p[1] - q[1] - q[3]));
   const kIds = e => { const [k, c] = String(e).replace(/#\d+$/, '').split('|'); return c ? [D[k].states[c].state] : lichtIds(D[k]); };
   // Schalten wie der Schalter in der Kachel (ON/OFF, 1/0, true/false, eigene an/aus-Werte)
   const schalte = (d, id, an) => { const st = stOf(d, id), pr = st.properties && typeof st.properties === 'object' ? st.properties : {}, cur = val(id), tgt = st.action || id;
@@ -4197,7 +4198,8 @@ W.FloorPlan = (w, body) => {
     if (g.aussen) s += `<rect class="gr-wall" ${R(g.aussen)}/>`;
     for (const r of g.raeume || []) s += `<rect class="gr-r rm" data-z="${esc(r.name)}" ${R(r.r)}/><rect class="gr-heat" data-h="${esc(r.name)}" ${R(r.r)} opacity="0" pointer-events="none"/><rect class="gr-glow" data-g="${esc(r.name)}" ${R(r.r)} fill="url(#grG)" opacity="0"/><rect class="gr-warn" data-w="${esc(r.name)}" ${R(r.r)} pointer-events="none"/>`;
     for (const r of g.raeume || []) s += `<rect class="gr-tv" data-tv="${esc(r.name)}" ${R(r.r)} fill="url(#grTV)" pointer-events="none"/>`;   // Fernseher an: bläuliches Flimmern
-    (g.raeume || []).forEach((r, i) => s += `<clipPath id="grCl${i}"><rect ${R(r.r)}/></clipPath>`);   // Lichtschein bleibt im Raum (nicht durch Wände)
+    // Lichtschein bleibt im Raum – bei offenen Durchgängen (z. B. Wohnen/Essen) auch im verbundenen Raum
+    (g.raeume || []).forEach((r, i) => { let rs = `<rect ${R(r.r)}/>`; for (const [a2, b2, , di] of verbund) { const d2 = (g.tueren || [])[di]; if (!d2 || !istDurchgang(d2) || (a2 !== r && b2 !== r)) continue; rs += `<rect ${R((a2 === r ? b2 : a2).r)}/><rect ${R(d2.r)}/>`; } s += `<clipPath id="grCl${i}">${rs}</clipPath>`; });
     s += '<g class="gr-pools"></g>';
     (g.objekte || []).forEach((o, i) => { if (/kamin|ofen/i.test(o.name || '') || o.icon === 'fireplace') s += `<circle class="gr-ofenw" data-ow="${i}" cx="${o.r[0] + o.r[2] / 2}" cy="${o.r[1] + o.r[3] / 2}" r="200" fill="url(#grOfen)" opacity="0" pointer-events="none"/>`; });   // Wärme strahlt vom Ofen in den Raum   // Lichtschein an der Stelle jeder eingeschalteten Lampe
     if (g.aussen) s += `<rect class="gr-sl" ${R(g.aussen)} fill="url(#grSL)" opacity="0" pointer-events="none"/>`;   // Sonnenlicht von der Seite, auf der die Sonne steht
@@ -4231,7 +4233,7 @@ W.FloorPlan = (w, body) => {
       e.setAttribute('style', pos([p[0], p[1], 0, 0])); e.title = name(k);
       e.innerHTML = `<i class="mdi mdi-${icFor(D[k0])}"></i>` + (ED && sel && sel.typ === 'geraet' && sel.k === k ? `<small>${esc(name(k))}</small>` : '<small></small>') + (ED ? '' : `<u>${esc(name(k))}</u>`) + (art(D[k0]) === 'haube' ? '<b class="gr-dampf"><i></i><i></i><i></i></b>' : '');
       box.appendChild(e); let pool = null;
-      if (!ED && (art(D[k0]) === 'licht' || art(D[k0]) === 'haube')) { pool = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); pool.setAttribute('cx', p[0]); pool.setAttribute('cy', p[1]); pool.setAttribute('r', 140); pool.setAttribute('fill', 'url(#grPool)'); pool.setAttribute('opacity', 0); pool.classList.add('gr-pool'); const ri = (g.raeume || []).indexOf(r); if (ri >= 0) pool.setAttribute('clip-path', `url(#grCl${ri})`); if ((g.raumweit || []).includes(k)) pool.dataset.raum = '1'; svg.querySelector('.gr-pools').appendChild(pool); }
+      if (!ED && (art(D[k0]) === 'licht' || art(D[k0]) === 'haube')) { pool = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); pool.setAttribute('cx', p[0]); pool.setAttribute('cy', p[1]); pool.setAttribute('r', 140); pool.setAttribute('fill', 'url(#grPool)'); pool.setAttribute('opacity', 0); pool.classList.add('gr-pool'); const rp = (g.raeume || []).find(q => p[0] >= q.r[0] && p[0] <= q.r[0] + q.r[2] && p[1] >= q.r[1] && p[1] <= q.r[1] + q.r[3]) || [...(g.raeume || [])].sort((q1, q2) => abst(q1.r, p) - abst(q2.r, p))[0], ri = (g.raeume || []).indexOf(rp || r); if (ri >= 0) pool.setAttribute('clip-path', `url(#grCl${ri})`); if ((g.raumweit || []).includes(k)) pool.dataset.raum = '1'; svg.querySelector('.gr-pools').appendChild(pool); }
       mks.push([k, e, r, p, k0, pool]);
       if (art(D[k0]) === 'sonos') { const pr = D[k0]._so || (SO && SO.players.find(x => { const n = x.name.toLowerCase(); return /k(ü|ue)che|koch/.test(n) ? /k(ü|ue)che|koch/i.test(r.name) && !/wasch/i.test(r.name) : /wohn/.test(n) ? /wohn/i.test(r.name) : r.name.toLowerCase().includes(n); })) || soOf(D[k0]); e._so = pr; }   // allgemeines Sonos-Gerät: Player nach dem Raum
       if (!ED && art(D[k0]) === 'sonos') langDruck(e, () => sonosLaut(e._so, e));

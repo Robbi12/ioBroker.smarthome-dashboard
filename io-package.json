@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.70",
+        "version": "0.36.71",
         "news": {
+            "0.36.71": {
+                "de": "Grundriss: Lichtschein richtet sich nach dem Raum, in dem die Lampe steht, und reicht durch offene Durchgänge (z. B. Wohnen/Essen)",
+                "en": "Floor plan: light follows the room at the lamp position and spreads through open passages"
+            },
             "0.36.70": {
                 "de": "Grundriss: herausgenommene Sonos/Dunstabzug kommen nicht mehr automatisch zurück; über „Hinzufügen“ wieder einsetzbar",
                 "en": "Floor plan: removed auto devices stay removed"

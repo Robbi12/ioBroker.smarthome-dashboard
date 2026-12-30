@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.71
+- Grundriss: Der Lichtschein wurde auf den Raum begrenzt, dem die Lampe zugeordnet ist, auch wenn sie auf der Kante zum Nachbarraum stand. Er strahlte dann nur in eine Richtung. Jetzt zählt der Raum, in dem das Symbol tatsächlich steht. Durch offene Durchgänge (z. B. Wohnen/Essen) reicht das Licht in den verbundenen Raum, durch Wände und Türen nicht.
+
 ## 0.36.70
 - Grundriss: Automatisch eingesetzte Sonos-Lautsprecher und der Dunstabzug kamen nach dem Herausnehmen beim nächsten Laden wieder. Jetzt merkt sich der Plan das Herausnehmen. Über „Hinzufügen“ lassen sie sich jederzeit wieder einsetzen.
 - „Aus dem Plan nehmen“ auf einem zusätzlichen Symbol (Gerät#2) entfernt jetzt korrekt das ganze Gerät.
