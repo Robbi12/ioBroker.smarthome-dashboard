@@ -8,6 +8,16 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.77
+- Protokollstufe: Der Merker „schon einmal auf error gestellt“ lag in den Instanz-Einstellungen und ging beim Speichern der Einstellungen verloren. Dann stellte der Adapter die Stufe wieder auf „error“ und startete ein zweites Mal neu. Der Merker ist jetzt ein eigener Datenpunkt (`info.logStufeGesetzt`). Die Stufe, die du einstellst, bleibt erhalten.
+
+## 0.36.76
+- Wohnmobil-Wächter: „Zündung an“ allein gilt nicht mehr als Bewegung. Viele Tracker erkennen die Zündung an der Bordspannung, und Landstrom oder ein Solar-Ladegerät heben diese an. Das löste nach der Prüfzeit einen Fehlalarm aus, obwohl das Wohnmobil stand. Alarm gibt es jetzt nur noch bei mehr als 10 km/h oder wenn es sich weiter als den eingestellten Radius vom Abstellort entfernt (auch Abschleppen).
+
+## 0.36.75
+- Wohnmobil-Wächter: War der Alarm-Datenpunkt noch an, schickte jeder Neustart des Adapters sofort „Wohnmobil unterwegs“ mit dem aktuellen Standort, obwohl sich nichts bewegt hatte. Jetzt merkt er sich nach dem Neustart die Position und meldet nur, wenn sich das Wohnmobil wirklich bewegt.
+- Wohnmobil-Wächter: Der Alarm geht jetzt auch aus, wenn die Position seit 10 Min unverändert ist und der Tracker frische Werte liefert, selbst wenn Zündung oder Bewegung im Tracker hängen bleiben.
+
 ## 0.36.74
 - Tavascan: Neuer Datenpunkt `tavascan.hinweis`. Stellt der Vampir-Schutz evcc auf „Aus“, weil der Hausspeicher bei 15 % oder darunter liegt, steht unter den Modus-Knöpfen der Grund, z. B. „Vampir-Schutz: Hausspeicher 14 % – zurück auf PV ab 25 %“. Der Wert wird laufend aktualisiert. Der Hinweis verschwindet, sobald es wieder auf PV geht oder der Modus von Hand geändert wird.
 

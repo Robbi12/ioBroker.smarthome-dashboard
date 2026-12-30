@@ -62,8 +62,13 @@ class SmarthomeDashboard extends utils.Adapter {
 
     async onReady() {
         // Protokollstufe einmalig auf „error“ (danach frei änderbar). Das Ändern des Instanz-Objekts startet den Adapter einmal neu.
-        if (!this.config._logStufeGesetzt) {
+        // Merker als eigener Datenpunkt: native._logStufeGesetzt ging beim Speichern der Einstellungen verloren → bei jedem Speichern wieder „error“ + Extra-Neustart
+        await this.setObjectNotExistsAsync('info.logStufeGesetzt', { type: 'state', common: { role: 'indicator', name: 'Protokollstufe wurde einmalig auf „error“ gestellt', type: 'boolean', read: true, write: false, def: false }, native: {} });
+        const lsg = await this.getStateAsync('info.logStufeGesetzt').catch(() => null);
+        if (this.config._logStufeGesetzt && !(lsg && lsg.val)) await this.setStateAsync('info.logStufeGesetzt', true, true);   // ältere Installation: schon erledigt
+        else if (!(lsg && lsg.val)) {
             this.log.info('Protokollstufe wird einmalig auf „error“ gestellt – der Adapter startet dafür einmal neu');
+            await this.setStateAsync('info.logStufeGesetzt', true, true);
             await this.extendForeignObjectAsync('system.adapter.' + this.namespace, { common: { loglevel: 'error' }, native: { _logStufeGesetzt: true } });
             return;
         }

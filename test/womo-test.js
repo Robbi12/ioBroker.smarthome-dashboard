@@ -37,7 +37,11 @@ const letzte = () => tg[tg.length - 1] || {};
     pos(48.5, 11.5, false, 0); await warte(300);
     ok(states[W + '.Scharf'].val === true && JSON.parse(states[W + '.Abstellort'].val).lat === 48.5, 'unterwegs abgestellt → scharf am neuen Ort');
     // Rückkehr nach Hause
-    pos(48.5, 11.5, true, 0); await warte(30); pos(48.0, 11.0, false, 0); setS(A, true); await warte(300);
+    pos(48.5, 11.5, true, 50); await warte(30); pos(48.0, 11.0, false, 0); await warte(30); setS(A, true); await warte(300);
+    // Landstrom angesteckt: Tracker meldet „Zündung an“, alle zu Hause, Wohnmobil steht → auch nach der Prüfzeit kein Alarm
+    n = tg.length; pos(48.0, 11.0, true, 0); await warte(900);
+    ok(states[W + '.Alarm'].val === false && tg.length === n && states[W + '.Scharf'].val === true, 'Landstrom (nur Zündung an, steht) → nach der Prüfzeit kein Alarm');
+    pos(48.0, 11.0, false, 0); await warte(50);
     // Diebstahl: beide zu Hause, Wohnmobil fährt weg
     ok(JSON.parse(states[W + '.Abstellort'].val).lat === 48.0 && states[W + '.Scharf'].val === true, 'zu Hause abgestellt → scharf');
     n = tg.length; pos(48.0, 11.0, true, 0); await warte(30); pos(48.03, 11.0, true, 60); await warte(400);
@@ -61,7 +65,9 @@ const letzte = () => tg[tg.length - 1] || {};
     setS(A, false); setS(B, false); await warte(30);
     ok(states[W + '.Scharf'].val === true && JSON.parse(states[W + '.Abstellort'].val).lat === 48.0, 'wieder zu Hause abgestellt, beide in der Arbeit');
     n = tg.length; pos(48.0, 11.0, true, 0); await warte(60);
-    ok(states[W + '.Alarm'].val === true && /nicht daheim/.test((tg[n] || {}).text), 'Zündung an, niemand zu Hause → sofort ALARM ohne Wartezeit');
+    ok(states[W + '.Alarm'].val === false && tg.length === n, 'nur „Zündung an“ ohne Bewegung (z. B. Landstrom hebt die Bordspannung) → kein Alarm');
+    pos(48.0, 11.0, true, 15); await warte(60);
+    ok(states[W + '.Alarm'].val === true && /nicht daheim/.test((tg[n] || {}).text), 'fährt los, niemand zu Hause → sofort ALARM ohne Wartezeit');
     setS(REQ, '[Ben]womo_werkstatt'); await warte(120); setS(W + '.Werkstatt', false, false, 'system.adapter.web.0'); await warte(400);
     // unterwegs abgestellt (Campingplatz) und alle unterwegs → kein Sofort-Alarm
     pos(48.0, 11.0, true, 0); await warte(30); pos(49.0, 12.0, false, 0); await warte(400);
@@ -75,6 +81,15 @@ const letzte = () => tg[tg.length - 1] || {};
     ok(er && er.reply_markup.inline_keyboard[0][0].callback_data === 'womo_zurueck', 'Werkstatt seit Tagen an, Wohnmobil zu Hause → Erinnerung mit Knopf');
     setS(REQ, '[Anna]womo_zurueck'); await warte(150);
     ok(states[W + '.Werkstatt'].val === false && /wieder aktiv/.test(letzte().text), 'Knopf „Werkstatt beenden“ → Wächter wieder aktiv');
+    // Neustart mit hängendem Alarm (Wohnmobil steht, Zündung/Bewegung bleiben hängen) → keine „unterwegs“-Meldung, nach 10 Min Ruhe aus
+    WW.gestoppt = true; await warte(50);
+    setS(W + '.Alarm', true); setS(T + '.motion', true); setS(T + '.last_update', Date.now());
+    n = tg.length; const W2 = new WomoWaechter(adapter, { womoPersonen: `${A}, ${B}`, womoPruefMin: 10, _womoTakt: 0.001 }); M.push(W2); await W2.start();
+    const tick = setInterval(() => setS(T + '.last_update', Date.now()), 100); await warte(300);
+    ok(!tg.slice(n).some(m => /unterwegs/.test(m.text)), 'Neustart mit altem Alarm → keine „Wohnmobil unterwegs“-Meldung');
+    await warte(600); clearInterval(tick);
+    ok(states[W + '.Alarm'].val === false && /steht jetzt wieder/.test(letzte().text), 'Position 10 Min unverändert (Bewegung hängt) → Alarm aus');
+    setS(T + '.motion', false);
     // Tracker still
     setS(T + '.last_update', Date.now() - 30 * 3600000); await warte(100);
     ok(tg.some(m => /meldet sich seit 30 Stunden/.test(m.text)), 'Tracker 30 h still → Warnung');

@@ -1,8 +1,20 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.74",
+        "version": "0.36.77",
         "news": {
+            "0.36.77": {
+                "de": "Protokollstufe: wird wirklich nur noch einmal (bei der Erstinstallation) auf „error“ gestellt – nicht mehr nach jedem Speichern der Einstellungen, kein doppelter Neustart mehr",
+                "en": "Log level is set to \"error\" only once (first install), no longer after every settings save"
+            },
+            "0.36.76": {
+                "de": "Wohnmobil-Wächter: „Zündung an“ allein zählt nicht mehr als Bewegung (Landstrom/Solar heben die Bordspannung, der Tracker meldet dann Zündung) – Alarm nur bei Tempo oder Ortswechsel",
+                "en": "Motorhome guard: ignition alone no longer counts as movement (shore power raises voltage)"
+            },
+            "0.36.75": {
+                "de": "Wohnmobil-Wächter: nach einem Adapter-Neustart keine falsche „Wohnmobil unterwegs“-Meldung mehr; hängender Alarm geht aus, wenn die Position 10 Min unverändert ist",
+                "en": "Motorhome guard: no false \"on the move\" message after restart; stuck alarm clears when position is unchanged for 10 min"
+            },
             "0.36.74": {
                 "de": "Tavascan: Steht der Modus wegen Vampir-Schutz auf „Aus“, zeigt das Dashboard den Grund und ab welchem Hausspeicher-Stand es wieder auf PV geht",
                 "en": "Tavascan: dashboard shows why mode is off (vampire protection)"
