@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.81
+- Grundriss: Der Tavascan wird mit deinem Fahrzeugbild gezeigt statt mit einem Symbol. Das Bild kommt aus der Lade-Kachel (Bild „image“ der CarCharge-Kachel bzw. der Tavascan-Kachel). Darunter stehen ein Leuchten in der Ladestand-Farbe, Prozent, kW und ein schmaler Ladestand-Balken, der beim Laden läuft. In der Seitenleisten-Karte steht das Bild ebenfalls. Ohne Bild bleibt es beim Ring-Symbol.
+
+## 0.36.80
+- Grundriss: Der Tavascan erscheint vor der Garage, sobald er angesteckt ist. Ein Ring zeigt den Ladestand, darunter stehen Prozent und Ladeleistung. Beim Laden pulsiert er und trägt einen Blitz. In der Seitenleiste kommt eine Karte dazu: Ladestand, Modus, Ziel, Restzeit, geladene kWh und ggf. der Vampir-Hinweis. Antippen öffnet die Tavascan-Seite. Im Bearbeiten-Modus lässt er sich an eine andere Stelle ziehen.
+
 ## 0.36.79
 - Gerät tauschen jetzt auch in den Adapter-Einstellungen: Reiter „Allgemein“ → „Gerät getauscht“. Dort alte und neue Adresse eintragen und „Jetzt ersetzen“ drücken. Dashboard und Grundriss werden sofort angepasst, die geänderten Einstellungen erscheinen im Formular. Danach „Speichern und schließen“.
 

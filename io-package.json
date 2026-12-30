@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.79",
+        "version": "0.36.81",
         "news": {
+            "0.36.81": {
+                "de": "Grundriss: Tavascan mit deinem Fahrzeugbild (aus der Lade-Kachel) statt Symbol – Leuchten beim Laden, Ladestand-Balken",
+                "en": "Floor plan: car shown with your vehicle picture"
+            },
+            "0.36.80": {
+                "de": "Grundriss: Tavascan vor der Garage – erscheint, wenn angesteckt, mit Ladestand-Ring, Leistung und Lade-Puls; Karte in der Seitenleiste; im Bearbeiten-Modus verschiebbar",
+                "en": "Floor plan: car in front of the garage when plugged in, with charge ring and side card"
+            },
             "0.36.79": {
                 "de": "Gerät tauschen jetzt auch in den Einstellungen: Reiter „Allgemein“ → „Gerät getauscht“ – alte und neue Adresse eintragen, „Jetzt ersetzen“, speichern",
                 "en": "Device swap also in the settings (tab General)"
