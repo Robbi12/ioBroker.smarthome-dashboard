@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.97",
+        "version": "0.36.98",
         "news": {
+            "0.36.98": {
+                "de": "Anwesenheit: Meldet tado „zu Hause“, wird niemand mehr über Radar/Zeitablauf abgemeldet, nur weil das Handy nicht im WLAN gesehen wird",
+                "en": "Presence: tado \"home\" keeps a person present when Wi-Fi does not see the phone"
+            },
             "0.36.97": {
                 "de": "Anwesenheit: tado-Geofencing zeigt bei „zu Hause“ jetzt „im Geofence-Bereich“ statt des missverständlichen „am Haus“",
                 "en": "Presence: clearer tado geofencing wording"

@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.98
+- Anwesenheit: Kam jemand über die Haustür heim, aber UniFi und Fritzbox sahen das Handy danach nicht im WLAN (Handy schläft, WLAN aus, zufällige MAC), dann galt die Person nach Ablauf der Haustür-Frist (20 Min) wieder als abwesend. Das passierte über Radar oder Zeitablauf, obwohl tado „zu Hause“ meldete. Die Anzeige stand dann auf „gleich da“. Jetzt bleibt die Person anwesend, solange tado gültig „zu Hause“ meldet. Meldet die Handy-App ausdrücklich „Heim-WLAN verlassen“ oder wechselt tado auf „unterwegs“, wird sie wie bisher abgemeldet.
+
 ## 0.36.97
 - Anwesenheit (Personen-Ansicht): Die Kachel „tado Geofencing“ zeigte bei „zu Hause“ darunter „am Haus“. Das las sich, als wäre man draußen vor dem Haus. Jetzt steht dort „im Geofence-Bereich“. Ist man unterwegs und knapp vor dem Geofence, heißt es „direkt am Geofence“ statt „am Haus“.
 

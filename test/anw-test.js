@@ -83,6 +83,13 @@ srv.listen(49000, '127.0.0.1', async () => {
     ok(states[N + '.Ben'].val === true && states[N + '.Details.Ben_Quelle'].val === 'Haustür', 'Ben anwesend über Haustür');
     const v = JSON.parse(states[N + '.Details.Ben_Verlauf'].val);
     ok(v.length === 3 && v[1].q === 'tado' && v[2].q === 'Haustür', 'Verlauf: ' + v.map(x => (x.da ? '+' : '-') + x.q).join(' '));
+    // Ben ist über die Haustür heimgekommen; 40 Min später: Haustür-Frist vorbei, Handy nicht im WLAN, Radar weg, aber tado „zu Hause“ → bleibt anwesend
+    setS('tado.0.1.Mobile_Devices.7.location.atHome', true, { ts: Date.now() - 3600e3 }); A.zustand.Ben.tuer = Date.now() - 40 * 60000; A.zustand.Ben.gesehen = Date.now() - 40 * 60000; A.zustand.Ben.nachtLog = false;
+    await warte(300); await A.lauf();
+    ok(states[N + '.Ben'].val === true && logs.some(l => /Ben – Handy nicht im WLAN, tado meldet „zu Hause“/.test(l)), 'tado „zu Hause“ hält Ben anwesend, obwohl WLAN/Radar ihn nicht sehen');
+    setS('tado.0.1.Mobile_Devices.7.location.atHome', false); await A.lauf();
+    ok(states[N + '.Ben'].val === false, 'tado meldet unterwegs → Ben abwesend');
+    setS('0_userdata.0.Doorbird.Geöffnet_von', ''); setS('0_userdata.0.Doorbird.Geöffnet_von', 'Haustür geöffnet mit Fingerabdruck von Ben'); await warte(100);
     // Ben stellt sein Handy auf feste MAC: UniFi sieht es über die IP mit neuer MAC → wird für die Fritzbox übernommen
     setS(N + '.Geraete.Ben_Name', 'PC-AA-BB-CC-00-00-02'); A.zustand.Ben.name = 'PC-AA-BB-CC-00-00-02';
     setS('unifi-network.0.clients.aa_bb_cc_00_00_09.ip', '10.0.0.2');
