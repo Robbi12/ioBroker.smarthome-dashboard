@@ -9,7 +9,7 @@ let fehler = 0; const ok = (b, t) => { console.log((b ? 'ok  ' : 'FEHLER ') + t)
 const warte = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
     let sock; const srv = net.createServer(s => { sock = s; }); await new Promise(r => srv.listen(1012, '127.0.0.1', r));
-    const F = new Fritzbox(adapter, { fritzProbe: false, fritzIp: '127.0.0.1', fritzPrefix: '0_userdata.0.Fritz' });
+    const F = new Fritzbox(adapter, { fritzProbe: false, fritzIp: '10.9.9.9', fritzMonitorIp: '127.0.0.1', fritzPrefix: '0_userdata.0.Fritz' });
     F.namen['01701234567'] = 'Anna';
     F.anrufmonitor(); await warte(200);
     const J = () => JSON.parse(states['0_userdata.0.Fritz.anruf.json'] || '{}');

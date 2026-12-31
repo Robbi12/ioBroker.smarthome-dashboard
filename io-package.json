@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.90",
+        "version": "0.36.92",
         "news": {
+            "0.36.92": {
+                "de": "Fritzbox: Anrufmonitor kann eine andere Fritzbox abfragen (z. B. Mesh-Box mit dem DECT-Telefon); Verbindungsstatus deutlicher im Log",
+                "en": "Fritzbox: call monitor can use another Fritzbox (IP setting)"
+            },
+            "0.36.91": {
+                "de": "Grundriss: automatischer Etagenwechsel – alle 8 s zwischen Etagen mit Licht, neu eingeschaltetes Licht springt sofort dorthin, Etage antippen pausiert 60 s, alles aus → Erdgeschoss mit „Alles aus“ und Zahl offener Fenster; Punkte je Etage unten",
+                "en": "Floor plan: automatic floor switching, floor dots, \"all off\" overview"
+            },
             "0.36.90": {
                 "de": "tado: schwache Batterie eines Thermostats erscheint in den Systemmeldungen (⚠) und als „Batterie“ im Raum der Klima-Seite – geprüft werden jetzt alle Geräte eines Raums",
                 "en": "tado: low battery of any thermostat shown in system warnings and on the climate page"
@@ -959,7 +967,8 @@
         "dunstBooster": "",
         "dunstLicht": "",
         "fritzAnrufmonitor": true,
-        "wtAnrufWecken": true
+        "wtAnrufWecken": true,
+        "fritzMonitorIp": ""
     },
     "encryptedNative": [
         "fritzPass",

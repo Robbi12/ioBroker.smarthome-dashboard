@@ -8,6 +8,13 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.92
+- Fritzbox: Neues Feld „Anrufmonitor an anderer Fritzbox (IP)“ im Reiter Fritzbox. Ist das DECT-Telefon an einer Mesh-Fritzbox angemeldet, kannst du dort `#96*5*` wählen und den Adapter mit deren Anrufmonitor verbinden. Leer bedeutet die Hauptbox.
+- Log: „Anrufmonitor verbunden (IP)“ erscheint bei jeder Verbindung. Ist der Monitor nicht erreichbar, wiederholt sich der Hinweis etwa jede Stunde.
+
+## 0.36.91
+- Grundriss, „lebendig“: Automatischer Etagenwechsel alle 8 s, aber nur zwischen Etagen, in denen Licht an ist. Ist nur eine Etage aktiv, bleibt sie stehen. Geht irgendwo neu ein Licht an, springt die Anzeige sofort dorthin. Etage antippen pausiert den Wechsel für 60 s. Ist überall alles aus, steht das Erdgeschoss mit „Alles aus“ und der Zahl offener Fenster. Unten zeigen Punkte je Etage, wo Licht an ist (hell) und welche Etage gerade zu sehen ist. Ein- und ausschalten mit dem ↻-Knopf oben, die Einstellung gilt je Gerät. Der Knopf „Plan bearbeiten“ heißt jetzt „Bearbeiten“.
+
 ## 0.36.90
 - tado: Meldet ein Thermostat „Batterie schwach“ (`batteryState = LOW`), erscheint das in den Systemmeldungen (⚠ oben im Dashboard), z. B. „tado „Bad“: Batterie schwach (Heizkörperthermostat VA…)“. Auf der Klima-Seite zeigt der Raum den Hinweis „Batterie“. Bisher wurde dort nur ein Gerätename geprüft, den es beim tado-Adapter gar nicht gibt (`devices.0`), der Hinweis kam also nie. Jetzt werden alle Geräte eines Raums geprüft, Raumthermostat und alle Heizkörperthermostate.
 

@@ -3943,6 +3943,15 @@
           "md": 6,
           "lg": 6
         },
+        "fritzMonitorIp": {
+          "type": "text",
+          "label": "Anrufmonitor an anderer Fritzbox (IP, leer = Hauptbox)",
+          "help": "z. B. die Mesh-Fritzbox, an der das DECT-Telefon angemeldet ist – dort #96*5* wählen",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
         "_amEin": {
           "type": "sendTo",
           "command": "anrufmonitorEin",
