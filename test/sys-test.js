@@ -45,6 +45,15 @@ const adapter = { namespace: 'smarthome-dashboard.0', log: { info() {}, warn: m 
     states['zigbee2mqtt.0.0xcc.temperature'] = { val: 21.5, ack: true, ts: Date.now() - 60000, lc: Date.now() - 60000 };
     await S2.pruefen();
     ok(!/Fühler Ben/.test(own['system.probleme']) && /Rollo Cara/.test(own['system.probleme']), 'hängendes „available“ mit frischen Werten wird nicht gemeldet');
+    // tado: Batterie schwach bei einem von mehreren Geräten im Raum
+    states['tado.0.123.Rooms.7.name'] = { val: 'Bad', ack: true, ts: Date.now() };
+    states['tado.0.123.Rooms.7.devices.RU0000000001.batteryState'] = { val: 'NORMAL', ack: true, ts: Date.now(), lc: Date.now() };
+    states['tado.0.123.Rooms.7.devices.VA0000000002.batteryState'] = { val: 'LOW', ack: true, ts: Date.now(), lc: Date.now() - 3600000 };
+    states['tado.0.123.Rooms.7.devices.VA0000000002.deviceType'] = { val: 'VA02', ack: true, ts: Date.now() };
+    await S2.pruefen();
+    ok(/tado „Bad“: Batterie schwach \(Heizkörperthermostat VA0000000002\)/.test(own['system.probleme']) && !/RU0000000001/.test(own['system.probleme']), 'tado: Batterie schwach (zweites Gerät im Raum) wird gemeldet');
+    states['tado.0.123.Rooms.7.devices.VA0000000002.batteryState'].val = 'NORMAL'; await S2.pruefen();
+    ok(!/tado/.test(own['system.probleme']), 'Batterie getauscht → Meldung weg');
     await S2.stop();
     await S.stop(); console.log('alle Tests ok'); process.exit(0);
 })().catch(e => fail(e.stack));

@@ -8,6 +8,27 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.90
+- tado: Meldet ein Thermostat „Batterie schwach“ (`batteryState = LOW`), erscheint das in den Systemmeldungen (⚠ oben im Dashboard), z. B. „tado „Bad“: Batterie schwach (Heizkörperthermostat VA…)“. Auf der Klima-Seite zeigt der Raum den Hinweis „Batterie“. Bisher wurde dort nur ein Gerätename geprüft, den es beim tado-Adapter gar nicht gibt (`devices.0`), der Hinweis kam also nie. Jetzt werden alle Geräte eines Raums geprüft, Raumthermostat und alle Heizkörperthermostate.
+
+## 0.36.89
+- Fritzbox: Neuer Knopf „Anrufmonitor jetzt einschalten (ohne Telefon)“ im Reiter Fritzbox. Er lässt die Fritzbox über ihre Wählhilfe (TR-064) `#96*5*` wählen und prüft danach, ob Port 1012 offen ist. Voraussetzung: In der Fritzbox ist die Wählhilfe eingeschaltet (Telefonie → Anrufe → Wählhilfe), und der Fritzbox-Benutzer hat das Telefonie-Recht.
+
+## 0.36.88
+- Wandtablet: Klingelt das Telefon (Fritzbox-Anrufmonitor), weckt der Adapter den Bildschirm, auch aus dem Tiefschlaf. Die Helligkeit richtet sich nach dem Raumlicht. Solange es klingelt, bleibt der Bildschirm an, danach gilt wieder der normale Bildschirmschoner bzw. Tiefschlaf. Abschaltbar im Reiter Wandtablet („bei Anruf wecken“).
+
+## 0.36.87
+- Fritzbox: Anrufmonitor (Port 1012). Klingelt das Telefon, schreibt der Adapter sofort `<Fritz>.anruf.json` (Status, Nummer, Name aus der Anrufliste, angerufene Leitung). Oben im Dashboard erscheint auf allen Geräten ein Hinweis „Telefon klingelt“ mit Namen bzw. Nummer. Er verschwindet beim Abnehmen oder Auflegen, Antippen öffnet die Anrufliste, das X blendet ihn aus. Nach dem Auflegen liest der Adapter die Anrufliste gleich neu, statt bis zu 2 Minuten zu warten. Einmalig an einem Telefon der Fritzbox #96*5* wählen, das schaltet den Anrufmonitor der Fritzbox ein. Abschaltbar im Reiter Fritzbox.
+
+## 0.36.86
+- Kaminofen-Statistik auf dem Handy: Die Ansicht war breiter als der Bildschirm, seitlich verschoben und links abgeschnitten. Jetzt passt sie in die Bildschirmbreite: kompaktere Kacheln, schmalere Wochenbalken mit jeder zweiten Datumsbeschriftung, kürzere Spaltenköpfe. Tabellen lassen sich notfalls einzeln seitlich wischen.
+
+## 0.36.85
+- Wärmekarte: Ein Raum ohne eigenen Sensor übernahm die Temperatur über jede Tür ohne Kontakt vom Nachbarraum. So wurde z. B. der Gang im Keller in der Farbe des Heizraums eingefärbt. Jetzt geht das nur noch über echte Durchgänge, also offene Verbindungen ohne Türblatt wie Wohnen/Essen (im Editor „Durchgang“ oder ab 2 m Breite).
+
+## 0.36.84
+- Grundriss: Das Garagentor lässt sich jetzt schalten. Tippst du die Garage an, steht oben im Fenster ein großer Knopf „Garage öffnen“ bzw. „Garage schließen“. Wie auf der Startseite fragt er erst „Sicher? Nochmal tippen“, dann geht ein Impuls auf „Schalter auf und zu“. Auch das Tor-Symbol im Plan schaltet nach dem zweiten Tippen.
+
 ## 0.36.83
 - Grundriss-Seitenleiste: Die wechselnden Karten (Tavascan, Musik) stehen jetzt direkt unter „Offen“ und vor der Raumübersicht. Auf dem Tablet sind sie so ohne Scrollen ganz zu sehen. Räume und „Licht an“ folgen darunter.
 

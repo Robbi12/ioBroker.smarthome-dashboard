@@ -3933,6 +3933,28 @@
           "md": 4,
           "lg": 3
         },
+        "fritzAnrufmonitor": {
+          "type": "checkbox",
+          "label": "Anrufmonitor: „Telefon klingelt“ sofort im Dashboard",
+          "help": "einmalig an einem Telefon der Fritzbox #96*5* wählen (schaltet den Anrufmonitor der Fritzbox ein)",
+          "default": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6
+        },
+        "_amEin": {
+          "type": "sendTo",
+          "command": "anrufmonitorEin",
+          "label": "Anrufmonitor jetzt einschalten (ohne Telefon)",
+          "variant": "outlined",
+          "showProcess": true,
+          "help": "wählt #96*5* über die Wählhilfe der Fritzbox – vorher Einstellungen speichern",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6
+        },
         "gastPwLaenge": {
           "type": "number",
           "label": "Länge Gast-Passwort",
@@ -5932,6 +5954,15 @@
           "type": "checkbox",
           "label": "Tablet wecken und wach halten",
           "newLine": true
+        },
+        "wtAnrufWecken": {
+          "type": "checkbox",
+          "label": "bei Anruf wecken (Fritzbox-Anrufmonitor)",
+          "default": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
         },
         "wtHelligkeit": {
           "xs": 12,

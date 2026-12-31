@@ -397,6 +397,10 @@ class SmarthomeDashboard extends utils.Adapter {
                 const native = Object.assign({}, t ? tavascanAusScript(t.common.source) : {}, st ? statistikAusScript(st.common.source) : {});
                 if (obj.callback) this.sendTo(obj.from, obj.command, { native, result: 'Übernommen aus: ' + [t, st].filter(Boolean).map(o => o.common.name).join(', ') + '. Jetzt „Speichern und schließen“.' }, obj.callback);
             } catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
+        } else if (obj.command === 'anrufmonitorEin') {
+            const fb = this.module.find(m => m.name === 'Fritzbox');
+            try { if (!fb) throw new Error('Die Fritzbox-Funktion des Adapters ist nicht eingeschaltet.'); const r = await fb.monitorEinschalten(); if (obj.callback) this.sendTo(obj.from, obj.command, { result: r }, obj.callback); }
+            catch (e) { if (obj.callback) this.sendTo(obj.from, obj.command, { error: e.message }, obj.callback); }
         } else if (obj.command === 'geraetTauschen') {
             try {
                 const m = obj.message || {}, r = await this.geraetTauschen(`${String(m.alt || '').trim()} → ${String(m.neu || '').trim()}`, true);

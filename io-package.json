@@ -1,8 +1,36 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.83",
+        "version": "0.36.90",
         "news": {
+            "0.36.90": {
+                "de": "tado: schwache Batterie eines Thermostats erscheint in den Systemmeldungen (⚠) und als „Batterie“ im Raum der Klima-Seite – geprüft werden jetzt alle Geräte eines Raums",
+                "en": "tado: low battery of any thermostat shown in system warnings and on the climate page"
+            },
+            "0.36.89": {
+                "de": "Fritzbox: Knopf „Anrufmonitor jetzt einschalten (ohne Telefon)“ – wählt #96*5* über die Wählhilfe der Fritzbox",
+                "en": "Fritzbox: button to enable the call monitor without a phone (dial helper)"
+            },
+            "0.36.88": {
+                "de": "Wandtablet: Klingelt das Telefon, wird der Bildschirm geweckt (auch aus dem Tiefschlaf) und bleibt an, solange es klingelt",
+                "en": "Wall tablet wakes up on incoming call"
+            },
+            "0.36.87": {
+                "de": "Fritzbox-Anrufmonitor: „Telefon klingelt“ erscheint sofort oben im Dashboard (Name aus der Anrufliste, Nummer, angerufene Leitung); nach dem Auflegen wird die Anrufliste gleich neu gelesen. Einmalig #96*5* am Telefon wählen.",
+                "en": "Fritzbox call monitor: instant \"phone is ringing\" banner"
+            },
+            "0.36.86": {
+                "de": "Kaminofen-Statistik auf dem Handy: passt jetzt in die Bildschirmbreite (war seitlich verschoben und abgeschnitten)",
+                "en": "Stove statistics fit on phone screens"
+            },
+            "0.36.85": {
+                "de": "Wärmekarte: Räume ohne eigenen Sensor übernehmen die Temperatur nur noch über echte Durchgänge (offen, ohne Türblatt) – nicht mehr über normale Türen (z. B. Gang Keller vom Heizraum)",
+                "en": "Heat map: temperature is inherited only through open passages, not through doors"
+            },
+            "0.36.84": {
+                "de": "Grundriss: Garagentor schaltbar – Garage antippen → großer Knopf „Garage öffnen/schließen“ mit Sicherheitsabfrage wie auf der Startseite; auch das Tor-Symbol im Plan schaltet nach zweitem Tippen",
+                "en": "Floor plan: garage door can be operated (with confirmation)"
+            },
             "0.36.83": {
                 "de": "Grundriss-Seitenleiste: Tavascan und Musik stehen jetzt direkt unter „Offen“, vor den Räumen – auf dem Tablet ohne Scrollen sichtbar",
                 "en": "Floor plan side panel: car and music cards moved above rooms"
@@ -929,7 +957,9 @@
         "dunstS2": "",
         "dunstS3": "",
         "dunstBooster": "",
-        "dunstLicht": ""
+        "dunstLicht": "",
+        "fritzAnrufmonitor": true,
+        "wtAnrufWecken": true
     },
     "encryptedNative": [
         "fritzPass",
