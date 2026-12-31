@@ -8,6 +8,13 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.94
+- Reiterleiste: Passen nicht alle Reiter hinein (z. B. „Grundriss“ abgeschnitten am Wandtablet), wird die Leiste zuerst enger. Reicht das nicht, zeigen die nicht aktiven Reiter nur noch ihr Symbol, der aktive behält seinen Namen.
+- Grundriss: Ein Raum ohne eigenen Fühler, der über einen offenen Durchgang mit einem anderen verbunden ist (Esszimmer–Wohnzimmer), zeigt dessen Temperatur im Plan und in der Raumübersicht.
+
+## 0.36.93
+- Grundriss: Der Hinweis „Alles aus“ steht jetzt rechts oben auf der freien Fläche über der Garage. Vorher lag er links oben über der Terrasse.
+
 ## 0.36.92
 - Fritzbox: Neues Feld „Anrufmonitor an anderer Fritzbox (IP)“ im Reiter Fritzbox. Ist das DECT-Telefon an einer Mesh-Fritzbox angemeldet, kannst du dort `#96*5*` wählen und den Adapter mit deren Anrufmonitor verbinden. Leer bedeutet die Hauptbox.
 - Log: „Anrufmonitor verbunden (IP)“ erscheint bei jeder Verbindung. Ist der Monitor nicht erreichbar, wiederholt sich der Hinweis etwa jede Stunde.

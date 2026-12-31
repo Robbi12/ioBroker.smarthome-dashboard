@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.92",
+        "version": "0.36.94",
         "news": {
+            "0.36.94": {
+                "de": "Reiterleiste passt sich an (enger, notfalls nur Symbole – der aktive Reiter behält den Namen); Esszimmer zeigt die Temperatur des Wohnzimmers (offener Durchgang)",
+                "en": "Tab bar auto-fit; open rooms show the temperature of the connected room"
+            },
+            "0.36.93": {
+                "de": "Grundriss: Hinweis „Alles aus“ steht jetzt rechts oben (freie Fläche über der Garage) statt links über dem Plan",
+                "en": "Floor plan: \"all off\" note moved to the top right"
+            },
             "0.36.92": {
                 "de": "Fritzbox: Anrufmonitor kann eine andere Fritzbox abfragen (z. B. Mesh-Box mit dem DECT-Telefon); Verbindungsstatus deutlicher im Log",
                 "en": "Fritzbox: call monitor can use another Fritzbox (IP setting)"
