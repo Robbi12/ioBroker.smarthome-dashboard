@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.0
+- Wandtablet: Im Tiefschlaf meldet das Tablet seinen Akkustand kaum noch. Dadurch fiel der Akku seit Einführung des Tiefschlafs unter 20 %, ohne dass geladen wurde, erst beim Aufwecken kam der neue Wert. Jetzt schaltet der Adapter den Ladestecker schon beim Einschlafen ein, wenn der Akku bei höchstens Grenze + 15 % steht (bei 20 % also ab 35 %). Ausgeschaltet wird wie bisher bei 80 %.
+
+## 0.36.99
+- Wandtablet-Laden: Bisher wurde nur geprüft, wenn sich der Akkustand änderte, und eingeschaltet nur, wenn der Shelly eindeutig `false` meldete. Jetzt prüft der Adapter zusätzlich alle 5 Min. „Aus“ ist alles, was nicht eindeutig „an“ ist, auch fehlende Werte oder `"false"` als Text. Ist der Ladestecker seit über 30 Min an und der Akku fällt trotzdem weiter (oder das Tablet meldet „nicht eingesteckt“), kommt eine Warnung im Log: „Netzteil/Kabel prüfen“.
+
 ## 0.36.98
 - Anwesenheit: Kam jemand über die Haustür heim, aber UniFi und Fritzbox sahen das Handy danach nicht im WLAN (Handy schläft, WLAN aus, zufällige MAC), dann galt die Person nach Ablauf der Haustür-Frist (20 Min) wieder als abwesend. Das passierte über Radar oder Zeitablauf, obwohl tado „zu Hause“ meldete. Die Anzeige stand dann auf „gleich da“. Jetzt bleibt die Person anwesend, solange tado gültig „zu Hause“ meldet. Meldet die Handy-App ausdrücklich „Heim-WLAN verlassen“ oder wechselt tado auf „unterwegs“, wird sie wie bisher abgemeldet.
 

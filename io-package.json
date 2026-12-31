@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.98",
+        "version": "0.37.0",
         "news": {
+            "0.37.0": {
+                "de": "Wandtablet: Akku knapp (≤ Grenze + 15 %) beim Einschlafen → Ladestecker schon vor dem Tiefschlaf an, weil im Tiefschlaf kaum Akkuwerte kommen",
+                "en": "Wall tablet: start charging before deep sleep when battery is low"
+            },
+            "0.36.99": {
+                "de": "Wandtablet-Laden: prüft zusätzlich alle 5 Min, schaltet auch ein, wenn der Shelly noch keinen eindeutigen Wert hat, und warnt, wenn der Stecker an ist, der Akku aber nicht lädt",
+                "en": "Wall tablet charging more robust (5-min check, warning if not charging)"
+            },
             "0.36.98": {
                 "de": "Anwesenheit: Meldet tado „zu Hause“, wird niemand mehr über Radar/Zeitablauf abgemeldet, nur weil das Handy nicht im WLAN gesehen wird",
                 "en": "Presence: tado \"home\" keeps a person present when Wi-Fi does not see the phone"
