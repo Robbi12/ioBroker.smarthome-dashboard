@@ -1759,7 +1759,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '382';
+const VERSION = '384';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7915,7 +7915,12 @@ function handyStart(main){
 }
 // Reiterleiste: passt nicht alles hinein, erst enger, dann nur noch Symbole (der aktive Reiter behält seinen Namen)
 function tabsEinpassen(){ const sc = document.querySelector('#tabs .scroll'); if (!sc || isSmall()) return; sc.classList.remove('eng', 'icons');
-  const voll = () => sc.scrollWidth > sc.clientWidth + 1 || [...sc.querySelectorAll('button')].some(b => b.scrollWidth > b.clientWidth + 1); if (voll()) sc.classList.add('eng'); if (voll()) sc.classList.add('icons'); }
+  const ende = sc.getBoundingClientRect().right;
+  const voll = () => sc.scrollWidth > sc.clientWidth + 1 || [...sc.querySelectorAll('button')].some(b => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > ende + 1); if (voll()) sc.classList.add('eng'); if (voll()) sc.classList.add('icons');
+  // neu prüfen, sobald sich die Breite ändert (Schrift/Symbole nachgeladen, Uhr breiter, Drehen)
+  if (!sc._ro && window.ResizeObserver) { let w0 = 0; sc._ro = new ResizeObserver(e => { const w = Math.round(e[0].contentRect.width); if (w !== w0) { w0 = w; clearTimeout(sc._t); sc._t = setTimeout(tabsEinpassen, 120); } }); sc._ro.observe(sc); }
+  if (!window.__tabsFont && document.fonts) { window.__tabsFont = true; document.fonts.ready.then(() => setTimeout(tabsEinpassen, 100)); addEventListener('load', () => setTimeout(tabsEinpassen, 300));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { setTimeout(tabsEinpassen, 300); setTimeout(tabsEinpassen, 1500); } }); addEventListener('pageshow', () => setTimeout(tabsEinpassen, 300)); addEventListener('focus', () => setTimeout(tabsEinpassen, 300)); } }
 function showTab(id){
   const tab = CFG.tabs.find(t => t.id === id) || CFG.tabs[0];
   current = tab.id;

@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.94",
+        "version": "0.36.96",
         "news": {
+            "0.36.96": {
+                "de": "Reiterleiste: wird auch nach dem Aufwecken des Tablets neu eingepasst",
+                "en": "Tab bar re-fitted after the tablet wakes up"
+            },
+            "0.36.95": {
+                "de": "Reiterleiste: prüft erneut, sobald Schrift, Symbole oder Uhr geladen sind bzw. die Breite sich ändert – „Grundriss“ wird am Tablet nicht mehr abgeschnitten",
+                "en": "Tab bar fit re-checked after fonts load / width changes"
+            },
             "0.36.94": {
                 "de": "Reiterleiste passt sich an (enger, notfalls nur Symbole – der aktive Reiter behält den Namen); Esszimmer zeigt die Temperatur des Wohnzimmers (offener Durchgang)",
                 "en": "Tab bar auto-fit; open rooms show the temperature of the connected room"

@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.96
+- Reiterleiste: Nach dem Aufwecken des Tablets aus Bildschirmschoner oder Tiefschlaf passt das Dashboard die Leiste erneut ein. Es reagiert dafür darauf, dass die Seite wieder sichtbar wird bzw. den Fokus bekommt.
+
+## 0.36.95
+- Reiterleiste: Die Prüfung lief bisher, bevor Schrift, Symbole und Uhr fertig geladen waren. Danach war die Leiste breiter, und „Grundriss“ wurde trotzdem abgeschnitten. Jetzt prüft das Dashboard erneut, sobald die Schriften geladen sind und wann immer sich die Breite ändert. Zusätzlich zählt jetzt auch ein Reiter, der hinter den rechten Rand ragt.
+
 ## 0.36.94
 - Reiterleiste: Passen nicht alle Reiter hinein (z. B. „Grundriss“ abgeschnitten am Wandtablet), wird die Leiste zuerst enger. Reicht das nicht, zeigen die nicht aktiven Reiter nur noch ihr Symbol, der aktive behält seinen Namen.
 - Grundriss: Ein Raum ohne eigenen Fühler, der über einen offenen Durchgang mit einem anderen verbunden ist (Esszimmer–Wohnzimmer), zeigt dessen Temperatur im Plan und in der Raumübersicht.
