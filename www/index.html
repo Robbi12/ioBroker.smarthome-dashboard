@@ -1759,7 +1759,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '385';
+const VERSION = '387';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3929,8 +3929,13 @@ function kofenZugTipp(wx, zug, brennt) {
 
 /* Kurzstatus für Startseite und Handy – null, wenn der Ofen aus ist und nichts ansteht */
 // Dunstabzug: Stufe und Licht aus der Leistung (gemeinsam für Startseite und Grundriss)
+const HAUBE_ALT = {};
 function haubeZustand(dw, w, nachher){
-  let stufe = null, fan, light, mitLicht = false;
+  let stufe = null, fan, light, mitLicht = false, alt = false;
+  // Laufende Haube schwankt ständig um einige Watt. Steht der Wert seit 15 Min exakt gleich auf über 15 W, ist die Messung eingefroren
+  // (Steckdose ausgeschaltet/offline, letzter Wert bleibt stehen) → als aus werten
+  { const so = values[dw.id], lc = so && (so.lc || so.ts); if (isFinite(w) && w > 15 && lc && Date.now() - lc > 15 * 60000) { w = 0; alt = true; }
+    else if (isFinite(w) && w > 15 && lc && nachher) { const T = HAUBE_ALT[dw.id]; if (T) clearTimeout(T); HAUBE_ALT[dw.id] = setTimeout(nachher, 15 * 60000 - (Date.now() - lc) + 2000); } }
         if (dw.stages && isFinite(w)) {
           // Der Lüfter schwankt langsam (bei dir Stufe 2 mit Licht 120–131 W), das Licht schaltet dagegen als Sprung von ~7–11 W.
           // Deshalb: Stufe nach nächstliegendem Wert, Licht an/aus nur bei einem solchen Sprung zwischen zwei Messungen.
@@ -3939,7 +3944,7 @@ function haubeZustand(dw, w, nachher){
           let DA = {}; try { DA = JSON.parse(val(DUNST_ID) || '{}') || {}; } catch (e) {}
           const LW = DA.licht || dw.lightW || 9, kand = [{ k: 'aus', w: 0 }, { k: 'licht', w: LW }];
           dw.stages.forEach((x, i) => { const b = (DA.stufen || [])[i] || x[3] || {'Stufe 1': 97, 'Stufe 2': 120, 'Stufe 3': 142, 'Booster': 196}[x[1]] || x[0]; kand.push({ k: x[1], st: x, w: b }, { k: x[1] + '+L', st: x, w: b + LW, l: true }); });
-          const naechst = (x = w, l = kand) => l.reduce((a, c) => Math.abs(c.w - x) < Math.abs(a.w - x) ? c : a);
+          const naechst = (x = w, l = kand) => l.length ? l.reduce((a, c) => Math.abs(c.w - x) < Math.abs(a.w - x) ? c : a) : null;
           // Die Leistung schwankt so stark wie das Licht selbst (Stufe 1 + Licht: 101–108 W, Licht ≈ 9 W). Deshalb:
           //  • Stufe sofort bei großem Sprung (> 25 W), Licht-Zustand dabei beibehalten
           //  • Licht an/aus nach dem Mittelwert der letzten 40 s (mit etwas Hysterese), nicht nach Einzelwerten
@@ -3954,11 +3959,11 @@ function haubeZustand(dw, w, nachher){
             const m = H.hist.reduce((a, x) => a + x.w, 0) / H.hist.length, c = H.wahl;
             const paar = c.st ? kand.filter(x => x.st === c.st) : kand.filter(x => !x.st);
             const n = naechst(m, paar);
-            if (n !== c && Math.abs(n.w - m) + 2 < Math.abs(c.w - m)) H.wahl = n; }
+            if (n && n !== c && Math.abs(n.w - m) + 2 < Math.abs(c.w - m)) H.wahl = n; }
           clearTimeout(H.t); H.t = setTimeout(nachher, 16000);   // auch ohne neue Werte nachprüfen
           const c = H.wahl; stufe = c.st || null; fan = !!stufe; light = !fan && c.k === 'licht'; mitLicht = !!c.l;
         } else { stufe = null; fan = w >= dw.fan; light = !fan && w >= dw.light; }
-  return { stufe, fan, light, mitLicht, w };
+  return { stufe, fan, light, mitLicht, w, alt };
 }
 function kofenKurz() {
   const K0 = kofenCfg(); if (!K0) return null;
@@ -5155,7 +5160,7 @@ W.Heating = (w, body) => {
     const box2 = q('[data-tr]'); if (!box2) return; const P = c.tado.prefix, g = (r, k) => val(`${P}.Rooms.${r}.${k}`);
     const rs = c.tado.rooms.map(r => { const an = String(g(r, 'setting.power') || '').toUpperCase() !== 'OFF';
       return { r, name: g(r, 'name') || 'Raum ' + r, ist: parseFloat(g(r, 'sensorDataPoints.insideTemperature.celsius')), soll: an ? parseFloat(g(r, 'setting.temperature.celsius')) : null,
-        pw: parseFloat(g(r, 'activityDataPoints.heatingPower.percentage')) || 0, fen: !!g(r, 'openWindow.detectedTime') }; })
+        pw: an ? parseFloat(g(r, 'activityDataPoints.heatingPower.percentage')) || 0 : 0, fen: !!g(r, 'openWindow.detectedTime') }; })
       .sort((a, b) => b.pw - a.pw || (b.soll != null) - (a.soll != null) || a.name.localeCompare(b.name));
     const n = rs.filter(x => x.pw > 0).length, mx = Math.max(0, ...rs.map(x => x.pw));
     // Kachel „Räume“: kältester bis wärmster Raum laut tado (statt der Raumtemperatur der Viessmann)
@@ -5260,9 +5265,9 @@ W.Heating = (w, body) => {
   if (c.tado){
     if (!TR) q('[data-tado]').addEventListener('click', () => openTado(c.tado));
     if (TR) q('[data-tr]').addEventListener('click', () => openTado(c.tado));   // Raumliste antippen → tado-Steuerung
-    const sumUpd = () => { let h = 0, w = 0; for (const r of c.tado.rooms){ if ((parseFloat(val(`${c.tado.prefix}.Rooms.${r}.activityDataPoints.heatingPower.percentage`)) || 0) > 0) h++; if (val(`${c.tado.prefix}.Rooms.${r}.openWindow.detectedTime`)) w++; }
+    const sumUpd = () => { let h = 0, w = 0; for (const r of c.tado.rooms){ if (String(val(`${c.tado.prefix}.Rooms.${r}.setting.power`) || '').toUpperCase() !== 'OFF' && (parseFloat(val(`${c.tado.prefix}.Rooms.${r}.activityDataPoints.heatingPower.percentage`)) || 0) > 0) h++; if (val(`${c.tado.prefix}.Rooms.${r}.openWindow.detectedTime`)) w++; }
       setT('tadoSum', `${c.tado.rooms.length} Räume · ${h} heizen` + (w ? ` · ${w} Fenster offen` : '')); };
-    for (const r of c.tado.rooms) for (const k of ['activityDataPoints.heatingPower.percentage', 'openWindow.detectedTime']) on(`${c.tado.prefix}.Rooms.${r}.${k}`, sumUpd);
+    for (const r of c.tado.rooms) for (const k of ['activityDataPoints.heatingPower.percentage', 'openWindow.detectedTime', 'setting.power']) on(`${c.tado.prefix}.Rooms.${r}.${k}`, sumUpd);
     if (TR) for (const r of c.tado.rooms) for (const k of ['name', 'sensorDataPoints.insideTemperature.celsius', 'setting.temperature.celsius', 'setting.power', 'activityDataPoints.heatingPower.percentage', 'openWindow.detectedTime']) on(`${c.tado.prefix}.Rooms.${r}.${k}`, drawTado);
     sumUpd();
   }
@@ -5625,8 +5630,9 @@ function openTado(cfg){
     q('ist').textContent = isNaN(ist) ? '–' : fmt(ist) + '°';
     const h = g(r, 'sensorDataPoints.humidity.percentage'); q('hum').textContent = h != null ? fmt(h, 0) + ' % Luftfeuchte' : '';
     q('soll').textContent = !pw ? 'Aus' : isNaN(soll) ? '–' : fmt(soll) + ' °C';
-    q('bar').style.width = heat + '%';
-    q('heat').textContent = heat > 0 ? 'heizt ' + fmt(heat, 0) + ' %' : (pw ? 'heizt nicht' : 'ausgeschaltet');
+    // ausgeschaltet geht vor: tado meldet die Ventilleistung nach dem Ausschalten noch eine Weile mit dem alten Wert weiter
+    q('bar').style.width = (pw ? heat : 0) + '%';
+    q('heat').textContent = !pw ? 'ausgeschaltet' : heat > 0 ? 'heizt ' + fmt(heat, 0) + ' %' : 'heizt nicht';
     const ns = g(r, 'nextScheduleChange.start'), nt = g(r, 'nextScheduleChange.setting.temperature.celsius');
     q('next').textContent = ns ? 'ab ' + time(ns) + ' → ' + fmt(nt) + ' °C' : '';
     const manual = !!g(r, 'overlayType'), win = !!g(r, 'openWindow.detectedTime'), bat = String(g(r, 'devices.0.batteryState') || '').toUpperCase() === 'LOW' || tadoBatLeer(TADO.cfg.prefix, r), off = String(g(r, 'link.state') || '').toUpperCase() === 'OFFLINE';

@@ -8,6 +8,13 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.2
+- Dunstabzug: Fiel die Leistung von „Stufe + Licht“, z. B. Booster mit Licht, direkt auf 0 W, brach die Stufen-Erkennung mit einem Fehler ab. Die Anzeige blieb dann auf dem letzten Zustand stehen, auf Startseite und im Grundriss. Behoben.
+- Dunstabzug: Eine laufende Haube schwankt ständig um einige Watt. Steht der Messwert 15 Min exakt gleich auf über 15 W, gilt er als eingefroren (Steckdose aus oder offline), und die Haube wird als aus angezeigt.
+
+## 0.37.1
+- Klima/tado: Ein ausgeschalteter Raum (Soll „Aus“, z. B. das Wohnzimmer, wenn der Kaminofen brennt) zeigte noch „heizt 100 %“ mit vollem Balken. tado meldet die alte Ventilleistung nach dem Ausschalten noch eine Weile weiter. Jetzt steht dort „ausgeschaltet“, und der Raum zählt auf der Startseite nicht mehr bei „… heizen“.
+
 ## 0.37.0
 - Wandtablet: Im Tiefschlaf meldet das Tablet seinen Akkustand kaum noch. Dadurch fiel der Akku seit Einführung des Tiefschlafs unter 20 %, ohne dass geladen wurde, erst beim Aufwecken kam der neue Wert. Jetzt schaltet der Adapter den Ladestecker schon beim Einschlafen ein, wenn der Akku bei höchstens Grenze + 15 % steht (bei 20 % also ab 35 %). Ausgeschaltet wird wie bisher bei 80 %.
 

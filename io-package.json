@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.0",
+        "version": "0.37.2",
         "news": {
+            "0.37.2": {
+                "de": "Dunstabzug: Anzeige blieb nach dem Ausschalten auf „Booster + Licht“ hängen (Rechenfehler beim Sprung von Stufe+Licht auf 0 W) – behoben; eingefrorene Messwerte (15 Min exakt gleich) zählen als aus",
+                "en": "Hood: display no longer stuck after switching off; frozen readings count as off"
+            },
+            "0.37.1": {
+                "de": "Klima/tado: Ausgeschaltete Räume zeigen „ausgeschaltet“ statt „heizt 100 %“ (tado meldet die alte Ventilleistung noch eine Weile weiter) und zählen nicht mehr als „heizen“",
+                "en": "tado: rooms switched off show \"off\" instead of stale heating power"
+            },
             "0.37.0": {
                 "de": "Wandtablet: Akku knapp (≤ Grenze + 15 %) beim Einschlafen → Ladestecker schon vor dem Tiefschlaf an, weil im Tiefschlaf kaum Akkuwerte kommen",
                 "en": "Wall tablet: start charging before deep sleep when battery is low"
