@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.36.97
+- Anwesenheit (Personen-Ansicht): Die Kachel „tado Geofencing“ zeigte bei „zu Hause“ darunter „am Haus“. Das las sich, als wäre man draußen vor dem Haus. Jetzt steht dort „im Geofence-Bereich“. Ist man unterwegs und knapp vor dem Geofence, heißt es „direkt am Geofence“ statt „am Haus“.
+
 ## 0.36.96
 - Reiterleiste: Nach dem Aufwecken des Tablets aus Bildschirmschoner oder Tiefschlaf passt das Dashboard die Leiste erneut ein. Es reagiert dafür darauf, dass die Seite wieder sichtbar wird bzw. den Fokus bekommt.
 

@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.36.96",
+        "version": "0.36.97",
         "news": {
+            "0.36.97": {
+                "de": "Anwesenheit: tado-Geofencing zeigt bei „zu Hause“ jetzt „im Geofence-Bereich“ statt des missverständlichen „am Haus“",
+                "en": "Presence: clearer tado geofencing wording"
+            },
             "0.36.96": {
                 "de": "Reiterleiste: wird auch nach dem Aufwecken des Tablets neu eingepasst",
                 "en": "Tab bar re-fitted after the tablet wakes up"

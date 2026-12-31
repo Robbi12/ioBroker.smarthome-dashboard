@@ -1759,7 +1759,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '384';
+const VERSION = '385';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -7058,7 +7058,7 @@ function openTV(c){
 
 /* ---------- Person-Details ---------- */
 // tado liefert nur eine relative Entfernung (0 = am Geofence, 1 = weit weg), keine Kilometer → in Worte fassen
-function naeheText(nh) { if (isNaN(nh) || nh < 0) return 'unbekannt'; return nh >= 98 ? 'am Haus' : nh >= 90 ? 'gleich da' : nh >= 70 ? 'in der Nähe' : nh >= 40 ? 'in der Umgebung' : 'weiter weg'; }
+function naeheText(nh) { if (isNaN(nh) || nh < 0) return 'unbekannt'; return nh >= 98 ? 'direkt am Geofence' : nh >= 90 ? 'gleich da' : nh >= 70 ? 'in der Nähe' : nh >= 40 ? 'in der Umgebung' : 'weiter weg'; }
 function openPerson(p){
   const D = p.det || p.quelle.replace(/_Quelle$/, '_'), id = k => D + k;
   const hm = t => new Date(t).toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
@@ -7103,7 +7103,7 @@ function openPerson(p){
           return sig('wifi', 'Fritzbox-Netz', wl == null ? null : amUnifi ? null : truthy(wl), wl == null ? '–' : amUnifi ? 'nicht nötig' : truthy(wl) ? 'im Netz' : 'nicht gemeldet',
             amUnifi ? 'UniFi sieht das Handy' : name + (truthy(wl) ? '' : ' · Fritzbox meldet es nicht aktiv'), da && q === 'WLAN'); })()}
         ${sig('lan-connect', 'Radar', rd == null ? null : truthy(rd), rd == null ? 'kein Radar' : truthy(rd) ? 'erkannt' : 'nicht erkannt', 'Netzwerk-Suche', da && q === 'Radar')}
-        ${sig('map-marker-radius-outline', 'tado Geofencing', tdOn, tdTxt ? esc(tdTxt.replace(/\s*\(.*\)/, '')) : '–', (!isNaN(nh) && nh >= 0 ? naeheText(nh) : 'keine Daten'), da && q === 'tado')}
+        ${sig('map-marker-radius-outline', 'tado Geofencing', tdOn, tdTxt ? esc(tdTxt.replace(/\s*\(.*\)/, '')) : '–', (tdOn ? 'im Geofence-Bereich' : !isNaN(nh) && nh >= 0 ? naeheText(nh) : 'keine Daten'), da && q === 'tado')}
         ${sig('door-open', 'Haustür', meineTuer ? true : null, meineTuer ? 'zuletzt geöffnet' : 'zuletzt jemand anderes', ob ? esc(ob.replace(/^zuletzt geöffnet\s*/i, '')) + (oa ? ' · ' + vor(oa) : '') : '–', da && q === 'Haustür')}
       </div>
       <div class="pd-day"><div class="pd-dh"><small>Heute · zu Hause / unterwegs</small></div>
