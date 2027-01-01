@@ -37,7 +37,7 @@ Das Repository enthält **keine** persönlichen Daten. Konfiguration, Grundriss 
 | Wohnmobil-Wächter | Diebstahl-Alarm per Telegram, Werkstatt-Modus, Tracker-Überwachung |
 | Wohnmobil-Fahrzeug | Fahrzeugdaten (WiCAN über Node-RED, MQTT-Thema `womo/fahrzeug`), Einbruch-Alarm bei Tür/Motorhaube/Zündung, Hinweise zu Starterbatterie, Tank, Service und Frost |
 | Fritzbox | WLAN/Gast-WLAN, Anrufbeantworter, Anruflisten, Anrufmonitor |
-| Wandtablet | Tablet-Zone (FP400), Wachhalten, Tiefschlaf, bei Anruf wecken, Laden, App-Knöpfe |
+| Wandtablet | Tablet-Zone (FP2 über homekit-controller + FP400), Wachhalten, Tiefschlaf, bei Anruf wecken, Laden, App-Knöpfe |
 | Haushaltsgeräte / Zähler | Waschmaschine, Trockner, Spülmaschine, Tibber Pulse lokal, Wasserzähler |
 | Datenlieferanten | Solar-Prognose, Energie-Tagesbilanz, Abregelung, Pollenflug, Kaminofen-Verlauf, Sonos, TV-Programm |
 | Systemzustand / Adapter-Wächter | Ausfälle von Adaptern und Geräten, schwache tado-Batterien, Neustart hängender Instanzen |

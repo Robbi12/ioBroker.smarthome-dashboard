@@ -5974,6 +5974,69 @@
           "label": "Ordner für Tablet_Zone / Helligkeit / Quelle",
           "disabled": "!data.wtZoneAn"
         },
+        "_hFp2": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "FP2 (Aqara, über den homekit-controller) ist die Hauptquelle: er erkennt die Zone vor dem Tablet auch bei mehreren Personen im Raum. Tablet_Zone = FP2 ODER FP400 – eine Quelle reicht zum Aufwecken, verlassen erst, wenn keine mehr jemanden sieht. Ist der homekit-controller getrennt, zählt der FP2 nicht. Tipp: homekit-controller.0 im Reiter „Adapter-Wächter“ eintragen, dann wird er bei Verbindungsverlust neu gestartet."
+        },
+        "wtFp2Zone": {
+          "type": "objectId",
+          "label": "FP2: Zone vor dem Tablet (occupancy-detected)",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "disabled": "!data.wtZoneAn",
+          "help": "leer = FP2 nicht nutzen"
+        },
+        "wtFp2Lux": {
+          "type": "objectId",
+          "label": "FP2: Helligkeit (light-level-current)",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtFp2Verbindung": {
+          "type": "text",
+          "label": "FP2: Verbindungs-Datenpunkt (leer = <Instanz>.info.connection)",
+          "placeholder": "homekit-controller.0.info.connection",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.wtZoneAn"
+        },
+        "wtLuxVon": {
+          "type": "select",
+          "label": "Helligkeit fürs Display vom",
+          "options": [
+            {
+              "label": "automatisch (FP2, wenn eingetragen)",
+              "value": ""
+            },
+            {
+              "label": "FP2",
+              "value": "FP2"
+            },
+            {
+              "label": "FP400",
+              "value": "FP400"
+            }
+          ],
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "disabled": "!data.wtZoneAn"
+        },
         "wtMqtt": {
           "xs": 12,
           "sm": 12,

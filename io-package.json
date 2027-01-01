@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.6",
+        "version": "0.37.8",
         "news": {
+            "0.37.8": {
+                "de": "Dunstabzug: zeigte „Licht an“, obwohl das Licht aus war (1 W) – ohne Lüfter wird jetzt sofort nach dem Wert entschieden",
+                "en": "Cooker hood: light state no longer sticks at low power"
+            },
+            "0.37.7": {
+                "de": "Wandtablet: Aqara FP2 (über den homekit-controller) wieder als Hauptquelle der Tablet-Zone – Tablet_Zone = FP2 ODER FP400, Helligkeit wahlweise vom FP2, FP2 zählt nicht, solange der homekit-controller getrennt ist",
+                "en": "Wall tablet: Aqara FP2 via homekit-controller as main source for the tablet zone"
+            },
             "0.37.6": {
                 "de": "Wohnmobil-Karte: zeigte oft Mühlhausen (Ersatzpunkt Mitte Deutschlands) ohne Pin, wenn die Tracker-Position erst nach dem Aufbau der Seite kam – die Karte zentrierte wegen eines Namenskonflikts mit Leaflet nie nach. Behoben, dazu Knopf „Wohnmobil“ zum Zentrieren",
                 "en": "Motorhome map: fixed recentering (name clash with Leaflet), new center button"
@@ -936,6 +944,10 @@
         "wtProbe": true,
         "wtFully": "fullybrowser.0.Tablet_Panel",
         "wtZoneAn": true,
+        "wtFp2Zone": "",
+        "wtFp2Lux": "",
+        "wtFp2Verbindung": "",
+        "wtLuxVon": "",
         "wtMqtt": "",
         "wtZ2m": "",
         "wtFp400Prefix": "0_userdata.0.FP400",

@@ -1771,7 +1771,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '390';
+const VERSION = '392';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -4018,7 +4018,10 @@ function haubeZustand(dw, w, nachher){
           if (w !== H.last || !H.hist.length || jetzt - H.hist[H.hist.length - 1].t > 5000) { H.hist.push({ t: jetzt, w }); H.last = w; }
           if (H.wahl) H.wahl = kand.find(x => x.k === H.wahl.k) || null;   // Kandidaten werden jedes Mal neu gebaut
           const c0 = H.wahl;
-          if (!c0 || Math.abs(w - c0.w) > 25) {
+          // Ohne Lüfter (unter 25 W) schwankt nichts: aus oder nur Licht sofort nach dem nächstliegenden Wert. Die Steckdose meldet einen
+          // gleichbleibenden Wert oft nur alle paar Minuten, dann käme der 40-s-Mittelwert nie zustande und „Licht an“ bliebe stehen.
+          if (w < 25) { H.wahl = naechst(w, kand.filter(x => !x.st)); H.hist = [{ t: jetzt, w }]; }
+          else if (!c0 || Math.abs(w - c0.w) > 25) {
             const gleich = c0 ? naechst(w, kand.filter(x => !!x.st === !!naechst().st && !!x.l === !!c0.l)) : null;
             H.wahl = gleich && Math.abs(gleich.w - w) <= 12 ? gleich : naechst(); H.hist = [{ t: jetzt, w }]; }
           else if (H.hist.length >= 3 && jetzt - H.hist[0].t >= 15000) {
@@ -8372,6 +8375,12 @@ function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? u
 function setPath(o, path, v){ const p = path.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ if (x[p[i]] == null || typeof x[p[i]] !== 'object') return; x = x[p[i]]; } x[p[p.length - 1]] = v; }
 // Konfiguration nachziehen, die in ioBroker (dashboard.config) noch im alten Stand liegt
 function cfgNachziehen(cfg){
+  // Tablet-Zone: Quelle „FP2“ (HomeKit) dazu – Farben im Popup „Erkannt durch“ ergänzen
+  for (const d of Object.values(cfg.devices || {})) for (const st of Object.values(d.states || {})) {
+    if (!st || !/\.Quelle$/.test(String(st.state || '')) || !st.stateStyle || !st.stateStyle['Sensor-Zone'] || st.stateStyle.FP2) continue;
+    const lila = {color: '#ba68c8'};
+    Object.assign(st.stateStyle, {'FP2': lila, 'FP2 + Positionen': {color: '#9575cd'}, 'FP2 + Sensor-Zone': {color: '#9575cd'}, 'FP2 + Positionen + Sensor-Zone': {color: '#7986cb'}});
+  }
   // Dunstabzug: Stufen mit Lüfter-Leistung ohne Licht (gemessen 24.12.: 97/120/142/196 W, Licht +7…10 W)
   for (const w of Object.values(cfg.widgets || {})) for (const d of ((w.config || {}).devices || [])) {
     const st = d.watt && d.watt.stages;
