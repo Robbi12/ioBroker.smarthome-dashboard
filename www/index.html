@@ -826,10 +826,14 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .hs-row.warn .hs-ic{background:rgba(170,199,223,.12);color:#aac7df}
 .hs-muell{display:flex;flex-direction:column;gap:9px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(184,138,114,.16)}.hs-muell::before{content:'Abfall';font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:#8e9196;margin-bottom:-2px}.hs-muell:empty{display:none}.hs-muell .html{max-height:120px;overflow:hidden}.hs-bin .bin{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.hs-row.hl em{color:#d3be7b}
 .hs-fuel{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#8e9196;border-top:1px solid rgba(184,138,114,.1);padding-top:8px}.hs-fuel b{color:#efeff0;font-weight:400}.hs-fuel .mdi{color:var(--g);margin-right:3px}
-.hs-house{flex:1;display:flex;flex-direction:column;align-items:center}
+.hs-house{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0;overflow:hidden}
 /* Schild fest im oberen Drittel: Abstand oben : unten = 1 : 5 – nur wenn unten sehr viel steht, rückt es nach oben */
 .hs-hsp{flex:1 1 0;min-height:6px;width:100%}
-.hs-hunten{flex:5 1 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding-top:18px}
+.hs-hunten{flex:5 1 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding-top:18px;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hs-hunten::-webkit-scrollbar{display:none}
+.hs-hunten>*{flex:none}.hs-hunten.mehr{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+/* viele offene Fenster: Schild kleiner, Balken kompakter */
+.hs-house.voll .hs-htop .hs-shield{width:112px;height:112px}.hs-house.voll .hs-htop .hs-shield .mdi{font-size:34px}.hs-house.voll .hs-htop .hs-shield b{font-size:15px}.hs-house.voll .hs-hunten{padding-top:10px;gap:9px}.hs-house.voll .hs-hsp{min-height:2px;flex-grow:.3}
+.hs-luft.kompakt{gap:6px}.hs-luft.kompakt .hs-lf{padding:6px 11px}.hs-luft.kompakt .hs-lf>div b{font-size:13.5px}.hs-luft.kompakt .hs-lfb{height:5px;margin-top:5px}.hs-luft.kompakt .hs-lf small{font-size:11.5px;margin-top:3px}
 .hs-hunten>.hs-motion[data-k="motion"]{margin-top:auto}
 .hs-htop{display:flex;align-items:center;gap:16px;width:100%;justify-content:center}.hs-htop .hs-shield{width:150px;height:150px}.hs-htop .hs-shield .mdi{font-size:48px}.hs-htop .hs-shield b{font-size:17px}
 .hs-hhead{flex:1;min-width:0}.hs-hhead b{display:block;font-size:22px;font-weight:400;line-height:1.2;color:#efeff0}.hs-hhead small{display:block;font-size:13px;color:#9aa0a6;margin-top:5px;line-height:1.35}
@@ -1771,7 +1775,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '392';
+const VERSION = '393';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3564,19 +3568,23 @@ W.HomeStart = (w, body, card, wid) => {
     else { T('hhead', 'Fenster und Türen zu'); T('hsub', ''); }   // Abschließen ist nicht üblich – kein Hinweis
     K('hhead').parentElement.className = 'hs-hhead' + (alarms.length ? ' alarm' : open.length ? ' warn' : ' ok');
     // je offenem Fenster ein Balken (grün → gelb → rot); Markierung = empfohlene Lüftungsdauer
-    const zeig = open.slice().sort((a, b) => seit(a) - seit(b)).slice(0, 3);
+    const zeig = open.slice().sort((a, b) => seit(a) - seit(b)).slice(0, 3), kompakt = zeig.length >= 2;
+    K('open').classList.toggle('kompakt', kompakt); K('open').closest('.hs-house').classList.toggle('voll', kompakt);
     const lueften = o => o.lueften != null ? !!o.lueften : !/tor\b|tür|tuer|door|garage/i.test(o.label + ' ' + (o.icon || ''));
     K('open').innerHTML = zeig.map(o => { const ms = jetzt - seit(o), min = ms / 60000;
       if (!lueften(o)) return `<div class="hs-lf"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><small>${esc(o.openText || 'offen')}</small></div>`;
       if (!lim) return `<div class="hs-lf"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><small>${o.openText ? esc(o.openText) : 'offen'}${tA != null ? ' · bei ' + de(tA, 0) + ' °C kein Zeitlimit' : ''}</small></div>`;
       const ueber = min - lim, w = Math.min(100, min / (lim * 2.5) * 100);
       return `<div class="hs-lf${ueber > 0 ? ' ueber' : ''}"><div><b>${esc(o.label)}</b><em>${dauer(ms)}</em></div><span class="hs-lfb"><i style="width:${w.toFixed(1)}%;background-size:${(10000 / Math.max(w, 1)).toFixed(0)}% 100%"></i><u style="left:40%"></u></span>
-        <small>Bei ${de(tA, 0)} °C reichen etwa ${lim} Min Lüften – ${ueber > 0 ? `<b>schon ${dauer(ueber * 60000)} drüber</b>` : 'noch ' + dauer((lim - min) * 60000)}</small></div>`; }).join('')
+        <small>${kompakt ? `${lim} Min reichen · ` : `Bei ${de(tA, 0)} °C reichen etwa ${lim} Min Lüften – `}${ueber > 0 ? `<b>schon ${dauer(ueber * 60000)} drüber</b>` : 'noch ' + dauer((lim - min) * 60000)}</small></div>`; }).join('')
       + (open.length > zeig.length ? `<small class="hs-lfmehr">+ ${open.length - zeig.length} weitere offen</small>` : '');
     K('safe').innerHTML = (c.alarms || []).map(a => { const al = truthy(val(a.id)), av = a.avail ? val(a.avail) : true; if (a.hideOk && !al) return '';
       return `<span class="hs-chip ${al ? 'alarm' : av === false ? 'off' : 'ok'}">${iconHtml(a.icon)}${al ? esc(a.alarmText) : av === false ? esc(a.label) + ' offline' : esc(a.okText)}</span>`; }).join('')
       ;
   };
+  // unten abgeschnitten? → leichter Verlauf als Hinweis „scrollen“ (verschwindet am Ende)
+  const huMehr = () => { const hu = box.querySelector('.hs-hunten'); if (hu) hu.classList.toggle('mehr', hu.scrollHeight - hu.scrollTop - hu.clientHeight > 4); };
+  { const hu = box.querySelector('.hs-hunten'); if (hu) { hu.addEventListener('scroll', huMehr, {passive: true}); if (window.ResizeObserver) { const ro = new ResizeObserver(huMehr); ro.observe(hu); [...hu.children].forEach(ch => ro.observe(ch)); } } }
   (c.openings || []).forEach(o => sub(o.id, upHouse)); (c.alarms || []).forEach(a => { sub(a.id, upHouse); sub(a.avail, upHouse); }); sub(c.lockState, upHouse); sub(tAussenId, upHouse);
   timers.push(setInterval(() => { if (K('open').isConnected) upHouse(); }, 30000));   // Lüftungs-Uhr weiterzählen
   const upMotion = () => {

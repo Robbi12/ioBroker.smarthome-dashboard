@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.9
+- Startseite, Kachel „Haus“: Bei mehreren offenen Fenstern wurde der untere Teil (Kaminofen, Hinweise, „Bewegung jetzt“) abgeschnitten und ließ sich nicht verschieben. Ab zwei offenen Fenstern werden Schild und Lüftungs-Balken jetzt kompakter, der Text wird kürzer („10 Min reichen · schon 7 Min drüber“). Reicht der Platz trotzdem nicht, lässt sich der untere Teil der Kachel scrollen. Ein leichter Verlauf am unteren Rand zeigt dann, dass noch etwas folgt.
+
 ## 0.37.8
 - Dunstabzug: Die Anzeige blieb auf „Licht an · 1 W“ stehen, obwohl das Licht aus war. Licht an/aus wurde nur nach einem Mittelwert über 40 s umgeschaltet, der mindestens drei Messungen braucht. Die Steckdose meldet einen gleichbleibenden Wert aber oft nur alle paar Minuten, deshalb kam der Mittelwert nie zustande. Ohne Lüfter (unter 25 W) entscheidet jetzt sofort der nächstliegende Wert: aus (0 W) oder nur Licht (~9 W). Bei laufendem Lüfter bleibt die Glättung wie bisher.
 

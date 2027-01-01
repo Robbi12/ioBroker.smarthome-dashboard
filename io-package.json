@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.8",
+        "version": "0.37.9",
         "news": {
+            "0.37.9": {
+                "de": "Startseite: Kachel „Haus“ schnitt bei mehreren offenen Fenstern unten ab – jetzt kompakter und bei Bedarf scrollbar",
+                "en": "Start page: house tile compact and scrollable with many open windows"
+            },
             "0.37.8": {
                 "de": "Dunstabzug: zeigte „Licht an“, obwohl das Licht aus war (1 W) – ohne Lüfter wird jetzt sofort nach dem Wert entschieden",
                 "en": "Cooker hood: light state no longer sticks at low power"
