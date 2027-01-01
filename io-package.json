@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.4",
+        "version": "0.37.5",
         "news": {
+            "0.37.5": {
+                "de": "Wohnmobil-Karte: Wurde die Seite im Hintergrund geladen, zeigte die Karte einen verschobenen Ausschnitt ohne Wohnmobil-Pin. Jetzt passt sie sich beim Sichtbarwerden neu ein und zentriert auf das Wohnmobil",
+                "en": "Motorhome map: recenter when the page becomes visible"
+            },
             "0.37.4": {
                 "de": "Wohnmobil: Fahrzeugdaten vom WiCAN (über Node-RED im Wohnmobil) – neuer Bereich „Fahrzeug“ in der Wohnmobil-Kachel (Diesel, Kilometer, Starterbatterie, Türen, Service) und Telegram-Alarm bei Tür, Motorhaube oder Zündung, wenn niemand zu Hause ist, dazu Hinweise",
                 "en": "Motorhome: vehicle data from WiCAN via Node-RED, new vehicle section and door/ignition alarm"

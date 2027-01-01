@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.5
+- Wohnmobil-Karte: Die Seite „Unterwegs“ wird schon im Hintergrund aufgebaut. Dabei hatte die Karte die Größe 0, und die Position des Wohnmobils landete in der linken oberen Ecke statt in der Mitte. Man sah dann einen verschobenen Ausschnitt ohne Pin. Jetzt passt sich die Karte beim Sichtbarwerden und bei jeder Größenänderung neu ein und zentriert auf das Wohnmobil, solange man sie nicht selbst verschoben hat.
+
 ## 0.37.4
 - **Wohnmobil – Fahrzeugdaten (neues Modul „Wohnmobil-Fahrzeug“, Reiter „Wohnmobil“):** Node-RED im Wohnmobil sendet die Werte des WiCAN als MQTT-Thema `womo/fahrzeug` an den MQTT-Server des ioBroker. Der Adapter legt sie einzeln unter `0_userdata.0.Wohnmobil.Fahrzeug` an: Kilometerstand, Diesel (Liter und %), Reichweite, Starterbatterie, Zündung, Türen, Motorhaube, Handbremse, Service, Ölwechsel, Außentemperatur u. a.
 - Wohnmobil-Kachel: neuer Bereich **„Fahrzeug“** mit Diesel, Kilometer, Starterbatterie, Türen, Handbremse, Service, Ölwechsel und Außentemperatur. Bei Zündung an stehen Tempo, Drehzahl und Kühlmittel oben, sonst „Stand …“ (letzte bekannte Werte, der Bus schläft bei Zündung aus). Testwerte aus Node-RED sind als „Testwerte“ markiert. Startseite: Diesel in % mit Balken in der Wohnmobil-Kachel.
