@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.5",
+        "version": "0.37.6",
         "news": {
+            "0.37.6": {
+                "de": "Wohnmobil-Karte: zeigte oft Mühlhausen (Ersatzpunkt Mitte Deutschlands) ohne Pin, wenn die Tracker-Position erst nach dem Aufbau der Seite kam – die Karte zentrierte wegen eines Namenskonflikts mit Leaflet nie nach. Behoben, dazu Knopf „Wohnmobil“ zum Zentrieren",
+                "en": "Motorhome map: fixed recentering (name clash with Leaflet), new center button"
+            },
             "0.37.5": {
                 "de": "Wohnmobil-Karte: Wurde die Seite im Hintergrund geladen, zeigte die Karte einen verschobenen Ausschnitt ohne Wohnmobil-Pin. Jetzt passt sie sich beim Sichtbarwerden neu ein und zentriert auf das Wohnmobil",
                 "en": "Motorhome map: recenter when the page becomes visible"

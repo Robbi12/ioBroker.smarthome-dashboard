@@ -909,6 +909,7 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .rv-nomap{display:flex;align-items:center;justify-content:center;height:100%;color:#607d8b}
 .rv-pin{display:flex;flex-direction:column;align-items:center}.rv-pin div{width:46px;height:46px;border-radius:50%;background:#72b3bc;display:flex;align-items:center;justify-content:center;color:#102226;font-size:26px;box-shadow:0 0 0 8px rgba(114,179,188,.2),0 0 34px #72b3bc}.rv-pin i{width:2px;height:14px;background:#72b3bc}
 .rv-home{color:#c0b097;font-size:22px;text-shadow:0 0 8px #000}
+.rv-zeig{font:inherit;font-size:13px;cursor:pointer;margin-left:auto}.rv-zeig+.rv-gm{margin-left:0}
 .rv-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;z-index:500;flex-wrap:wrap}
 .rv-chip{background:rgba(10,14,16,.85);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px 12px;font-size:13px;display:flex;align-items:center;gap:7px;color:#e6ebee;text-decoration:none}.rv-chip:empty{display:none}.rv-chip .mdi{font-size:17px;color:#72b3bc}.rv-chip b{font-weight:500}.rv-gm{margin-left:auto}
 .rv-right{display:flex;flex-direction:column;gap:14px;min-height:0}
@@ -1770,7 +1771,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '389';
+const VERSION = '390';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3709,7 +3710,7 @@ W.RVPage = (w, body) => {
   const box = el('div', 'rv'); body.appendChild(box);
   box.innerHTML = `
     <section class="rv-card rv-map"><div class="rv-m" data-k="map"></div>
-      <div class="rv-bar"><span class="rv-chip" data-k="dist"></span><span class="rv-chip" data-k="sat"></span><a class="rv-chip rv-gm" data-k="gm" href="#">${iconHtml('google-maps')}Karte öffnen</a></div></section>
+      <div class="rv-bar"><span class="rv-chip" data-k="dist"></span><span class="rv-chip" data-k="sat"></span><button class="rv-chip rv-zeig" data-k="zeig" title="Karte auf das Wohnmobil zentrieren">${iconHtml('crosshairs-gps')}Wohnmobil</button><a class="rv-chip rv-gm" data-k="gm" href="#">${iconHtml('google-maps')}Karte öffnen</a></div></section>
     <div class="rv-right">
       <section class="rv-card rv-hero"><div class="rv-top">${iconHtml('rv-truck')}<h2>${esc(c.title || 'Wohnmobil')}</h2><span class="rv-st" data-k="st"></span></div>
         ${c.image ? `<img src="${c.image}" alt="">` : ''}<div class="rv-sub" data-k="last"></div>
@@ -3725,7 +3726,7 @@ W.RVPage = (w, body) => {
       </div>
     </div>`;
   const K = k => box.querySelector(`[data-k="${k}"]`), T = (k, t) => { const e = K(k); if (e) e.textContent = t; };
-  let map = null, mk = null, homeMk = null;
+  let map = null, mk = null, homeMk = null, kVersch = false, kEcht = false;   // eigene Merker – map._moved ist eine interne Leaflet-Funktion
   const dist = (a, b, c2, d) => { const R = 6371e3, r = Math.PI / 180, x = Math.sin((c2 - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c2 * r) * Math.sin((d - b) * r / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
   const upd = () => {
     const lat = N('lat'), lon = N('lon'), ign = truthy(V('ignition')), mot = truthy(V('motion')), spd = N('speed') || 0, online = String(V('status') || '') === 'online';
@@ -3757,18 +3758,29 @@ W.RVPage = (w, body) => {
         ov.querySelector('.ov-body').classList.add('rv-gmb'); };
       const H = (typeof sysConfig !== 'undefined' && sysConfig && sysConfig.latitude) ? [+sysConfig.latitude, +sysConfig.longitude] : null;
       if (H) { const d = dist(lat, lon, H[0], H[1]); K('dist').innerHTML = `${iconHtml(d < 300 ? 'home-map-marker' : 'map-marker-distance')}${d < 300 ? 'zu Hause · ' : ''}<b>${d < 1000 ? Math.round(d) + ' m' : de(d / 1000) + ' km'}</b> vom Haus`; }
-      if (map) { mk.setLatLng([lat, lon]); if (!map._moved) map.setView([lat, lon]); if (H && !homeMk) homeMk = L.marker(H, {icon: L.divIcon({className: 'rv-home', html: iconHtml('home'), iconSize: [24, 24]})}).addTo(map); }
+      if (map) { mk.setLatLng([lat, lon]); mk.setOpacity(1); if (!kVersch || !kEcht) { kVersch = false; map.setView([lat, lon], map.getZoom(), {animate: false}); } kEcht = true; if (H && !homeMk) homeMk = L.marker(H, {icon: L.divIcon({className: 'rv-home', html: iconHtml('home'), iconSize: [24, 24]})}).addTo(map); }
     }
   };
   ensureLeaflet().then(() => { if (!box.isConnected) return;
-    const lat = N('lat') ?? 51.2, lon = N('lon') ?? 10.4;
-    map = L.map(K('map'), {zoomControl: false, attributionControl: true}).setView([lat, lon], c.zoom || 14);
+    // Startpunkt: Tracker → letzter Abstellort (Wächter) → Zuhause → Mitte Deutschlands (dann ohne Pin)
+    let ab = null; try { ab = JSON.parse(val(((c.waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, '')) + '.Abstellort') || 'null'); } catch (e) { ab = null; }
+    const heim = (typeof sysConfig !== 'undefined' && sysConfig && sysConfig.latitude) ? [+sysConfig.latitude, +sysConfig.longitude] : null;
+    const tLat = N('lat'), tLon = N('lon');
+    const start = tLat != null && tLon != null ? [tLat, tLon] : ab && isFinite(ab.lat) ? [+ab.lat, +ab.lon] : heim || [51.2, 10.4];
+    map = L.map(K('map'), {zoomControl: false, attributionControl: true}).setView(start, c.zoom || 14);
+    kEcht = tLat != null && tLon != null;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, className: 'wp-base', attribution: '© OpenStreetMap'}).addTo(map);
-    mk = L.marker([lat, lon], {icon: L.divIcon({className: 'rv-pin', html: `<div>${iconHtml('rv-truck')}</div><i></i>`, iconSize: [46, 60], iconAnchor: [23, 60]})}).addTo(map);
-    map.on('dragstart', () => map._moved = true);
-    // Karte wurde evtl. im unsichtbaren Reiter aufgebaut (Größe 0) → sobald sie sichtbar ist/ihre Größe ändert: neu einpassen und auf das Wohnmobil zentrieren
-    const einpassen = () => { if (!box.isConnected || !K('map').clientWidth) return; map.invalidateSize(false); if (!map._moved) map.setView(mk.getLatLng(), map.getZoom(), {animate: false}); };
+    mk = L.marker(start, {opacity: kEcht || (ab && isFinite(ab.lat)) ? 1 : 0, icon: L.divIcon({className: 'rv-pin', html: `<div>${iconHtml('rv-truck')}</div><i></i>`, iconSize: [46, 60], iconAnchor: [23, 60]})}).addTo(map);
+    map.on('dragstart', () => kVersch = true);
+    const zentrieren = () => { kVersch = false; map.invalidateSize(false); map.setView(mk.getLatLng(), Math.max(map.getZoom(), 12), {animate: false}); };
+    K('zeig').onclick = zentrieren;
+    // Karte wurde evtl. im unsichtbaren Reiter aufgebaut (Größe 0): beim Sichtbarwerden neu einpassen und auf das Wohnmobil zentrieren (auch wenn vorher verschoben)
+    let warSichtbar = false;
+    const einpassen = () => { if (!box.isConnected) return; const sicht = K('map').clientWidth > 0;
+      if (sicht && !warSichtbar) zentrieren(); else if (sicht) { map.invalidateSize(false); if (!kVersch) map.setView(mk.getLatLng(), map.getZoom(), {animate: false}); }
+      warSichtbar = sicht; };
     if (window.ResizeObserver) new ResizeObserver(einpassen).observe(K('map'));
+    document.addEventListener('sysconfig', () => box.isConnected && upd());
     setTimeout(einpassen, 300); upd(); }).catch(() => { K('map').innerHTML = '<div class="rv-nomap">Karte nicht verfügbar</div>'; });
   // Diebstahl-Wächter (Adapter): Zustand und „Werkstatt“
   const WA = (c.waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''), wa = k => WA + '.' + k;

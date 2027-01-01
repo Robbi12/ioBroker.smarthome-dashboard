@@ -8,6 +8,11 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.6
+- Wohnmobil-Karte: Die eigentliche Ursache für falsche Kartenausschnitte gefunden. Die Karte merkte sich „vom Benutzer verschoben“ unter `map._moved`, so heißt aber eine interne Funktion von Leaflet. Dadurch galt die Karte immer als verschoben und zentrierte nie nach. Kam die Tracker-Position erst nach dem Aufbau der Seite, blieb der Ersatzpunkt (Mitte Deutschlands bei Mühlhausen) ohne Pin stehen. Nach einem Verschieben der Karte kam zusätzlich ein Leaflet-Fehler. Behoben.
+- Die erste gültige Position zentriert die Karte jetzt immer. Beim Öffnen des Reiters wird neu zentriert, auch wenn die Karte vorher verschoben war. Ohne Tracker-Position startet die Karte beim letzten Abstellort des Wächters oder beim Zuhause, nicht mehr in der Mitte Deutschlands.
+- Neuer Knopf **„Wohnmobil“** unten auf der Karte: zentriert jederzeit auf das Wohnmobil.
+
 ## 0.37.5
 - Wohnmobil-Karte: Die Seite „Unterwegs“ wird schon im Hintergrund aufgebaut. Dabei hatte die Karte die Größe 0, und die Position des Wohnmobils landete in der linken oberen Ecke statt in der Mitte. Man sah dann einen verschobenen Ausschnitt ohne Pin. Jetzt passt sich die Karte beim Sichtbarwerden und bei jeder Größenänderung neu ein und zentriert auf das Wohnmobil, solange man sie nicht selbst verschoben hat.
 
