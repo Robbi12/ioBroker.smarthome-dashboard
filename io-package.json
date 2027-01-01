@@ -1,8 +1,20 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.10",
+        "version": "0.37.13",
         "news": {
+            "0.37.13": {
+                "de": "Tavascan: Winter-Nachladen blieb hängen, wenn evcc noch einen alten, höheren Ladestand kannte – Ladeziel für evcc wird dann angehoben, Ende weiter bei der Reserve",
+                "en": "Tavascan: winter top-up no longer stalls on a stale evcc SoC"
+            },
+            "0.37.12": {
+                "de": "Tavascan: Ladestand sprang beim Ausstecken auf 100 % – evcc-Werte gelten jetzt nur angesteckt, steigen nur beim Laden; Dashboard zeigt den geprüften Wert",
+                "en": "Tavascan: SoC no longer jumps to 100 % when unplugging"
+            },
+            "0.37.11": {
+                "de": "Haustür live am Handy: Knöpfe passen jetzt in die Breite, „Tür öffnen“ groß darunter",
+                "en": "Door live view on phones: buttons fit the width"
+            },
             "0.37.10": {
                 "de": "Wandtablet: Option „immer die neueste Zone des FP2 nehmen“ – wird die Zone in der Aqara-App geändert, findet der Adapter den neuen HomeKit-Sensor selbst",
                 "en": "Wall tablet: option to always use the newest FP2 zone"

@@ -1405,6 +1405,10 @@ a{color:var(--primary)}
 #live .lv-leiste button.hinweis{border-color:#c9a66b;color:#f0d4c2;animation:efPulse 1.6s ease-in-out infinite}
 #live .lv-leiste .lv-auf{min-width:170px;background:rgba(184,138,114,.22);border-color:rgba(184,138,114,.6);color:#f0d4c2}
 #live .lv-leiste .lv-auf.armed{background:rgba(201,166,107,.35);border-color:#c9a66b;color:#fff}
+/* Handy hochkant: Knöpfe teilen sich die Breite, „Tür öffnen“ groß in eigener Zeile darunter */
+@media (max-width:600px){#live .lv-leiste{flex-wrap:wrap;gap:8px;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+  #live .lv-leiste button{flex:1 1 0;min-width:0;height:64px;border-radius:16px;font-size:12px}#live .lv-leiste button .mdi{font-size:24px}
+  #live .lv-leiste .lv-auf{flex:1 1 100%;order:9;min-width:0;height:58px;flex-direction:row;gap:10px;font-size:15px}}
 .dp-live{position:absolute;top:10px;right:58px;height:36px;padding:0 12px;border-radius:18px;border:1px solid rgba(184,138,114,.5);background:rgba(0,0,0,.55);color:#e3c4b2;display:flex;align-items:center;gap:6px;font:500 13px Roboto,Arial,sans-serif;cursor:pointer}.dp-live .mdi{font-size:18px}
 /* Hauptreiter als ruhige Schaltflächen mit Text */
 body.gruppen #tabs .scroll{justify-content:flex-start;gap:6px;padding-left:max(64px, env(safe-area-inset-left));align-items:center}
@@ -1775,7 +1779,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '393';
+const VERSION = '395';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -8383,6 +8387,9 @@ function getPath(o, path){ return path.split('.').reduce((x, k) => x == null ? u
 function setPath(o, path, v){ const p = path.split('.'); let x = o; for (let i = 0; i < p.length - 1; i++){ if (x[p[i]] == null || typeof x[p[i]] !== 'object') return; x = x[p[i]]; } x[p[p.length - 1]] = v; }
 // Konfiguration nachziehen, die in ioBroker (dashboard.config) noch im alten Stand liegt
 function cfgNachziehen(cfg){
+  // Tavascan-Ladestand: der Adapter prüft den evcc-Wert (kein Sprung auf 100 % beim Ausstecken) und folgt beim Laden sofort evcc
+  // → Anzeige immer aus dem geprüften Wert (…Tavascan.SoC), nicht mehr direkt aus evcc
+  for (const d of Object.values(cfg.derived || {})) if (d && /\.Tavascan\.SoC$/.test(String(d.fallback || '')) && /vehicleSoc$/.test(String(d.prefer || ''))) { delete d.prefer; delete d.when; }
   // Tablet-Zone: Quelle „FP2“ (HomeKit) dazu – Farben im Popup „Erkannt durch“ ergänzen
   for (const d of Object.values(cfg.devices || {})) for (const st of Object.values(d.states || {})) {
     if (!st || !/\.Quelle$/.test(String(st.state || '')) || !st.stateStyle || !st.stateStyle['Sensor-Zone'] || st.stateStyle.FP2) continue;

@@ -119,11 +119,36 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     setS(LP + '.charging', true); setS(LP + '.vehicleSoc', 52); await warte(10); setS('vw.0.soc', 46); await warte(10);
     ok(states['0_userdata.0.Tavascan.SoC'].val === 52, 'beim Laden zählt evcc, VW-Cloud wird ignoriert');
     setS(LP + '.charging', false);
+    // evcc meldet beim Ausstecken bzw. ohne Laden plötzlich 100 % → ignorieren
+    L.z.verbundenSeit = Date.now() - 3600e3; L.z.geladenBis = Date.now() - 3600e3;
+    const socVor = states['0_userdata.0.Tavascan.SoC'].val;
+    setS(LP + '.vehicleSoc', 100); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === socVor, `angesteckt, lädt nicht: evcc springt auf 100 % → ignoriert, bleibt ${socVor} %`);
+    const vz = L.z.verbunden; L.z.verbunden = false; setS(LP + '.vehicleSoc', 99); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === socVor, 'ausgesteckt: evcc-Werte werden nicht übernommen');
+    L.z.verbunden = vz; setS(LP + '.vehicleSoc', socVor - 1); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === socVor - 1, 'fallender Wert ohne Laden (Standverlust) wird übernommen');
+    setS(LP + '.charging', true); setS(LP + '.vehicleSoc', socVor + 5); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === socVor + 5, 'beim Laden steigender Wert wird übernommen');
+    setS(LP + '.charging', false); setS(LP + '.vehicleSoc', socVor + 6); await warte(10);
+    ok(states['0_userdata.0.Tavascan.SoC'].val === socVor + 6, 'letzter Wert kurz nach Ladeende wird noch übernommen');
     // Winter: im Stand unter die Reserve gefallen → Zwangsladung (nur wenn Winterzeit)
     if (L.winterzeit()) {
       setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 90); Object.assign(L.z, { anlade: false, winter: false, voll: false }); await warte(20);
+      setS(LP + '.vehicleSoc', 30); await warte(10);   // evcc kennt einen niedrigeren Wert → Ziel = Reserve
       L.socGeaendert(45); await warte(20);
       ok(mode() === 'now' && limit() === L.c.winterSoc && L.z.winter, 'Standverlust unter Winter-Reserve → Zwangsladung');
+      // evcc hängt am alten Wert (50 % vom Ausstecken), VW-Cloud weiß 46 % → evcc hielte das Ziel für erreicht → Ziel 53 %
+      setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 90); Object.assign(L.z, { anlade: false, winter: false, voll: false }); await warte(20);
+      setS(LP + '.vehicleSoc', L.c.winterSoc); await warte(10); L.socGeaendert(L.c.winterSoc - 4); await warte(20);
+      ok(mode() === 'now' && limit() === L.c.winterSoc + 3 && L.z.winter, `evcc kennt noch ${L.c.winterSoc} % → Ladeziel ${L.c.winterSoc + 3} %, damit evcc überhaupt lädt`);
+      // laufende Winterladung (z. B. nach Neustart): now / Reserve, evcc am alten Wert → Ziel anheben
+      L.z.winter = false; setS(LP + '.mode', 'now'); setS(LP + '.limitSoc', L.c.winterSoc); await warte(20); L.socGeaendert(L.c.winterSoc - 4); await warte(20);
+      ok(limit() === L.c.winterSoc + 3 && logs.some(l => /hält das Ziel \d+ % für erreicht/.test(l)), 'laufende Winterladung mit veraltetem evcc-Wert → Ziel angehoben');
+      // Ende bei der Reserve (eigener Ladestand), nicht erst bei 53 %
+      L.z.voll = false; L.socGeaendert(L.c.winterSoc); await warte(20);
+      ok(mode() === 'pv' || mode() === 'minpv', 'Reserve erreicht → Winterladung endet trotz höherem evcc-Ziel');
+      setS(LP + '.vehicleSoc', 30); await warte(10);
       L.z.winter = false; setS(LP + '.mode', 'pv'); await warte(20); L.socGeaendert(L.c.winterSoc - 2); await warte(20);
       ok(mode() === 'pv', 'nur knapp unter der Reserve → kein Nachladen');
       setS(LP + '.mode', 'off'); await warte(20); L.socGeaendert(40); await warte(20); ok(mode() === 'off' && logs.some(l => /kein Nachladen gestartet \(Modus „Aus“\)/.test(l)), 'Modus „Aus“ wird respektiert und begründet');

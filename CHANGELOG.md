@@ -8,6 +8,18 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.13
+- Tavascan, Winter-Reserve: Das Nachladen blieb hängen (0 kW), wenn evcc noch einen alten, höheren Ladestand kannte. Beispiel: Die VW-Cloud meldet nach dem Anstecken 46 %, evcc steht noch auf 50 % vom Ausstecken. Der Adapter startete richtig „Sofort / 50 %“, aber evcc vergleicht seinen eigenen Wert mit dem Ziel, hielt 50 % für erreicht und lud nach kurzem Anlaufen nicht weiter. Jetzt setzt der Adapter das Ladeziel für evcc in diesem Fall auf den evcc-Wert + 3 % (z. B. 53 %), auch bei einer schon laufenden Winterladung (etwa nach einem Neustart). Beendet wird die Winterladung weiterhin bei der Reserve, nach dem eigenen, geprüften Ladestand. Steht im Log.
+
+## 0.37.12
+- Tavascan: Der Ladestand sprang beim Ausstecken auf 100 %. evcc meldet beim Abstecken teils einen falschen Fahrzeug-Ladestand, und der Adapter übernahm jede evcc-Meldung, auch ohne angestecktes Auto. Jetzt gilt:
+  - evcc-Werte zählen nur, solange das Auto angesteckt ist, nicht mehr während der Prüfminute nach dem Abstecken.
+  - Steigen kann der Ladestand nur beim Laden bzw. bis 15 Min danach. Ausnahmen: die ersten 5 Min nach dem Anstecken (vielleicht unterwegs geladen) und ein neuerer Wert aus der VW-Cloud. Fallende Werte (Standverlust) werden immer übernommen. Ignorierte Werte stehen im Log.
+- Dashboard: Der Tavascan-Ladestand (`virt.tavascanSoc`) kommt jetzt immer aus dem geprüften Wert des Adapters (`0_userdata.0.Tavascan.SoC`), nicht mehr direkt aus evcc. Beim Laden folgt er evcc weiterhin sofort.
+
+## 0.37.11
+- „Haustür live“ am Handy hochkant: Die Knopfleiste war zu breit, „Ton“ und „Tür öffnen“ waren angeschnitten. Auf schmalen Bildschirmen teilen sich Ton, Licht, Nachtlicht (und Sprechen) jetzt die Breite, „Tür öffnen“ steht groß in einer eigenen Zeile darunter. Auf dem Tablet bleibt alles wie bisher.
+
 ## 0.37.10
 - Wandtablet: Neue Option **„immer die neueste Zone des FP2 nehmen“** (Reiter „Wandtablet“). Speichert man eine Zone in der Aqara-App neu, legt der FP2 sie in HomeKit als neuen Sensor mit neuer Nummer an. Der alte bleibt stehen und meldet nichts mehr, das Tablet wachte dann nicht mehr auf. Die Zonen tragen eine fortlaufende Nummer (0 = ganzer Raum, die höchste = zuletzt gespeicherte Zone). Mit der Option sucht der Adapter beim Start und alle 5 Minuten selbst den neuesten Zonen-Sensor und wechselt automatisch, mit Hinweis im Log. Nur sinnvoll, wenn im FP2 genau eine Zone angelegt ist.
 
