@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.9",
+        "version": "0.37.10",
         "news": {
+            "0.37.10": {
+                "de": "Wandtablet: Option „immer die neueste Zone des FP2 nehmen“ – wird die Zone in der Aqara-App geändert, findet der Adapter den neuen HomeKit-Sensor selbst",
+                "en": "Wall tablet: option to always use the newest FP2 zone"
+            },
             "0.37.9": {
                 "de": "Startseite: Kachel „Haus“ schnitt bei mehreren offenen Fenstern unten ab – jetzt kompakter und bei Bedarf scrollbar",
                 "en": "Start page: house tile compact and scrollable with many open windows"
@@ -950,6 +954,7 @@
         "wtZoneAn": true,
         "wtFp2Zone": "",
         "wtFp2Lux": "",
+        "wtFp2Neueste": false,
         "wtFp2Verbindung": "",
         "wtLuxVon": "",
         "wtMqtt": "",

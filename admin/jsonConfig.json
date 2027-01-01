@@ -6003,6 +6003,17 @@
           "lg": 6,
           "disabled": "!data.wtZoneAn"
         },
+        "wtFp2Neueste": {
+          "type": "checkbox",
+          "label": "immer die neueste Zone des FP2 nehmen",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "disabled": "!data.wtZoneAn || !data.wtFp2Zone",
+          "help": "Wird die Zone in der Aqara-App geändert, legt der FP2 sie in HomeKit mit neuer Nummer an. Dann sucht der Adapter den neuesten Zonen-Sensor selbst (beim Start und alle 5 Min). Nur sinnvoll, wenn im FP2 genau eine Zone angelegt ist."
+        },
         "wtFp2Verbindung": {
           "type": "text",
           "label": "FP2: Verbindungs-Datenpunkt (leer = <Instanz>.info.connection)",

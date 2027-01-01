@@ -67,6 +67,22 @@ const cmd = (c, v) => befehle.filter(b => b[0] === F + 'Commands.' + c && (v ===
     setS(FP2, 1); await warte(10); ok(states[Z + 'Tablet_Zone'].val === true && states[Z + 'Quelle'].val === 'FP2', 'nur FP2 → funktioniert allein');
     await W2.stop();
 
+    // immer die neueste Zone: FP2 hat Zone in der Aqara-App neu gespeichert → neuer Sensor mit höherer Nummer
+    const Z3 = HK + '.sensor-occupancy-13.occupancy-detected', Z4 = HK + '.sensor-occupancy-14.occupancy-detected', RAUM = HK + '.sensor-occupancy-10.occupancy-detected';
+    const NR = k => HK + '.sensor-occupancy-' + k + '.C8622A33-826A-4DD3-9BE9-D496361F29BB';
+    for (const k of Object.keys(states)) if (k.startsWith(Z)) delete states[k];
+    setS(RAUM, true); setS(NR(10), 0); setS(FP2, 0); setS(NR(11), 1); setS(Z3, 0); setS(NR(13), 3); logs.length = 0;
+    const W3 = new Wandtablet(adapter, { wtProbe: false, _wtTakt: 0.001, wtMqtt: '', wtZ2m: '', wtFp2Zone: FP2, wtFp2Neueste: true, wtLadeAn: false, wtAppsAn: false, wtAnrufWecken: false });
+    M = [W3]; ok(await W3.start(), 'Start mit „neueste Zone“');
+    ok(W3.c.fp2 === Z3 && logs.some(l => /neueste Zone \(Nr\. 3\)/.test(l)), 'beim Start: eingetragen ist Nr. 1, genommen wird die neueste (Nr. 3), nicht der ganze Raum (Nr. 0)');
+    setS(FP2, 1); await warte(10); ok(states[Z + 'Tablet_Zone'].val === false, 'alter Sensor → wird nicht mehr beachtet');
+    setS(Z3, 1); await warte(10); ok(states[Z + 'Tablet_Zone'].val === true, 'neuer Sensor → weckt');
+    setS(Z3, 0); await warte(10);
+    setS(Z4, 0); setS(NR(14), 4); await warte(400);
+    ok(W3.c.fp2 === Z4 && logs.some(l => /neue Zone \(Nr\. 4\)/.test(l)), 'Zone im Betrieb neu gespeichert → nach spätestens 5 Min automatisch gewechselt');
+    setS(Z4, 1); await warte(10); ok(states[Z + 'Tablet_Zone'].val === true, 'neuester Sensor weckt');
+    await W3.stop();
+
     // Einstellungen aus dem Script übernehmen
     const src = `const NUTZE_FP2 = true;\nconst FP2_ZONE = '${FP2}';\nconst FP2_LUX = '${LUX}';\nconst FP2_VERBINDUNG = '${CONN}';\nconst NUTZE_FP400 = true;\nconst QUELLE_MQTT = '${MQ}';\nconst FP400 = 'zigbee2mqtt.0.0x0000000000000001';\nconst Y_MAX = 70;\nconst X_MAX = 70;\nconst HELLIGKEIT_VON = 'FP2';\nconst DP_ZONE = '0_userdata.0.FP400.Tablet_Zone';`;
     const n = wandtabletAusScripten({ zone: src });

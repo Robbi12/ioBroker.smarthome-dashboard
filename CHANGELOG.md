@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.10
+- Wandtablet: Neue Option **„immer die neueste Zone des FP2 nehmen“** (Reiter „Wandtablet“). Speichert man eine Zone in der Aqara-App neu, legt der FP2 sie in HomeKit als neuen Sensor mit neuer Nummer an. Der alte bleibt stehen und meldet nichts mehr, das Tablet wachte dann nicht mehr auf. Die Zonen tragen eine fortlaufende Nummer (0 = ganzer Raum, die höchste = zuletzt gespeicherte Zone). Mit der Option sucht der Adapter beim Start und alle 5 Minuten selbst den neuesten Zonen-Sensor und wechselt automatisch, mit Hinweis im Log. Nur sinnvoll, wenn im FP2 genau eine Zone angelegt ist.
+
 ## 0.37.9
 - Startseite, Kachel „Haus“: Bei mehreren offenen Fenstern wurde der untere Teil (Kaminofen, Hinweise, „Bewegung jetzt“) abgeschnitten und ließ sich nicht verschieben. Ab zwei offenen Fenstern werden Schild und Lüftungs-Balken jetzt kompakter, der Text wird kürzer („10 Min reichen · schon 7 Min drüber“). Reicht der Platz trotzdem nicht, lässt sich der untere Teil der Kachel scrollen. Ein leichter Verlauf am unteren Rand zeigt dann, dass noch etwas folgt.
 
