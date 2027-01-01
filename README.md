@@ -17,7 +17,7 @@ Das Repository enthält **keine** persönlichen Daten. Konfiguration, Grundriss 
 | Licht & Rollos | Lampen, Dimmer, Szenen, Rollos mit Aussperrschutz, Markise |
 | Klima | tado-Räume (Soll/Ist, Fenster offen, Batterie schwach), Kaminofen mit Statistik |
 | Energie | PV, Hausspeicher, Netz, Wallbox, Tagesbilanz, Solar-Prognose, Abregelung |
-| Unterwegs | Elektroauto (evcc: Modi, Ladeziel, Winter-Reserve, Vampir-Schutz, Statistik), Wohnmobil (Tracker, Wächter, Werkstatt-Modus) |
+| Unterwegs | Elektroauto (evcc: Modi, Ladeziel, Winter-Reserve, Vampir-Schutz, Statistik), Wohnmobil (Tracker, Wächter, Werkstatt-Modus, Fahrzeugdaten vom WiCAN: Diesel, Kilometer, Starterbatterie, Türen, Service) |
 | Haustür | Tedee-Schloss, Doorbird-Livebild mit Ton, Zutrittsverlauf |
 | Grundriss | Etagen mit Lichtkegeln, Fenstern/Türen, Bewegung, Sonos, TV, Dunstabzug, Kaminofen, Haushaltsgeräten, Auto vor der Garage, Wärmekarte, Tageszeit-Licht, automatischer Etagenwechsel, Bearbeiten-Modus |
 | Bearbeiten | Namen, Symbole, Datenpunkte, Seiten und Kacheln direkt im Dashboard, PIN-Sperre, nächtliche Sicherung |
@@ -35,6 +35,7 @@ Das Repository enthält **keine** persönlichen Daten. Konfiguration, Grundriss 
 | Warmwasser / Zirkulation / Sommer-Winter | Legionellen, Zeiten, Anwesenheitsregel, Tagesliste |
 | Tavascan (evcc) | Wachrütteln, Winter-Zwangsladung, Hysterese, Vampir-Schutz, Telegram-Meldungen, Statistik |
 | Wohnmobil-Wächter | Diebstahl-Alarm per Telegram, Werkstatt-Modus, Tracker-Überwachung |
+| Wohnmobil-Fahrzeug | Fahrzeugdaten (WiCAN über Node-RED, MQTT-Thema `womo/fahrzeug`), Einbruch-Alarm bei Tür/Motorhaube/Zündung, Hinweise zu Starterbatterie, Tank, Service und Frost |
 | Fritzbox | WLAN/Gast-WLAN, Anrufbeantworter, Anruflisten, Anrufmonitor |
 | Wandtablet | Tablet-Zone (FP400), Wachhalten, Tiefschlaf, bei Anruf wecken, Laden, App-Knöpfe |
 | Haushaltsgeräte / Zähler | Waschmaschine, Trockner, Spülmaschine, Tibber Pulse lokal, Wasserzähler |

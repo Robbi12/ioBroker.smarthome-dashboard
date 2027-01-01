@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.3",
+        "version": "0.37.4",
         "news": {
+            "0.37.4": {
+                "de": "Wohnmobil: Fahrzeugdaten vom WiCAN (über Node-RED im Wohnmobil) – neuer Bereich „Fahrzeug“ in der Wohnmobil-Kachel (Diesel, Kilometer, Starterbatterie, Türen, Service) und Telegram-Alarm bei Tür, Motorhaube oder Zündung, wenn niemand zu Hause ist, dazu Hinweise",
+                "en": "Motorhome: vehicle data from WiCAN via Node-RED, new vehicle section and door/ignition alarm"
+            },
             "0.37.3": {
                 "de": "Fenster & Heizung: Kühlt der Kaminofen ab und war das Fenster zwischendurch offen, aber schon wieder zu, kommt jetzt „Kaminofen abgekühlt – Heizung wieder an“ statt „Fenster … 🔒 und Heizung“",
                 "en": "Window & heating: correct message when the stove cools down"
@@ -1000,6 +1004,15 @@
         "womoPrefix": "0_userdata.0.Wohnmobil",
         "womoPruefMin": 20,
         "womoWerkstattTage": 3,
+        "womoFzAktiv": false,
+        "womoFzId": "",
+        "womoFzEinbruch": true,
+        "womoFzHinweise": true,
+        "womoFzFrost": true,
+        "womoFzVbatMin": 12,
+        "womoFzTankPct": 15,
+        "womoFzServiceKm": 1000,
+        "womoFzFrostGrad": 3,
         "sysAktiv": true,
         "sysWartenMin": 10,
         "sysBleStunden": 48,

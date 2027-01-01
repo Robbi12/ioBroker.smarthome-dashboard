@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.4
+- **Wohnmobil – Fahrzeugdaten (neues Modul „Wohnmobil-Fahrzeug“, Reiter „Wohnmobil“):** Node-RED im Wohnmobil sendet die Werte des WiCAN als MQTT-Thema `womo/fahrzeug` an den MQTT-Server des ioBroker. Der Adapter legt sie einzeln unter `0_userdata.0.Wohnmobil.Fahrzeug` an: Kilometerstand, Diesel (Liter und %), Reichweite, Starterbatterie, Zündung, Türen, Motorhaube, Handbremse, Service, Ölwechsel, Außentemperatur u. a.
+- Wohnmobil-Kachel: neuer Bereich **„Fahrzeug“** mit Diesel, Kilometer, Starterbatterie, Türen, Handbremse, Service, Ölwechsel und Außentemperatur. Bei Zündung an stehen Tempo, Drehzahl und Kühlmittel oben, sonst „Stand …“ (letzte bekannte Werte, der Bus schläft bei Zündung aus). Testwerte aus Node-RED sind als „Testwerte“ markiert. Startseite: Diesel in % mit Balken in der Wohnmobil-Kachel.
+- **Einbruch-Alarm:** Ist das Wohnmobil zu Hause abgestellt, der Wächter scharf und keine der eingetragenen Personen daheim, löst das Öffnen einer Tür, der Motorhaube oder das Einschalten der Zündung sofort einen Telegram-Alarm aus (mit Knopf „Ist in der Werkstatt“). Das ist früher als der GPS-Alarm, weil noch nichts gefahren ist. Der Alarm endet, wenn jemand heimkommt oder „Werkstatt“ eingeschaltet wird.
+- **Hinweise per Telegram:** 10 Min nach dem Abstellen Tür offen, Handbremse gelöst oder Tank knapp; Starterbatterie 30 Min unter 12,0 V (höchstens einmal am Tag); Service/Ölwechsel bald fällig und überfällig (je einmal); Frost unter 3 °C (einmal je Kälteperiode). Alle Schwellen einstellbar, Testwerte lösen nie etwas aus.
+
 ## 0.37.3
 - Fenster & Heizung (Raum mit Kaminofen): Stand am Abend das Fenster mehr als 2 Min offen, während der Ofen brannte, und wurde dann wieder geschlossen, meldete der Adapter beim nächtlichen Abkühlen des Ofens „Fenster Wohnzimmer 🔒 und Heizung ♨️ 🔛“. Jetzt kommt wie vorgesehen „🔥 Kaminofen abgekühlt – Heizung Wohnzimmer wieder an“. Die Fenster-Meldung gibt es nur noch, wenn das Schließen des Fensters selbst die Heizung wieder einschaltet.
 

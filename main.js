@@ -33,6 +33,7 @@ const { SommerWinter, heizungAusScript } = require('./lib/heizung');
 const { Warmwasser, warmwasserAusScript } = require('./lib/warmwasser');
 const { Zirkulation, zirkulationAusScript } = require('./lib/zirkulation');
 const { WomoWaechter } = require('./lib/womowaechter');
+const { WomoFahrzeug } = require('./lib/womofahrzeug');
 const { Systemzustand } = require('./lib/systemzustand');
 const { Tavascan, tavascanAusScript } = require('./lib/tavascan');
 const { SolarPrognose, EnergieBilanz, Abregelung, Pollen, Kaminofen, datenAusScripten } = require('./lib/daten');
@@ -106,6 +107,7 @@ class SmarthomeDashboard extends utils.Adapter {
         if (ww && zirk && !ww.probe && !zirk.probe) ww.zirkModul = zirk;   // Legionellenschutz spült direkt über die Zirkulation
         await this.modulStarten('tavAktiv', 'Tavascan', () => new Tavascan(this, this.config));
         await this.modulStarten('womoAktiv', 'Wohnmobil-Wächter', () => new WomoWaechter(this, this.config));
+        await this.modulStarten('womoFzAktiv', 'Wohnmobil-Fahrzeug', () => new WomoFahrzeug(this, this.config));
         // Dunstabzug: Leistung je Stufe/Licht fürs Dashboard (Reiter Kaminofen)
         try { const n = v => { const x = Number(v); return x > 0 ? x : null; }, c = this.config;
             await this.setObjectNotExistsAsync('dashboard.dunstabzug', { type: 'state', common: { name: 'Dunstabzug: Leistung je Stufe (aus den Einstellungen)', type: 'string', role: 'json', read: true, write: false }, native: {} });

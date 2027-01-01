@@ -919,6 +919,17 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .rv-wa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#aab0b6}.rv-wa>span{display:inline-flex;align-items:center;gap:6px;flex:1;min-width:140px}.rv-wa .mdi{font-size:17px}.rv-wa.scharf>span{color:#9fc9a8}.rv-wa.alarm>span{color:#ef6a5a;font-weight:600}.rv-wa button{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#ddd;border-radius:9px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}.rv-wa button.an{background:rgba(224,189,124,.18);border-color:rgba(224,189,124,.5);color:#e8cf9c}
 .rv-sub{font-size:12.5px;color:#90a4ae;text-align:center}
 .rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rv-fz{padding:10px 12px 12px;flex:none}
+.rv-fzh{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:8px;margin:0 2px 8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#78909c}.rv-fzh>.mdi{font-size:16px;color:#72b3bc;flex:none}.rv-fzh b{font-weight:600;color:#b0bec5;flex:none}
+.rv-fzh [data-k]{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:#90a4ae;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.rv-fzh [data-k] .mdi{font-size:15px}
+.rv-fzh [data-k].live{color:#9acad0}.rv-fzh [data-k].demo{color:#dfc6a0}
+.rv-fzg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rv-fzt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:7px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rv-fzt small{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:#78909c;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}.rv-fzt small .mdi{font-size:14px;color:#72b3bc}
+.rv-fzt b{font-size:17px;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv-fzt span{font-size:10.5px;color:#90a4ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:13px}
+.rv-fzt .rv-b{margin-top:2px;height:4px}
+.rv-fzt.mid b,.rv-fzt.mid small .mdi{color:#dfc6a0}.rv-fzt.bad b,.rv-fzt.bad small .mdi{color:#ef9a9a}.rv-fzt.frost b,.rv-fzt.frost small .mdi{color:#9acad0}
+@media (max-width:560px){.rv-fzg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rv-k{padding:10px 13px;display:flex;flex-direction:column;gap:3px}.rv-k small{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#78909c;display:flex;align-items:center;gap:6px}.rv-k small .mdi{font-size:15px;color:#72b3bc}
 .rv-k b{font-size:21px;font-weight:300;white-space:nowrap}.rv-k span{font-size:11.5px;color:#90a4ae}
 .rv-ts{font-style:normal;font-size:10.5px;color:#607d8b;margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rv-ts:empty{display:none}
@@ -1759,7 +1770,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '387';
+const VERSION = '388';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -1835,7 +1846,7 @@ function allIds(){
   if (liveCfg()) ids.add(liveCfg().dp);
   ids.add(SYS_ID); ids.add(SYS_AUS); ids.add(DUNST_ID);
   // Wohnmobil: Diebstahl-Wächter des Adapters
-  for (const w of Object.values(CFG.widgets)) if (w.type === 'RVPage') { const WA = ((w.config || {}).waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''); ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => ids.add(WA + '.' + k)); }
+  for (const w of Object.values(CFG.widgets)) if (w.type === 'RVPage') { const WA = ((w.config || {}).waechter || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, ''); ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => ids.add(WA + '.' + k)); ['json', 'Alarm', 'AlarmText'].forEach(k => ids.add(rvFzP(w.config) + '.' + k)); }
   // Handy-Startseite: Rollo-Zentrale, Klingelbilder, Personen
   for (const w of Object.values(CFG.widgets)) { const c = w.config || {};
     if (typeof c.allBlinds === 'string') ids.add(c.allBlinds);
@@ -3682,6 +3693,15 @@ W.HomeStart = (w, body, card, wid) => {
   if (c.waschkueche && W.StateHTML) W.StateHTML({items: [c.waschkueche]}, K('wkb'), el('div'), wid + ':wk'); else K('wk').style.display = 'none';
 };
 /* ---------- Wohnmobil ---------- */
+// Fahrzeugdaten (WiCAN über Node-RED, Adapter-Modul „Wohnmobil-Fahrzeug“) liegen neben dem Wächter: …Wohnmobil.Fahrzeug
+function rvFzP(c){ return ((c && c.waechter) || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, '').replace(/\.Waechter$/, '') + '.Fahrzeug'; }
+function rvFz(c){
+  let j = null; try { j = JSON.parse(val(rvFzP(c) + '.json') || 'null'); } catch (e) { j = null; }
+  if (!j || j.state !== 'ok' || !j.vals) return null;
+  const v = j.vals, tm = j.tankMax > 0 ? j.tankMax : 90;
+  return { v, ts: j.ts || {}, demo: !!j.demo, seen: Number(j.seen) || 0, tankMax: tm, tankPct: typeof v.tank === 'number' ? Math.max(0, Math.min(100, v.tank / tm * 100)) : null,
+    live: v.ign === true && Date.now() - (Number(j.seen) || 0) < 180000 };
+}
 W.RVPage = (w, body) => {
   const c = w.config || {}, dp = c.dp || {};
   const V = k => val(dp[k]), N = k => { const n = parseFloat(V(k)); return isNaN(n) ? null : n; };
@@ -3694,6 +3714,7 @@ W.RVPage = (w, body) => {
       <section class="rv-card rv-hero"><div class="rv-top">${iconHtml('rv-truck')}<h2>${esc(c.title || 'Wohnmobil')}</h2><span class="rv-st" data-k="st"></span></div>
         ${c.image ? `<img src="${c.image}" alt="">` : ''}<div class="rv-sub" data-k="last"></div>
         <div class="rv-wa" data-k="wa" style="display:none"><span data-k="wat"></span><button data-k="wawerk"></button></div></section>
+      <section class="rv-card rv-fz" data-k="fz" style="display:none"><div class="rv-fzh">${iconHtml('car-info')}<b>Fahrzeug</b><span data-k="fzst"></span></div><div class="rv-fzg" data-k="fzg"></div></section>
       <div class="rv-grid">
         <section class="rv-card rv-k"><small>${iconHtml('car-battery')}Bordbatterie</small><b data-k="pow">–</b><span data-k="powt"></span><div class="rv-b"><i data-k="powb"></i></div><em class="rv-ts" data-ts="power"></em></section>
         <section class="rv-card rv-k"><small>${iconHtml('speedometer')}Tempo</small><b data-k="spd">–</b><span data-k="spdt"></span><em class="rv-ts" data-ts="speed"></em></section>
@@ -3757,6 +3778,36 @@ W.RVPage = (w, body) => {
     K('wawerk').classList.toggle('an', werk); };
   K('wawerk').onclick = () => setState(wa('Werkstatt'), !truthy(val(wa('Werkstatt'))));
   ['Status', 'Alarm', 'Werkstatt', 'Scharf'].forEach(k => on(wa(k), upWa)); upWa();
+  // Fahrzeugdaten
+  const FZ = rvFzP(c), upFz = () => {
+    const f = rvFz(c), fzAlarm = truthy(val(FZ + '.Alarm'));
+    K('wawerk').style.display = val(wa('Status')) == null ? 'none' : '';
+    if (fzAlarm) { K('wa').style.display = ''; K('wa').className = 'rv-wa alarm'; K('wat').innerHTML = iconHtml('alarm-light') + esc('ALARM – ' + (val(FZ + '.AlarmText') || 'Tür geöffnet') + '!'); }
+    if (!f) { K('fz').style.display = 'none'; return; }
+    K('fz').style.display = ''; const v = f.v;
+    const zeit = t => { if (!t) return '–'; const d = new Date(t), z = d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'}); return d.toDateString() === new Date().toDateString() ? z : d.toLocaleDateString('de-DE', {day: '2-digit', month: '2-digit'}) + ' ' + z; };
+    K('fzst').className = f.demo ? 'demo' : f.live ? 'live' : '';
+    K('fzst').innerHTML = f.demo ? iconHtml('flask-outline') + 'Testwerte' : f.live ? iconHtml('engine') + ['Zündung an', typeof v.speed === 'number' ? Math.round(v.speed) + ' km/h' : '', typeof v.rpm === 'number' ? Math.round(v.rpm) + ' /min' : '', typeof v.coolant === 'number' ? Math.round(v.coolant) + ' °C' : ''].filter(Boolean).join(' · ') : iconHtml('sleep') + 'Stand ' + zeit(f.seen);
+    const B = x => typeof x === 'boolean';
+    const km = x => typeof x === 'number' ? Math.round(x).toLocaleString('de-DE') : '–';
+    const svc = x => typeof x !== 'number' ? ['–', ''] : x < 0 ? ['überfällig', 'bad', Math.abs(Math.round(x)).toLocaleString('de-DE') + ' km drüber'] : ['in ' + km(x) + ' km', x < 1000 ? 'mid' : ''];
+    const auf = [['doorDriver', 'Fahrertür'], ['doorPassenger', 'Beifahrertür'], ['doorBody', 'Aufbautür'], ['hood', 'Motorhaube']].filter(([k]) => v[k] === true).map(([, n]) => n);
+    const tuerBekannt = ['doorDriver', 'doorPassenger', 'doorBody', 'hood'].some(k => B(v[k]));
+    const vb = v.vbat, tp = f.tankPct;
+    const [st, sc, ss] = svc(v.serviceKm), [ot, oc, os] = svc(v.oilKm);
+    const t = [
+      ['gas-station', 'Diesel', tp == null ? '–' : Math.round(tp) + ' %', tp == null ? '' : de(v.tank, 0) + ' von ' + f.tankMax + ' l', tp == null ? '' : tp < 12 ? 'bad' : tp < 25 ? 'mid' : '', tp],
+      ['counter', 'Kilometer', km(v.km), typeof v.range === 'number' ? 'Reichweite ' + km(v.range) + ' km' : 'laut Tacho', ''],
+      ['car-battery', 'Starterbatterie', typeof vb === 'number' ? de(vb) + ' V' : '–', typeof vb !== 'number' ? '' : vb >= 13.2 ? 'wird geladen' : vb >= 12.4 ? 'gut' : vb >= 12.0 ? 'mittel' : 'schwach – laden!', typeof vb === 'number' && vb < 12.0 ? 'bad' : ''],
+      [auf.length ? 'car-door' : 'car-door-lock', 'Türen', !tuerBekannt ? '–' : auf.length ? auf.length + ' offen' : 'alle zu', auf.join(', '), auf.length ? 'mid' : ''],
+      ['car-brake-parking', 'Handbremse', B(v.handbrake) ? (v.handbrake ? 'angezogen' : 'gelöst') : '–', '', v.handbrake === false && v.ign !== true ? 'mid' : ''],
+      ['wrench', 'Service', st, ss || '', sc],
+      ['oil', 'Ölwechsel', ot, os || '', oc],
+      f.live ? ['fuel', 'Verbrauch', typeof v.consumption === 'number' ? de(v.consumption) + ' l' : '–', 'pro 100 km', ''] : ['thermometer', 'Außen', typeof v.outTemp === 'number' ? de(v.outTemp) + ' °C' : '–', typeof v.outTemp === 'number' ? 'Stand ' + zeit(Number(f.ts.outTemp) || f.seen) : '', typeof v.outTemp === 'number' && v.outTemp < 3 ? 'frost' : '']
+    ];
+    K('fzg').innerHTML = t.map(([ic, l, b, s2, cls, bar]) => `<div class="rv-fzt ${cls}"><small>${iconHtml(ic)}${l}</small><b>${esc(b)}</b><span>${esc(s2)}</span>${bar != null ? `<div class="rv-b"><i style="width:${bar}%;background:${bar < 12 ? '#ef5350' : bar < 25 ? '#dfc6a0' : '#92b594'}"></i></div>` : ''}</div>`).join('');
+  };
+  ['json', 'Alarm', 'AlarmText'].forEach(k => on(FZ + '.' + k, () => { upWa(); upFz(); })); upFz();
   Object.values(dp).forEach(id => id && on(id, upd)); upd(); setInterval(() => { if (box.isConnected) upd(); }, 60000);
 };
 
@@ -7866,7 +7917,8 @@ function handyStart(main){
     const auto = car ? `<div class="hst-k" data-a="auto"><div class="hst-t">${esc((car.config && car.config.title) || 'Auto').replace(/^Cupra\s+/i, '')}</div><div class="hst-g">${soc == null ? '–' : Math.round(soc) + ' %'}</div><div class="hst-kl">${lad ? 'lädt · ' + kw(N(cd.chargePower)) : ang ? 'angesteckt · ' + esc(modusTxt) : rng != null ? '≈ ' + Math.round(rng) + ' km' : 'nicht angesteckt'}</div><div class="hst-bal"><i style="width:${soc || 0}%;background:${lad ? '#79b3cd' : '#60a06c'}"></i></div></div>` : '';
     const rvBord = N(rd.power), rvLuRoh = val(rd.lastUpdate), rvLu = rvLuRoh == null || rvLuRoh === '' ? 0 : (isNaN(Number(rvLuRoh)) ? Date.parse(rvLuRoh) : Number(rvLuRoh)) || 0;
     const rvBat = N(rd.battery), rvFahrt = truthy(val(rd.motion)) || truthy(val(rd.ignition)), rvSpd = N(rd.speed);
-    const womo = rv ? `<div class="hst-k" data-a="womo"><div class="hst-t">Wohnmobil</div><div class="hst-g">${rvFahrt ? (rvSpd != null ? Math.round(rvSpd) + ' km/h' : 'fährt') : 'steht'}</div><div class="hst-kl">${[rvBord != null ? 'Bord ' + de(rvBord, 1) + ' V' : rvBat != null ? 'Tracker ' + de(rvBat, 1) + ' V' : '', rvLu ? (jetzt - rvLu < 120000 ? 'gerade gemeldet' : 'vor ' + dauer(jetzt - rvLu)) : ''].filter(Boolean).join(' · ')}</div></div>` : '';
+    const rvF = rv ? rvFz(rv.config) : null, rvAlarm = rv && truthy(val(rvFzP(rv.config) + '.Alarm'));
+    const womo = rv ? `<div class="hst-k" data-a="womo"><div class="hst-t">Wohnmobil${rvF && rvF.tankPct != null ? `<span>Diesel ${Math.round(rvF.tankPct)} %</span>` : ''}</div><div class="hst-g"${rvAlarm ? ' style="color:#ef9a9a"' : ''}>${rvAlarm ? 'ALARM' : rvFahrt ? (rvSpd != null ? Math.round(rvSpd) + ' km/h' : 'fährt') : 'steht'}</div><div class="hst-kl">${[rvBord != null ? 'Bord ' + de(rvBord, 1) + ' V' : rvBat != null ? 'Tracker ' + de(rvBat, 1) + ' V' : '', rvLu ? (jetzt - rvLu < 120000 ? 'gerade gemeldet' : 'vor ' + dauer(jetzt - rvLu)) : ''].filter(Boolean).join(' · ')}</div>${rvF && rvF.tankPct != null ? `<div class="hst-bal"><i style="width:${Math.round(rvF.tankPct)}%;background:${rvF.tankPct < 12 ? '#ef5350' : rvF.tankPct < 25 ? '#dfc6a0' : '#60a06c'}"></i></div>` : ''}</div>` : '';
     // Energie
     const pv = N(dp.pv), bat = N(dp.soc), grid = N(dp.grid);
     const energie = (pv != null || bat != null || grid != null) ? `<div class="hst-k" data-a="energie"><div class="hst-t">Energie jetzt</div><div class="hst-en">
@@ -7915,6 +7967,7 @@ function handyStart(main){
     dp.pv, dp.soc, dp.grid, cd.soc, cd.connected, cd.charging, cd.mode, cd.range, cd.chargePower, rd.battery, rd.power, rd.motion, rd.ignition, rd.speed, rd.lastUpdate, hcc.allBlinds,
     bild && bild.state, hcc.garage && devR(hcc.garage.device, 'Öffnungsstatus'), ...raeume.flatMap(r => r.ids.map(x => x.st)), ...((kofenKurz() || {}).ids || (() => { const K0 = kofenCfg(); return K0 ? [K0.dp.temp, K0.dp.led, K0.dp.glut, K0.dp.braende, K0.dp.asche] : []; })())].filter(Boolean));
   if (c.trash) { const tr = c.trash.types.flatMap(x => [c.trash.prefix + '.type.' + x.key + '.daysLeft', c.trash.prefix + '.type.' + x.key + '.nextDate']); idsAbonnieren(tr); tr.forEach(id => ids.add(id)); }
+  if (rv) ['json', 'Alarm'].forEach(k => ids.add(rvFzP(rv.config) + '.' + k));
   ids.forEach(id => on(id, bald));
   timers.push(setInterval(() => box.isConnected && render(), 60000));
   render();

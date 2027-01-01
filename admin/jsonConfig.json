@@ -3504,6 +3504,107 @@
           "sm": 6,
           "md": 4,
           "lg": 3
+        },
+        "_h1": {
+          "type": "header",
+          "text": "Fahrzeugdaten (WiCAN über Node-RED im Wohnmobil)",
+          "size": 2,
+          "newLine": true
+        },
+        "_t1": {
+          "type": "staticText",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "text": "Node-RED im Wohnmobil sendet die Fahrzeugwerte (Kilometerstand, Diesel, Starterbatterie, Türen, Service …) per MQTT als Thema womo/fahrzeug an den MQTT-Server des ioBroker. Der Adapter zeigt sie in der Wohnmobil-Kachel und meldet per Telegram: Einbruch (Tür, Motorhaube oder Zündung, während das Wohnmobil zu Hause abgestellt ist und niemand der eingetragenen Personen daheim ist) sowie Hinweise. Testwerte aus Node-RED werden angezeigt, lösen aber nie eine Meldung aus. „Werkstatt“ schaltet alles ab."
+        },
+        "womoFzAktiv": {
+          "type": "checkbox",
+          "label": "Fahrzeugdaten im Adapter",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4
+        },
+        "womoFzId": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "text",
+          "label": "Datenpunkt von Node-RED (leer = automatisch)",
+          "placeholder": "mqtt.1.womo.fahrzeug",
+          "newLine": true
+        },
+        "womoFzEinbruch": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "checkbox",
+          "label": "Einbruch-Alarm: Tür, Motorhaube, Zündung",
+          "newLine": true
+        },
+        "womoFzHinweise": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "checkbox",
+          "label": "Hinweise: Abstellen, Starterbatterie, Service"
+        },
+        "womoFzFrost": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "checkbox",
+          "label": "Frost-Hinweis"
+        },
+        "womoFzVbatMin": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "number",
+          "label": "Starterbatterie schwach unter (V)",
+          "min": 10.5,
+          "max": 12.8,
+          "step": 0.1,
+          "newLine": true
+        },
+        "womoFzTankPct": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "number",
+          "label": "Tank knapp unter (%)",
+          "min": 5,
+          "max": 50
+        },
+        "womoFzServiceKm": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "number",
+          "label": "Service/Öl „bald“ ab (km vorher)",
+          "min": 100,
+          "max": 5000
+        },
+        "womoFzFrostGrad": {
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "type": "number",
+          "label": "Frost-Hinweis unter (°C)",
+          "min": -10,
+          "max": 8
         }
       }
     },
