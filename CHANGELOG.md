@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.3
+- Fenster & Heizung (Raum mit Kaminofen): Stand am Abend das Fenster mehr als 2 Min offen, während der Ofen brannte, und wurde dann wieder geschlossen, meldete der Adapter beim nächtlichen Abkühlen des Ofens „Fenster Wohnzimmer 🔒 und Heizung ♨️ 🔛“. Jetzt kommt wie vorgesehen „🔥 Kaminofen abgekühlt – Heizung Wohnzimmer wieder an“. Die Fenster-Meldung gibt es nur noch, wenn das Schließen des Fensters selbst die Heizung wieder einschaltet.
+
 ## 0.37.2
 - Dunstabzug: Fiel die Leistung von „Stufe + Licht“, z. B. Booster mit Licht, direkt auf 0 W, brach die Stufen-Erkennung mit einem Fehler ab. Die Anzeige blieb dann auf dem letzten Zustand stehen, auf Startseite und im Grundriss. Behoben.
 - Dunstabzug: Eine laufende Haube schwankt ständig um einige Watt. Steht der Messwert 15 Min exakt gleich auf über 15 W, gilt er als eingefroren (Steckdose aus oder offline), und die Haube wird als aus angezeigt.

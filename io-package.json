@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.2",
+        "version": "0.37.3",
         "news": {
+            "0.37.3": {
+                "de": "Fenster & Heizung: Kühlt der Kaminofen ab und war das Fenster zwischendurch offen, aber schon wieder zu, kommt jetzt „Kaminofen abgekühlt – Heizung wieder an“ statt „Fenster … 🔒 und Heizung“",
+                "en": "Window & heating: correct message when the stove cools down"
+            },
             "0.37.2": {
                 "de": "Dunstabzug: Anzeige blieb nach dem Ausschalten auf „Booster + Licht“ hängen (Rechenfehler beim Sprung von Stufe+Licht auf 0 W) – behoben; eingefrorene Messwerte (15 Min exakt gleich) zählen als aus",
                 "en": "Hood: display no longer stuck after switching off; frozen readings count as off"

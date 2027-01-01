@@ -45,6 +45,9 @@ const T = 'tado.0.1.Rooms.', BAD = 'shelly.0.ble.bad.window', WZ = '0_userdata.0
     await warte(120); ok(pw(17) === 'OFF', 'Tür > 2 Min offen → AUS');
     setS(WZ, false); await warte(40); ok(pw(17) === 'ON', 'Tür zu, Ofen kalt → AN');
     ok(/^Fenster Wohnzimmer 🔒/.test(tg[tg.length - 1] || ''), 'Meldung nach Fenster: „' + tg[tg.length - 1] + '“');
+    // Abend: Ofen brennt, Fenster > 2 Min gekippt, wieder zu, Ofen kühlt nachts ab → Meldung „Kaminofen abgekühlt“, nicht „Fenster“
+    setS(BR, 120); await warte(20); setS(WZ, true); await warte(160); setS(WZ, false); await warte(20);
+    setS(BR, 50); await warte(40); ok(pw(17) === 'ON' && /Kaminofen abgekühlt/.test(tg[tg.length - 1] || ''), 'Fenster war offen, aber schon vor dem Abkühlen wieder zu → „' + tg[tg.length - 1] + '“');
     await F.stop();
     // Import aus den echten Scripts (falls vorhanden)
     try { const fs = require('fs'); const d = process.argv[2] || '/tmp/hz'; const q = fs.readdirSync(d).map(f => fs.readFileSync(d + '/' + f, 'utf8'));
