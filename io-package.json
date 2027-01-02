@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.18",
+        "version": "0.37.19",
         "news": {
+            "0.37.19": {
+                "de": "Tavascan: stellt evcc ohne angestecktes Auto von sich aus andere Werte ein (z. B. PV / 20 % nach Neustart oder Stromausfall), setzt der Adapter nach 1 Min wieder Standby now / 100 % – eine Wahl von Hand bleibt stehen",
+                "en": "Tavascan: restore standby after evcc reset while unplugged"
+            },
             "0.37.18": {
                 "de": "Sonos: beim „… dazunehmen“ spielte die Box kurz mit ihrer alten Lautstärke (30) mit – wird jetzt vorher auf die Gruppen- bzw. Start-Lautstärke gestellt",
                 "en": "Sonos: joining speaker no longer starts loud"

@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.19
+- Tavascan: Nach einem Stromausfall oder Neustart von evcc stand der Ladepunkt ohne angestecktes Auto auf den evcc-Standardwerten (z. B. PV / 20 %). Der Adapter hatte den Standby „now / 100 %“ nur beim Abstecken und beim eigenen Start gesetzt. Jetzt prüft er auch danach: Stellt evcc ohne Auto von sich aus andere Werte ein, setzt er nach 1 Minute wieder Standby. Wählst du den Modus von Hand (Dashboard oder evcc), bleibt deine Wahl stehen.
+
 ## 0.37.18
 - Sonos, Gruppen: Beim „… dazunehmen“ spielte die hinzugenommene Box sofort mit ihrer eigenen Lautstärke mit, nach dem letzten Ausschalten also 30, bis die Lautstärke angepasst war. Das gab einen kurzen lauten „Plop“. Jetzt stellt der Adapter die Box vorher auf die Lautstärke der laufenden Gruppe bzw. auf die Start-Lautstärke (11).
 

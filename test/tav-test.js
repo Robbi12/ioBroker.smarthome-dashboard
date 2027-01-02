@@ -179,6 +179,24 @@ const mode = () => states[LP + '.mode'].val, limit = () => states[LP + '.limitSo
     ok(!tg.some(t => /ausgesteckt/.test(t)), 'nächster Neustart, weiter abgesteckt → keine doppelte Meldung');
     await N3.stop();
 
+    // ===== nicht angesteckt: evcc stellt nach Neustart/Stromausfall eigene Werte ein =====
+    const N4 = new Tavascan(adapter, { tavProbe: false, tavVwSoc: 'vw.0.soc', tavWinterMonate: ALLE, _tavTakt: T }); M = [N4];
+    await N4.start(); await warte(700);   // Standby-Fenster nach dem Start vorbei
+    ok(mode() === 'now' && limit() === 100, 'Ausgangslage: Standby now / 100 %');
+    setS(LP + '.mode', 'pv'); setS(LP + '.limitSoc', 20); await warte(20);
+    ok(mode() === 'pv', 'evcc-Neustart: PV / 20 % steht kurz');
+    await warte(120);
+    ok(mode() === 'now' && limit() === 100 && logs.some(l => /ohne Auto auf pv \/ 20 %/.test(l)), 'nach 1 Min wieder Standby now / 100 %');
+    setS(LP + '.mode.set', 'minpv', false, 'system.adapter.web.0'); setS(LP + '.mode', 'minpv'); await warte(150);
+    ok(mode() === 'minpv', 'Wahl von Hand im Standby bleibt stehen');
+    await warte(250);   // Handwahl-Sperre (2 Min) vorbei
+    setS(LP + '.mode', 'pv'); await warte(120);
+    ok(mode() === 'now', 'später wieder evcc-Eigenwert → Standby');
+    setS('0_userdata.0.Tavascan.mode_set', 'pv', false, 'system.adapter.web.0'); await warte(2);
+    setS(LP + '.mode.set', 'pv', false, 'system.adapter.smarthome-dashboard.0'); setS(LP + '.mode', 'pv'); await warte(150);
+    ok(mode() === 'pv', 'Wahl übers Dashboard (Tunnel) bleibt stehen');
+    await N4.stop();
+
     const dir = process.argv[2];
     if (dir) {
         const n = tavascanAusScript(fs.readFileSync(path.join(dir, 'Tavascan_Ladesteuerung.js'), 'utf8'));
