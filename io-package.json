@@ -1,8 +1,16 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.16",
+        "version": "0.37.18",
         "news": {
+            "0.37.18": {
+                "de": "Sonos: beim „… dazunehmen“ spielte die Box kurz mit ihrer alten Lautstärke (30) mit – wird jetzt vorher auf die Gruppen- bzw. Start-Lautstärke gestellt",
+                "en": "Sonos: joining speaker no longer starts loud"
+            },
+            "0.37.17": {
+                "de": "Sonos: Ausschalten übers Dashboard setzt die Stopp-Lautstärke sofort (die 8 s Wartezeit gilt nur noch für Stopps per Alexa/App)",
+                "en": "Sonos: stop from dashboard sets stop volume immediately"
+            },
             "0.37.16": {
                 "de": "Sonos: beim Einschalten sprang die Lautstärke von 11 gleich wieder auf 30 – kurzes „gestoppt“ beim Laden eines Senders zählt nicht mehr als Ausschalten, ausstehende Alexa-Lautstärke wird verworfen, Start fragt die Box direkt",
                 "en": "Sonos: volume no longer jumps back to 30 after starting"

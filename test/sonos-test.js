@@ -101,12 +101,21 @@ srv.listen(18400, '0.0.0.0', async () => {
     L['127.0.0.1'].vol = 30; befehle.length = 0; await warte(500);
     ok(befehle.includes('Küche:SetVolume=11') && L['127.0.0.1'].vol === 11 && logs.some(l => /nach dem Start Lautstärke 30 statt 11/.test(l)), 'Lautstärke nach dem Start zurückgesetzt → nochmal auf 11');
     // beim Laden eines Favoriten kurz „gestoppt“ (kürzer als 8 s) → nicht auf 30
-    befehle.length = 0; L['127.0.0.1'].ts = 'STOPPED'; await warte(250); L['127.0.0.1'].ts = 'PLAYING'; await warte(500);
+    befehle.length = 0; L['127.0.0.1'].ts = 'STOPPED'; await warte(120); L['127.0.0.1'].ts = 'PLAYING'; await warte(500);
     ok(!befehle.includes('Küche:SetVolume=30') && S.spielt['127.0.0.1'] === true, 'kurz „gestoppt“ beim Laden → bleibt leise, kein Sprung auf 30');
     // richtig gestoppt → nach 8 s auf 30
     befehle.length = 0; L['127.0.0.1'].ts = 'STOPPED'; await warte(700);
     ok(befehle.includes('Küche:SetVolume=30'), 'echter Stopp (länger als 8 s) → 30');
     L['127.0.0.1'].ts = 'PLAYING'; await warte(500);
+    // Aus übers Dashboard → sofort 30 (nicht erst nach 8 s)
+    befehle.length = 0; await S.befehl('127.0.0.1', 'stop', true); await warte(30);
+    ok(befehle.includes('Küche:SetVolume=30'), 'Stopp übers Dashboard → sofort auf 30');
+    L['127.0.0.1'].ts = 'PLAYING'; await warte(500); befehle.length = 0;
+    // Wohnzimmer dazunehmen, während die Küche mit 18 spielt → Wohnzimmer vorher auf 18 (nicht mit 30 dazu)
+    L['127.0.0.2'].vol = 30; L['127.0.0.1'].vol = 18; befehle.length = 0;
+    await S.befehl('127.0.0.1', 'add_to_group', '127_0_0_2');
+    ok(befehle.indexOf('Wohnzimmer:SetVolume=18') >= 0 && befehle.indexOf('Wohnzimmer:SetVolume=18') < befehle.indexOf('Wohnzimmer:SetAVTransportURI'), 'dazunehmen: erst auf die Gruppen-Lautstärke (18), dann in die Gruppe');
+    await S.befehl('127.0.0.1', 'remove_from_group', '127_0_0_2'); await warte(300); L['127.0.0.1'].ts = 'PLAYING'; await warte(300); befehle.length = 0;
     // läuft schon → keine Änderung
     L['127.0.0.1'].vol = 25; befehle.length = 0; await S.befehl('127.0.0.1', 'play', true); await warte(500);
     ok(!befehle.some(x => /SetVolume/.test(x)), 'läuft schon → Lautstärke bleibt');

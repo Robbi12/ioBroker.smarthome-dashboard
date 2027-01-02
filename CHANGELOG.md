@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.18
+- Sonos, Gruppen: Beim „… dazunehmen“ spielte die hinzugenommene Box sofort mit ihrer eigenen Lautstärke mit, nach dem letzten Ausschalten also 30, bis die Lautstärke angepasst war. Das gab einen kurzen lauten „Plop“. Jetzt stellt der Adapter die Box vorher auf die Lautstärke der laufenden Gruppe bzw. auf die Start-Lautstärke (11).
+
+## 0.37.17
+- Sonos: Beim Ausschalten übers Dashboard (Ein/Aus, Stopp, Pause) stellt der Adapter die Stopp-Lautstärke jetzt sofort ein. Seit 0.37.16 kam sie erst nach 8 Sekunden. Die Wartezeit gilt nur noch, wenn die Box von selbst stoppt (Alexa, Sonos-App, Taster), damit das kurze „gestoppt“ beim Laden eines Senders nicht als Ausschalten zählt.
+
 ## 0.37.16
 - Sonos, Lautstärke-Regel (Start 11, Stopp 30): Beim Einschalten ging die Lautstärke auf 11 und sprang gleich wieder auf 30. Ursache: Beim Laden eines Senders bzw. Favoriten steht die Box kurz auf „gestoppt“. Das wurde als Ausschalten gewertet (→ 30), und über Alexa kam die 30 zwei Sekunden später noch einmal an.
   - „Gestoppt“ zählt jetzt erst, wenn es 8 Sekunden anhält.
