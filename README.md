@@ -1,7 +1,7 @@
 # ioBroker.smarthome-dashboard
 
 Eigenes Dashboard (Graphit & Kupfer) für ioBroker mit einem Adapter, der die Hausautomatik übernimmt:
-Startseite, Licht & Rollos, Klima, Energie, Unterwegs (Auto, Wohnmobil), Haustür, Grundriss und mehr –
+Startseite, Licht & Rollos, Klima, Energie, Unterwegs (Auto, Wohnmobil), Haustür, Grundriss (inkl. Home-Connect-Backöfen) und mehr –
 für Wandtablet, Handy und PC.
 
 Das Repository enthält **keine** persönlichen Daten. Konfiguration, Grundriss und Zugangsdaten bleiben in deinem ioBroker

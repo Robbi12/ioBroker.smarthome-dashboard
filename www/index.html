@@ -981,6 +981,9 @@ label.switch.busy{opacity:.55;transition:opacity .3s}
 .gr-flamme{position:absolute;left:50%;bottom:62%;transform:translateX(-50%) scale(var(--flamme,.8));transform-origin:50% 100%;display:none;pointer-events:none}.gr-flamme .mdi{position:absolute;left:50%;bottom:0;font-size:26px;color:#ffb347;transform-origin:50% 100%;filter:drop-shadow(0 0 6px rgba(255,120,40,.9));animation:grFl .9s ease-in-out infinite alternate;margin-left:-13px}.gr-flamme .mdi+.mdi{font-size:18px;color:#ffe08a;margin-left:-9px;animation-duration:.6s;animation-delay:.2s}@keyframes grFl{0%{transform:scale(1,1) rotate(-4deg)}50%{transform:scale(1.08,1.18) rotate(3deg)}100%{transform:scale(.95,1.05) rotate(-2deg)}}
 .gr-ob.ofen-an .gr-flamme,.gr-ob.ofen-heiss .gr-flamme,.gr-ob.ofen-glut .gr-flamme{display:block}.gr-ob.ofen-glut .gr-flamme .mdi{color:#d9481c;font-size:16px;margin-left:-8px;animation-duration:2.4s;opacity:.8}.gr-ob.ofen-glut .gr-flamme .mdi+.mdi{display:none}.gr-ob.ofen-heiss .gr-flamme .mdi{color:#ff6a3d}.gr-ob.ofen-heiss i{animation:grKb .8s ease-in-out infinite}
 .gr-ob.ofen-asche i{border-color:#bfa76a;color:#e6c37a}.gr-ob.ofen-tuer i{outline:2px dashed #ffb347;outline-offset:3px}
+.gr-mk.backofen.heizt i,.gr-mk.backofen.lauf i{background:rgba(255,128,64,.2);color:#ffc09a;border-color:#ff8a50;box-shadow:0 0 12px rgba(255,120,60,.55)}.gr-mk.backofen.heizt i{animation:grOfen 1.6s ease-in-out infinite}
+@keyframes grOfen{50%{box-shadow:0 0 20px rgba(255,120,60,.85)}}.gr-mk.backofen.heiss i{color:#ffb38a;border-color:rgba(255,138,80,.55)}.gr-mk.backofen.fertig i{color:#a5d6a7;border-color:#81c784;background:rgba(129,199,132,.16)}.gr-mk.backofen.tuer i{border-style:dashed}
+.gr-dim.of{min-width:170px}.gr-of{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#cfd8dc;margin-top:4px;white-space:nowrap}.gr-of .mdi{font-size:15px;color:#ffb38a}
 .gr-mk.haube.lauf i::before{display:inline-block;animation:grRot var(--dreh,1.2s) linear infinite}.gr-mk.haube.an i{background:rgba(255,210,122,.18);color:#ffe2a8;border-color:#e8c27a}.gr-mk.haube.lauf i{background:rgba(160,200,220,.18);color:#d6ecf5;border-color:#9cc7d8}
 .gr-dampf{position:absolute;left:50%;top:-6px;width:0;height:0;pointer-events:none;display:none}.gr-mk.haube.lauf .gr-dampf{display:block}.gr-dampf i{position:absolute;left:-3px;top:0;width:6px;height:6px;border-radius:50%;background:rgba(220,235,245,.28);filter:blur(1px);animation:grDampf 2.4s ease-out infinite}.gr-dampf i:nth-child(2){animation-delay:.7s;left:-10px}.gr-dampf i:nth-child(3){animation-delay:1.4s;left:2px}@keyframes grDampf{from{transform:translateY(0) scale(.5);opacity:.6}to{transform:translateY(-26px) scale(1.4);opacity:0}}.gr-tv{opacity:0;transition:opacity 1s}.gr-tv.an{animation:grTvF 2.6s steps(7) infinite}@keyframes grTvF{0%{opacity:.35}14%{opacity:.5}28%{opacity:.3}42%{opacity:.55}57%{opacity:.38}71%{opacity:.48}85%{opacity:.32}100%{opacity:.45}}
 .gr-mk u{display:none;text-decoration:none;font-size:10px;color:#cfd3d8;background:rgba(16,18,20,.8);padding:0 4px;border-radius:4px;margin-top:2px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}.gr.nah .gr-mk u{display:block}
@@ -1779,7 +1782,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '395';
+const VERSION = '396';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3705,6 +3708,52 @@ W.HomeStart = (w, body, card, wid) => {
   // Waschküche (bestehende HTML-Anzeige unverändert)
   if (c.waschkueche && W.StateHTML) W.StateHTML({items: [c.waschkueche]}, K('wkb'), el('div'), wid + ':wk'); else K('wk').style.display = 'none';
 };
+/* ---------- Home Connect: Backöfen (für den Grundriss) ---------- */
+// Sucht alle Home-Connect-Geräte mit general.type = Oven. Ergebnis wird gemerkt (auch im Browser), damit der Grundriss sofort zeichnen kann.
+let HC_OEFEN = null;
+try { HC_OEFEN = JSON.parse(localStorage.getItem('hcOefen') || 'null'); } catch (e) { HC_OEFEN = null; }
+function hcOefenSuchen(fertig){
+  if (DEMO) { HC_OEFEN = HC_OEFEN || []; return fertig && fertig(); }
+  if (!socket) return;
+  socket.emit('getForeignStates', 'homeconnect.*.general.type', (e, r) => {
+    if (e || !r) return;
+    const pre = Object.keys(r).filter(id => r[id] && /^(Oven|.*Oven)$/i.test(String(r[id].val || ''))).map(id => id.replace(/\.general\.type$/, '')).sort();
+    socket.emit('getStates', pre.map(x => x + '.general.name'), (e2, r2) => {
+      const neu = pre.map(x => ({ pre: x, name: String((r2 && r2[x + '.general.name'] && r2[x + '.general.name'].val) || 'Backofen') }));
+      const alt = JSON.stringify(HC_OEFEN || []); HC_OEFEN = neu;
+      try { localStorage.setItem('hcOefen', JSON.stringify(neu)); } catch (e3) {}
+      if (alt !== JSON.stringify(neu) && fertig) fertig();
+    });
+  });
+}
+const HC_PROG = { HotAir: 'Heißluft', HotAirEco: 'Heißluft Eco', TopBottomHeating: 'Ober-/Unterhitze', TopBottomHeatingEco: 'Ober-/Unterhitze Eco', HotAirGrilling: 'Umluftgrillen', GrillLargeArea: 'Grill groß', GrillSmallArea: 'Grill klein',
+  PizzaSetting: 'Pizza', BottomHeating: 'Unterhitze', KeepWarm: 'Warmhalten', PreheatOvenware: 'Geschirr vorwärmen', SlowCook: 'Niedertemperatur', FrozenHeatupSpecial: 'Tiefkühlgerichte', PreHeating: 'Schnellaufheizen', IntensiveHeat: 'Intensivhitze',
+  Steam: 'Dampfgaren', HotAirSteam: 'Heißluft + Dampf', SousVide: 'Sous-vide', Reheating: 'Regenerieren', Proving: 'Gären', Defrost: 'Auftauen', Dough: 'Teig gehen lassen', Draining: 'Entleeren', Descaling: 'Entkalken', Drying: 'Trocknen',
+  PyrolysisLight: 'Pyrolyse', Pyrolysis: 'Pyrolyse', Cleaning: 'Reinigung', Rinsing: 'Spülen' };
+// Zustand eines Backofens aus seinen Datenpunkten
+function hcOfenZustand(pre){
+  const v = k => val(pre + '.' + k), n = k => { const x = parseFloat(v(k)); return isFinite(x) ? x : null; };
+  const op = String(v('status.BSH_Common_Status_OperationState') || '').split('.').pop(), tuer = /Open/i.test(String(v('status.BSH_Common_Status_DoorState') || ''));
+  const t = n('status.Cooking_Oven_Status_CurrentCavityTemperature'), soll = n('programs.active.Cooking_Oven_Option_SetpointTemperature');
+  const rest = n('programs.active.BSH_Common_Option_RemainingProgramTime'), start = n('programs.active.BSH_Common_Option_StartInRelative');
+  const progRoh = String(v('programs.active.BSH_Common_Root_ActiveProgram') || '').split('.').pop(), prog = HC_PROG[progRoh] || progRoh.replace(/([a-z])([A-Z])/g, '$1 $2');
+  const lauf = /^(Run|Pause|ActionRequired)$/.test(op), start0 = op === 'DelayedStart', fertig = op === 'Finished';
+  const heizt = lauf && soll != null && t != null && t < soll - 5, heiss = t != null && t >= 50;
+  const mmss = x => { const m = Math.round(x / 60); return m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h' : m + ' Min'; };
+  let kurz = '';
+  if (tuer && (lauf || heiss)) kurz = 'Tür offen';
+  else if (op === 'Pause') kurz = 'Pause';
+  else if (op === 'ActionRequired') kurz = 'Aktion nötig';
+  else if (heizt) kurz = `heizt ${Math.round(t)}/${Math.round(soll)}°`;
+  else if (lauf) kurz = (soll != null ? Math.round(soll) + '°' : prog) + (rest > 0 ? ' · ' + mmss(rest) : '');
+  else if (start0) kurz = 'Start in ' + (start > 0 ? mmss(start) : '…');
+  else if (fertig) kurz = 'fertig';
+  else if (heiss) kurz = 'noch ' + Math.round(t) + '°';
+  return { op, tuer, t, soll, rest, start, prog: progRoh ? prog : '', lauf, start0, fertig, heizt, heiss, kurz, mmss };
+}
+const HC_IDS = pre => ['status.BSH_Common_Status_OperationState', 'status.BSH_Common_Status_DoorState', 'status.Cooking_Oven_Status_CurrentCavityTemperature', 'programs.active.Cooking_Oven_Option_SetpointTemperature',
+  'programs.active.BSH_Common_Option_RemainingProgramTime', 'programs.active.BSH_Common_Option_StartInRelative', 'programs.active.BSH_Common_Root_ActiveProgram', 'settings.BSH_Common_Setting_PowerState'].map(k => pre + '.' + k);
+
 /* ---------- Wohnmobil ---------- */
 // Fahrzeugdaten (WiCAN über Node-RED, Adapter-Modul „Wohnmobil-Fahrzeug“) liegen neben dem Wächter: …Wohnmobil.Fahrzeug
 function rvFzP(c){ return ((c && c.waechter) || '0_userdata.0.Wohnmobil.Waechter').replace(/\.$/, '').replace(/\.Waechter$/, '') + '.Fahrzeug'; }
@@ -4141,6 +4190,10 @@ W.FloorPlan = (w, body) => {
   // Dunstabzug aus der Startseite (Leistungsmessung mit Stufen) als eigenes Gerät „haube:…“
   const HAUBEN = []; for (const w0 of Object.values(CFG.widgets)) for (const d0 of ((w0.config || {}).devices || [])) if (d0 && d0.watt && d0.watt.stages) HAUBEN.push(d0);
   for (const h0 of HAUBEN) SODEV['haube:' + h0.watt.id] = { name: h0.label || 'Dunstabzug', function: 'haube', states: {}, _h: h0 };
+  // Home-Connect-Backöfen als eigene Geräte „hc:…“ (werden gesucht; neue Funde zeichnen den Grundriss neu)
+  const OEFEN = HC_OEFEN || [];
+  for (const o of OEFEN) SODEV['hc:' + o.pre] = { name: o.name, function: 'backofen', states: {}, _hc: o.pre };
+  if (!W.FloorPlan._hcGesucht && (DEMO || typeof socket !== 'undefined' && socket)) { W.FloorPlan._hcGesucht = true; hcOefenSuchen(() => { if (body.isConnected) W.FloorPlan(w, body); }); }
   let G = CFG.grundriss; const D = Object.assign({}, CFG.devices, SODEV), GR_ID = 'smarthome-dashboard.' + (qs.get('inst') || '0') + '.dashboard.grundriss';
   let ED = null, sel = null, gen = 0, ZM = { z: 1, x: 0, y: 0 };
   if (SO && G && G.geschosse) { const drin = new Set([...G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])), ...(G.entfernt || [])]);   // selbst herausgenommene nicht wieder automatisch einsetzen
@@ -4148,6 +4201,10 @@ W.FloorPlan = (w, body) => {
     for (const pl0 of SO.players) { const k = SOK(pl0.id); if (drin.has(k)) continue;
       for (const h of [...G.geschosse].sort((a2, b2) => Math.abs(a2.ebene || 0) - Math.abs(b2.ebene || 0))) { const r = (h.raeume || []).find(q => syn(pl0.name).test(q.name) && !(/wasch/i.test(q.name) && !/wasch/i.test(pl0.name))); if (!r) continue;
         (r.geraete = r.geraete || []).push(k); h.pos = h.pos || {}; h.pos[k] = [Math.round(r.r[0] + r.r[2] * .82), Math.round(r.r[1] + r.r[3] * .22)]; break; } } }
+  if (OEFEN.length && G && G.geschosse) { const drin = new Set([...G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])), ...(G.entfernt || [])]);
+    OEFEN.forEach((o, i) => { const k = 'hc:' + o.pre; if (drin.has(k)) return;
+      for (const h of [...G.geschosse].sort((a2, b2) => Math.abs(a2.ebene || 0) - Math.abs(b2.ebene || 0))) { const r = (h.raeume || []).find(q => /k(ü|ue)che|koch/i.test(q.name) && !/wasch/i.test(q.name)); if (!r) continue;
+        (r.geraete = r.geraete || []).push(k); h.pos = h.pos || {}; h.pos[k] = [Math.round(r.r[0] + r.r[2] * (OEFEN.length > 1 ? .22 + i * (.56 / (OEFEN.length - 1)) : .3)), Math.round(r.r[1] + r.r[3] * .8)]; break; } }); }
   if (HAUBEN.length && G && G.geschosse) { const drin = new Set([...G.geschosse.flatMap(h => [...(h.raeume || []), ...(h.zonen || [])].flatMap(r => r.geraete || [])), ...(G.entfernt || [])]);
     for (const h0 of HAUBEN) { const k = 'haube:' + h0.watt.id; if (drin.has(k)) continue;
       for (const h of [...G.geschosse].sort((a2, b2) => Math.abs(a2.ebene || 0) - Math.abs(b2.ebene || 0))) { const r = (h.raeume || []).find(q => /k(ü|ue)che|koch/i.test(q.name) && !/wasch/i.test(q.name)); if (!r) continue; (r.geraete = r.geraete || []).push(k); h.pos = h.pos || {}; h.pos[k] = [Math.round(r.r[0] + r.r[2] * .5), Math.round(r.r[1] + r.r[3] * .2)]; break; } } }   // ZM: Zoom und Verschiebung (bleibt beim Umschalten der Geschosse)   // gen: nur die zuletzt gezeichnete Ansicht darf aktualisieren (sonst schreiben alte Geschosse in dieselbe Leiste)   // Bearbeiten: Arbeitskopie des Plans und ausgewähltes Element
@@ -4171,7 +4228,7 @@ W.FloorPlan = (w, body) => {
   // Hauptwert aus der Kachel bevorzugen, sonst den passenden Datenpunkt des Geräts
   const haupt = (k, re) => { const d = D[k], it = itemIdx[k], s = d.states || {}; if (it && s[it.primary] && s[it.primary].state && re.test(it.primary)) return s[it.primary].state; return S(d, re); };
   const lichtIds = d => { const s = d.states || {}; return Object.keys(s).filter(k => s[k] && s[k].state && (/^power(\d+|[A-Z]\w*)?$/.test(k) && !/Meter|Current|Consumption|Counter/.test(k) || k === 'state')).map(k => s[k].state); };
-  const art = d => d.function === 'light' ? 'licht' : d.function === 'window' ? 'fenster' : d.function === 'door' ? 'tuer' : d.function === 'motion' ? 'bew' : d.function === 'smoke' || ((d.function === 'sensor' || d.function === 'motion') && S(d, /^(detected|water_leak|leak|smoke|carbon_monoxide|gas|alarm)$/i) && !S(d, /^temperature$/i) && d.function !== 'motion') ? 'alarm' : (d.function === 'heating' || d.function === 'sensor') ? 'temp' : d.function === 'blind' ? 'rollo' : d.function === 'switch' && S(d, /ffnungsstatus|opened|contact/i) ? 'tor' : (d.function === 'socket' || d.function === 'switch') && lichtKeys(d).length ? 'dose' : d.function === 'household' ? 'haus' : d.function === 'sonos' || (d.function === 'speaker' && soOf(d)) ? 'sonos' : d.function === 'tv' ? 'tv' : d.function === 'haube' ? 'haube' : 'sonst';
+  const art = d => d.function === 'backofen' ? 'backofen' : d.function === 'light' ? 'licht' : d.function === 'window' ? 'fenster' : d.function === 'door' ? 'tuer' : d.function === 'motion' ? 'bew' : d.function === 'smoke' || ((d.function === 'sensor' || d.function === 'motion') && S(d, /^(detected|water_leak|leak|smoke|carbon_monoxide|gas|alarm)$/i) && !S(d, /^temperature$/i) && d.function !== 'motion') ? 'alarm' : (d.function === 'heating' || d.function === 'sensor') ? 'temp' : d.function === 'blind' ? 'rollo' : d.function === 'switch' && S(d, /ffnungsstatus|opened|contact/i) ? 'tor' : (d.function === 'socket' || d.function === 'switch') && lichtKeys(d).length ? 'dose' : d.function === 'household' ? 'haus' : d.function === 'sonos' || (d.function === 'speaker' && soOf(d)) ? 'sonos' : d.function === 'tv' ? 'tv' : d.function === 'haube' ? 'haube' : 'sonst';
   const kOf = d => Object.keys(D).find(k => D[k] === d);
   const offenId = d => haupt(kOf(d), /^opened$|^contact$|ffnungsstatus|^window$|^open$/i);
   const bewId = d => haupt(kOf(d), /^occupancy$|^presence$|^motion$/i);
@@ -4259,7 +4316,7 @@ W.FloorPlan = (w, body) => {
     if (sel && sel.typ === 'objekte') sh = `<b class="gr-seln">${esc(g.objekte[sel.i].name || 'Objekt')}</b>`;
     h += card('Ausgewählt', sh);
     const drin = new Set(alle.flatMap(r => r.geraete || []));
-    h += card('Hinzufügen', `<label class="gr-lab">Gerät<select data-a="neu">${'<option value="">Gerät wählen …</option>' + nach(d => !drin.has(kOf(d)) && ['light', 'window', 'door', 'motion', 'heating', 'sensor', 'blind', 'socket', 'switch', 'tv', 'speaker', 'smoke', 'household', 'sonos', 'haube'].includes(d.function)).map(k => `<option value="${esc(k)}">${esc(name(k))}</option>`).join('')}</select></label><div class="gr-btns"><button class="btn" data-a="nf">${iconHtml('window-closed-variant')}Fenster</button><button class="btn" data-a="nt">${iconHtml('door')}Tür</button></div>`);
+    h += card('Hinzufügen', `<label class="gr-lab">Gerät<select data-a="neu">${'<option value="">Gerät wählen …</option>' + nach(d => !drin.has(kOf(d)) && ['light', 'window', 'door', 'motion', 'heating', 'sensor', 'blind', 'socket', 'switch', 'tv', 'speaker', 'smoke', 'household', 'sonos', 'haube', 'backofen'].includes(d.function)).map(k => `<option value="${esc(k)}">${esc(name(k))}</option>`).join('')}</select></label><div class="gr-btns"><button class="btn" data-a="nf">${iconHtml('window-closed-variant')}Fenster</button><button class="btn" data-a="nt">${iconHtml('door')}Tür</button></div>`);
     const RI = [[0, 'Norden'], [45, 'Nordost'], [90, 'Osten'], [135, 'Südost'], [180, 'Süden'], [225, 'Südwest'], [270, 'Westen'], [315, 'Nordwest']], ob = typeof ED.oben === 'number' ? ED.oben : 225;
     h += card('Ausrichtung', `<label class="gr-lab">Oben im Plan zeigt nach<select data-o="1">${RI.map(([v, n]) => `<option value="${v}"${v === ob ? ' selected' : ''}>${n}</option>`).join('')}</select></label><div class="gr-hint" style="margin-top:6px">Für das Sonnenlicht im Plan.</div>`);
     h += `<div class="gr-btns gr-save"><button class="btn" data-a="ab">Abbrechen</button><button class="btn pri" data-a="ok">${iconHtml('content-save-outline')}Speichern</button></div>`;
@@ -4276,7 +4333,7 @@ W.FloorPlan = (w, body) => {
         if (a === 'teilplus') { const n = Math.max(1, ...L) + 1; L.push(n); const p0 = (g.pos || {})[sel.k] || mitte(); g.pos = g.pos || {}; g.pos[b0 + '#' + n] = [p0[0] + 45, p0[1]]; sel = { typ: 'geraet', k: b0 + '#' + n }; }
         else { const n = +/#(\d+)$/.exec(sel.k)[1]; g.teile[b0] = L.filter(x => x !== n); if (!g.teile[b0].length) delete g.teile[b0]; if (g.pos) delete g.pos[sel.k]; g.versteckt = (g.versteckt || []).filter(x => x !== sel.k); sel = { typ: 'geraet', k: b0 }; } return zeichnen(); }
       if (sel.typ === 'geraet' && (a === 'versteck' || a === 'zeig')) { g.versteckt = (g.versteckt || []).filter(x => x !== sel.k); if (a === 'versteck') g.versteckt.push(sel.k); return zeichnen(); }
-      if (sel.typ === 'geraet' && a === 'weg') { const k0 = sel.k.split('|')[0].replace(/#\d+$/, ''); if (/^(sonos|haube):/.test(k0)) { ED.entfernt = [...new Set([...(ED.entfernt || []), k0])]; } for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== k0); if (g.pos) for (const x of Object.keys(g.pos)) if (x === k0 || x.startsWith(k0 + '|') || x.startsWith(k0 + '#')) delete g.pos[x]; if (g.teile) for (const x of Object.keys(g.teile)) if (x === k0 || x.startsWith(k0 + '|')) delete g.teile[x]; sel = null; return zeichnen(); }
+      if (sel.typ === 'geraet' && a === 'weg') { const k0 = sel.k.split('|')[0].replace(/#\d+$/, ''); if (/^(sonos|haube|hc):/.test(k0)) { ED.entfernt = [...new Set([...(ED.entfernt || []), k0])]; } for (const q of alle) q.geraete = (q.geraete || []).filter(x => x !== k0); if (g.pos) for (const x of Object.keys(g.pos)) if (x === k0 || x.startsWith(k0 + '|') || x.startsWith(k0 + '#')) delete g.pos[x]; if (g.teile) for (const x of Object.keys(g.teile)) if (x === k0 || x.startsWith(k0 + '|')) delete g.teile[x]; sel = null; return zeichnen(); }
       if (sel.typ === 'fenster' || sel.typ === 'tueren') { const f = g[sel.typ][sel.i], hz = f.r[2] >= f.r[3], i2 = hz ? 2 : 3;
         if (a === 'breit' || a === 'schmal') { const d2 = a === 'breit' ? 10 : -10; if (f.r[i2] + d2 >= 30) { f.r[i2] += d2; f.r[i2 - 2] -= d2 / 2; } }
         if (a === 'durchg') f.durchgang = !istDurchgang(f);
@@ -4348,7 +4405,7 @@ W.FloorPlan = (w, body) => {
         if (!ED) ce.onclick = ev => { ev.stopPropagation(); const tb = tabMitTyp('CarPanel'); if (tb) showTab(tb.id); };
         box.appendChild(ce); box._car = [ce, cp0]; } }
     // Geräte als Symbole an ihrem Platz (g.pos). Im Bearbeiten-Modus auch die noch nicht platzierten (im Raum gestapelt)
-    const icFor = d => ({ licht: 'lightbulb', bew: 'motion-sensor', temp: 'thermometer', fenster: 'window-closed-variant', tuer: 'door', rollo: 'window-shutter', tor: 'garage', dose: 'power-socket-de', haus: hhIcon(d), sonos: 'speaker', tv: 'television', haube: 'fan', alarm: alarmIcon(d) })[art(d)] || defaultIcon(d, Object.keys(d.states || {})[0], null) || 'devices';
+    const icFor = d => ({ licht: 'lightbulb', bew: 'motion-sensor', temp: 'thermometer', fenster: 'window-closed-variant', tuer: 'door', rollo: 'window-shutter', tor: 'garage', dose: 'power-socket-de', haus: hhIcon(d), sonos: 'speaker', tv: 'television', haube: 'fan', backofen: 'toaster-oven', alarm: alarmIcon(d) })[art(d)] || defaultIcon(d, Object.keys(d.states || {})[0], null) || 'devices';
     const mks = [];
     for (const r of alle) { let n = 0; for (const k0 of (r.geraete || []).filter(k => D[k])) for (const k of kanaele(k0)) {
       const aus = (g.versteckt || []).includes(k); if (aus && !ED) continue;   // Symbol ausgeblendet: Gerät zählt weiter für Raum (Temperatur, Wärmekarte, Warnungen)
@@ -4367,11 +4424,20 @@ W.FloorPlan = (w, body) => {
         const gt = garTor(k0); if (gt) { const sm = e.querySelector('small'); if (!(e._arm > Date.now())) { e._arm = Date.now() + 3000; e.classList.add('arm'); e._t0 = sm ? sm.textContent : ''; if (sm) sm.textContent = 'Sicher? Tippen'; setTimeout(() => { if (e._arm && e._arm <= Date.now()) { e.classList.remove('arm'); if (sm) sm.textContent = e._t0; } }, 3100); return; }
           e._arm = 0; e.classList.remove('arm'); if (sm) sm.textContent = e._t0; garImpuls(gt); return; }
         if (art(d) === 'licht' || art(d) === 'dose') { const ids = art(d) === 'dose' ? [d.states[lichtKeys(d)[0]].state] : kIds(k), an = ids.some(id => aktiv(d, id)); ids.forEach(id => schalte(d, id, !an)); }
-        else if (art(d) === 'sonos') openSonos(SO); else if (art(d) === 'tv' && TVCFG && typeof openTV === 'function') openTV(TVCFG); else openDevice(k0); };
+        else if (art(d) === 'backofen') ofenInfo(d, e); else if (art(d) === 'sonos') openSonos(SO); else if (art(d) === 'tv' && TVCFG && typeof openTV === 'function') openTV(TVCFG); else openDevice(k0); };
     } }
     if (ED) bearbeiten(g, box, svg, mks, obs, alle, () => VW / (box.clientWidth * ZM.z));
     // Langes Drücken auf eine dimmbare Lampe → Schieber für die Helligkeit
     function langDruck(e, fn) { let tmr = null; e.addEventListener('pointerdown', () => { tmr = setTimeout(() => { e._lang = true; fn(); }, 550); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => e.addEventListener(x, () => clearTimeout(tmr))); e.addEventListener('contextmenu', ev => ev.preventDefault()); }
+    function ofenInfo(d, mk) { box.querySelectorAll('.gr-dim').forEach(x => x.remove()); const z = hcOfenZustand(d._hc);
+      const st = z.lauf ? (z.op === 'Pause' ? 'Pause' : z.heizt ? 'heizt auf' : 'läuft') : z.start0 ? 'Startzeit gesetzt' : z.fertig ? 'fertig' : 'aus';
+      const zeile = (ic, t) => `<div class="gr-of"><span class="mdi mdi-${ic}"></span>${t}</div>`;
+      const p = el('div', 'gr-dim of'); p.setAttribute('style', mk.getAttribute('style'));
+      p.innerHTML = `<b>${esc(d.name)}</b>` + zeile('power', esc(st) + (z.prog && (z.lauf || z.start0 || z.fertig) ? ' · ' + esc(z.prog) : ''))
+        + (z.t != null ? zeile('thermometer', `${Math.round(z.t)} °C` + (z.soll != null && (z.lauf || z.start0) ? ` → ${Math.round(z.soll)} °C` : '')) : '')
+        + (z.lauf && z.rest > 0 ? zeile('timer-sand', 'noch ' + z.mmss(z.rest)) : '') + (z.start0 && z.start > 0 ? zeile('clock-start', 'Start in ' + z.mmss(z.start)) : '')
+        + zeile(z.tuer ? 'door-open' : 'door-closed', z.tuer ? 'Tür offen' : 'Tür zu');
+      box.appendChild(p); setTimeout(() => { const zu = ev => { if (!p.contains(ev.target)) { p.remove(); document.removeEventListener('pointerdown', zu, true); } }; document.addEventListener('pointerdown', zu, true); }, 0); }
     function sonosLaut(pl0, mk) { box.querySelectorAll('.gr-dim').forEach(x => x.remove()); const c0 = soKoord(pl0.id), vid = soP(c0, 'group_volume'), v = Math.round(+val(vid) || +val(soP(pl0.id, 'volume')) || 0);
       const p = el('div', 'gr-dim so'); p.setAttribute('style', mk.getAttribute('style')); p.innerHTML = `<b>Sonos ${esc(pl0.name)}</b><div><span class="mdi mdi-volume-high"></span><input type="range" min="0" max="100" value="${v}"><em>${v}</em></div>`;
       box.appendChild(p); const inp = p.querySelector('input'), em = p.querySelector('em'); inp.oninput = () => { em.textContent = inp.value; }; inp.onchange = () => setState(vid, +inp.value);
@@ -4485,6 +4551,8 @@ W.FloorPlan = (w, body) => {
         if (a === 'haube') { const hz2 = haubeZustand(d._h.watt, parseFloat(val(d._h.watt.id)), bald), li = !!(hz2.light || hz2.mitLicht), st2 = hz2.stufe;
           e.classList.toggle('an', !!(hz2.fan || li)); e.classList.toggle('lauf', !!hz2.fan); e.classList.toggle('still', !(hz2.fan || li)); e.style.setProperty('--dreh', (st2 && st2[2] ? st2[2] : 1.2) + 's');
           if (pool) { pool.setAttribute('opacity', li ? .75 : 0); pool.setAttribute('r', 110); } if (!ED) e.querySelector('small').textContent = hz2.fan ? (st2 ? st2[1] : 'läuft') : li ? 'Licht' : ''; continue; }
+        if (a === 'backofen') { const z = hcOfenZustand(d._hc); e.classList.toggle('lauf', z.lauf && !z.heizt); e.classList.toggle('heizt', z.heizt); e.classList.toggle('fertig', z.fertig); e.classList.toggle('heiss', !z.lauf && z.heiss); e.classList.toggle('tuer', z.tuer);
+          e.classList.toggle('an', z.lauf || z.start0 || z.fertig || z.heiss); e.classList.toggle('still', !(z.lauf || z.start0 || z.fertig || z.heiss)); if (!ED) e.querySelector('small').textContent = z.kurz; continue; }
         if (a === 'alarm') { const al = alarmAn(d); e.classList.toggle('an', al); e.classList.toggle('still', !al); continue; }
         if (a === 'sonos') { const l = !!e._so && soLaeuft(e._so.id); e.classList.toggle('an', l); e.classList.toggle('still', !l); continue; }
         if (a === 'tv') { const on = tvAn(d); e.classList.toggle('an', on); e.classList.toggle('still', !on); continue; }
@@ -4547,6 +4615,7 @@ W.FloorPlan = (w, body) => {
     if (SO) { const ex = SO.players.flatMap(p0 => ['state_simple', 'state', 'current_title', 'current_artist', 'current_station', 'current_cover', 'current_type', 'coordinator', 'group_volume', 'volume'].map(k => soP(p0.id, k))); idsAbonnieren(ex); ex.forEach(id => ids.add(id)); }
     { const ex = [KL_ID]; for (const r of alle) for (const k of r.geraete || []) { const a2 = D[k] && art(D[k]) === 'haus' && hhAus(k); if (a2) ex.push(a2); } idsAbonnieren(ex); ex.forEach(id => ids.add(id)); }
     { const CARW = carW(); if (CARW) { const ex = [...Object.values(CARW.config.dp || {}).filter(Boolean), HINWEIS_ID]; idsAbonnieren(ex); ex.forEach(id => ids.add(id)); } }
+    if (OEFEN.length) { const ex = OEFEN.flatMap(o => HC_IDS(o.pre)); idsAbonnieren(ex); ex.forEach(id => ids.add(id)); }
     let tm = null; const bald = () => { if (!tm) tm = setTimeout(() => { tm = null; upd(); }, 400); };
     ids.forEach(id => on(id, bald)); upd();
     // Raum antippen → alle Geräte des Raums

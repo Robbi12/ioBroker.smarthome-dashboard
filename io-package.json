@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.13",
+        "version": "0.37.14",
         "news": {
+            "0.37.14": {
+                "de": "Grundriss: Home-Connect-Backöfen werden automatisch gefunden und in der Küche angezeigt – heizt auf, läuft mit Restzeit, fertig, noch heiß, Tür offen; Antippen zeigt Programm, Temperatur und Restzeit",
+                "en": "Floor plan: Home Connect ovens shown automatically in the kitchen"
+            },
             "0.37.13": {
                 "de": "Tavascan: Winter-Nachladen blieb hängen, wenn evcc noch einen alten, höheren Ladestand kannte – Ladeziel für evcc wird dann angehoben, Ende weiter bei der Reserve",
                 "en": "Tavascan: winter top-up no longer stalls on a stale evcc SoC"

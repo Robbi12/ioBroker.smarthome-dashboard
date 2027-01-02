@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.14
+- **Grundriss – Backöfen:** Home-Connect-Geräte mit dem Typ „Oven“ (Backofen, Dampfbackofen) findet das Dashboard selbst und zeigt sie automatisch in der Küche an. Du musst nichts einrichten.
+  - Anzeige am Symbol: **heizt auf** (pulsiert, „heizt 64/100°“), **läuft** (orange, „180° · 25 Min“), **Startzeit gesetzt**, **Pause**, **fertig** (grün), **noch heiß** nach dem Ausschalten („noch 85°“), **Tür offen** (gestrichelter Rand).
+  - Antippen: Programm (deutsch, z. B. Heißluft, Ober-/Unterhitze, Dampfgaren), Garraum- und Solltemperatur, Restzeit bzw. Startzeit, Tür.
+  - Im Modus „Bearbeiten“ verschiebbar, ausblendbar und entfernbar. Entfernte Geräte lassen sich über „Hinzufügen“ wieder einsetzen.
+
 ## 0.37.13
 - Tavascan, Winter-Reserve: Das Nachladen blieb hängen (0 kW), wenn evcc noch einen alten, höheren Ladestand kannte. Beispiel: Die VW-Cloud meldet nach dem Anstecken 46 %, evcc steht noch auf 50 % vom Ausstecken. Der Adapter startete richtig „Sofort / 50 %“, aber evcc vergleicht seinen eigenen Wert mit dem Ziel, hielt 50 % für erreicht und lud nach kurzem Anlaufen nicht weiter. Jetzt setzt der Adapter das Ladeziel für evcc in diesem Fall auf den evcc-Wert + 3 % (z. B. 53 %), auch bei einer schon laufenden Winterladung (etwa nach einem Neustart). Beendet wird die Winterladung weiterhin bei der Reserve, nach dem eigenen, geprüften Ladestand. Steht im Log.
 
