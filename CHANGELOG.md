@@ -8,6 +8,12 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.16
+- Sonos, Lautstärke-Regel (Start 11, Stopp 30): Beim Einschalten ging die Lautstärke auf 11 und sprang gleich wieder auf 30. Ursache: Beim Laden eines Senders bzw. Favoriten steht die Box kurz auf „gestoppt“. Das wurde als Ausschalten gewertet (→ 30), und über Alexa kam die 30 zwei Sekunden später noch einmal an.
+  - „Gestoppt“ zählt jetzt erst, wenn es 8 Sekunden anhält.
+  - Eine noch ausstehende Alexa-Lautstärke wird verworfen, sobald eine neue gesetzt wird.
+  - Der Start übers Dashboard fragt die Box direkt, ob sie spielt (nach Start/Stopp per Alexa stimmte der interne Merker nicht immer), und prüft 6 Sekunden danach, ob die Lautstärke wirklich 11 ist. Sonst wird sie einmal nachgestellt (steht im Log).
+
 ## 0.37.15
 - Backöfen im Grundriss: Bei Automatik- bzw. Assistentenprogrammen liefert Home Connect keinen neuen Sollwert, der alte blieb stehen. Die Anzeige lautete dann z. B. „176 °C → 100 °C“, obwohl mit 180 °C gebacken wurde. Der Sollwert wird jetzt weggelassen, wenn er älter ist als das laufende Programm oder der Garraum mehr als 15 °C heißer ist. Das Symbol zeigt dann die aktuelle Garraumtemperatur („176° · 2 Min“).
 

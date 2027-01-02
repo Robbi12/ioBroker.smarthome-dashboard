@@ -93,6 +93,23 @@ srv.listen(18400, '0.0.0.0', async () => {
     // Start aus der App → schnelle Erkennung, sofort leiser
     befehle.length = 0; L['127.0.0.1'].ts = 'PLAYING'; await warte(800);
     ok(befehle.includes('Küche:SetVolume=11'), 'Start aus der Sonos-App erkannt → leise gestellt');
+    // Alexa: per Sprache gestoppt, Merker steht aber noch auf „spielt“ → Start übers Dashboard fragt die Box selbst und stellt 11 ein
+    L['127.0.0.1'].ts = 'STOPPED'; L['127.0.0.1'].vol = 30; S.spielt['127.0.0.1'] = true; befehle.length = 0;
+    await S.befehl('127.0.0.1', 'play', true);
+    ok(befehle.includes('Küche:SetVolume=11') && befehle.indexOf('Küche:SetVolume=11') < befehle.indexOf('Küche:Play'), 'Merker falsch (spielt), Box steht → trotzdem erst auf 11, dann Play');
+    // Alexa setzt kurz nach dem Start die alte Lautstärke (30) wieder durch → nach 6 s nachgestellt
+    L['127.0.0.1'].vol = 30; befehle.length = 0; await warte(500);
+    ok(befehle.includes('Küche:SetVolume=11') && L['127.0.0.1'].vol === 11 && logs.some(l => /nach dem Start Lautstärke 30 statt 11/.test(l)), 'Lautstärke nach dem Start zurückgesetzt → nochmal auf 11');
+    // beim Laden eines Favoriten kurz „gestoppt“ (kürzer als 8 s) → nicht auf 30
+    befehle.length = 0; L['127.0.0.1'].ts = 'STOPPED'; await warte(250); L['127.0.0.1'].ts = 'PLAYING'; await warte(500);
+    ok(!befehle.includes('Küche:SetVolume=30') && S.spielt['127.0.0.1'] === true, 'kurz „gestoppt“ beim Laden → bleibt leise, kein Sprung auf 30');
+    // richtig gestoppt → nach 8 s auf 30
+    befehle.length = 0; L['127.0.0.1'].ts = 'STOPPED'; await warte(700);
+    ok(befehle.includes('Küche:SetVolume=30'), 'echter Stopp (länger als 8 s) → 30');
+    L['127.0.0.1'].ts = 'PLAYING'; await warte(500);
+    // läuft schon → keine Änderung
+    L['127.0.0.1'].vol = 25; befehle.length = 0; await S.befehl('127.0.0.1', 'play', true); await warte(500);
+    ok(!befehle.some(x => /SetVolume/.test(x)), 'läuft schon → Lautstärke bleibt');
     await S.stop();
 
     const dir = process.argv[2];

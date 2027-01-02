@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.15",
+        "version": "0.37.16",
         "news": {
+            "0.37.16": {
+                "de": "Sonos: beim Einschalten sprang die Lautstärke von 11 gleich wieder auf 30 – kurzes „gestoppt“ beim Laden eines Senders zählt nicht mehr als Ausschalten, ausstehende Alexa-Lautstärke wird verworfen, Start fragt die Box direkt",
+                "en": "Sonos: volume no longer jumps back to 30 after starting"
+            },
             "0.37.15": {
                 "de": "Backöfen im Grundriss: veralteter Sollwert (z. B. bei Automatikprogrammen) wird nicht mehr angezeigt, stattdessen die aktuelle Garraumtemperatur",
                 "en": "Ovens: stale setpoint hidden"
