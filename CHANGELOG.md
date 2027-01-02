@@ -8,6 +8,9 @@ Eine bestimmte Version installieren (ab 0.18.3, sofern dafür ein Release angele
 https://github.com/Robbi12/ioBroker.smarthome-dashboard/tarball/<Version>
 ```
 
+## 0.37.15
+- Backöfen im Grundriss: Bei Automatik- bzw. Assistentenprogrammen liefert Home Connect keinen neuen Sollwert, der alte blieb stehen. Die Anzeige lautete dann z. B. „176 °C → 100 °C“, obwohl mit 180 °C gebacken wurde. Der Sollwert wird jetzt weggelassen, wenn er älter ist als das laufende Programm oder der Garraum mehr als 15 °C heißer ist. Das Symbol zeigt dann die aktuelle Garraumtemperatur („176° · 2 Min“).
+
 ## 0.37.14
 - **Grundriss – Backöfen:** Home-Connect-Geräte mit dem Typ „Oven“ (Backofen, Dampfbackofen) findet das Dashboard selbst und zeigt sie automatisch in der Küche an. Du musst nichts einrichten.
   - Anzeige am Symbol: **heizt auf** (pulsiert, „heizt 64/100°“), **läuft** (orange, „180° · 25 Min“), **Startzeit gesetzt**, **Pause**, **fertig** (grün), **noch heiß** nach dem Ausschalten („noch 85°“), **Tür offen** (gestrichelter Rand).

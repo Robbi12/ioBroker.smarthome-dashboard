@@ -1782,7 +1782,7 @@ main .grid{animation:fadeIn .28s ease-out}
 
 <script>
 "use strict";
-const VERSION = '396';
+const VERSION = '397';
 const CFG = JSON.parse(document.getElementById('config').textContent);
 const qs = new URLSearchParams(location.search);
 const geraet = () => qs.get('geraet') || (window.innerWidth < 1300 ? 'huawei' : '');
@@ -3734,7 +3734,13 @@ const HC_PROG = { HotAir: 'Heißluft', HotAirEco: 'Heißluft Eco', TopBottomHeat
 function hcOfenZustand(pre){
   const v = k => val(pre + '.' + k), n = k => { const x = parseFloat(v(k)); return isFinite(x) ? x : null; };
   const op = String(v('status.BSH_Common_Status_OperationState') || '').split('.').pop(), tuer = /Open/i.test(String(v('status.BSH_Common_Status_DoorState') || ''));
-  const t = n('status.Cooking_Oven_Status_CurrentCavityTemperature'), soll = n('programs.active.Cooking_Oven_Option_SetpointTemperature');
+  const t = n('status.Cooking_Oven_Status_CurrentCavityTemperature');
+  // Sollwert: bei Automatik-/Assistentenprogrammen liefert Home Connect keinen neuen Wert, der alte (z. B. 100 °C vom Dampfgaren) bleibt stehen.
+  // Veraltet, wenn er älter ist als das laufende Programm oder der Garraum deutlich heißer ist.
+  let soll = n('programs.active.Cooking_Oven_Option_SetpointTemperature');
+  { const sv = values[pre + '.programs.active.Cooking_Oven_Option_SetpointTemperature'], pv = values[pre + '.programs.active.BSH_Common_Root_ActiveProgram'];
+    const alt = sv && pv && (sv.ts || sv.lc || 0) + 60000 < (pv.lc || pv.ts || 0);
+    if (soll != null && (alt || (t != null && t > soll + 15))) soll = null; }
   const rest = n('programs.active.BSH_Common_Option_RemainingProgramTime'), start = n('programs.active.BSH_Common_Option_StartInRelative');
   const progRoh = String(v('programs.active.BSH_Common_Root_ActiveProgram') || '').split('.').pop(), prog = HC_PROG[progRoh] || progRoh.replace(/([a-z])([A-Z])/g, '$1 $2');
   const lauf = /^(Run|Pause|ActionRequired)$/.test(op), start0 = op === 'DelayedStart', fertig = op === 'Finished';
@@ -3745,7 +3751,7 @@ function hcOfenZustand(pre){
   else if (op === 'Pause') kurz = 'Pause';
   else if (op === 'ActionRequired') kurz = 'Aktion nötig';
   else if (heizt) kurz = `heizt ${Math.round(t)}/${Math.round(soll)}°`;
-  else if (lauf) kurz = (soll != null ? Math.round(soll) + '°' : prog) + (rest > 0 ? ' · ' + mmss(rest) : '');
+  else if (lauf) kurz = (soll != null ? Math.round(soll) + '°' : t != null ? Math.round(t) + '°' : prog) + (rest > 0 ? ' · ' + mmss(rest) : '');
   else if (start0) kurz = 'Start in ' + (start > 0 ? mmss(start) : '…');
   else if (fertig) kurz = 'fertig';
   else if (heiss) kurz = 'noch ' + Math.round(t) + '°';

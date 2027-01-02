@@ -1,8 +1,12 @@
 {
     "common": {
         "name": "smarthome-dashboard",
-        "version": "0.37.14",
+        "version": "0.37.15",
         "news": {
+            "0.37.15": {
+                "de": "Backöfen im Grundriss: veralteter Sollwert (z. B. bei Automatikprogrammen) wird nicht mehr angezeigt, stattdessen die aktuelle Garraumtemperatur",
+                "en": "Ovens: stale setpoint hidden"
+            },
             "0.37.14": {
                 "de": "Grundriss: Home-Connect-Backöfen werden automatisch gefunden und in der Küche angezeigt – heizt auf, läuft mit Restzeit, fertig, noch heiß, Tür offen; Antippen zeigt Programm, Temperatur und Restzeit",
                 "en": "Floor plan: Home Connect ovens shown automatically in the kitchen"
